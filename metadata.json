@@ -1,0 +1,6 @@
+{
+  "name": "Bangla Calendar",
+  "description": "Bangla, Hijri and Gregorian unified calendar with date details, events, holidays, home widget, and utility calculators.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
