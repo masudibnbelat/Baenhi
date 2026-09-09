@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@android:color/transparent"
+    android:gravity="center"
+    android:orientation="vertical"
+    android:paddingStart="12dp"
+    android:paddingTop="8dp"
+    android:paddingEnd="12dp"
+    android:paddingBottom="8dp">
+
+    <!-- Live Digital Clock with Seconds Option -->
+    <TextClock
+        android:id="@+id/widget_text_clock"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:format12Hour="h:mm:ss"
+        android:format24Hour="HH:mm:ss"
+        android:gravity="center"
+        android:textColor="#FFFFFF"
+        android:textSize="50sp"
+        android:textStyle="bold"
+        android:shadowColor="#80000000"
+        android:shadowDx="1.5"
+        android:shadowDy="1.5"
+        android:shadowRadius="3" />
+
+    <!-- Bangla Date -->
+    <TextView
+        android:id="@+id/widget_bangla"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="2dp"
+        android:gravity="center"
+        android:text="২৩ ভাদ্র ১৪৩৩"
+        android:textColor="#FFFFFF"
+        android:textSize="22sp"
+        android:textStyle="bold"
+        android:shadowColor="#80000000"
+        android:shadowDx="1.5"
+        android:shadowDy="1.5"
+        android:shadowRadius="3" />
+
+    <!-- Gregorian Date & Day in Bengali -->
+    <TextView
+        android:id="@+id/widget_gregorian"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="2dp"
+        android:gravity="center"
+        android:text="সোমবার, ০৭ সেপ্টেম্বর ২০২৬"
+        android:textColor="#FFFFFF"
+        android:textSize="14.5sp"
+        android:shadowColor="#80000000"
+        android:shadowDx="1.5"
+        android:shadowDy="1.5"
+        android:shadowRadius="3" />
+
+    <!-- Hijri Date -->
+    <TextView
+        android:id="@+id/widget_hijri"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="2dp"
+        android:gravity="center"
+        android:text="২৫ রবিউল আউয়াল ১৪৪৮ হিজরি"
+        android:textColor="#99F6E4"
+        android:textSize="13.5sp"
+        android:textStyle="bold"
+        android:shadowColor="#80000000"
+        android:shadowDx="1.5"
+        android:shadowDy="1.5"
+        android:shadowRadius="3" />
+
+    <!-- Live Prayer Time info on transparent widget -->
+    <TextView
+        android:id="@+id/widget_prayer"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="3dp"
+        android:gravity="center"
+        android:text="নামাজ: ফজর | ইফতার ও সেহরি"
+        android:textColor="#FEF08A"
+        android:textSize="12sp"
+        android:shadowColor="#80000000"
+        android:shadowDx="1.5"
+        android:shadowDy="1.5"
+        android:shadowRadius="3" />
+
+</LinearLayout>

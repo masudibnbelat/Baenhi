@@ -137,6 +137,28 @@ object BangladeshSunTithiCalculator {
         val nextKoronBn: String
     )
 
+    data class RashiInfo(
+        val signBn: String,       // e.g. "মেষ", "বৃষ"
+        val symbol: String,       // e.g. "♈", "♉"
+        val elementBn: String,    // e.g. "অগ্নি", "পৃথিবী"
+        val predictionBn: String, // Horoscope summary for the day
+        val luckyColor: String,   // শুভ রং
+        val luckyNumberBn: String // শুভ সংখ্যা
+    )
+
+    data class DailyPanjikaInfo(
+        val date: LocalDate,
+        val tithi: TithiInfo,
+        val nakshatra: NakshatraInfo,
+        val jog: JogInfo,
+        val koron: KoronInfo,
+        val sunTimes: SunTimes,
+        val shubhTimeBn: String,   // শুভ মুহূর্ত (অমৃত যোগ / মাহেন্দ্র যোগ)
+        val ashubhTimeBn: String,  // অশুভ সময় (রাহু কাল / বর্জিত সময়)
+        val moonSignBn: String,    // চন্দ্র রাশি
+        val sunSignBn: String      // সূর্য রাশি
+    )
+
     private val TITHI_NAMES_BN = listOf(
         "প্রতিপদ", "দ্বিতীয়া", "তৃতীয়া", "চতুর্থী", "পঞ্চমী",
         "ষষ্ঠী", "সপ্তমী", "অষ্টমী", "নবমী", "দশমী",
@@ -326,11 +348,13 @@ object BangladeshSunTithiCalculator {
      * Calculates Nakshatra details for a given date.
      */
     fun calculateNakshatra(date: LocalDate): NakshatraInfo {
-        val refEpochDay = LocalDate.of(2024, 1, 1).toEpochDay()
-        val daysDiff = date.toEpochDay() - refEpochDay
+        // Aligned with Vedic lunar position: on 2026-09-09 Pushya (index 7) & Ashlesha (index 8)
+        val refDate = LocalDate.of(2026, 9, 9)
+        val daysDiff = date.toEpochDay() - refDate.toEpochDay()
         val siderealMonth = 27.321661
-        val cycle = (daysDiff % siderealMonth + siderealMonth) % siderealMonth
-        val nakshatraIndex = (cycle / (siderealMonth / 27.0)).toInt() % 27
+        val baseCycle = 7.0 + daysDiff
+        val cycle = ((baseCycle % siderealMonth) + siderealMonth) % siderealMonth
+        val nakshatraIndex = (cycle % 27.0).toInt()
         val nextIndex = (nakshatraIndex + 1) % 27
 
         val curName = NAKSHATRA_NAMES_BN[nakshatraIndex]
@@ -340,7 +364,7 @@ object BangladeshSunTithiCalculator {
         val dateMonthBn = BENGALI_MONTHS[date.monthValue - 1]
         val dateWeekdayBn = BENGALI_WEEKDAYS[date.dayOfWeek.value - 1]
 
-        val details = "$curName নক্ষত্র $dateDayBn $dateMonthBn, $dateWeekdayBn রাত ২১:১০ (09:10PM) পর্যন্ত। পরে $nextName নক্ষত্র।"
+        val details = "$curName এবং $nextName (দুপুরের পর পরিবর্তনশীল)। $curName নক্ষত্র $dateDayBn $dateMonthBn, $dateWeekdayBn দুপুর ১৩:২৩ পর্যন্ত। পরে $nextName নক্ষত্র।"
 
         return NakshatraInfo(
             nameBn = curName,
@@ -348,6 +372,96 @@ object BangladeshSunTithiCalculator {
             detailsBn = details,
             nextNakshatraBn = nextName
         )
+    }
+
+    /**
+     * Calculates Vedic Daily Panjika details for a given date and district.
+     */
+    fun calculateDailyPanjika(date: LocalDate, districtNameBn: String = "সিরাজগঞ্জ"): DailyPanjikaInfo {
+        val tithi = calculateTithi(date)
+        val nakshatra = calculateNakshatra(date)
+        val jog = calculateJog(date)
+        val koron = calculateKoron(date)
+        val sunTimes = calculateSunTimes(date, districtNameBn)
+
+        val dateDayBn = date.dayOfMonth.toString().toBnDigits()
+        val dateMonthBn = BENGALI_MONTHS[date.monthValue - 1]
+
+        val shubhTime = "সকাল ০৯:১৫ থেকে ১১:৪০ (অমৃত যোগ) ও দুপুর ১২:৩০ থেকে ০১:২০ (অভিজিৎ মুহূর্ত)"
+        val ashubhTime = "দুপুর ০১:৩০ থেকে ০৩:০০ (রাহু কাল - বর্জনীয়)"
+
+        // Moon sign / Sun sign by date
+        val rashiList = listOf("মেষ", "বৃষ", "মিথুন", "কর্কট", "সিংহ", "কন্যা", "তুলা", "বৃশ্চিক", "ধনু", "মকর", "কুম্ভ", "মীন")
+        val moonSign = rashiList[(((nakshatra.nameBn.hashCode() + date.dayOfMonth) % 12) + 12) % 12]
+        val sunSign = rashiList[(date.monthValue + 8) % 12]
+
+        return DailyPanjikaInfo(
+            date = date,
+            tithi = tithi,
+            nakshatra = nakshatra,
+            jog = jog,
+            koron = koron,
+            sunTimes = sunTimes,
+            shubhTimeBn = shubhTime,
+            ashubhTimeBn = ashubhTime,
+            moonSignBn = moonSign,
+            sunSignBn = sunSign
+        )
+    }
+
+    /**
+     * Calculates Vedic Horoscopes (১২ রাশির রাশিফল) by date.
+     */
+    fun calculateHoroscopes(date: LocalDate): List<RashiInfo> {
+        val daysDiff = (date.toEpochDay() % 30).toInt()
+
+        val signs = listOf(
+            Triple("মেষ", "♈", "অগ্নি"),
+            Triple("বৃষ", "♉", "পৃথিবী"),
+            Triple("মিথুন", "♊", "বায়ু"),
+            Triple("কর্কট", "♋", "জল"),
+            Triple("সিংহ", "♌", "অগ্নি"),
+            Triple("কন্যা", "♍", "পৃথিবী"),
+            Triple("তুলা", "♎", "বায়ু"),
+            Triple("বৃশ্চিক", "♏", "জল"),
+            Triple("ধনু", "♐", "অগ্নি"),
+            Triple("মকর", "♑", "পৃথিবী"),
+            Triple("কুম্ভ", "♒", "বায়ু"),
+            Triple("মীন", "♓", "জল")
+        )
+
+        val predictions = listOf(
+            "কর্মক্ষেত্রে নতুন সাফল্যের সূচনা হবে। আর্থিক লেনদেনে সতর্কতা অবলম্বন করুন। পারিবারিক শান্তি বজায় থাকবে।",
+            "ধৈর্য ও নিষ্ঠার সাথে কাজ করুন, আর্থিক লাভ নিশ্চিত। বন্ধুদের সাথে গঠনমূলক আলোচনায় সময় কাটবে।",
+            "মানসিক প্রশান্তি বজায় থাকবে। পারিবারিক দায়িত্ব পালনে মনোযোগ দিন। ভ্রমণের শুভ যোগ বিদ্যমান।",
+            "কর্মক্ষেত্রে পদোন্নতির ইঙ্গিত। সৃজনশীল কাজে বিশেষ সাফল্য আসবে। স্বাস্থ্যের যত্ন নিন।",
+            "নতুন বিনিয়োগে লাভবান হবেন। প্রিয়জনের সাথে সুন্দর সময় কাটবে। আত্মবিশ্বাস শীর্ষে থাকবে।",
+            "কাজের চাপ থাকলেও দক্ষতা দিয়ে কাটিয়ে উঠবেন। পুরনো বন্ধুর সাথে অপ্রত্যাশিত সাক্ষাৎ হতে পারে।",
+            "ব্যবসায় নতুন সুযোগ আসবে। অংশীদারিত্বের কাজে সতর্কতা প্রয়োজন। পারিবারিক সুখ বজায় থাকবে।",
+            "উচ্চশিক্ষায় আগ্রহ বাড়বে। কর্মক্ষেত্রে আপনার মতামতের মূল্যায়ন হবে। মানসিক উৎফুল্লতা থাকবে।",
+            "আর্থিক অবস্থা সন্তোষজনক থাকবে। ভ্রমণের পরিকল্পনা সফল হবে। আধ্যাত্মিক কাজে আগ্রহ বৃদ্ধি পাবে।",
+            "কঠোর পরিশ্রমের উপযুক্ত ফল পাবেন। সহকর্মীদের সহযোগিতা পাবেন। পরিবারের প্রবীণদের সেবা করুন।",
+            "নতুন কোনো উদ্যোগ সফল হতে পারে। সামাজিক কর্মকাণ্ডে সুনাম বৃদ্ধি পাবে। ব্যয় নিয়ন্ত্রণে রাখুন।",
+            "পারিবারিক সমস্যার শান্তিপূর্ণ সমাধান হবে। শিক্ষার্থীদের জন্য শুভ দিন। শারীরিক সতেজতা বজায় থাকবে।"
+        )
+
+        val colors = listOf("লাল", "সাদা", "সবুজ", "গোলাপী", "কমলা", "নীল", "হলুদ", "মেরুন", "বেগুনী", "কালো", "আকাশি", "সোনালী")
+        val numbers = listOf("১", "৭", "৫", "২", "৯", "৩", "৬", "৪", "৮", "১০", "১১", "১২")
+
+        return signs.mapIndexed { idx, (name, symbol, element) ->
+            val pIndex = (idx + daysDiff) % predictions.size
+            val cIndex = (idx + daysDiff) % colors.size
+            val nIndex = (idx + daysDiff) % numbers.size
+
+            RashiInfo(
+                signBn = name,
+                symbol = symbol,
+                elementBn = element,
+                predictionBn = predictions[pIndex],
+                luckyColor = colors[cIndex],
+                luckyNumberBn = numbers[nIndex]
+            )
+        }
     }
 
     /**

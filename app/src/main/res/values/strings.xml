@@ -201,6 +201,8 @@
     <string name="public_holidays">Public Holidays</string>
     <string name="religious_holidays">Religious Festivals</string>
     <string name="national_holidays">National Days</string>
+    <string name="widget_title">Bangla Calendar Transparent Clock Widget</string>
+    <string name="widget_second_title">Minimal Transparent Clock &amp; Prayer Widget</string>
     <string name="pin_widget_title">Add Calendar Widget to Home Screen</string>
     <string name="pin_widget_desc">Pin the transparent Bangla, Hijri &amp; English calendar widget directly to your phone screen</string>
     <string name="pin_widget_btn">Add Widget</string>

@@ -53,6 +53,11 @@ fun BanglaCalendarScreen(
 
     var specialDaysFilterOnly by remember { mutableStateOf(false) }
 
+    // Toggle states for 3 calendars (All active by default)
+    var showEnglish by remember { mutableStateOf(true) }
+    var showBangla by remember { mutableStateOf(true) }
+    var showHijri by remember { mutableStateOf(true) }
+
     val calendarGrid = remember(
         uiState.displayedBanglaYear,
         uiState.displayedBanglaMonth,
@@ -156,26 +161,81 @@ fun BanglaCalendarScreen(
                         )
                     }
 
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        IconButton(onClick = { viewModel.setShowYearPicker(true) }) {
-                            Icon(
-                                imageVector = Icons.Default.CalendarMonth,
-                                contentDescription = "মাস বা বছর পরিবর্তন",
-                                tint = colors.green
+                    // 3 Calendar Toggle Buttons: English (EN), Bangla (বাং), Hijri (হিজ)
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(6.dp)
+                    ) {
+                        // 1. English Calendar Toggle
+                        Surface(
+                            shape = RoundedCornerShape(10.dp),
+                            color = if (showEnglish) colors.green else Color.Transparent,
+                            border = BorderStroke(1.2.dp, if (showEnglish) colors.green else colors.border),
+                            modifier = Modifier
+                                .clickable {
+                                    // Keep at least one active, or toggle
+                                    if (showEnglish && !showBangla && !showHijri) {
+                                        // cannot turn off the last remaining
+                                    } else {
+                                        showEnglish = !showEnglish
+                                    }
+                                }
+                                .testTag("toggle_english_calendar")
+                        ) {
+                            Text(
+                                text = "EN",
+                                fontSize = 12.5.sp,
+                                fontWeight = FontWeight.Bold,
+                                color = if (showEnglish) Color.White else colors.textSecondary,
+                                modifier = Modifier.padding(horizontal = 9.dp, vertical = 5.dp)
                             )
                         }
-                        IconButton(onClick = { viewModel.setShowYearHolidays(true) }) {
-                            Icon(
-                                imageVector = Icons.Default.FormatListBulleted,
-                                contentDescription = "ছুটির তালিকা",
-                                tint = colors.green
+
+                        // 2. Bangla Calendar Toggle
+                        Surface(
+                            shape = RoundedCornerShape(10.dp),
+                            color = if (showBangla) colors.green else Color.Transparent,
+                            border = BorderStroke(1.2.dp, if (showBangla) colors.green else colors.border),
+                            modifier = Modifier
+                                .clickable {
+                                    if (showBangla && !showEnglish && !showHijri) {
+                                        // cannot turn off the last remaining
+                                    } else {
+                                        showBangla = !showBangla
+                                    }
+                                }
+                                .testTag("toggle_bangla_calendar")
+                        ) {
+                            Text(
+                                text = "বাং",
+                                fontSize = 12.5.sp,
+                                fontWeight = FontWeight.Bold,
+                                color = if (showBangla) Color.White else colors.textSecondary,
+                                modifier = Modifier.padding(horizontal = 9.dp, vertical = 5.dp)
                             )
                         }
-                        IconButton(onClick = { viewModel.goToToday() }) {
-                            Icon(
-                                imageVector = Icons.Default.Today,
-                                contentDescription = "আজকের দিনে যান",
-                                tint = colors.green
+
+                        // 3. Hijri Calendar Toggle
+                        Surface(
+                            shape = RoundedCornerShape(10.dp),
+                            color = if (showHijri) colors.green else Color.Transparent,
+                            border = BorderStroke(1.2.dp, if (showHijri) colors.green else colors.border),
+                            modifier = Modifier
+                                .clickable {
+                                    if (showHijri && !showEnglish && !showBangla) {
+                                        // cannot turn off the last remaining
+                                    } else {
+                                        showHijri = !showHijri
+                                    }
+                                }
+                                .testTag("toggle_hijri_calendar")
+                        ) {
+                            Text(
+                                text = "হিজ",
+                                fontSize = 12.5.sp,
+                                fontWeight = FontWeight.Bold,
+                                color = if (showHijri) Color.White else colors.textSecondary,
+                                modifier = Modifier.padding(horizontal = 9.dp, vertical = 5.dp)
                             )
                         }
                     }
@@ -326,31 +386,129 @@ fun BanglaCalendarScreen(
                                                 }
                                                 .padding(2.dp)
                                         ) {
-                                            // Top English date
+                                            // Top English date (Shown if showEnglish is active, or centered if only English is active)
                                             val gDayText = if (cell.gregorianMonthLabel != null) {
                                                 "${cell.gregorianMonthLabel} %02d".format(cell.unifiedDate.gregorian.day)
                                             } else {
                                                 "%02d".format(cell.unifiedDate.gregorian.day)
                                             }
-                                            Text(
-                                                text = gDayText,
-                                                fontSize = 10.5.sp,
-                                                fontWeight = if (isFriday && isCurrentMonth) FontWeight.Bold else FontWeight.Normal,
-                                                color = engDateColor,
-                                                modifier = Modifier
-                                                    .align(Alignment.TopEnd)
-                                                    .padding(end = 2.dp)
-                                            )
 
                                             // Center Large Bengali Day
                                             val bDayStr = NumberUtils.formatNumber(cell.unifiedDate.bangla.day, true)
-                                            Text(
-                                                text = bDayStr,
-                                                fontSize = 20.sp,
-                                                fontWeight = FontWeight.Bold,
-                                                color = numeralColor,
-                                                modifier = Modifier.align(Alignment.Center)
-                                            )
+
+                                            // Hijri Day string
+                                            val hDayStr = NumberUtils.formatNumber(cell.unifiedDate.hijri.day, true)
+
+                                            // Render according to active combination:
+                                            if (showBangla && !showEnglish && !showHijri) {
+                                                // ONLY Bangla
+                                                Text(
+                                                    text = bDayStr,
+                                                    fontSize = 22.sp,
+                                                    fontWeight = FontWeight.Bold,
+                                                    color = numeralColor,
+                                                    modifier = Modifier.align(Alignment.Center)
+                                                )
+                                            } else if (showEnglish && !showBangla && !showHijri) {
+                                                // ONLY English
+                                                Text(
+                                                    text = gDayText,
+                                                    fontSize = 18.sp,
+                                                    fontWeight = FontWeight.Bold,
+                                                    color = if (isFriday && isCurrentMonth) colors.fridayColor else numeralColor,
+                                                    modifier = Modifier.align(Alignment.Center)
+                                                )
+                                            } else if (showHijri && !showEnglish && !showBangla) {
+                                                // ONLY Hijri
+                                                Text(
+                                                    text = hDayStr,
+                                                    fontSize = 20.sp,
+                                                    fontWeight = FontWeight.Bold,
+                                                    color = Color(0xFF10B981),
+                                                    modifier = Modifier.align(Alignment.Center)
+                                                )
+                                            } else if (showBangla && showEnglish && !showHijri) {
+                                                // Bangla + English
+                                                Text(
+                                                    text = gDayText,
+                                                    fontSize = 10.5.sp,
+                                                    fontWeight = if (isFriday && isCurrentMonth) FontWeight.Bold else FontWeight.Normal,
+                                                    color = engDateColor,
+                                                    modifier = Modifier
+                                                        .align(Alignment.TopEnd)
+                                                        .padding(end = 2.dp)
+                                                )
+                                                Text(
+                                                    text = bDayStr,
+                                                    fontSize = 20.sp,
+                                                    fontWeight = FontWeight.Bold,
+                                                    color = numeralColor,
+                                                    modifier = Modifier.align(Alignment.Center)
+                                                )
+                                            } else if (showBangla && showHijri && !showEnglish) {
+                                                // Bangla + Hijri
+                                                Text(
+                                                    text = hDayStr,
+                                                    fontSize = 10.sp,
+                                                    fontWeight = FontWeight.Bold,
+                                                    color = Color(0xFF10B981),
+                                                    modifier = Modifier
+                                                        .align(Alignment.TopEnd)
+                                                        .padding(end = 2.dp)
+                                                )
+                                                Text(
+                                                    text = bDayStr,
+                                                    fontSize = 20.sp,
+                                                    fontWeight = FontWeight.Bold,
+                                                    color = numeralColor,
+                                                    modifier = Modifier.align(Alignment.Center)
+                                                )
+                                            } else if (showEnglish && showHijri && !showBangla) {
+                                                // English + Hijri
+                                                Text(
+                                                    text = hDayStr,
+                                                    fontSize = 10.sp,
+                                                    fontWeight = FontWeight.Bold,
+                                                    color = Color(0xFF10B981),
+                                                    modifier = Modifier
+                                                        .align(Alignment.TopStart)
+                                                        .padding(start = 2.dp)
+                                                )
+                                                Text(
+                                                    text = gDayText,
+                                                    fontSize = 17.sp,
+                                                    fontWeight = FontWeight.Bold,
+                                                    color = if (isFriday && isCurrentMonth) colors.fridayColor else numeralColor,
+                                                    modifier = Modifier.align(Alignment.Center)
+                                                )
+                                            } else {
+                                                // All 3 (Bangla + English + Hijri)
+                                                Text(
+                                                    text = hDayStr,
+                                                    fontSize = 9.sp,
+                                                    fontWeight = FontWeight.Bold,
+                                                    color = Color(0xFF10B981),
+                                                    modifier = Modifier
+                                                        .align(Alignment.TopStart)
+                                                        .padding(start = 1.dp)
+                                                )
+                                                Text(
+                                                    text = gDayText,
+                                                    fontSize = 10.sp,
+                                                    fontWeight = if (isFriday && isCurrentMonth) FontWeight.Bold else FontWeight.Normal,
+                                                    color = engDateColor,
+                                                    modifier = Modifier
+                                                        .align(Alignment.TopEnd)
+                                                        .padding(end = 1.dp)
+                                                )
+                                                Text(
+                                                    text = bDayStr,
+                                                    fontSize = 18.5.sp,
+                                                    fontWeight = FontWeight.Bold,
+                                                    color = numeralColor,
+                                                    modifier = Modifier.align(Alignment.Center)
+                                                )
+                                            }
 
                                             // Bottom indicators (Tithi / Moon Phase / Event / Holiday)
                                             if (isCurrentMonth) {
@@ -427,6 +585,12 @@ fun BanglaCalendarScreen(
                         border = BorderStroke(1.dp, colors.border),
                         elevation = CardDefaults.cardElevation(defaultElevation = 1.dp)
                     ) {
+                        val primaryHeading = when {
+                            showBangla -> "${unified.dayOfWeekBn}, $bDay ${unified.bangla.monthNameBn} $bYear"
+                            showEnglish -> "${unified.dayOfWeekBn}, $gDay ${unified.gregorian.monthNameBn} $gYear"
+                            else -> "${unified.dayOfWeekBn}, $hDay ${unified.hijri.monthNameBn} ${NumberUtils.formatNumber(unified.hijri.year, true)}"
+                        }
+
                         Column(modifier = Modifier.padding(16.dp)) {
                             Row(
                                 modifier = Modifier.fillMaxWidth(),
@@ -434,7 +598,7 @@ fun BanglaCalendarScreen(
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
                                 Text(
-                                    text = "${unified.dayOfWeekBn}, $bDay ${unified.bangla.monthNameBn} $bYear",
+                                    text = primaryHeading,
                                     fontSize = 17.sp,
                                     fontWeight = FontWeight.Bold,
                                     color = colors.green
@@ -443,11 +607,24 @@ fun BanglaCalendarScreen(
                                     Text("বিস্তারিত >", color = colors.green, fontWeight = FontWeight.Bold)
                                 }
                             }
-                            Text(
-                                text = "ইংরেজি: $gDay ${unified.gregorian.monthNameBn} $gYear | হিজরি: $hDay ${unified.hijri.monthNameBn} ${NumberUtils.formatNumber(unified.hijri.year, true)}",
-                                fontSize = 13.5.sp,
-                                color = colors.textSecondary
-                            )
+
+                            val subLines = mutableListOf<String>()
+                            if (showBangla && primaryHeading.contains(unified.bangla.monthNameBn).not()) {
+                                subLines.add("বাংলা: $bDay ${unified.bangla.monthNameBn} $bYear")
+                            }
+                            if (showEnglish && primaryHeading.contains(unified.gregorian.monthNameBn).not()) {
+                                subLines.add("ইংরেজি: $gDay ${unified.gregorian.monthNameBn} $gYear")
+                            }
+                            if (showHijri && primaryHeading.contains(unified.hijri.monthNameBn).not()) {
+                                subLines.add("হিজরি: $hDay ${unified.hijri.monthNameBn} ${NumberUtils.formatNumber(unified.hijri.year, true)}")
+                            }
+                            if (subLines.isNotEmpty()) {
+                                Text(
+                                    text = subLines.joinToString(" | "),
+                                    fontSize = 13.5.sp,
+                                    color = colors.textSecondary
+                                )
+                            }
                         }
                     }
                 }

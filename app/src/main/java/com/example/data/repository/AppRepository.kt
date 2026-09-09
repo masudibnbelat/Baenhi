@@ -33,9 +33,13 @@ class AppRepository(context: Context) {
         textColor: String,
         showBangla: Boolean,
         showHijri: Boolean,
-        showGregorian: Boolean
-    ) = preferences.setWidgetSettings(transparency, textColor, showBangla, showHijri, showGregorian)
+        showGregorian: Boolean,
+        showSeconds: Boolean = true
+    ) = preferences.setWidgetSettings(transparency, textColor, showBangla, showHijri, showGregorian, showSeconds)
+    suspend fun setWidgetShowSeconds(show: Boolean) = preferences.setWidgetShowSeconds(show)
     suspend fun setDistrict(district: String) = preferences.setDistrict(district)
+    suspend fun setAppLanguage(lang: String) = preferences.setAppLanguage(lang)
+    suspend fun setAppFont(font: String) = preferences.setAppFont(font)
 
     // Events
     fun getEventsForDate(date: String): Flow<List<EventEntity>> = eventDao.getEventsForDate(date)

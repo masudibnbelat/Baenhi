@@ -95,10 +95,29 @@ class SettingsViewModel(
         textColor: String,
         showBangla: Boolean,
         showHijri: Boolean,
-        showGregorian: Boolean
+        showGregorian: Boolean,
+        showSeconds: Boolean = true
     ) {
         viewModelScope.launch {
-            repository.setWidgetSettings(transparency, textColor, showBangla, showHijri, showGregorian)
+            repository.setWidgetSettings(transparency, textColor, showBangla, showHijri, showGregorian, showSeconds)
+        }
+    }
+
+    fun setWidgetShowSeconds(show: Boolean) {
+        viewModelScope.launch {
+            repository.setWidgetShowSeconds(show)
+        }
+    }
+
+    fun setAppLanguage(lang: String) {
+        viewModelScope.launch {
+            repository.setAppLanguage(lang)
+        }
+    }
+
+    fun setAppFont(font: String) {
+        viewModelScope.launch {
+            repository.setAppFont(font)
         }
     }
 

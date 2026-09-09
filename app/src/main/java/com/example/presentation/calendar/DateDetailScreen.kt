@@ -15,7 +15,10 @@ import androidx.compose.material.icons.filled.Celebration
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.Event
+import androidx.compose.material.icons.filled.ExpandLess
+import androidx.compose.material.icons.filled.ExpandMore
 import androidx.compose.material.icons.filled.Refresh
+import androidx.compose.material.icons.filled.WbSunny
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -111,6 +114,13 @@ fun DateDetailScreen(
     val tithi = remember(selectedDate) {
         BangladeshSunTithiCalculator.calculateTithi(selectedDate)
     }
+    val panjika = remember(selectedDate, calendarUiState.settings.district) {
+        BangladeshSunTithiCalculator.calculateDailyPanjika(selectedDate, calendarUiState.settings.district)
+    }
+    val horoscopes = remember(selectedDate) {
+        BangladeshSunTithiCalculator.calculateHoroscopes(selectedDate)
+    }
+    var expandedRashiIndex by remember { mutableStateOf<Int?>(null) }
 
     val prevDate = remember(selectedDate) { selectedDate.minusDays(1) }
     val nextDate = remember(selectedDate) { selectedDate.plusDays(1) }
@@ -445,6 +455,89 @@ fun DateDetailScreen(
                         )
                     }
 
+                    // Vedic Panjika details: Tithi, Nakshatra, Jog, Koron
+                    Spacer(modifier = Modifier.height(12.dp))
+                    HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f))
+                    Spacer(modifier = Modifier.height(10.dp))
+
+                    Text(
+                        text = "বৈদিক পঞ্জিকা বিবরণ",
+                        style = MaterialTheme.typography.titleSmall,
+                        fontWeight = FontWeight.Bold,
+                        color = emeraldGreen
+                    )
+                    Spacer(modifier = Modifier.height(6.dp))
+
+                    Text(
+                        text = "• তিথি: ${panjika.tithi.detailsBn}",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        lineHeight = 17.sp
+                    )
+                    Spacer(modifier = Modifier.height(4.dp))
+                    Text(
+                        text = "• নক্ষত্র: ${panjika.nakshatra.detailsBn}",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        lineHeight = 17.sp
+                    )
+                    Spacer(modifier = Modifier.height(4.dp))
+                    Text(
+                        text = "• যোগ: ${panjika.jog.detailsBn}",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        lineHeight = 17.sp
+                    )
+                    Spacer(modifier = Modifier.height(4.dp))
+                    Text(
+                        text = "• করণ: ${panjika.koron.detailsBn}",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        lineHeight = 17.sp
+                    )
+
+                    Spacer(modifier = Modifier.height(8.dp))
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween
+                    ) {
+                        Text(
+                            text = "চন্দ্র রাশি: ${panjika.moonSignBn}",
+                            style = MaterialTheme.typography.bodySmall,
+                            fontWeight = FontWeight.SemiBold,
+                            color = emeraldGreen
+                        )
+                        Text(
+                            text = "সূর্য রাশি: ${panjika.sunSignBn}",
+                            style = MaterialTheme.typography.bodySmall,
+                            fontWeight = FontWeight.SemiBold,
+                            color = emeraldGreen
+                        )
+                    }
+
+                    Spacer(modifier = Modifier.height(6.dp))
+                    Surface(
+                        shape = RoundedCornerShape(8.dp),
+                        color = emeraldGreen.copy(alpha = 0.08f),
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Column(modifier = Modifier.padding(8.dp)) {
+                            Text(
+                                text = "✨ শুভ মুহূর্ত: ${panjika.shubhTimeBn}",
+                                style = MaterialTheme.typography.bodySmall,
+                                fontWeight = FontWeight.Medium,
+                                color = emeraldGreen
+                            )
+                            Spacer(modifier = Modifier.height(2.dp))
+                            Text(
+                                text = "⚠️ অশুভ সময়: ${panjika.ashubhTimeBn}",
+                                style = MaterialTheme.typography.bodySmall,
+                                fontWeight = FontWeight.Medium,
+                                color = MaterialTheme.colorScheme.error
+                            )
+                        }
+                    }
+
                     if (unified.holidays.isNotEmpty()) {
                         Spacer(modifier = Modifier.height(12.dp))
                         unified.holidays.forEach { h ->
@@ -625,7 +718,135 @@ fun DateDetailScreen(
                 }
             }
 
-            // Card 5: Disclaimer & Legal notice (Exact text from screenshot)
+            // Card 5: দৈনিক রাশিফল (১২ রাশির ফলাফল)
+            Card(
+                shape = RoundedCornerShape(20.dp),
+                colors = CardDefaults.cardColors(
+                    containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.55f)
+                ),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .testTag("card_date_detail_horoscope")
+            ) {
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(vertical = 18.dp, horizontal = 18.dp)
+                ) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Text(
+                            text = "✨ আজকের রাশিফল (১২ রাশি)",
+                            style = MaterialTheme.typography.titleMedium,
+                            fontWeight = FontWeight.Bold,
+                            color = emeraldGreen
+                        )
+                    }
+
+                    Spacer(modifier = Modifier.height(4.dp))
+                    Text(
+                        text = "তারিখ ভিত্তিক বৈদিক জ্যোতিষ গণনা ও শুভ সংখ্যা",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+
+                    Spacer(modifier = Modifier.height(12.dp))
+
+                    horoscopes.forEachIndexed { index, rashi ->
+                        val isExpanded = expandedRashiIndex == index
+                        Surface(
+                            shape = RoundedCornerShape(12.dp),
+                            color = if (isExpanded) {
+                                emeraldGreen.copy(alpha = 0.10f)
+                            } else {
+                                MaterialTheme.colorScheme.surface.copy(alpha = 0.6f)
+                            },
+                            onClick = {
+                                expandedRashiIndex = if (isExpanded) null else index
+                            },
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(vertical = 4.dp)
+                        ) {
+                            Column(modifier = Modifier.padding(12.dp)) {
+                                Row(
+                                    modifier = Modifier.fillMaxWidth(),
+                                    horizontalArrangement = Arrangement.SpaceBetween,
+                                    verticalAlignment = Alignment.CenterVertically
+                                ) {
+                                    Row(verticalAlignment = Alignment.CenterVertically) {
+                                        Text(text = rashi.symbol, fontSize = 20.sp)
+                                        Spacer(modifier = Modifier.width(8.dp))
+                                        Text(
+                                            text = "${rashi.signBn} রাশি",
+                                            style = MaterialTheme.typography.bodyMedium,
+                                            fontWeight = FontWeight.Bold
+                                        )
+                                        Spacer(modifier = Modifier.width(6.dp))
+                                        Text(
+                                            text = "(${rashi.elementBn})",
+                                            style = MaterialTheme.typography.bodySmall,
+                                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                                        )
+                                    }
+
+                                    Row(verticalAlignment = Alignment.CenterVertically) {
+                                        Text(
+                                            text = "শুভ: ${rashi.luckyNumberBn}",
+                                            style = MaterialTheme.typography.bodySmall,
+                                            fontWeight = FontWeight.SemiBold,
+                                            color = emeraldGreen
+                                        )
+                                        Spacer(modifier = Modifier.width(4.dp))
+                                        Icon(
+                                            imageVector = if (isExpanded) Icons.Default.ExpandLess else Icons.Default.ExpandMore,
+                                            contentDescription = if (isExpanded) "Collapse" else "Expand",
+                                            tint = emeraldGreen,
+                                            modifier = Modifier.size(20.dp)
+                                        )
+                                    }
+                                }
+
+                                if (isExpanded) {
+                                    Spacer(modifier = Modifier.height(8.dp))
+                                    HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f))
+                                    Spacer(modifier = Modifier.height(8.dp))
+
+                                    Text(
+                                        text = rashi.predictionBn,
+                                        style = MaterialTheme.typography.bodyMedium,
+                                        color = MaterialTheme.colorScheme.onSurface,
+                                        lineHeight = 20.sp
+                                    )
+
+                                    Spacer(modifier = Modifier.height(6.dp))
+                                    Row(
+                                        modifier = Modifier.fillMaxWidth(),
+                                        horizontalArrangement = Arrangement.SpaceBetween
+                                    ) {
+                                        Text(
+                                            text = "শুভ রং: ${rashi.luckyColor}",
+                                            style = MaterialTheme.typography.bodySmall,
+                                            color = emeraldGreen,
+                                            fontWeight = FontWeight.Medium
+                                        )
+                                        Text(
+                                            text = "শুভ সংখ্যা: ${rashi.luckyNumberBn}",
+                                            style = MaterialTheme.typography.bodySmall,
+                                            color = emeraldGreen,
+                                            fontWeight = FontWeight.Medium
+                                        )
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
+            // Card 6: Disclaimer & Legal notice (Exact text from screenshot)
             Card(
                 shape = RoundedCornerShape(20.dp),
                 colors = CardDefaults.cardColors(

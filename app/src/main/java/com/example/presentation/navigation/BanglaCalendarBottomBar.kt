@@ -1,6 +1,9 @@
 package com.example.presentation.navigation
 
 import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -23,6 +26,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -35,7 +39,7 @@ import java.time.LocalDate
 enum class BottomTabType {
     HOME,       // এক নজরে
     BANGLA,     // বাংলা
-    GREGORIAN,  // ইংরেজি
+    PRAYER,     // নামাজের সময়সূচি (Prayer Times)
     MISC,       // বিবিধ
     SETTINGS    // বৈশিষ্ট্যাবলী
 }
@@ -126,24 +130,25 @@ fun BanglaCalendarBottomBar(
                     }
                 )
 
-                // 3. ইংরেজি (Pure English Calendar)
+                // 3. নামাজের সময় (Live Prayer Times)
                 BottomNavItemCell(
-                    label = "ইংরেজি",
-                    isSelected = currentTab == BottomTabType.GREGORIAN,
-                    onClick = { onTabSelected(BottomTabType.GREGORIAN) },
-                    testTag = "nav_item_gregorian",
+                    label = "নামাজ",
+                    isSelected = currentTab == BottomTabType.PRAYER,
+                    onClick = { onTabSelected(BottomTabType.PRAYER) },
+                    testTag = "nav_item_prayer",
                     activeColor = colors.green,
                     inactiveColor = colors.textSecondary,
                     modifier = Modifier.weight(1f).fillMaxHeight(),
                     icon = { isSelected ->
-                        CalendarDateIcon(
-                            number = gregorianDayStr,
-                            isSelected = isSelected,
-                            isBangla = false,
-                            activeColor = colors.green,
-                            pillBg = colors.greenPillBg,
-                            inactiveColor = colors.textSecondary
-                        )
+                        Box(
+                            contentAlignment = Alignment.Center,
+                            modifier = Modifier.size(26.dp)
+                        ) {
+                            Text(
+                                text = "🕌",
+                                fontSize = if (isSelected) 19.sp else 17.sp
+                            )
+                        }
                     }
                 )
 
@@ -171,9 +176,9 @@ fun BanglaCalendarBottomBar(
                     }
                 )
 
-                // 5. বৈশিষ্ট্যাবলী
+                // 5. সেটিংস (Settings)
                 BottomNavItemCell(
-                    label = "বৈশিষ্ট্যাবলী",
+                    label = "সেটিংস",
                     isSelected = currentTab == BottomTabType.SETTINGS,
                     onClick = { onTabSelected(BottomTabType.SETTINGS) },
                     testTag = "nav_item_settings",
@@ -187,7 +192,7 @@ fun BanglaCalendarBottomBar(
                         ) {
                             Icon(
                                 imageVector = Icons.Filled.Settings,
-                                contentDescription = "বৈশিষ্ট্যাবলী",
+                                contentDescription = "সেটিংস",
                                 tint = if (isSelected) colors.green else colors.textSecondary,
                                 modifier = Modifier.size(24.dp)
                             )
@@ -221,8 +226,18 @@ private fun BottomNavItemCell(
         } else {
             Color.Transparent
         },
-        animationSpec = tween(durationMillis = 250),
+        animationSpec = tween(durationMillis = 200),
         label = "nav_active_bg"
+    )
+
+    // Jelly bounce spring scale animation when selected
+    val jellyScale by animateFloatAsState(
+        targetValue = if (isSelected) 1.14f else 1.0f,
+        animationSpec = spring(
+            dampingRatio = Spring.DampingRatioMediumBouncy,
+            stiffness = Spring.StiffnessLow
+        ),
+        label = "jelly_scale"
     )
 
     Box(
@@ -245,8 +260,16 @@ private fun BottomNavItemCell(
                 .fillMaxWidth()
                 .padding(vertical = 4.dp)
         ) {
-            // Icon
-            icon(isSelected)
+            // Icon with bouncy jelly scale effect
+            Box(
+                modifier = Modifier.graphicsLayer {
+                    scaleX = jellyScale
+                    scaleY = jellyScale
+                },
+                contentAlignment = Alignment.Center
+            ) {
+                icon(isSelected)
+            }
 
             Spacer(modifier = Modifier.height(2.dp))
 

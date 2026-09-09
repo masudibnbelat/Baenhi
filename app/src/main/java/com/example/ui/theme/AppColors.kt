@@ -143,6 +143,66 @@ val AmoledDarkColors = AppThemeColors(
     headerGradientColors = listOf(Color(0xFF000000), Color(0xFF08120C), Color(0xFF0E1A11), Color(0xFF142417))
 )
 
+// 7. Crimson Red Theme
+val CrimsonRedLightColors = AppThemeColors(
+    isDark = false,
+    screenBg = Color(0xFFFFF5F5),
+    cardBg = Color(0xFFFFFFFF),
+    headerBg = Color(0xFFFFF0F0),
+    textPrimary = Color(0xFF881337),
+    textSecondary = Color(0xFF9F1239),
+    border = Color(0xFFFECDD3),
+    divider = Color(0xFFFFE4E6),
+    green = Color(0xFFE11D48),
+    greenPillBg = Color(0xFFFFE4E6),
+    todayPeachBg = Color(0xFFFFE0B2),
+    bnNumeralColor = Color(0xFFBE123C),
+    fridayColor = Color(0xFF991B1B),
+    overflowDayColor = Color(0xFFB0BEC5),
+    bottomBarBg = Color(0xFFFFF5F5),
+    headerGradientColors = listOf(Color(0xFF9F1239), Color(0xFFBE123C), Color(0xFFE11D48), Color(0xFFF43F5E))
+)
+
+// 8. Sunset Amber Theme
+val SunsetAmberLightColors = AppThemeColors(
+    isDark = false,
+    screenBg = Color(0xFFFFFBEB),
+    cardBg = Color(0xFFFFFFFF),
+    headerBg = Color(0xFFFEF3C7),
+    textPrimary = Color(0xFF78350F),
+    textSecondary = Color(0xFF92400E),
+    border = Color(0xFFFDE68A),
+    divider = Color(0xFFFEF3C7),
+    green = Color(0xFFD97706),
+    greenPillBg = Color(0xFFFEF3C7),
+    todayPeachBg = Color(0xFFFFE0B2),
+    bnNumeralColor = Color(0xFFB45309),
+    fridayColor = Color(0xFFDC2626),
+    overflowDayColor = Color(0xFFB0BEC5),
+    bottomBarBg = Color(0xFFFFFBEB),
+    headerGradientColors = listOf(Color(0xFF92400E), Color(0xFFB45309), Color(0xFFD97706), Color(0xFFF59E0B))
+)
+
+// 9. Rose Pink Theme
+val RosePinkLightColors = AppThemeColors(
+    isDark = false,
+    screenBg = Color(0xFFFDF2F8),
+    cardBg = Color(0xFFFFFFFF),
+    headerBg = Color(0xFFFCE7F3),
+    textPrimary = Color(0xFF831843),
+    textSecondary = Color(0xFF9D174D),
+    border = Color(0xFFFBCFE8),
+    divider = Color(0xFFFCE7F3),
+    green = Color(0xFFDB2777),
+    greenPillBg = Color(0xFFFCE7F3),
+    todayPeachBg = Color(0xFFFFE0B2),
+    bnNumeralColor = Color(0xFFBE185D),
+    fridayColor = Color(0xFFBE123C),
+    overflowDayColor = Color(0xFFB0BEC5),
+    bottomBarBg = Color(0xFFFDF2F8),
+    headerGradientColors = listOf(Color(0xFF9D174D), Color(0xFFBE185D), Color(0xFFDB2777), Color(0xFFEC4899))
+)
+
 fun getAppThemeColors(themeMode: String): AppThemeColors {
     return when (themeMode) {
         "dark" -> DarkAppColors
@@ -151,6 +211,9 @@ fun getAppThemeColors(themeMode: String): AppThemeColors {
         "teal" -> TealLightColors
         "purple" -> PurpleLightColors
         "amoled" -> AmoledDarkColors
+        "crimson" -> CrimsonRedLightColors
+        "amber" -> SunsetAmberLightColors
+        "pink" -> RosePinkLightColors
         else -> LightAppColors
     }
 }

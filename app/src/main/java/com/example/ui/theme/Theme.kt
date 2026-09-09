@@ -1,5 +1,6 @@
 package com.example.ui.theme
 
+import android.app.Activity
 import android.os.Build
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
@@ -9,8 +10,11 @@ import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.SideEffect
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalView
+import androidx.core.view.WindowCompat
 
 private val DarkColorScheme = darkColorScheme(
     primary = DarkEmeraldPrimary,
@@ -59,12 +63,13 @@ private val LightColorScheme = lightColorScheme(
 @Composable
 fun BDUtilityTheme(
     themeMode: String = "system",
+    fontChoice: String = "default",
     dynamicColor: Boolean = false,
     content: @Composable () -> Unit
 ) {
     val isSystemDark = isSystemInDarkTheme()
     val isDark = when (themeMode) {
-        "light", "blue", "teal", "purple" -> false
+        "light", "blue", "teal", "purple", "crimson", "amber", "pink" -> false
         "dark", "amoled" -> true
         else -> isSystemDark
     }
@@ -83,10 +88,26 @@ fun BDUtilityTheme(
         else -> getAppThemeColors(themeMode)
     }
 
+    val appTypography = getAppTypography(fontChoice)
+
+    val view = LocalView.current
+    if (!view.isInEditMode) {
+        SideEffect {
+            val window = (view.context as? Activity)?.window
+            if (window != null) {
+                // Ensure system status bar icons and nav icons are clearly visible
+                val insetsController = WindowCompat.getInsetsController(window, view)
+                // When isDark is false (e.g. Light mode), status bar text/icons must be dark (isAppearanceLightStatusBars = true)
+                insetsController.isAppearanceLightStatusBars = !isDark
+                insetsController.isAppearanceLightNavigationBars = !isDark
+            }
+        }
+    }
+
     CompositionLocalProvider(LocalAppColors provides appColors) {
         MaterialTheme(
             colorScheme = colorScheme,
-            typography = Typography,
+            typography = appTypography,
             content = content
         )
     }

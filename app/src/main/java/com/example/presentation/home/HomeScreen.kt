@@ -38,6 +38,7 @@ import com.example.R
 import com.example.domain.calendar.BangladeshHolidays
 import com.example.domain.calendar.BangladeshSunTithiCalculator
 import com.example.domain.calendar.BangladeshSunTithiCalculator.toBnDigits
+import com.example.domain.prayer.PrayerTimesCalculator
 import com.example.ui.theme.rememberAppColors
 import com.example.utils.NumberUtils
 import com.example.widget.CalendarAppWidgetProvider
@@ -82,6 +83,9 @@ fun HomeScreen(
     val koronInfo = remember(todayDate) {
         BangladeshSunTithiCalculator.calculateKoron(todayDate)
     }
+    val horoscopes = remember(todayDate) {
+        BangladeshSunTithiCalculator.calculateHoroscopes(todayDate)
+    }
     val todayHoliday = remember(todayDate, unified) {
         BangladeshHolidays.getHolidaysForDate(todayDate, unified.bangla, unified.hijri).firstOrNull()
     }
@@ -93,7 +97,6 @@ fun HomeScreen(
     }
 
     var showDistrictDialog by remember { mutableStateOf(false) }
-    var showMenuDropdown by remember { mutableStateOf(false) }
     var showAboutDialog by remember { mutableStateOf(false) }
 
     // District Selector Dialog
@@ -200,9 +203,15 @@ fun HomeScreen(
             },
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Text("সংস্করণ: ১.০.০")
+                    Text("সংস্করণ: v১.৯ (v1.9)")
                     Text("নির্ভুল ও পূর্ণাঙ্গ বাংলা পঞ্জিকা, বঙ্গাব্দ, হিজরি সন, সরকারি ছুটির তালিকা, তিথি, নক্ষত্র এবং সূর্যোদয়-সূর্যাস্তের সময়সূচি।")
                     Spacer(modifier = Modifier.height(4.dp))
+                    Text(
+                        text = "ডেভেলপার ইমেইল: masudibnbelat@gmail.com",
+                        style = MaterialTheme.typography.bodyMedium,
+                        fontWeight = FontWeight.SemiBold,
+                        color = Color(0xFF2E7D32)
+                    )
                     Text(
                         text = "১০০% অফলাইন, ব্যক্তিগত ও আধুনিক সুবিধাসম্পন্ন।",
                         style = MaterialTheme.typography.bodySmall,
@@ -238,7 +247,7 @@ fun HomeScreen(
     val gMonthBn = bengaliMonths[todayDate.monthValue - 1]
     val gYearBn = todayDate.year.toString().toBnDigits()
     val gWeekdayBn = bengaliWeekdays[todayDate.dayOfWeek.value - 1]
-    val gregorianFullBn = "$gDayBn $gMonthBn $gYearBn,$gWeekdayBn"
+    val gregorianFullBn = "$gDayBn $gMonthBn $gYearBn, $gWeekdayBn"
 
     // Hijri in Bengali format: e.g. "২৫ রবিউল আউয়াল ১৪৪৮"
     val hijriDayBn = unified.hijri.day.toString().toBnDigits()
@@ -305,170 +314,84 @@ fun HomeScreen(
                 }
             }
 
-            // Title + 3-Dots Menu on Right
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(10.dp)
-            ) {
-                Text(
-                    text = "বাংলা ক্যালেন্ডার",
-                    fontSize = 22.sp,
-                    fontWeight = FontWeight.Bold,
-                    color = Color.White
-                )
-
-                // 3-dots circle button
-                Box {
-                    Surface(
-                        shape = CircleShape,
-                        color = Color.White.copy(alpha = 0.15f),
-                        border = BorderStroke(1.dp, Color.White.copy(alpha = 0.85f)),
-                        modifier = Modifier
-                            .size(30.dp)
-                            .clickable { showMenuDropdown = true }
-                    ) {
-                        Box(
-                            contentAlignment = Alignment.Center,
-                            modifier = Modifier.fillMaxSize()
-                        ) {
-                            Icon(
-                                imageVector = Icons.Default.MoreHoriz,
-                                contentDescription = "মেনু",
-                                tint = Color.White,
-                                modifier = Modifier.size(18.dp)
-                            )
-                        }
-                    }
-
-                    DropdownMenu(
-                        expanded = showMenuDropdown,
-                        onDismissRequest = { showMenuDropdown = false }
-                    ) {
-                        DropdownMenuItem(
-                            text = { Text("আজকের বিস্তারিত বিবরণ") },
-                            leadingIcon = { Icon(Icons.Default.Event, contentDescription = null) },
-                            onClick = {
-                                showMenuDropdown = false
-                                onNavigateToDateDetail(todayDate)
-                            }
-                        )
-                        DropdownMenuItem(
-                            text = { Text("হোম স্ক্রিন উইজেট") },
-                            leadingIcon = { Icon(Icons.Default.Widgets, contentDescription = null) },
-                            onClick = {
-                                showMenuDropdown = false
-                                CalendarAppWidgetProvider.requestPinWidget(context)
-                                Toast.makeText(context, "উইজেট রিকোয়েস্ট পাঠানো হয়েছে", Toast.LENGTH_SHORT).show()
-                            }
-                        )
-                        DropdownMenuItem(
-                            text = { Text("জেলা পরিবর্তন ($districtName)") },
-                            leadingIcon = { Icon(Icons.Default.LocationOn, contentDescription = null) },
-                            onClick = {
-                                showMenuDropdown = false
-                                showDistrictDialog = true
-                            }
-                        )
-                        DropdownMenuItem(
-                            text = { Text("থিম ও সেটিংস") },
-                            leadingIcon = { Icon(Icons.Default.Settings, contentDescription = null) },
-                            onClick = {
-                                showMenuDropdown = false
-                                onNavigateToSettings("")
-                            }
-                        )
-                        DropdownMenuItem(
-                            text = { Text("অ্যাপ সম্পর্কে") },
-                            leadingIcon = { Icon(Icons.Default.Info, contentDescription = null) },
-                            onClick = {
-                                showMenuDropdown = false
-                                showAboutDialog = true
-                            }
-                        )
-                    }
-                }
-            }
+            // Title on Right (3-dots menu removed as Settings tab is available in bottom navigation)
+            Text(
+                text = "বাংলা ক্যালেন্ডার",
+                fontSize = 22.sp,
+                fontWeight = FontWeight.Bold,
+                color = Color.White
+            )
         }
 
         Spacer(modifier = Modifier.height(4.dp))
 
-        // HERO BANGLA & GREGORIAN / HIJRI DATE SECTION (Clean line-by-line modern hierarchy)
+        // HERO BANGLA & GREGORIAN / HIJRI DATE SECTION (Clean line-by-line modern hierarchy, larger fonts)
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 22.dp, vertical = 6.dp),
-            verticalArrangement = Arrangement.spacedBy(6.dp)
+                .padding(horizontal = 22.dp, vertical = 8.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             // Line 1: Hero Bangla Date in one prominent line (e.g. ২৩ ভাদ্র ১৪৩৩)
             Row(
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(10.dp)
+                horizontalArrangement = Arrangement.spacedBy(12.dp)
             ) {
                 Text(
                     text = "$banglaDayStr $banglaMonthStr $banglaYearStr",
-                    fontSize = 32.sp,
-                    fontWeight = FontWeight.ExtraBold,
+                    fontSize = 36.sp,
+                    fontWeight = FontWeight.Black,
                     color = Color.White,
                     letterSpacing = 0.5.sp
                 )
 
                 // Season Pill Badge (e.g. শরৎকাল)
                 Surface(
-                    shape = RoundedCornerShape(12.dp),
-                    color = Color.White.copy(alpha = 0.20f),
-                    border = BorderStroke(1.dp, Color.White.copy(alpha = 0.38f))
+                    shape = RoundedCornerShape(14.dp),
+                    color = Color.White.copy(alpha = 0.22f),
+                    border = BorderStroke(1.dp, Color.White.copy(alpha = 0.45f))
                 ) {
                     Text(
                         text = "${unified.bangla.seasonBn}কাল",
-                        fontSize = 12.5.sp,
-                        fontWeight = FontWeight.SemiBold,
+                        fontSize = 13.5.sp,
+                        fontWeight = FontWeight.Bold,
                         color = Color.White,
-                        modifier = Modifier.padding(horizontal = 9.dp, vertical = 3.dp)
+                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
                     )
                 }
             }
 
-            // Line 2: Gregorian in Bengali (English date removed)
+            // Line 2: Gregorian in Bengali (e.g. ০৭ সেপ্টেম্বর ২০২৬, সোমবার)
             Text(
                 text = gregorianFullBn,
-                fontSize = 15.5.sp,
+                fontSize = 17.5.sp,
                 fontWeight = FontWeight.SemiBold,
-                color = Color.White
+                color = Color.White.copy(alpha = 0.95f),
+                letterSpacing = 0.2.sp
             )
 
-            // Line 3: Hijri Date
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(6.dp)
-            ) {
-                Text(
-                    text = "হিজরি:",
-                    fontSize = 13.5.sp,
-                    fontWeight = FontWeight.Medium,
-                    color = Color.White.copy(alpha = 0.75f)
-                )
-                Text(
-                    text = "$hijriFullBn হিজরি",
-                    fontSize = 14.sp,
-                    fontWeight = FontWeight.SemiBold,
-                    color = Color(0xFF99F6E4) // Soft mint green for distinct accent
-                )
-            }
+            // Line 3: Hijri Date (Clean, without repeated হিজরি prefix)
+            Text(
+                text = "$hijriFullBn হিজরি",
+                fontSize = 16.sp,
+                fontWeight = FontWeight.Bold,
+                color = Color(0xFF99F6E4) // Soft mint green for distinct accent
+            )
 
-            Spacer(modifier = Modifier.height(2.dp))
+            Spacer(modifier = Modifier.height(4.dp))
 
-            // Sunrise, Sunset & Day Duration: 3 Clean Lines
+            // Sunrise, Sunset & Day Duration: 3 Clean Lines with clear, modern typography
             Surface(
-                shape = RoundedCornerShape(16.dp),
+                shape = RoundedCornerShape(18.dp),
                 color = Color.Black.copy(alpha = 0.18f),
-                border = BorderStroke(1.dp, Color.White.copy(alpha = 0.14f)),
+                border = BorderStroke(1.dp, Color.White.copy(alpha = 0.16f)),
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(horizontal = 14.dp, vertical = 10.dp),
-                    verticalArrangement = Arrangement.spacedBy(6.dp)
+                        .padding(horizontal = 16.dp, vertical = 12.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     // Line 1: Sunrise
                     Row(
@@ -478,19 +401,19 @@ fun HomeScreen(
                     ) {
                         Row(
                             verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(6.dp)
+                            horizontalArrangement = Arrangement.spacedBy(8.dp)
                         ) {
-                            Text("🌅", fontSize = 14.sp)
+                            Text("🌅", fontSize = 16.sp)
                             Text(
                                 text = "সূর্যোদয়",
-                                fontSize = 13.5.sp,
+                                fontSize = 15.sp,
                                 fontWeight = FontWeight.Medium,
-                                color = Color.White.copy(alpha = 0.90f)
+                                color = Color.White.copy(alpha = 0.92f)
                             )
                         }
                         Text(
                             text = sunTimes.sunriseTime,
-                            fontSize = 13.5.sp,
+                            fontSize = 15.5.sp,
                             fontWeight = FontWeight.Bold,
                             color = Color.White
                         )
@@ -504,19 +427,19 @@ fun HomeScreen(
                     ) {
                         Row(
                             verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(6.dp)
+                            horizontalArrangement = Arrangement.spacedBy(8.dp)
                         ) {
-                            Text("🌇", fontSize = 14.sp)
+                            Text("🌇", fontSize = 16.sp)
                             Text(
                                 text = "সূর্যাস্ত",
-                                fontSize = 13.5.sp,
+                                fontSize = 15.sp,
                                 fontWeight = FontWeight.Medium,
-                                color = Color.White.copy(alpha = 0.90f)
+                                color = Color.White.copy(alpha = 0.92f)
                             )
                         }
                         Text(
                             text = sunTimes.sunsetTime,
-                            fontSize = 13.5.sp,
+                            fontSize = 15.5.sp,
                             fontWeight = FontWeight.Bold,
                             color = Color.White
                         )
@@ -530,19 +453,19 @@ fun HomeScreen(
                     ) {
                         Row(
                             verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(6.dp)
+                            horizontalArrangement = Arrangement.spacedBy(8.dp)
                         ) {
-                            Text("⏱️", fontSize = 14.sp)
+                            Text("⏱️", fontSize = 16.sp)
                             Text(
                                 text = "দিবাভাগ",
-                                fontSize = 13.5.sp,
+                                fontSize = 15.sp,
                                 fontWeight = FontWeight.Medium,
-                                color = Color.White.copy(alpha = 0.90f)
+                                color = Color.White.copy(alpha = 0.92f)
                             )
                         }
                         Text(
                             text = sunTimes.dayDurationBn,
-                            fontSize = 13.5.sp,
+                            fontSize = 15.5.sp,
                             fontWeight = FontWeight.Bold,
                             color = Color(0xFFFED7AA) // Warm soft peach accent
                         )
@@ -635,19 +558,35 @@ fun HomeScreen(
                     )
                 }
 
-                Spacer(modifier = Modifier.height(20.dp))
+                Spacer(modifier = Modifier.height(18.dp))
 
-                // HORIZONTAL CARDS SECTION (তিথি, নক্ষত্র, ছুটি ও দিবস, সূর্য-চন্দ্র)
-                LazyRow(
-                    contentPadding = PaddingValues(horizontal = 16.dp),
-                    horizontalArrangement = Arrangement.spacedBy(14.dp),
+                // PAIRED CARDS SECTION (জোড়া জোড়া করে কার্ড নিচে নিচে সাজানো)
+                Column(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .testTag("home_cards_row")
+                        .padding(horizontal = 16.dp)
+                        .testTag("home_cards_grid"),
+                    verticalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
-                    // Card 1: তিথি (Tithi)
-                    item {
-                        DetailHorizontalCard(
+                    val prayerCalc = remember(todayDate, districtName) {
+                        PrayerTimesCalculator.calculate(districtName, java.time.LocalDateTime.now())
+                    }
+
+                    // Row 1: নামাজের সময়সূচি + তিথি
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(12.dp)
+                    ) {
+                        GridDetailCard(
+                            modifier = Modifier.weight(1f),
+                            header = "নামাজের সময়সূচি",
+                            title = "${prayerCalc.currentWaktNameBn} ওয়াক্ত",
+                            body = "পরবর্তী: ${prayerCalc.nextWaktNameBn} | মাগরিব/ইফতার: ${prayerCalc.iftarTimeBn} | সেহরি শেষ: ${prayerCalc.sehriTimeBn}",
+                            extraTag = "🕌",
+                            onClick = { onNavigateToCalendar(2) }
+                        )
+                        GridDetailCard(
+                            modifier = Modifier.weight(1f),
                             header = "তিথি",
                             title = tithiInfo.nameBn,
                             body = tithiInfo.detailsBn,
@@ -656,20 +595,21 @@ fun HomeScreen(
                         )
                     }
 
-                    // Card 2: নক্ষত্র (Nakshatra)
-                    item {
-                        DetailHorizontalCard(
+                    // Row 2: নক্ষত্র + যোগ
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(12.dp)
+                    ) {
+                        GridDetailCard(
+                            modifier = Modifier.weight(1f),
                             header = "নক্ষত্র",
                             title = nakshatraInfo.nameBn,
                             body = nakshatraInfo.detailsBn,
                             extraTag = "✨",
                             onClick = { onNavigateToDateDetail(todayDate) }
                         )
-                    }
-
-                    // Card 3: যোগ (Yoga)
-                    item {
-                        DetailHorizontalCard(
+                        GridDetailCard(
+                            modifier = Modifier.weight(1f),
                             header = "যোগ",
                             title = jogInfo.nameBn,
                             body = jogInfo.detailsBn,
@@ -678,33 +618,28 @@ fun HomeScreen(
                         )
                     }
 
-                    // Card 4: করণ (Karana)
-                    item {
-                        DetailHorizontalCard(
+                    // Row 3: করণ + ছুটি ও দিবস
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(12.dp)
+                    ) {
+                        GridDetailCard(
+                            modifier = Modifier.weight(1f),
                             header = "করণ",
                             title = koronInfo.nameBn,
                             body = koronInfo.detailsBn,
                             extraTag = "⚡",
                             onClick = { onNavigateToDateDetail(todayDate) }
                         )
-                    }
-
-                    // Card 5: ছুটি ও দিবস (Holidays & Observances)
-                    item {
-                        val holidayTitle = todayHoliday?.nameBn ?: "আজ সরকারি ছুটি নেই"
+                        val holidayTitle = todayHoliday?.nameBn ?: "ছুটি নেই"
                         val holidayBody = if (todayHoliday != null) {
-                            val typeLabel = if (todayHoliday.isPublicHoliday) "সরকারি সাধারণ ছুটি" else "ঐচ্ছিক / বিশেষ দিবস"
-                            "${todayHoliday.nameBn} ($typeLabel)"
+                            todayHoliday.nameBn
                         } else {
                             val next = upcomingHolidays.firstOrNull()
-                            if (next != null) {
-                                "আসন্ন ছুটি: ${next.second.nameBn} (${NumberUtils.formatNumber(next.first.dayOfMonth, true)} ${bengaliMonths[next.first.monthValue - 1]})"
-                            } else {
-                                "এই মাসে আর কোনো নির্ধারিত সরকারি ছুটি নেই।"
-                            }
+                            if (next != null) "আসন্ন: ${next.second.nameBn}" else "কোনো ছুটি নেই"
                         }
-
-                        DetailHorizontalCard(
+                        GridDetailCard(
+                            modifier = Modifier.weight(1f),
                             header = "ছুটি ও দিবস",
                             title = holidayTitle,
                             body = holidayBody,
@@ -713,75 +648,32 @@ fun HomeScreen(
                         )
                     }
 
-                    // Card 4: সূর্য ও চন্দ্র (Sun & Moon Times)
-                    item {
-                        DetailHorizontalCard(
-                            header = "সূর্য ও চন্দ্র",
-                            title = "দিবাভাগ: ${sunTimes.dayDurationBn}",
-                            body = "সূর্যোদয়: ${sunTimes.sunriseTime} | সূর্যাস্ত: ${sunTimes.sunsetTime} ($districtName জেলা অনুযায়ী সময়সূচি)। চন্দ্রকলা: ${tithiInfo.pakshaBn}।",
-                            extraTag = "☀️",
+                    // Row 4: রাশিফল + সূর্য ও চন্দ্র
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(12.dp)
+                    ) {
+                        val firstRashi = horoscopes.firstOrNull()
+                        val rashiSummary = if (firstRashi != null) {
+                            "${firstRashi.signBn} রাশি: ${firstRashi.predictionBn.take(35)}..."
+                        } else {
+                            "১২ রাশির দৈনিক শুভ সংখ্যা ও ফলাফল।"
+                        }
+                        GridDetailCard(
+                            modifier = Modifier.weight(1f),
+                            header = "রাশিফল",
+                            title = "১২ রাশিফল",
+                            body = rashiSummary,
+                            extraTag = "🔮",
                             onClick = { onNavigateToDateDetail(todayDate) }
                         )
-                    }
-                }
-
-                Spacer(modifier = Modifier.height(18.dp))
-
-                // Bottom Quick Action Bar to view full date details
-                Surface(
-                    shape = RoundedCornerShape(16.dp),
-                    color = if (colors.isDark) Color(0xFF262626) else Color(0xFFF1F8F3),
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 16.dp)
-                        .clickable { onNavigateToDateDetail(todayDate) }
-                ) {
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(horizontal = 16.dp, vertical = 12.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.SpaceBetween
-                    ) {
-                        Row(
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(10.dp)
-                        ) {
-                            Surface(
-                                shape = CircleShape,
-                                color = colors.green,
-                                modifier = Modifier.size(36.dp)
-                            ) {
-                                Box(
-                                    contentAlignment = Alignment.Center,
-                                    modifier = Modifier.fillMaxSize()
-                                ) {
-                                    Icon(
-                                        imageVector = Icons.Default.CalendarToday,
-                                        contentDescription = null,
-                                        tint = Color.White,
-                                        modifier = Modifier.size(18.dp)
-                                    )
-                                }
-                            }
-                            Column {
-                                Text(
-                                    text = "আজকের সম্পূর্ণ দিনপঞ্জি ও নোটস",
-                                    fontSize = 14.5.sp,
-                                    fontWeight = FontWeight.Bold,
-                                    color = if (colors.isDark) colors.textPrimary else Color(0xFF1B5E20)
-                                )
-                                Text(
-                                    text = "ইভেন্ট, স্মরণীয় দিন ও বিস্তারিত দেখতে ট্যাপ করুন",
-                                    fontSize = 12.sp,
-                                    color = colors.textSecondary
-                                )
-                            }
-                        }
-                        Icon(
-                            imageVector = Icons.Default.ChevronRight,
-                            contentDescription = null,
-                            tint = colors.green
+                        GridDetailCard(
+                            modifier = Modifier.weight(1f),
+                            header = "সূর্য ও চন্দ্র",
+                            title = "দিবাভাগ: ${sunTimes.dayDurationBn}",
+                            body = "সূর্যোদয়: ${sunTimes.sunriseTime} | সূর্যাস্ত: ${sunTimes.sunsetTime}",
+                            extraTag = "☀️",
+                            onClick = { onNavigateToDateDetail(todayDate) }
                         )
                     }
                 }
@@ -876,6 +768,87 @@ private fun FramedActionIcon(
             tint = Color.White,
             modifier = Modifier.size(iconSize)
         )
+    }
+}
+
+/**
+ * Renders the compact paired card for the 2-column grid layout on HomeScreen.
+ */
+@Composable
+private fun GridDetailCard(
+    header: String,
+    title: String,
+    body: String,
+    extraTag: String = "",
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val colors = rememberAppColors()
+    Card(
+        shape = RoundedCornerShape(18.dp),
+        colors = CardDefaults.cardColors(
+            containerColor = if (colors.isDark) Color(0xFF242724) else Color(0xFFF2F7F4)
+        ),
+        border = BorderStroke(
+            1.dp,
+            if (colors.isDark) Color(0xFF383E38) else Color(0xFFD6E4DB)
+        ),
+        elevation = CardDefaults.cardElevation(defaultElevation = 1.dp),
+        modifier = modifier
+            .clip(RoundedCornerShape(18.dp))
+            .clickable(onClick = onClick)
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(12.dp),
+            verticalArrangement = Arrangement.spacedBy(4.dp)
+        ) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Surface(
+                    shape = RoundedCornerShape(8.dp),
+                    color = colors.green.copy(alpha = if (colors.isDark) 0.25f else 0.12f)
+                ) {
+                    Text(
+                        text = header,
+                        fontSize = 12.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = colors.green,
+                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp),
+                        maxLines = 1
+                    )
+                }
+
+                if (extraTag.isNotEmpty()) {
+                    Text(
+                        text = extraTag,
+                        fontSize = 16.sp
+                    )
+                }
+            }
+
+            Spacer(modifier = Modifier.height(2.dp))
+
+            Text(
+                text = title,
+                fontSize = 14.5.sp,
+                fontWeight = FontWeight.Bold,
+                color = colors.textPrimary,
+                maxLines = 1
+            )
+
+            Text(
+                text = body,
+                fontSize = 11.5.sp,
+                color = colors.textSecondary,
+                lineHeight = 15.5.sp,
+                maxLines = 2
+            )
+        }
     }
 }
 

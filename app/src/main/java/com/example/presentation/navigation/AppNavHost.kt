@@ -1,8 +1,12 @@
 package com.example.presentation.navigation
 
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleIn
+import androidx.compose.animation.scaleOut
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.foundation.layout.fillMaxSize
@@ -26,6 +30,7 @@ import com.example.presentation.calendar.BanglaCalendarScreen
 import com.example.presentation.calendar.CalendarViewModel
 import com.example.presentation.calendar.DateDetailScreen
 import com.example.presentation.calendar.EnglishCalendarScreen
+import com.example.presentation.prayer.PrayerTimesScreen
 import com.example.presentation.home.HomeScreen
 import com.example.presentation.home.HomeViewModel
 import com.example.presentation.misc.MiscScreen
@@ -37,6 +42,7 @@ object NavRoutes {
     const val HOME = "home"
     const val BANGLA = "bangla"
     const val ENGLISH = "english"
+    const val PRAYER = "prayer"
     const val MISC = "misc"
     const val SETTINGS = "settings?section={section}"
     const val DATE_DETAIL = "date_detail?date={date}"
@@ -47,7 +53,7 @@ object NavRoutes {
     // Legacy route
     const val CALENDAR = "calendar?tab={tab}"
 
-    fun calendarRoute(tab: Int = 0) = if (tab == 2) ENGLISH else BANGLA
+    fun calendarRoute(tab: Int = 0) = if (tab == 2) PRAYER else BANGLA
     fun calculatorRoute(scientific: Boolean = false) = "calculator?scientific=$scientific"
     fun settingsRoute(section: String = "") = "settings?section=$section"
     fun dateDetailRoute(date: LocalDate = LocalDate.now()) = "date_detail?date=$date"
@@ -70,7 +76,7 @@ fun AppNavigation(
     val currentTabType = when {
         currentRoute == NavRoutes.HOME -> BottomTabType.HOME
         currentRoute == NavRoutes.BANGLA -> BottomTabType.BANGLA
-        currentRoute == NavRoutes.ENGLISH -> BottomTabType.GREGORIAN
+        currentRoute == NavRoutes.PRAYER || currentRoute == NavRoutes.ENGLISH -> BottomTabType.PRAYER
         currentRoute?.startsWith("calendar") == true -> BottomTabType.BANGLA
         currentRoute == NavRoutes.MISC ||
                 currentRoute?.startsWith("calculator") == true ||
@@ -108,10 +114,9 @@ fun AppNavigation(
                                 }
                             }
                         }
-                        BottomTabType.GREGORIAN -> {
-                            calendarViewModel.goToToday()
-                            if (currentRoute != NavRoutes.ENGLISH) {
-                                navController.navigate(NavRoutes.ENGLISH) {
+                        BottomTabType.PRAYER -> {
+                            if (currentRoute != NavRoutes.PRAYER) {
+                                navController.navigate(NavRoutes.PRAYER) {
                                     popUpTo(navController.graph.findStartDestination().id) {
                                         saveState = false
                                     }
@@ -151,16 +156,34 @@ fun AppNavigation(
             startDestination = NavRoutes.HOME,
             modifier = Modifier.padding(innerPadding),
             enterTransition = {
-                fadeIn(animationSpec = tween(200)) + slideInHorizontally(animationSpec = tween(200)) { it / 6 }
+                fadeIn(animationSpec = tween(120)) + scaleIn(
+                    initialScale = 0.94f,
+                    animationSpec = spring(
+                        dampingRatio = Spring.DampingRatioMediumBouncy,
+                        stiffness = Spring.StiffnessMediumLow
+                    )
+                )
             },
             exitTransition = {
-                fadeOut(animationSpec = tween(180)) + slideOutHorizontally(animationSpec = tween(180)) { -it / 6 }
+                fadeOut(animationSpec = tween(90)) + scaleOut(
+                    targetScale = 0.96f,
+                    animationSpec = tween(90)
+                )
             },
             popEnterTransition = {
-                fadeIn(animationSpec = tween(200)) + slideInHorizontally(animationSpec = tween(200)) { -it / 6 }
+                fadeIn(animationSpec = tween(120)) + scaleIn(
+                    initialScale = 0.94f,
+                    animationSpec = spring(
+                        dampingRatio = Spring.DampingRatioMediumBouncy,
+                        stiffness = Spring.StiffnessMediumLow
+                    )
+                )
             },
             popExitTransition = {
-                fadeOut(animationSpec = tween(180)) + slideOutHorizontally(animationSpec = tween(180)) { it / 6 }
+                fadeOut(animationSpec = tween(90)) + scaleOut(
+                    targetScale = 0.96f,
+                    animationSpec = tween(90)
+                )
             }
         ) {
             // Home (এক নজরে)
@@ -196,6 +219,16 @@ fun AppNavigation(
             composable(NavRoutes.BANGLA) {
                 BanglaCalendarScreen(
                     viewModel = calendarViewModel,
+                    onNavigateToDateDetail = { date ->
+                        navController.navigate(NavRoutes.dateDetailRoute(date))
+                    }
+                )
+            }
+
+            // Prayer Times Screen (Live namajer time, Sehri, Iftar)
+            composable(NavRoutes.PRAYER) {
+                PrayerTimesScreen(
+                    homeViewModel = homeViewModel,
                     onNavigateToDateDetail = { date ->
                         navController.navigate(NavRoutes.dateDetailRoute(date))
                     }

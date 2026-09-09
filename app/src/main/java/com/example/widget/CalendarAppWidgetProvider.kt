@@ -10,8 +10,11 @@ import android.os.Build
 import android.widget.RemoteViews
 import com.example.MainActivity
 import com.example.R
+import com.example.data.datastore.AppPreferences
 import com.example.domain.calendar.CalendarConversionEngine
 import com.example.utils.NumberUtils
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.runBlocking
 import java.time.LocalDate
 
 class CalendarAppWidgetProvider : AppWidgetProvider() {
@@ -54,6 +57,20 @@ class CalendarAppWidgetProvider : AppWidgetProvider() {
         ) {
             try {
                 val views = RemoteViews(context.packageName, R.layout.widget_transparent_calendar)
+
+                val showSeconds = try {
+                    runBlocking { AppPreferences(context).userSettingsFlow.first().widgetShowSeconds }
+                } catch (_: Exception) {
+                    true
+                }
+
+                if (showSeconds) {
+                    views.setCharSequence(R.id.widget_text_clock, "setFormat12Hour", "h:mm:ss")
+                    views.setCharSequence(R.id.widget_text_clock, "setFormat24Hour", "HH:mm:ss")
+                } else {
+                    views.setCharSequence(R.id.widget_text_clock, "setFormat12Hour", "h:mm")
+                    views.setCharSequence(R.id.widget_text_clock, "setFormat24Hour", "HH:mm")
+                }
 
                 val today = LocalDate.now()
                 val unified = CalendarConversionEngine.getUnifiedDate(today)

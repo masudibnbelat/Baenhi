@@ -14,7 +14,7 @@ import kotlinx.coroutines.flow.map
 val Context.dataStore: DataStore<Preferences> by preferencesDataStore(name = "bd_utility_settings")
 
 data class UserSettings(
-    val themeMode: String = "system", // "system", "light", "dark"
+    val themeMode: String = "system", // "system", "light", "dark", "blue", "teal", "purple", "amoled", "crimson", "amber", "pink"
     val bengaliNumerals: Boolean = true,
     val firstDayOfWeek: String = "sunday", // "sunday", "saturday", "monday"
     val hijriAdjustment: Int = 0, // -2 to +2
@@ -28,7 +28,10 @@ data class UserSettings(
     val widgetShowBangla: Boolean = true,
     val widgetShowHijri: Boolean = true,
     val widgetShowGregorian: Boolean = true,
-    val district: String = "সিরাজগঞ্জ"
+    val widgetShowSeconds: Boolean = true,
+    val district: String = "সিরাজগঞ্জ",
+    val appLanguage: String = "bn", // "bn" (Bangla), "en" (English)
+    val appFont: String = "default" // "default", "serif", "sans", "monospace"
 )
 
 class AppPreferences(private val context: Context) {
@@ -48,7 +51,10 @@ class AppPreferences(private val context: Context) {
         val WIDGET_SHOW_BANGLA = booleanPreferencesKey("widget_show_bangla")
         val WIDGET_SHOW_HIJRI = booleanPreferencesKey("widget_show_hijri")
         val WIDGET_SHOW_GREGORIAN = booleanPreferencesKey("widget_show_gregorian")
+        val WIDGET_SHOW_SECONDS = booleanPreferencesKey("widget_show_seconds")
         val DISTRICT = stringPreferencesKey("district")
+        val APP_LANGUAGE = stringPreferencesKey("app_language")
+        val APP_FONT = stringPreferencesKey("app_font")
     }
 
     val userSettingsFlow: Flow<UserSettings> = context.dataStore.data.map { preferences ->
@@ -67,7 +73,10 @@ class AppPreferences(private val context: Context) {
             widgetShowBangla = preferences[PreferencesKeys.WIDGET_SHOW_BANGLA] ?: true,
             widgetShowHijri = preferences[PreferencesKeys.WIDGET_SHOW_HIJRI] ?: true,
             widgetShowGregorian = preferences[PreferencesKeys.WIDGET_SHOW_GREGORIAN] ?: true,
-            district = preferences[PreferencesKeys.DISTRICT] ?: "সিরাজগঞ্জ"
+            widgetShowSeconds = preferences[PreferencesKeys.WIDGET_SHOW_SECONDS] ?: true,
+            district = preferences[PreferencesKeys.DISTRICT] ?: "সিরাজগঞ্জ",
+            appLanguage = preferences[PreferencesKeys.APP_LANGUAGE] ?: "bn",
+            appFont = preferences[PreferencesKeys.APP_FONT] ?: "default"
         )
     }
 
@@ -111,12 +120,27 @@ class AppPreferences(private val context: Context) {
         context.dataStore.edit { it[PreferencesKeys.ANGLE_MODE] = mode }
     }
 
+    suspend fun setAppLanguage(lang: String) {
+        context.dataStore.edit { it[PreferencesKeys.APP_LANGUAGE] = lang }
+    }
+
+    suspend fun setAppFont(font: String) {
+        context.dataStore.edit { it[PreferencesKeys.APP_FONT] = font }
+    }
+
+    suspend fun setWidgetShowSeconds(show: Boolean) {
+        context.dataStore.edit {
+            it[PreferencesKeys.WIDGET_SHOW_SECONDS] = show
+        }
+    }
+
     suspend fun setWidgetSettings(
         transparency: Int,
         textColor: String,
         showBangla: Boolean,
         showHijri: Boolean,
-        showGregorian: Boolean
+        showGregorian: Boolean,
+        showSeconds: Boolean = true
     ) {
         context.dataStore.edit {
             it[PreferencesKeys.WIDGET_TRANSPARENCY] = transparency
@@ -124,6 +148,7 @@ class AppPreferences(private val context: Context) {
             it[PreferencesKeys.WIDGET_SHOW_BANGLA] = showBangla
             it[PreferencesKeys.WIDGET_SHOW_HIJRI] = showHijri
             it[PreferencesKeys.WIDGET_SHOW_GREGORIAN] = showGregorian
+            it[PreferencesKeys.WIDGET_SHOW_SECONDS] = showSeconds
         }
     }
 }

@@ -55,7 +55,10 @@ class MainActivity : ComponentActivity() {
         setContent {
             val userSettings by repository.userSettings.collectAsStateWithLifecycle(initialValue = UserSettings())
 
-            BDUtilityTheme(themeMode = userSettings.themeMode) {
+            BDUtilityTheme(
+                themeMode = userSettings.themeMode,
+                fontChoice = userSettings.appFont
+            ) {
                 Surface(modifier = Modifier.fillMaxSize()) {
                     val navController = rememberNavController()
 
