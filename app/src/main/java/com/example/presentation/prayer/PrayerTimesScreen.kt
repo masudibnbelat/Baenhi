@@ -381,129 +381,9 @@ fun PrayerTimesScreen(
                         onOpenDistrictDialog = { showDistrictDialog = true }
                     )
                 }
-            } else if (uiState.settings.selectedReligion.equals("other", ignoreCase = true)) {
-                item {
-                    OtherSpiritualView(
-                        districtNameBn = districtName,
-                        liveDateTime = liveDateTime,
-                        onOpenDistrictDialog = { showDistrictDialog = true }
-                    )
-                }
             } else {
                 // ISLAM VIEW (Default)
-                // Fasting (Roja) Status & Guide Card
-                item {
-                    val fastingStatus = remember(todayDate, unified) {
-                        MuslimFastingHelper.getTodayStatus(todayDate, unified)
-                    }
-
-                    Surface(
-                        shape = RoundedCornerShape(16.dp),
-                        color = if (fastingStatus.isFastingForbidden) {
-                            if (colors.isDark) Color(0xFF7F1D1D).copy(alpha = 0.35f) else Color(0xFFFFEBEE)
-                        } else if (fastingStatus.isFastingRecommended) {
-                            if (colors.isDark) Color(0xFF064E3B).copy(alpha = 0.40f) else Color(0xFFE8F5E9)
-                        } else {
-                            colors.cardBg
-                        },
-                        border = BorderStroke(
-                            1.2.dp,
-                            if (fastingStatus.isFastingForbidden) Color(0xFFEF4444)
-                            else if (fastingStatus.isFastingRecommended) Color(0xFF10B981)
-                            else colors.divider
-                        ),
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .testTag("fasting_guide_card")
-                    ) {
-                        Column(
-                            modifier = Modifier.padding(14.dp),
-                            verticalArrangement = Arrangement.spacedBy(8.dp)
-                        ) {
-                            Row(
-                                modifier = Modifier.fillMaxWidth(),
-                                horizontalArrangement = Arrangement.SpaceBetween,
-                                verticalAlignment = Alignment.CenterVertically
-                            ) {
-                                Row(
-                                    verticalAlignment = Alignment.CenterVertically,
-                                    horizontalArrangement = Arrangement.spacedBy(6.dp)
-                                ) {
-                                    Text(
-                                        if (fastingStatus.isFastingForbidden) "⚠️" else if (fastingStatus.isFastingRecommended) "✨" else "🌙",
-                                        fontSize = 18.sp
-                                    )
-                                    Text(
-                                        text = if (isBn) "রোজার দিন ও নির্দেশিকা" else "Muslim Fasting Guide",
-                                        fontSize = 13.5.sp,
-                                        fontWeight = FontWeight.Bold,
-                                        color = if (fastingStatus.isFastingForbidden) Color(0xFFEF4444)
-                                        else if (fastingStatus.isFastingRecommended) Color(0xFF10B981)
-                                        else colors.green
-                                    )
-                                }
-
-                                Surface(
-                                    shape = RoundedCornerShape(8.dp),
-                                    color = (if (fastingStatus.isFastingForbidden) Color(0xFFEF4444)
-                                    else if (fastingStatus.isFastingRecommended) Color(0xFF10B981)
-                                    else colors.green).copy(alpha = 0.15f)
-                                ) {
-                                    Text(
-                                        text = when (fastingStatus.category) {
-                                            MuslimFastingHelper.FastingCategory.FARD -> "ফরজ রোজা"
-                                            MuslimFastingHelper.FastingCategory.SUNNAH -> "সুন্নত রোজা"
-                                            MuslimFastingHelper.FastingCategory.MUSTAHAB -> "নফল/মুস্তাহাব"
-                                            MuslimFastingHelper.FastingCategory.FORBIDDEN -> "রোজা নিষিদ্ধ"
-                                            else -> "নফল জায়েয"
-                                        },
-                                        fontSize = 11.5.sp,
-                                        fontWeight = FontWeight.Bold,
-                                        color = if (fastingStatus.isFastingForbidden) Color(0xFFEF4444)
-                                        else if (fastingStatus.isFastingRecommended) Color(0xFF10B981)
-                                        else colors.green,
-                                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
-                                    )
-                                }
-                            }
-
-                            Text(
-                                text = fastingStatus.titleBn,
-                                fontSize = 15.sp,
-                                fontWeight = FontWeight.Bold,
-                                color = colors.textPrimary,
-                                softWrap = true
-                            )
-
-                            Text(
-                                text = fastingStatus.descriptionBn,
-                                fontSize = 12.5.sp,
-                                color = colors.textSecondary,
-                                lineHeight = 17.sp,
-                                softWrap = true
-                            )
-
-                            Button(
-                                onClick = { showFastingDialog = true },
-                                shape = RoundedCornerShape(10.dp),
-                                colors = ButtonDefaults.buttonColors(containerColor = colors.green),
-                                contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp),
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .testTag("open_fasting_details_btn")
-                            ) {
-                                Text(
-                                    text = "কবে ও কেন রোজা রাখবেন (নিয়ম, হাদিস ও ফজিলত)",
-                                    fontSize = 12.5.sp,
-                                    fontWeight = FontWeight.Bold,
-                                    color = Color.White
-                                )
-                            }
-                        }
-                    }
-                }
-
-                // 2. LIVE GAUGE ARC & CURRENT WAKT REMAINING
+                // 1. LIVE GAUGE ARC & CURRENT WAKT REMAINING
                 // Semicircular Half-Circle Round gauge with realistic Sun/Moon position based on real time
                 item {
                 Box(
@@ -762,101 +642,7 @@ fun PrayerTimesScreen(
                 }
             }
 
-            // 4. TAHAJJUD & CHASHT (ISHRAQ) PRAYER TIMES - SINGLE COLUMN TITLE-TIME-DETAIL STRUCTURE
-            item {
-                Column(
-                    modifier = Modifier.fillMaxWidth(),
-                    verticalArrangement = Arrangement.spacedBy(10.dp)
-                ) {
-                    // Tahajjud Prayer Card: Title -> Time -> Details
-                    Surface(
-                        shape = RoundedCornerShape(16.dp),
-                        color = colors.cardBg,
-                        border = BorderStroke(1.dp, if (colors.isDark) Color(0xFF3B82F6).copy(alpha = 0.35f) else Color(0xFFBFDBFE)),
-                        modifier = Modifier.fillMaxWidth()
-                    ) {
-                        Column(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(horizontal = 14.dp, vertical = 12.dp),
-                            verticalArrangement = Arrangement.spacedBy(4.dp)
-                        ) {
-                            // 1. Title
-                            Row(
-                                verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.spacedBy(6.dp)
-                            ) {
-                                Text("🌌", fontSize = 16.sp)
-                                Text(
-                                    text = if (isBn) "তাহাজ্জুদ সালাতের সময়" else "Tahajjud Prayer Time",
-                                    fontSize = 14.sp,
-                                    fontWeight = FontWeight.Bold,
-                                    color = colors.textPrimary
-                                )
-                            }
-                            // 2. Time
-                            Text(
-                                text = if (isBn) prayerResult.tahajjudTimeBn else prayerResult.tahajjudTimeEn,
-                                fontSize = 16.5.sp,
-                                fontWeight = FontWeight.ExtraBold,
-                                color = if (colors.isDark) Color(0xFF93C5FD) else Color(0xFF1D4ED8)
-                            )
-                            // 3. Details below
-                            Text(
-                                text = if (isBn) "রাতের শেষ তৃতীয়াংশে ফজর উদয়ের পূর্ব পর্যন্ত এই নফল সালাত আদায় করা সর্বোত্তম ও পরম ফজিলতপূর্ণ।" else "Best performed during the last third of the night before Fajr.",
-                                fontSize = 12.sp,
-                                lineHeight = 16.sp,
-                                color = colors.textSecondary
-                            )
-                        }
-                    }
-
-                    // Chasht / Ishraq Prayer Card: Title -> Time -> Details
-                    Surface(
-                        shape = RoundedCornerShape(16.dp),
-                        color = colors.cardBg,
-                        border = BorderStroke(1.dp, if (colors.isDark) Color(0xFFF59E0B).copy(alpha = 0.35f) else Color(0xFFFDE68A)),
-                        modifier = Modifier.fillMaxWidth()
-                    ) {
-                        Column(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(horizontal = 14.dp, vertical = 12.dp),
-                            verticalArrangement = Arrangement.spacedBy(4.dp)
-                        ) {
-                            // 1. Title
-                            Row(
-                                verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.spacedBy(6.dp)
-                            ) {
-                                Text("☀️", fontSize = 16.sp)
-                                Text(
-                                    text = if (isBn) "চাশত ও ইশরাক সালাতের সময়" else "Chasht & Ishraq Prayer Time",
-                                    fontSize = 14.sp,
-                                    fontWeight = FontWeight.Bold,
-                                    color = colors.textPrimary
-                                )
-                            }
-                            // 2. Time
-                            Text(
-                                text = if (isBn) prayerResult.chashtTimeBn else prayerResult.chashtTimeEn,
-                                fontSize = 16.5.sp,
-                                fontWeight = FontWeight.ExtraBold,
-                                color = if (colors.isDark) Color(0xFFFDE68A) else Color(0xFFB45309)
-                            )
-                            // 3. Details below
-                            Text(
-                                text = if (isBn) "সূর্যোদয়ের ১৫-২০ মিনিট পর (ইশরাক) থেকে শুরু করে ঠিক দ্বিপ্রহরের পূর্ব (চাশত) পর্যন্ত আদায় করা যায়।" else "Performed 15-20 min after sunrise until before zenith midday.",
-                                fontSize = 12.sp,
-                                lineHeight = 16.sp,
-                                color = colors.textSecondary
-                            )
-                        }
-                    }
-                }
-            }
-
-            // 5. MAIN 5 WAQT TIME LIST
+            // 3. MAIN 5 WAQT TIME LIST
             item {
                 Surface(
                     shape = RoundedCornerShape(20.dp),
@@ -971,6 +757,212 @@ fun PrayerTimesScreen(
                                     modifier = Modifier.padding(horizontal = 14.dp)
                                 )
                             }
+                        }
+                    }
+                }
+            }
+
+            // 4. TAHAJJUD & CHASHT (ISHRAQ) PRAYER TIMES - SINGLE COLUMN TITLE-TIME-DETAIL STRUCTURE
+            item {
+                Column(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalArrangement = Arrangement.spacedBy(10.dp)
+                ) {
+                    // Tahajjud Prayer Card: Title -> Time -> Details
+                    Surface(
+                        shape = RoundedCornerShape(16.dp),
+                        color = colors.cardBg,
+                        border = BorderStroke(1.dp, if (colors.isDark) Color(0xFF3B82F6).copy(alpha = 0.35f) else Color(0xFFBFDBFE)),
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Column(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(horizontal = 14.dp, vertical = 12.dp),
+                            verticalArrangement = Arrangement.spacedBy(4.dp)
+                        ) {
+                            // 1. Title
+                            Row(
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(6.dp)
+                            ) {
+                                Text("🌌", fontSize = 16.sp)
+                                Text(
+                                    text = if (isBn) "তাহাজ্জুদ সালাতের সময়" else "Tahajjud Prayer Time",
+                                    fontSize = 14.sp,
+                                    fontWeight = FontWeight.Bold,
+                                    color = colors.textPrimary
+                                )
+                            }
+                            // 2. Time
+                            Text(
+                                text = if (isBn) prayerResult.tahajjudTimeBn else prayerResult.tahajjudTimeEn,
+                                fontSize = 16.5.sp,
+                                fontWeight = FontWeight.ExtraBold,
+                                color = if (colors.isDark) Color(0xFF93C5FD) else Color(0xFF1D4ED8)
+                            )
+                            // 3. Details below
+                            Text(
+                                text = if (isBn) "রাতের শেষ তৃতীয়াংশে ফজর উদয়ের পূর্ব পর্যন্ত এই নফল সালাত আদায় করা সর্বোত্তম ও পরম ফজিলতপূর্ণ।" else "Best performed during the last third of the night before Fajr.",
+                                fontSize = 12.sp,
+                                lineHeight = 16.sp,
+                                color = colors.textSecondary
+                            )
+                        }
+                    }
+
+                    // Chasht / Ishraq Prayer Card: Title -> Time -> Details
+                    Surface(
+                        shape = RoundedCornerShape(16.dp),
+                        color = colors.cardBg,
+                        border = BorderStroke(1.dp, if (colors.isDark) Color(0xFFF59E0B).copy(alpha = 0.35f) else Color(0xFFFDE68A)),
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Column(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(horizontal = 14.dp, vertical = 12.dp),
+                            verticalArrangement = Arrangement.spacedBy(4.dp)
+                        ) {
+                            // 1. Title
+                            Row(
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(6.dp)
+                            ) {
+                                Text("☀️", fontSize = 16.sp)
+                                Text(
+                                    text = if (isBn) "চাশত ও ইশরাক সালাতের সময়" else "Chasht & Ishraq Prayer Time",
+                                    fontSize = 14.sp,
+                                    fontWeight = FontWeight.Bold,
+                                    color = colors.textPrimary
+                                )
+                            }
+                            // 2. Time
+                            Text(
+                                text = if (isBn) prayerResult.chashtTimeBn else prayerResult.chashtTimeEn,
+                                fontSize = 16.5.sp,
+                                fontWeight = FontWeight.ExtraBold,
+                                color = if (colors.isDark) Color(0xFFFDE68A) else Color(0xFFB45309)
+                            )
+                            // 3. Details below
+                            Text(
+                                text = if (isBn) "সূর্যোদয়ের ১৫-২০ মিনিট পর (ইশরাক) থেকে শুরু করে ঠিক দ্বিপ্রহরের পূর্ব (চাশত) পর্যন্ত আদায় করা যায়।" else "Performed 15-20 min after sunrise until before zenith midday.",
+                                fontSize = 12.sp,
+                                lineHeight = 16.sp,
+                                color = colors.textSecondary
+                            )
+                        }
+                    }
+                }
+            }
+
+            // 5. FASTING (ROJA) STATUS & GUIDE CARD
+            item {
+                val fastingStatus = remember(todayDate, unified) {
+                    MuslimFastingHelper.getTodayStatus(todayDate, unified)
+                }
+
+                Surface(
+                    shape = RoundedCornerShape(16.dp),
+                    color = if (fastingStatus.isFastingForbidden) {
+                        if (colors.isDark) Color(0xFF7F1D1D).copy(alpha = 0.35f) else Color(0xFFFFEBEE)
+                    } else if (fastingStatus.isFastingRecommended) {
+                        if (colors.isDark) Color(0xFF064E3B).copy(alpha = 0.40f) else Color(0xFFE8F5E9)
+                    } else {
+                        colors.cardBg
+                    },
+                    border = BorderStroke(
+                        1.2.dp,
+                        if (fastingStatus.isFastingForbidden) Color(0xFFEF4444)
+                        else if (fastingStatus.isFastingRecommended) Color(0xFF10B981)
+                        else colors.divider
+                    ),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .testTag("fasting_guide_card")
+                ) {
+                    Column(
+                        modifier = Modifier.padding(14.dp),
+                        verticalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Row(
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(6.dp)
+                            ) {
+                                Text(
+                                    if (fastingStatus.isFastingForbidden) "⚠️" else if (fastingStatus.isFastingRecommended) "✨" else "🌙",
+                                    fontSize = 18.sp
+                                )
+                                Text(
+                                    text = if (isBn) "রোজার দিন ও নির্দেশিকা" else "Muslim Fasting Guide",
+                                    fontSize = 13.5.sp,
+                                    fontWeight = FontWeight.Bold,
+                                    color = if (fastingStatus.isFastingForbidden) Color(0xFFEF4444)
+                                    else if (fastingStatus.isFastingRecommended) Color(0xFF10B981)
+                                    else colors.green
+                                )
+                            }
+
+                            Surface(
+                                shape = RoundedCornerShape(8.dp),
+                                color = (if (fastingStatus.isFastingForbidden) Color(0xFFEF4444)
+                                else if (fastingStatus.isFastingRecommended) Color(0xFF10B981)
+                                else colors.green).copy(alpha = 0.15f)
+                            ) {
+                                Text(
+                                    text = when (fastingStatus.category) {
+                                        MuslimFastingHelper.FastingCategory.FARD -> "ফরজ রোজা"
+                                        MuslimFastingHelper.FastingCategory.SUNNAH -> "সুন্নত রোজা"
+                                        MuslimFastingHelper.FastingCategory.MUSTAHAB -> "নফল/মুস্তাহাব"
+                                        MuslimFastingHelper.FastingCategory.FORBIDDEN -> "রোজা নিষিদ্ধ"
+                                        else -> "নফল জায়েয"
+                                    },
+                                    fontSize = 11.5.sp,
+                                    fontWeight = FontWeight.Bold,
+                                    color = if (fastingStatus.isFastingForbidden) Color(0xFFEF4444)
+                                    else if (fastingStatus.isFastingRecommended) Color(0xFF10B981)
+                                    else colors.green,
+                                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
+                                )
+                            }
+                        }
+
+                        Text(
+                            text = fastingStatus.titleBn,
+                            fontSize = 15.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = colors.textPrimary,
+                            softWrap = true
+                        )
+
+                        Text(
+                            text = fastingStatus.descriptionBn,
+                            fontSize = 12.5.sp,
+                            color = colors.textSecondary,
+                            lineHeight = 17.sp,
+                            softWrap = true
+                        )
+
+                        Button(
+                            onClick = { showFastingDialog = true },
+                            shape = RoundedCornerShape(10.dp),
+                            colors = ButtonDefaults.buttonColors(containerColor = colors.green),
+                            contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp),
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .testTag("open_fasting_details_btn")
+                        ) {
+                            Text(
+                                text = "কবে ও কেন রোজা রাখবেন (নিয়ম, হাদিস ও ফজিলত)",
+                                fontSize = 12.5.sp,
+                                fontWeight = FontWeight.Bold,
+                                color = Color.White
+                            )
                         }
                     }
                 }

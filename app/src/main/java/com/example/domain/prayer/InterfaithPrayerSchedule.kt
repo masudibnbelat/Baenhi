@@ -19,8 +19,7 @@ enum class Religion(
     HINDUISM("hinduism", "সনাতন ধর্ম", "Hinduism", "🕉️", 0xFFF97316),
     BUDDHISM("buddhism", "বৌদ্ধ ধর্ম", "Buddhism", "☸️", 0xFFEAB308),
     CHRISTIANITY("christianity", "খ্রিস্টধর্ম", "Christianity", "✝️", 0xFF3B82F6),
-    JUDAISM("judaism", "ইহুদি ধর্ম", "Judaism", "✡️", 0xFF8B5CF6),
-    OTHER("other", "অন্যান্য", "Other", "🕊️", 0xFF64748B);
+    JUDAISM("judaism", "ইহুদি ধর্ম", "Judaism", "✡️", 0xFF8B5CF6);
 
     companion object {
         fun fromId(id: String): Religion {

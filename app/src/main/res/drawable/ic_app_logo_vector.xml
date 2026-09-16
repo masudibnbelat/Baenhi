@@ -5,32 +5,39 @@
     android:viewportWidth="108"
     android:viewportHeight="108">
 
-    <!-- Central Vertical Trunk (Dark Green) -->
+    <!-- Red Upper-Right Diagonal Bar -->
     <path
-        android:pathData="M54,16 L54,92"
-        android:strokeColor="#0F5426"
-        android:strokeWidth="5.5"
+        android:pathData="M54,60 L67.5,46.5"
+        android:strokeColor="#F50F0F"
+        android:strokeWidth="5.2"
         android:strokeLineCap="round" />
 
-    <!-- Top-Left Diagonal Branch (Dark Green) -->
+    <!-- Red Lower-Right Diagonal Bar -->
     <path
-        android:pathData="M54,39 L28,21"
-        android:strokeColor="#0F5426"
-        android:strokeWidth="5.5"
+        android:pathData="M54,69 L67.5,55.5"
+        android:strokeColor="#F50F0F"
+        android:strokeWidth="5.2"
         android:strokeLineCap="round" />
 
-    <!-- Upper-Right Diagonal Stripe (Bright Red) -->
+    <!-- Green Top-Left Diagonal Branch -->
     <path
-        android:pathData="M54.5,61 L79,43"
-        android:strokeColor="#ED1C24"
-        android:strokeWidth="5.5"
+        android:pathData="M54,44 L39.5,27.5"
+        android:strokeColor="#0D5327"
+        android:strokeWidth="5.2"
         android:strokeLineCap="round" />
 
-    <!-- Lower-Right Diagonal Stripe (Bright Red) -->
+    <!-- Green Top-Right Diagonal Branch -->
     <path
-        android:pathData="M54.5,77 L79,59"
-        android:strokeColor="#ED1C24"
-        android:strokeWidth="5.5"
+        android:pathData="M54,44 L68.5,27.5"
+        android:strokeColor="#0D5327"
+        android:strokeWidth="5.2"
+        android:strokeLineCap="round" />
+
+    <!-- Central Vertical Stem (Dark Green) -->
+    <path
+        android:pathData="M54,27 L54,78"
+        android:strokeColor="#0D5327"
+        android:strokeWidth="5.2"
         android:strokeLineCap="round" />
 
 </vector>
