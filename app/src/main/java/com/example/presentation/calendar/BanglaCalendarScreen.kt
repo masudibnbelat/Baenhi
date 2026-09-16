@@ -1,10 +1,12 @@
 package com.example.presentation.calendar
 
 import androidx.compose.animation.*
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -20,13 +22,17 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.example.data.datastore.LocalUserSettings
 import com.example.domain.calendar.BanglaCalendarEngine
+import com.example.domain.calendar.BangladeshHolidays
 import com.example.domain.calendar.BangladeshSunTithiCalculator
 import com.example.domain.calendar.CalendarConversionEngine
 import com.example.domain.calendar.HijriCalendarEngine
@@ -49,9 +55,12 @@ fun BanglaCalendarScreen(
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val colors = rememberAppColors()
-    val useBengali = uiState.settings.bengaliNumerals
+    val userSettings = LocalUserSettings.current
+    val isBn = userSettings.appLanguage != "en"
+    val useBengali = if (isBn) uiState.settings.bengaliNumerals else false
 
-    var specialDaysFilterOnly by remember { mutableStateOf(false) }
+    var showFullScreenHolidays by remember { mutableStateOf(false) }
+    var showDatePickerDialog by remember { mutableStateOf(false) }
 
     // Toggle states for 3 calendars (All active by default)
     var showEnglish by remember { mutableStateOf(true) }
@@ -119,6 +128,26 @@ fun BanglaCalendarScreen(
         )
     }
 
+    // Universal Date Picker & Jump Dialog (Any Year, Month, Day in Past or Future)
+    if (showDatePickerDialog) {
+        UniversalDateJumpDialog(
+            initialDate = uiState.selectedDate,
+            isBn = isBn,
+            onDismiss = { showDatePickerDialog = false },
+            onDateSelected = { pickedDate ->
+                viewModel.selectDate(pickedDate)
+            }
+        )
+    }
+
+    // Full-Screen Special Days Modal (Holidays & Observances)
+    if (showFullScreenHolidays) {
+        FullScreenHolidaysDialog(
+            initialYear = uiState.displayedGregorianYear,
+            onDismiss = { showFullScreenHolidays = false }
+        )
+    }
+
     Box(
         modifier = modifier
             .fillMaxSize()
@@ -132,192 +161,233 @@ fun BanglaCalendarScreen(
                 .testTag("bangla_calendar_scroll"),
             contentPadding = PaddingValues(bottom = 28.dp)
         ) {
-            // Header (Image 2 style)
+            // Header: বাংলা মাস বছর | ইংরেজি মাস বছর | আরবি মাস বছর (One line, dynamic font size) + [EN] [বাং] [হিজ]
             item {
-                val monthNameBn = BanglaCalendarEngine.MONTHS_BN[(uiState.displayedBanglaMonth - 1).coerceIn(0, 11)]
-                val yearBn = NumberUtils.formatNumber(uiState.displayedBanglaYear, true)
+                val monthNameBn = if (isBn) {
+                    BanglaCalendarEngine.MONTHS_BN[(uiState.displayedBanglaMonth - 1).coerceIn(0, 11)]
+                } else {
+                    BanglaCalendarEngine.MONTHS_EN[(uiState.displayedBanglaMonth - 1).coerceIn(0, 11)]
+                }
+                val yearBn = NumberUtils.formatNumber(uiState.displayedBanglaYear, isBn)
                 val gMonthStart = CalendarConversionEngine.GREGORIAN_MONTHS_EN[((uiState.displayedBanglaMonth + 2) % 12)].take(3).uppercase()
                 val gMonthEnd = CalendarConversionEngine.GREGORIAN_MONTHS_EN[((uiState.displayedBanglaMonth + 3) % 12)].take(3).uppercase()
 
+                // Calculate Hijri Month & Year for the displayed month
+                val displayedDateForHijri = remember(uiState.displayedBanglaYear, uiState.displayedBanglaMonth) {
+                    BanglaCalendarEngine.toLocalDate(uiState.displayedBanglaYear, uiState.displayedBanglaMonth, 1)
+                }
+                val hijriUnified = remember(displayedDateForHijri, uiState.settings.hijriAdjustment) {
+                    CalendarConversionEngine.getUnifiedDate(displayedDateForHijri, uiState.settings.hijriAdjustment)
+                }
+                val hijriMonthYear = "${hijriUnified.hijri.monthNameBn} ${NumberUtils.formatNumber(hijriUnified.hijri.year, isBn)}"
+                val banglaMonthYear = "$monthNameBn $yearBn"
+                val gregorianMonthYear = "$gMonthStart-$gMonthEnd ${uiState.displayedGregorianYear}"
+
+                // Top Header Row: বাংলা মাস বছর | ইংরেজি মাস তারিখ | হিজরি মাস বছর (full width without buttons)
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(top = 16.dp, bottom = 12.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(
+                        text = "$banglaMonthYear | $gregorianMonthYear | $hijriMonthYear",
+                        fontSize = 14.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = colors.green,
+                        maxLines = 1,
+                        softWrap = false,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                }
+            }
+
+            // Action Buttons: বাংলা, হিজরি, ইংরেজি buttons on left, Date Picker [ 📅 ] and Month Navigation [ ← ] [ → ] on right
+            item {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(bottom = 12.dp),
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Column {
-                        Text(
-                            text = "$monthNameBn $yearBn",
-                            fontSize = 24.sp,
-                            fontWeight = FontWeight.Bold,
-                            color = colors.green
-                        )
-                        Text(
-                            text = "$gMonthStart-$gMonthEnd (${uiState.displayedGregorianYear})",
-                            fontSize = 13.5.sp,
-                            fontWeight = FontWeight.Bold,
-                            color = if (colors.isDark) Color(0xFF81C784) else Color(0xFF4CAF50)
-                        )
-                    }
-
-                    // 3 Calendar Toggle Buttons: English (EN), Bangla (বাং), Hijri (হিজ)
+                    // 3 Calendar Toggle Buttons: বাংলা, হিজরি, ইংরেজি
                     Row(
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(6.dp)
                     ) {
-                        // 1. English Calendar Toggle
+                        // 1. Bangla Calendar Toggle
                         Surface(
-                            shape = RoundedCornerShape(10.dp),
-                            color = if (showEnglish) colors.green else Color.Transparent,
-                            border = BorderStroke(1.2.dp, if (showEnglish) colors.green else colors.border),
-                            modifier = Modifier
-                                .clickable {
-                                    // Keep at least one active, or toggle
-                                    if (showEnglish && !showBangla && !showHijri) {
-                                        // cannot turn off the last remaining
-                                    } else {
-                                        showEnglish = !showEnglish
-                                    }
-                                }
-                                .testTag("toggle_english_calendar")
-                        ) {
-                            Text(
-                                text = "EN",
-                                fontSize = 12.5.sp,
-                                fontWeight = FontWeight.Bold,
-                                color = if (showEnglish) Color.White else colors.textSecondary,
-                                modifier = Modifier.padding(horizontal = 9.dp, vertical = 5.dp)
-                            )
-                        }
-
-                        // 2. Bangla Calendar Toggle
-                        Surface(
-                            shape = RoundedCornerShape(10.dp),
+                            shape = RoundedCornerShape(12.dp),
                             color = if (showBangla) colors.green else Color.Transparent,
                             border = BorderStroke(1.2.dp, if (showBangla) colors.green else colors.border),
                             modifier = Modifier
                                 .clickable {
-                                    if (showBangla && !showEnglish && !showHijri) {
-                                        // cannot turn off the last remaining
-                                    } else {
+                                    if (!(showBangla && !showEnglish && !showHijri)) {
                                         showBangla = !showBangla
                                     }
                                 }
                                 .testTag("toggle_bangla_calendar")
                         ) {
                             Text(
-                                text = "বাং",
+                                text = "বাংলা",
                                 fontSize = 12.5.sp,
                                 fontWeight = FontWeight.Bold,
                                 color = if (showBangla) Color.White else colors.textSecondary,
-                                modifier = Modifier.padding(horizontal = 9.dp, vertical = 5.dp)
+                                modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp)
                             )
                         }
 
-                        // 3. Hijri Calendar Toggle
+                        // 2. Hijri Calendar Toggle
                         Surface(
-                            shape = RoundedCornerShape(10.dp),
+                            shape = RoundedCornerShape(12.dp),
                             color = if (showHijri) colors.green else Color.Transparent,
                             border = BorderStroke(1.2.dp, if (showHijri) colors.green else colors.border),
                             modifier = Modifier
                                 .clickable {
-                                    if (showHijri && !showEnglish && !showBangla) {
-                                        // cannot turn off the last remaining
-                                    } else {
+                                    if (!(showHijri && !showEnglish && !showBangla)) {
                                         showHijri = !showHijri
                                     }
                                 }
                                 .testTag("toggle_hijri_calendar")
                         ) {
                             Text(
-                                text = "হিজ",
+                                text = "হিজরি",
                                 fontSize = 12.5.sp,
                                 fontWeight = FontWeight.Bold,
                                 color = if (showHijri) Color.White else colors.textSecondary,
-                                modifier = Modifier.padding(horizontal = 9.dp, vertical = 5.dp)
+                                modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp)
+                            )
+                        }
+
+                        // 3. English Calendar Toggle
+                        Surface(
+                            shape = RoundedCornerShape(12.dp),
+                            color = if (showEnglish) colors.green else Color.Transparent,
+                            border = BorderStroke(1.2.dp, if (showEnglish) colors.green else colors.border),
+                            modifier = Modifier
+                                .clickable {
+                                    if (!(showEnglish && !showBangla && !showHijri)) {
+                                        showEnglish = !showEnglish
+                                    }
+                                }
+                                .testTag("toggle_english_calendar")
+                        ) {
+                            Text(
+                                text = "ইংরেজি",
+                                fontSize = 12.5.sp,
+                                fontWeight = FontWeight.Bold,
+                                color = if (showEnglish) Color.White else colors.textSecondary,
+                                modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp)
                             )
                         }
                     }
+
+                    // Right controls: Calendar Icon Button [ 📅 ] + Month Navigation Arrows [ ← ] [ → ]
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(6.dp)
+                    ) {
+                        // Modern Date Picker Button (supports jumping 100, 200, 300 years back or forward)
+                        Surface(
+                            shape = CircleShape,
+                            color = colors.greenPillBg,
+                            border = BorderStroke(1.dp, colors.green.copy(alpha = 0.45f)),
+                            modifier = Modifier
+                                .clickable { showDatePickerDialog = true }
+                                .testTag("btn_calendar_date_picker")
+                        ) {
+                            Box(
+                                modifier = Modifier.size(36.dp),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Filled.CalendarMonth,
+                                    contentDescription = if (isBn) "তারিখ বাছুন (১০০-৩০০ বছর অতীত/ভবিষ্যত)" else "Pick Date",
+                                    tint = colors.green,
+                                    modifier = Modifier.size(19.dp)
+                                )
+                            }
+                        }
+
+                        // Previous Month Arrow [ ← ]
+                        Surface(
+                            shape = CircleShape,
+                            color = colors.cardBg,
+                            border = BorderStroke(1.dp, colors.border),
+                            modifier = Modifier
+                                .clickable { viewModel.previousMonth() }
+                                .testTag("btn_prev_month")
+                        ) {
+                            Box(
+                                modifier = Modifier.size(36.dp),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                Icon(
+                                    imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                                    contentDescription = if (isBn) "পূর্বের মাস" else "Previous Month",
+                                    tint = colors.green,
+                                    modifier = Modifier.size(19.dp)
+                                )
+                            }
+                        }
+
+                        // Next Month Arrow [ → ]
+                        Surface(
+                            shape = CircleShape,
+                            color = colors.cardBg,
+                            border = BorderStroke(1.dp, colors.border),
+                            modifier = Modifier
+                                .clickable { viewModel.nextMonth() }
+                                .testTag("btn_next_month")
+                        ) {
+                            Box(
+                                modifier = Modifier.size(36.dp),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                Icon(
+                                    imageVector = Icons.AutoMirrored.Filled.ArrowForward,
+                                    contentDescription = if (isBn) "পরের মাস" else "Next Month",
+                                    tint = colors.green,
+                                    modifier = Modifier.size(19.dp)
+                                )
+                            }
+                        }
+                    }
                 }
             }
-
-            // Filter Chips & Month Navigation (Image 2 style)
-            item {
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(bottom = 12.dp),
-                    horizontalArrangement = Arrangement.spacedBy(10.dp),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    // "সম্পূর্ণ মাস"
-                    Surface(
-                        shape = RoundedCornerShape(20.dp),
-                        color = if (!specialDaysFilterOnly) colors.green else Color.Transparent,
-                        border = if (specialDaysFilterOnly) BorderStroke(1.2.dp, colors.green) else null,
-                        modifier = Modifier.clickable { specialDaysFilterOnly = false }
-                    ) {
-                        Text(
-                            text = "সম্পূর্ণ মাস",
-                            fontSize = 14.sp,
-                            fontWeight = FontWeight.Medium,
-                            color = if (!specialDaysFilterOnly) Color.White else colors.green,
-                            modifier = Modifier.padding(horizontal = 16.dp, vertical = 7.dp)
-                        )
-                    }
-
-                    // "বিশেষ দিন সমূহ"
-                    Surface(
-                        shape = RoundedCornerShape(20.dp),
-                        color = if (specialDaysFilterOnly) colors.green else Color.Transparent,
-                        border = if (!specialDaysFilterOnly) BorderStroke(1.2.dp, colors.green) else null,
-                        modifier = Modifier.clickable { specialDaysFilterOnly = true }
-                    ) {
-                        Text(
-                            text = "বিশেষ দিন সমূহ",
-                            fontSize = 14.sp,
-                            fontWeight = FontWeight.Medium,
-                            color = if (specialDaysFilterOnly) Color.White else colors.green,
-                            modifier = Modifier.padding(horizontal = 16.dp, vertical = 7.dp)
-                        )
-                    }
-
-                    Spacer(modifier = Modifier.weight(1f))
-
-                    // Month Prev / Next buttons
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        IconButton(
-                            onClick = { viewModel.previousMonth() },
-                            modifier = Modifier.size(34.dp).testTag("btn_prev_month")
-                        ) {
-                            Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "পূর্বের মাস", tint = colors.green)
-                        }
-                        IconButton(
-                            onClick = { viewModel.nextMonth() },
-                            modifier = Modifier.size(34.dp).testTag("btn_next_month")
-                        ) {
-                            Icon(Icons.AutoMirrored.Filled.ArrowForward, contentDescription = "পরের মাস", tint = colors.green)
-                        }
-                    }
-                }
-            }
-
-            if (!specialDaysFilterOnly) {
-                // Table Grid Card (Image 2 style)
+                // Table Grid Card
                 item {
+                    var accumulatedDrag by remember { mutableFloatStateOf(0f) }
                     Card(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .testTag("bangla_calendar_table_card"),
-                        shape = RoundedCornerShape(12.dp),
+                            .testTag("bangla_calendar_table_card")
+                            .pointerInput(uiState.displayedBanglaMonth, uiState.displayedBanglaYear) {
+                                detectHorizontalDragGestures(
+                                    onDragStart = { accumulatedDrag = 0f },
+                                    onDragEnd = {
+                                        if (accumulatedDrag > 35f) {
+                                            viewModel.previousMonth()
+                                        } else if (accumulatedDrag < -35f) {
+                                            viewModel.nextMonth()
+                                        }
+                                        accumulatedDrag = 0f
+                                    },
+                                    onHorizontalDrag = { change, dragAmount ->
+                                        change.consume()
+                                        accumulatedDrag += dragAmount
+                                    }
+                                )
+                            },
+                        shape = RoundedCornerShape(14.dp),
                         colors = CardDefaults.cardColors(containerColor = colors.cardBg),
                         border = BorderStroke(1.dp, colors.border),
-                        elevation = CardDefaults.cardElevation(defaultElevation = 1.dp)
+                        elevation = CardDefaults.cardElevation(defaultElevation = 0.dp)
                     ) {
                         Column(modifier = Modifier.fillMaxWidth()) {
                             // Column Headers: শুক্র, শনি, রবি, সোম, মঙ্গল, বুধ, বৃহঃ
-                            val headerDays = listOf(
+                            val headerDays = if (isBn) listOf(
                                 "শুক্র" to colors.fridayColor,
                                 "শনি" to colors.bnNumeralColor,
                                 "রবি" to colors.bnNumeralColor,
@@ -325,6 +395,14 @@ fun BanglaCalendarScreen(
                                 "মঙ্গল" to colors.bnNumeralColor,
                                 "বুধ" to colors.bnNumeralColor,
                                 "বৃহঃ" to colors.bnNumeralColor
+                            ) else listOf(
+                                "Fri" to colors.fridayColor,
+                                "Sat" to colors.bnNumeralColor,
+                                "Sun" to colors.bnNumeralColor,
+                                "Mon" to colors.bnNumeralColor,
+                                "Tue" to colors.bnNumeralColor,
+                                "Wed" to colors.bnNumeralColor,
+                                "Thu" to colors.bnNumeralColor
                             )
                             Row(
                                 modifier = Modifier
@@ -346,12 +424,26 @@ fun BanglaCalendarScreen(
 
                             HorizontalDivider(color = colors.divider, thickness = 1.dp)
 
-                            calendarGrid.chunked(7).forEach { week ->
+                            AnimatedContent(
+                                targetState = (uiState.displayedBanglaYear * 12 + uiState.displayedBanglaMonth),
+                                transitionSpec = {
+                                    if (targetState > initialState) {
+                                        (slideInHorizontally(animationSpec = tween(320, easing = androidx.compose.animation.core.FastOutSlowInEasing)) { width -> width } + fadeIn(tween(260)))
+                                            .togetherWith(slideOutHorizontally(animationSpec = tween(320, easing = androidx.compose.animation.core.FastOutSlowInEasing)) { width -> -width } + fadeOut(tween(200)))
+                                    } else {
+                                        (slideInHorizontally(animationSpec = tween(320, easing = androidx.compose.animation.core.FastOutSlowInEasing)) { width -> -width } + fadeIn(tween(260)))
+                                            .togetherWith(slideOutHorizontally(animationSpec = tween(320, easing = androidx.compose.animation.core.FastOutSlowInEasing)) { width -> width } + fadeOut(tween(200)))
+                                    }
+                                },
+                                label = "CalendarMonthGridSlide"
+                            ) { _ ->
+                                Column(modifier = Modifier.fillMaxWidth()) {
+                                    calendarGrid.chunked(7).forEach { week ->
                                 Row(
                                     modifier = Modifier
                                         .fillMaxWidth()
                                         .height(74.dp)
-                                ) {
+                                    ) {
                                     week.forEachIndexed { cIndex, cell ->
                                         val isFriday = cIndex == 0
                                         val isToday = cell.date == LocalDate.now()
@@ -362,13 +454,20 @@ fun BanglaCalendarScreen(
                                             else -> colors.cardBg
                                         }
 
+                                        val cellBorder = when {
+                                            isToday -> BorderStroke(1.5.dp, colors.green)
+                                            else -> BorderStroke(0.5.dp, colors.divider)
+                                        }
+
                                         val numeralColor = when {
+                                            isToday -> colors.green
                                             !isCurrentMonth -> colors.overflowDayColor
                                             isFriday -> colors.fridayColor
                                             else -> colors.bnNumeralColor
                                         }
 
                                         val engDateColor = when {
+                                            isToday -> colors.green
                                             !isCurrentMonth -> colors.overflowDayColor
                                             isFriday -> colors.fridayColor
                                             else -> colors.textSecondary
@@ -379,7 +478,7 @@ fun BanglaCalendarScreen(
                                                 .weight(1f)
                                                 .fillMaxHeight()
                                                 .background(cellBg)
-                                                .border(BorderStroke(0.5.dp, colors.divider))
+                                                .border(cellBorder)
                                                 .clickable {
                                                     viewModel.selectDate(cell.date)
                                                     onNavigateToDateDetail(cell.date)
@@ -564,119 +663,120 @@ fun BanglaCalendarScreen(
                         }
                     }
                 }
+            }
+        }
 
-                // Selected Date Summary Card
-                item {
-                    val unified = uiState.selectedUnifiedDate
-                    val bDay = NumberUtils.formatNumber(unified.bangla.day, true)
-                    val bYear = NumberUtils.formatNumber(unified.bangla.year, true)
-                    val gDay = "%02d".format(unified.gregorian.day)
-                    val gYear = unified.gregorian.year.toString()
-                    val hDay = NumberUtils.formatNumber(unified.hijri.day, true)
-
-                    Spacer(modifier = Modifier.height(16.dp))
-
-                    Card(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .clickable { onNavigateToDateDetail(uiState.selectedDate) },
-                        shape = RoundedCornerShape(16.dp),
-                        colors = CardDefaults.cardColors(containerColor = colors.cardBg),
-                        border = BorderStroke(1.dp, colors.border),
-                        elevation = CardDefaults.cardElevation(defaultElevation = 1.dp)
-                    ) {
-                        val primaryHeading = when {
-                            showBangla -> "${unified.dayOfWeekBn}, $bDay ${unified.bangla.monthNameBn} $bYear"
-                            showEnglish -> "${unified.dayOfWeekBn}, $gDay ${unified.gregorian.monthNameBn} $gYear"
-                            else -> "${unified.dayOfWeekBn}, $hDay ${unified.hijri.monthNameBn} ${NumberUtils.formatNumber(unified.hijri.year, true)}"
-                        }
-
-                        Column(modifier = Modifier.padding(16.dp)) {
-                            Row(
-                                modifier = Modifier.fillMaxWidth(),
-                                horizontalArrangement = Arrangement.SpaceBetween,
-                                verticalAlignment = Alignment.CenterVertically
-                            ) {
-                                Text(
-                                    text = primaryHeading,
-                                    fontSize = 17.sp,
-                                    fontWeight = FontWeight.Bold,
-                                    color = colors.green
-                                )
-                                TextButton(onClick = { onNavigateToDateDetail(uiState.selectedDate) }) {
-                                    Text("বিস্তারিত >", color = colors.green, fontWeight = FontWeight.Bold)
-                                }
-                            }
-
-                            val subLines = mutableListOf<String>()
-                            if (showBangla && primaryHeading.contains(unified.bangla.monthNameBn).not()) {
-                                subLines.add("বাংলা: $bDay ${unified.bangla.monthNameBn} $bYear")
-                            }
-                            if (showEnglish && primaryHeading.contains(unified.gregorian.monthNameBn).not()) {
-                                subLines.add("ইংরেজি: $gDay ${unified.gregorian.monthNameBn} $gYear")
-                            }
-                            if (showHijri && primaryHeading.contains(unified.hijri.monthNameBn).not()) {
-                                subLines.add("হিজরি: $hDay ${unified.hijri.monthNameBn} ${NumberUtils.formatNumber(unified.hijri.year, true)}")
-                            }
-                            if (subLines.isNotEmpty()) {
-                                Text(
-                                    text = subLines.joinToString(" | "),
-                                    fontSize = 13.5.sp,
-                                    color = colors.textSecondary
-                                )
-                            }
-                        }
-                    }
+        // Selected Date Insight Card
+        item {
+                val selUnified = remember(uiState.selectedDate, uiState.settings.hijriAdjustment) {
+                    CalendarConversionEngine.getUnifiedDate(uiState.selectedDate, uiState.settings.hijriAdjustment)
                 }
-            } else {
-                // "বিশেষ দিন সমূহ" list view for the month
-                items(specialDays) { item ->
-                    Card(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(vertical = 4.dp)
-                            .clickable {
-                                viewModel.selectDate(item.date)
-                                onNavigateToDateDetail(item.date)
-                            },
-                        shape = RoundedCornerShape(12.dp),
-                        colors = CardDefaults.cardColors(containerColor = colors.cardBg),
-                        border = BorderStroke(1.dp, colors.border)
-                    ) {
+                val sunTimes = remember(uiState.selectedDate) {
+                    BangladeshSunTithiCalculator.calculateSunTimes(uiState.selectedDate)
+                }
+                val tithiInfo = remember(uiState.selectedDate) {
+                    BangladeshSunTithiCalculator.calculateTithi(uiState.selectedDate)
+                }
+                val holiday = selUnified.holidays.firstOrNull()
+
+                Card(
+                    shape = RoundedCornerShape(16.dp),
+                    colors = CardDefaults.cardColors(containerColor = colors.cardBg),
+                    border = BorderStroke(1.dp, colors.green.copy(alpha = 0.35f)),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(top = 10.dp, bottom = 14.dp)
+                        .clickable { onNavigateToDateDetail(uiState.selectedDate) }
+                ) {
+                    Column(modifier = Modifier.padding(16.dp)) {
                         Row(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(14.dp),
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceBetween,
                             verticalAlignment = Alignment.CenterVertically
                         ) {
-                            Surface(
-                                shape = RoundedCornerShape(8.dp),
-                                color = if (item.isPublicHoliday) colors.fridayColor.copy(alpha = 0.15f) else colors.greenPillBg,
-                                modifier = Modifier.size(44.dp)
+                            Row(
+                                verticalAlignment = Alignment.CenterVertically,
+                                modifier = Modifier.weight(1f)
                             ) {
-                                Box(contentAlignment = Alignment.Center) {
+                                Surface(
+                                    shape = RoundedCornerShape(10.dp),
+                                    color = colors.greenPillBg,
+                                    modifier = Modifier.size(44.dp)
+                                ) {
+                                    Box(contentAlignment = Alignment.Center) {
+                                        Text(
+                                            text = NumberUtils.formatNumber(selUnified.bangla.day, isBn),
+                                            fontSize = 20.sp,
+                                            fontWeight = FontWeight.Bold,
+                                            color = colors.green
+                                        )
+                                    }
+                                }
+                                Spacer(modifier = Modifier.width(12.dp))
+                                Column {
                                     Text(
-                                        text = NumberUtils.formatNumber(item.unified.bangla.day, true),
-                                        fontSize = 18.sp,
+                                        text = "${selUnified.bangla.day} ${selUnified.bangla.monthNameBn} ${selUnified.bangla.year} বঙ্গাব্দ",
+                                        fontSize = 16.sp,
                                         fontWeight = FontWeight.Bold,
-                                        color = if (item.isPublicHoliday) colors.fridayColor else colors.green
+                                        color = colors.textPrimary
+                                    )
+                                    Text(
+                                        text = "${selUnified.dayOfWeekBn}, ${selUnified.gregorian.day} ${selUnified.gregorian.monthNameBn} ${selUnified.gregorian.year} খ্রিঃ | ${selUnified.hijri.day} ${selUnified.hijri.monthNameBn} ${selUnified.hijri.year} হিজরি",
+                                        fontSize = 12.sp,
+                                        color = colors.textSecondary
                                     )
                                 }
                             }
 
-                            Spacer(modifier = Modifier.width(12.dp))
+                            Icon(
+                                imageVector = Icons.AutoMirrored.Filled.ArrowForward,
+                                contentDescription = "বিস্তারিত দেখুন",
+                                tint = colors.green,
+                                modifier = Modifier.size(20.dp)
+                            )
+                        }
 
-                            Column(modifier = Modifier.weight(1f)) {
+                        if (holiday != null) {
+                            Spacer(modifier = Modifier.height(10.dp))
+                            Surface(
+                                shape = RoundedCornerShape(8.dp),
+                                color = if (holiday.isPublicHoliday) colors.fridayColor.copy(alpha = 0.12f) else colors.greenPillBg,
+                                modifier = Modifier.fillMaxWidth()
+                            ) {
                                 Text(
-                                    text = item.holidayName ?: item.tithi,
-                                    fontSize = 15.sp,
-                                    fontWeight = FontWeight.Bold,
-                                    color = if (item.isPublicHoliday) colors.fridayColor else colors.textPrimary
-                                )
-                                Text(
-                                    text = "${item.unified.dayOfWeekBn}, ${item.unified.gregorian.day} ${item.unified.gregorian.monthNameBn} | ${item.tithi}",
+                                    text = "★ ${holiday.nameBn} (${if (holiday.isPublicHoliday) "সরকারি ছুটি" else "ঐচ্ছিক/ধর্মীয় দিবস"})",
                                     fontSize = 12.5.sp,
-                                    color = colors.textSecondary
+                                    fontWeight = FontWeight.Bold,
+                                    color = if (holiday.isPublicHoliday) colors.fridayColor else colors.green,
+                                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp)
+                                )
+                            }
+                        }
+
+                        Spacer(modifier = Modifier.height(12.dp))
+                        HorizontalDivider(color = colors.divider, thickness = 0.8.dp)
+                        Spacer(modifier = Modifier.height(10.dp))
+
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceBetween
+                        ) {
+                            Column {
+                                Text("সূর্যোদয় ও সূর্যাস্ত", fontSize = 11.5.sp, color = colors.textSecondary)
+                                Text(
+                                    "ভোর ${sunTimes.sunriseTime} - সন্ধ্যা ${sunTimes.sunsetTime}",
+                                    fontSize = 13.sp,
+                                    fontWeight = FontWeight.SemiBold,
+                                    color = colors.textPrimary
+                                )
+                            }
+                            Column(horizontalAlignment = Alignment.End) {
+                                Text("তিথি ও পক্ষ", fontSize = 11.5.sp, color = colors.textSecondary)
+                                Text(
+                                    "${tithiInfo.nameBn} (${tithiInfo.pakshaBn})",
+                                    fontSize = 13.sp,
+                                    fontWeight = FontWeight.SemiBold,
+                                    color = colors.green
                                 )
                             }
                         }

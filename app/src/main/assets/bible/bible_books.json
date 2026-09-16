@@ -1,0 +1,2477 @@
+[
+  {
+    "id": "bible_1",
+    "chapterNumber": 1,
+    "nameBn": "আদিপুস্তক",
+    "nameOriginal": "בְּרֵאשִׁית",
+    "nameEn": "Genesis",
+    "classificationBn": "পুরাতন নিয়ম (তোরাহ / মোশির প্রথম গ্রন্থ)",
+    "verseCount": 50,
+    "summaryBn": "【পবিত্র বাইবেল (bible.com)】আদিপুস্তক (Genesis)। পুরাতন নিয়ম-এর 1তম পুস্তক। মোট অধ্যায়: 50টি, মোট পদ: 1533টি। রচনাকাল: খ্রিস্টপূর্ব আনু. ১৪৪৫–১৪০৫ অব্দ। লেখক: মোশি (হযরত মুসা আ.)। মূল বার্তা: মহাবিশ্ব ও মানবজাতির সৃষ্টি, আদম ও হবার পতন, মহাপ্লাবন, নোহার নৌকা এবং অব্রাহাম, ইসহাক, যাকোব ও যোষেফের বংশাবলির মাধ্যমে ঈশ্বরের পবিত্র চুক্তির ইতিহাস।",
+    "bismillahRequired": false,
+    "verses": [
+      {
+        "verseNumber": 1,
+        "reference": "আদিপুস্তক ১:১-৩",
+        "textPrimary": "בְּרֵאשִׁ֖ית בָּרָ֣א אֱלֹהִ֑ים אֵ֥ת הַשָּׁמַ֖יִם וְאֵ֥ת הָאָֽרֶץ׃ וַיֹּ֥אמֶר אֱלֹהִ֖ים יְהִ֣י א֑וֹר וַֽיְהִי־אֽוֹר׃",
+        "textBangla": "আদিতে ঈশ্বর আকাশমণ্ডল ও পৃথিবী সৃষ্টি করলেন। ঈশ্বর বললেন: আলো হোক; আর আলো হয়ে গেল।",
+        "textEnglish": "In the beginning God created the heavens and the earth. And God said, 'Let there be light,' and there was light."
+      },
+      {
+        "verseNumber": 2,
+        "reference": "আদিপুস্তক ১:২৭",
+        "textPrimary": "וַיִּבְרָ֨א אֱלֹהִ֤ים ׀ אֶת־הָֽאָדָם֙ בְּצַלְמ֔וֹ בְּצֶ֥לֶם אֱלֹהִ֖ים בָּרָ֣א אֹת֑וֹ זָכָ֥ר וּנְקֵבָ֖ה בָּרָ֥א אֹתָֽם׃",
+        "textBangla": "ঈশ্বর নিজের প্রতিমূর্তিতে মানুষ সৃষ্টি করলেন; ঈশ্বরের প্রতিচ্ছায়াতেই নর ও নারী রূপে তাদের সৃষ্টি করলেন।",
+        "textEnglish": "So God created mankind in his own image, in the image of God he created them; male and female he created them."
+      },
+      {
+        "verseNumber": 3,
+        "reference": "আদিপুস্তক ৯:১৩",
+        "textPrimary": "אֶת־קַשְׁתִּ֕י נָתַ֖תִּי בֶּֽעָנָ֑ן וְהָֽיְתָה֙ לְא֣וֹת בְּרִ֔ית בֵּינִ֖י וּבֵ֥ין הָאָֽרֶץ׃",
+        "textBangla": "আমি মেঘের মাঝে আমার মেঘধনু স্থাপন করলাম; তা আমার ও সমগ্র পৃথিবীর মাঝে চিরন্তন অঙ্গীকারের চিহ্ন হবে।",
+        "textEnglish": "I have set my rainbow in the clouds, and it will be the sign of the covenant between me and the earth."
+      },
+      {
+        "verseNumber": 4,
+        "reference": "আদিপুস্তক ১২:২-৩",
+        "textPrimary": "וְאֶעֶשְׂךָ֙ לְג֣וֹי גָּד֔וֹל וַאֲבָ֣רֶכְךָ֔ וְנִבְרְכ֣וּ בְךָ֔ כֹּ֖ל מִשְׁפְּחֹ֥ת הָאֲדָמָֽה׃",
+        "textBangla": "ঈশ্বর আব্রাহামকে বললেন: আমি তোমাকে এক মহান জাতি করব এবং তোমাকে আশীর্বাদ করব; পৃথিবীর সমস্ত পরিবার তোমার মাধ্যমে আশীর্বাদ পাবে।",
+        "textEnglish": "I will make you into a great nation and I will bless you; all peoples on earth will be blessed through you."
+      },
+      {
+        "verseNumber": 5,
+        "reference": "আদিপুস্তক ২৮:১৫",
+        "textPrimary": "וְהִנֵּ֨ה אָנֹכִ֜י עִמָּ֗ךְ וּשְׁמַרְתִּ֙יךָ֙ בְּכֹ֣ל אֲשֶׁר־תֵּלֵ֔ךְ",
+        "textBangla": "দেখো, আমি তোমার সঙ্গে সঙ্গে আছি; তুমি যেখানেই যাবে আমি তোমাকে রক্ষা করব এবং এই ভূমিতে ফিরিয়ে আনব।",
+        "textEnglish": "I am with you and will watch over you wherever you go, and I will bring you back to this land."
+      },
+      {
+        "verseNumber": 6,
+        "reference": "আদিপুস্তক ৫০:২০",
+        "textPrimary": "וְאַתֶּ֕ם חֲשַׁבְתֶּ֥ם עָלַ֖י רָעָ֑ה אֱלֹהִים֙ חֲשָׁבָ֣הּ לְטֹבָ֔ה",
+        "textBangla": "ইউসুফ তাঁর ভাইদের বললেন: তোমরা আমার বিরুদ্ধে মন্দের ইচ্ছা করেছিলে, কিন্তু ঈশ্বর তা মঙ্গলে পরিণত করলেন, যেন বহু প্রাণ রক্ষা পায়।",
+        "textEnglish": "You intended to harm me, but God intended it for good to accomplish what is now being done, the saving of many lives."
+      }
+    ]
+  },
+  {
+    "id": "bible_2",
+    "chapterNumber": 2,
+    "nameBn": "যাত্রাপুস্তক",
+    "nameOriginal": "שְׁמוֹת",
+    "nameEn": "Exodus",
+    "classificationBn": "পুরাতন নিয়ম (তোরাহ / মোশির দ্বিতীয় গ্রন্থ)",
+    "verseCount": 40,
+    "summaryBn": "【পবিত্র বাইবেল (bible.com)】যাত্রাপুস্তক (Exodus)। পুরাতন নিয়ম-এর 2তম পুস্তক। মোট অধ্যায়: 40টি, মোট পদ: 1213টি। রচনাকাল: খ্রিস্টপূর্ব আনু. ১৪৪৫–১৪০৫ অব্দ। লেখক: মোশি (হযরত মুসা আ.)। মূল বার্তা: মিসরের ৪৩০ বছরের দাসত্ব থেকে বনী ইস্রায়েলের অলৌকিক মুক্তি, লোহিত সাগর দ্বিখণ্ডিতকরণ, মান্না ও কোয়েল বর্ষণ এবং সিনাই পর্বতে ঈশ্বর কর্তৃক মোশিকে প্রদত্ত দশ আজ্ঞা (Ten Commandments)।",
+    "bismillahRequired": false,
+    "verses": [
+      {
+        "verseNumber": 1,
+        "reference": "যাত্রাপুস্তক ৩:১৪",
+        "textPrimary": "וַיֹּ֤אמֶר אֱלֹהִים֙ אֶל־מֹשֶׁ֔ה אֶֽהְיֶ֖ה אֲשֶׁ֣ר אֶֽהְיֶ֑ה",
+        "textBangla": "ঈশ্বর মোশিকে বললেন: \"আমি যে আছি, আমিই আছি\" (আহিয়াহ আশের আহিয়াহ); তুমি বনি-ইস্রায়েলকে বলবে: \"আমি আছি\" আমাকে তোমাদের কাছে পাঠিয়েছেন।",
+        "textEnglish": "God said to Moses, \"I AM WHO I AM. This is what you are to say to the Israelites: 'I AM has sent me to you.'\""
+      },
+      {
+        "verseNumber": 2,
+        "reference": "যাত্রাপুস্তক ১৪:১৩-১৪",
+        "textPrimary": "וַיֹּ֨אמֶר מֹשֶׁ֣ה אֶל־הָעָם֮ אַל־תִּירָאוּ֒ יְהוָ֖ה יִלָּחֵ֣ם לָכֶ֑ם",
+        "textBangla": "মোশি লোকদের বললেন: ভয় পেয়ো না, স্থির হয়ে দাঁড়াও এবং সদাপ্রভুর উদ্ধার প্রত্যক্ষ কর; সদাপ্রভু স্বয়ং তোমাদের পক্ষে যুদ্ধ করবেন, আর তোমরা নীরব থাকবে।",
+        "textEnglish": "Moses answered the people, \"Do not be afraid. Stand firm and you will see the deliverance the Lord will bring you today. The Lord will fight for you; you need only to be still.\""
+      },
+      {
+        "verseNumber": 3,
+        "reference": "যাত্রাপুস্তক ২০:১-৩ (১ম আজ্ঞা)",
+        "textPrimary": "לֹֽא־יִהְיֶ֥ה לְךָ֛ אֱלֹהִ֥ים אֲחֵרִ֖ים עַל־פָּנָֽיַ׃",
+        "textBangla": "ঈশ্বর এই সমস্ত কথা বললেন: আমিই তোমার ঈশ্বর সদাপ্রভু, যিনি তোমাকে মিশর দেশ থেকে দাসত্বগৃহ থেকে বের করে এনেছেন। আমার সাক্ষাতে তোমার অন্য কোনো দেবতা থাকবে না।",
+        "textEnglish": "And God spoke all these words: \"I am the Lord your God, who brought you out of Egypt, out of the land of slavery. You shall have no other gods before me.\""
+      },
+      {
+        "verseNumber": 4,
+        "reference": "যাত্রাপুস্তক ২০:৪-৬ (২য় আজ্ঞা)",
+        "textPrimary": "לֹֽא־תַעֲשֶׂ֨ה־לְךָ֥ פֶ֙סֶל֙",
+        "textBangla": "তুমি নিজের জন্য কোনো খোদাই করা মূর্তি বা উপরে আকাশে, নিচে পৃথিবীতে বা পাতালের জলের কোনো কিছুর প্রতিমূর্তি তৈরি করবে না এবং তাদের পূজা করবে না।",
+        "textEnglish": "You shall not make for yourself an image in the form of anything in heaven above or on the earth beneath or in the waters below. You shall not bow down to them or worship them."
+      },
+      {
+        "verseNumber": 5,
+        "reference": "যাত্রাপুস্তক ২০:৭ (৩য় আজ্ঞা)",
+        "textPrimary": "לֹ֥א תִשָּׂ֛א אֶת־שֵֽׁם־יְהוָ֥ה אֱלֹהֶ֖יךָ לַשָּׁ֑וְא",
+        "textBangla": "তুমি তোমার ঈশ্বর সদাপ্রভুর নাম বৃথা বা অনর্থক গ্রহণ করবে না; কারণ যে তাঁর নাম বৃথা গ্রহণ করে সদাপ্রভু তাকে নির্দোষ গণ্য করবেন না।",
+        "textEnglish": "You shall not misuse the name of the Lord your God, for the Lord will not hold anyone guiltless who misuses his name."
+      },
+      {
+        "verseNumber": 6,
+        "reference": "যাত্রাপুস্তক ২০:৮-১১ (৪র্থ আজ্ঞা)",
+        "textPrimary": "זָכ֛וֹר אֶת־י֥וֹם הַשַּׁבָּ֖ת לְקַדְּשֽׁוֹ׃",
+        "textBangla": "বিশ্রামবারকে পবিত্র রাখার জন্য তা মনে রেখো। ছয় দিন পরিশ্রম করে তোমার সমস্ত কাজ কর; কিন্তু সপ্তম দিন তোমার ঈশ্বর সদাপ্রভুর উদ্দেশ্যে বিশ্রামবার।",
+        "textEnglish": "Remember the Sabbath day by keeping it holy. Six days you shall labor and do all your work, but the seventh day is a sabbath to the Lord your God."
+      },
+      {
+        "verseNumber": 7,
+        "reference": "যাত্রাপুস্তক ২০:১২ (৫ম আজ্ঞা)",
+        "textPrimary": "כַּבֵּ֥ד אֶת־אָבִ֖יךָ וְאֶת־אִמֶּ֑ךָ",
+        "textBangla": "তোমার পিতা ও তোমার মাতাকে সমাদর কর, যেন তোমার ঈশ্বর সদাপ্রভু তোমাকে যে দেশ দিচ্ছেন সেখানে তোমার পরমায়ু দীর্ঘ হয়।",
+        "textEnglish": "Honor your father and your mother, so that you may live long in the land the Lord your God is giving you."
+      },
+      {
+        "verseNumber": 8,
+        "reference": "যাত্রাপুস্তক ২০:১৩-১৭ (৬ষ্ঠ থেকে ১০ম আজ্ঞা)",
+        "textPrimary": "לֹ֥֖א תִּֿרְצָֽ֖ח׃ לֹ֣֖א תִּֿנְאָֽ֑ף׃ לֹ֣֖א תִּֿגְנֹֽ֔ב׃",
+        "textBangla": "তুমি নরহত্যা করবে না। তুমি ব্যভিচার করবে না। তুমি চুরি করবে না। তোমার প্রতিবেশীর বিরুদ্ধে মিথ্যা সাক্ষ্য দেবে না। তোমার প্রতিবেশীর গৃহ বা অন্য কোনো বস্তুতে লোভ করবে না।",
+        "textEnglish": "You shall not murder. You shall not commit adultery. You shall not steal. You shall not give false testimony against your neighbor. You shall not covet anything that belongs to your neighbor."
+      }
+    ]
+  },
+  {
+    "id": "bible_3",
+    "chapterNumber": 3,
+    "nameBn": "লেবীয় পুস্তক",
+    "nameOriginal": "וַיִּקְרָא",
+    "nameEn": "Leviticus",
+    "classificationBn": "পুরাতন নিয়ম (তোরাহ / যাজকীয় বিধানাবলী)",
+    "verseCount": 27,
+    "summaryBn": "【পবিত্র বাইবেল (bible.com)】লেবীয় পুস্তক (Leviticus)। পুরাতন নিয়ম-এর 3তম পুস্তক। মোট অধ্যায়: 27টি, মোট পদ: 859টি। রচনাকাল: খ্রিস্টপূর্ব আনু. ১৪৪৫ অব্দ। লেখক: মোশি (হযরত মুসা আ.)। মূল বার্তা: পূজার্চনা, প্রায়শ্চিত্তের নিয়মাবলি, মহাযাজক হারোণ ও লেবীয়দের দায়িত্ব, খাদ্যবিধি এবং পরম পবিত্রতার বিধান।",
+    "bismillahRequired": false,
+    "verses": [
+      {
+        "verseNumber": 1,
+        "reference": "লেবীয় পুস্তক ১৯:১৮",
+        "textPrimary": "וְאָֽהַבְתָּ֥ לְרֵעֲךָ֖ כָּמ֑וֹךָ אֲנִ֖י יְהוָֽה׃",
+        "textBangla": "তুমি তোমার প্রতিবেশীকে নিজের মতো ভালোবাসবে; আমিই সদাপ্রভু।",
+        "textEnglish": "Love your neighbor as yourself. I am the Lord."
+      },
+      {
+        "verseNumber": 2,
+        "reference": "লেবীয় পুস্তক ১৯:৩৪",
+        "textPrimary": "כְּאֶזְרָ֣ח מִכֶּם֩ יִהְיֶ֨ה לָכֶ֜ם הַגֵּ֣ר ׀ הַגָּ֣ר אִתְּכֶ֗ם וְאָהַבְתָּ֥ לוֹ֙ כָּמ֔וֹךָ",
+        "textBangla": "তোমাদের দেশে যে বিদেশি বাস করে, তাকে স্বদেশীয়ের মতো দেখবে এবং তাকে নিজের মতো ভালোবাসবে।",
+        "textEnglish": "The foreigner residing among you must be treated as your native-born. Love them as yourself."
+      },
+      {
+        "verseNumber": 3,
+        "reference": "লেবীয় পুস্তক ১৯:৯-১০",
+        "textPrimary": "לֶֽעָנִ֥י וְלַגֵּ֛ר תַּעֲזֹ֥ב אֹתָ֖ם",
+        "textBangla": "ফসল কাটার সময় ক্ষেতের অবশিষ্ট অংশ দরিদ্র, এতিম ও মুসাফিরদের জন্য রেখে দেবে।",
+        "textEnglish": "Leave them for the poor and the foreigner. I am the Lord your God."
+      },
+      {
+        "verseNumber": 4,
+        "reference": "লেবীয় পুস্তক ১৯:৩৫-৩৬",
+        "textPrimary": "מֹ֧אזְנֵי צֶ֛דֶק אַבְנֵי־צֶ֧דֶק יִהְיֶ֥ה לָכֶ֑ם",
+        "textBangla": "বিচারে এবং ওজন ও পরিমাপে কখনো অন্যায় করবে না; তোমাদের বাটখারা ও দাঁড়িপাল্লা যেন সর্বদা নিখুঁত হয়।",
+        "textEnglish": "Use honest scales and honest weights."
+      }
+    ]
+  },
+  {
+    "id": "bible_4",
+    "chapterNumber": 4,
+    "nameBn": "গণনা পুস্তক",
+    "nameOriginal": "בְּמִדְבַּר",
+    "nameEn": "Numbers",
+    "classificationBn": "পুরাতন নিয়ম (তোরাহ / প্রান্তরের পরিভ্রমণ)",
+    "verseCount": 36,
+    "summaryBn": "【পবিত্র বাইবেল (bible.com)】গণনা পুস্তক (Numbers)। পুরাতন নিয়ম-এর 4তম পুস্তক। মোট অধ্যায়: 36টি, মোট পদ: 1288টি। রচনাকাল: খ্রিস্টপূর্ব আনু. ১৪০৫ অব্দ। লেখক: মোশি (হযরত মুসা আ.)। মূল বার্তা: মরুভূমিতে ইস্রায়েলীয়দের চল্লিশ বছরের পদযাত্রা, বারোটি বংশের লোকগণনা, বিদ্রোহ ও ঈশ্বরের ক্ষমা ও পরিচালনা।",
+    "bismillahRequired": false,
+    "verses": [
+      {
+        "verseNumber": 1,
+        "reference": "গণনা পুস্তক ৬:২৪-২৬",
+        "textPrimary": "יְבָרֶכְךָ֥ יְהוָ֖ה וְיִשְׁמְרֶֽךָ׃ יָאֵ֨ר יְהוָ֧ה פָּנָ֛יו אֵלֶ֖יךָ וִירֻחֻנֶּֽךָּ׃ יִשָּׂ֨א יְהוָ֤ה פָּנָיו֙ אֵלֶ֔יךָ וְיָשֵׂ֥ם לְךָ֖ שָׁלֽוֹם׃",
+        "textBangla": "সদাপ্রভু তোমাকে আশীর্বাদ করুন ও রক্ষা করুন; সদাপ্রভু তোমার ওপর স্বীয় মুখের জ্যোতি বিকিরণ করুন ও দয়া করুন; সদাপ্রভু তোমাকে শান্তি দান করুন।",
+        "textEnglish": "The Lord bless you and keep you; the Lord make his face shine on you and be gracious to you; the Lord give you peace."
+      },
+      {
+        "verseNumber": 2,
+        "reference": "গণনা পুস্তক ৯:১৭",
+        "textPrimary": "וּלְפִ֞י הֵעָלֹ֤ת הֶֽעָנָן֙ מֵעַ֣ל הָאֹ֔הֶל וְאַחֲרֵי־כֵ֗ן יִסְעוּ֙ בְּנֵ֣י יִשְׂרָאֵ֔ל",
+        "textBangla": "যখনই তাঁবুর ওপর থেকে মেঘ উপরে উঠত, ইস্রায়েল জাতি যাত্রা করত; আর যেখানে মেঘ থামত, সেখানেই তারা তাঁবু স্থাপন করত।",
+        "textEnglish": "Whenever the cloud lifted from above the tent, the Israelites set out; wherever it settled, they encamped."
+      },
+      {
+        "verseNumber": 3,
+        "reference": "গণনা পুস্তক ১৪:১৮",
+        "textPrimary": "יְהוָ֗ה אֶ֤רֶךְ אַפַּ֙יִם֙ וְרַב־חֶ֔סֶד נֹשֵׂ֥א עָוֺ֖ן וָפָ֑שַׁע",
+        "textBangla": "সদাপ্রভু ক্রোধে অত্যন্ত ধীর ও প্রেমে অপার; তিনি অনুতপ্তের অপরাধ ও পাপ ক্ষমা করেন।",
+        "textEnglish": "The Lord is slow to anger, abounding in love and forgiving sin."
+      },
+      {
+        "verseNumber": 4,
+        "reference": "গণনা পুস্তক ২৩:১৯",
+        "textPrimary": "לֹ֣א אִ֥ישׁ אֵל֙ וִֽיכַזֵּ֔ב וּבֶן־אָדָ֖ם וְיִתְנֶחָ֑ם",
+        "textBangla": "ঈশ্বর কোনো মানুষ নন যে তিনি মিথ্যা বলবেন, কিংবা কোনো মানবসন্তান নন যে তিনি সংকল্প পরিবর্তন করবেন।",
+        "textEnglish": "God is not human, that he should lie, not a human being, that he should change his mind."
+      }
+    ]
+  },
+  {
+    "id": "bible_5",
+    "chapterNumber": 5,
+    "nameBn": "দ্বিতীয় বিবরণ",
+    "nameOriginal": "דְּבָרִים",
+    "nameEn": "Deuteronomy",
+    "classificationBn": "পুরাতন নিয়ম (তোরাহ / ব্যবস্থা ও চুক্তির পুনরুল্লেখ)",
+    "verseCount": 34,
+    "summaryBn": "【পবিত্র বাইবেল (bible.com)】দ্বিতীয় বিবরণ (Deuteronomy)। পুরাতন নিয়ম-এর 5তম পুস্তক। মোট অধ্যায়: 34টি, মোট পদ: 959টি। রচনাকাল: খ্রিস্টপূর্ব আনু. ১৪০৫ অব্দ। লেখক: মোশি (হযরত মুসা আ.)। মূল বার্তা: প্রতিজ্ঞাত দেশে প্রবেশের পূর্বে মোশির বিদায়ী ভাষণসমূহ, শমা ইস্রায়েল (Shema Yisrael) এবং বিধানের পুনরাবৃত্তি।",
+    "bismillahRequired": false,
+    "verses": [
+      {
+        "verseNumber": 1,
+        "reference": "দ্বিতীয় বিবরণ ৬:৪-৫",
+        "textPrimary": "שְׁמַ֖ע יִשְׂרָאֵ֑ל יְהוָ֥ה אֱלֹהֵ֖ינוּ יְהוָ֥ה ׀ אֶחָֽד׃ וְאָ֣הַבְתָּ֔ אֵ֖ת יְהוָ֣ה אֱלֹהֶ֑יךָ בְּכָל־לְבָבְךָ֥ וּבְכָל־נַפְשְׁךָ֥ וּבְכָל־מְאֹדֶֽךָ׃",
+        "textBangla": "হে ইস্রায়েল, শোনো: সদাপ্রভু আমাদের ঈশ্বর, সদাপ্রভুই এক ও অদ্বিতীয়। তুমি তোমার সমস্ত অন্তঃকরণ দিয়ে, সমস্ত প্রাণ দিয়ে এবং সমস্ত শক্তি দিয়ে তোমার ঈশ্বর সদাপ্রভুকে ভালোবেসো।",
+        "textEnglish": "Hear, O Israel: The Lord our God, the Lord is one. Love the Lord your God with all your heart and with all your soul and with all your strength."
+      },
+      {
+        "verseNumber": 2,
+        "reference": "দ্বিতীয় বিবরণ ৮:৩",
+        "textPrimary": "כִּ֠י לֹ֣א עַל־הַלֶּ֤חֶם לְבַדּוֹ֙ יִחְיֶ֣ה הָֽאָדָ֔ם כִּ֛י עַל־כָּל־מוֹצָ֥א פִֽי־יְהוָ֖ה יִחְיֶ֥ה הָאָדָֽם׃",
+        "textBangla": "মানুষ কেবল রুটিতে বাঁচে না, কিন্তু সদাপ্রভুর মুখ থেকে নিঃসৃত প্রতিটি অমর বাণীতেই মানুষ বেঁচে থাকে।",
+        "textEnglish": "Man does not live on bread alone but on every word that comes from the mouth of the Lord."
+      },
+      {
+        "verseNumber": 3,
+        "reference": "দ্বিতীয় বিবরণ ১৬:২০",
+        "textPrimary": "צֶ֥דֶק צֶ֖דֶק תִּרְדֹּ֑ף",
+        "textBangla": "ন্যায়বিচার, কেবল নিরপেক্ষ ন্যায়বিচারই তোমরা একাগ্রচিত্তে অনুসরণ করবে।",
+        "textEnglish": "Justice, and only justice, you shall pursue."
+      },
+      {
+        "verseNumber": 4,
+        "reference": "দ্বিতীয় বিবরণ ৩১:৬",
+        "textPrimary": "חִזְק֣וּ וְאִמְצ֔וּ אַל־תִּֽירְא֥וּ כִּ֚י יְהוָ֣ה אֱלֹהֶ֔יךָ הוּא הַהֹלֵךְ עִמָּךְ",
+        "textBangla": "সাহসী ও সুদৃঢ় হও, ভয় পেয়ো না; কারণ তোমার ঈশ্বর সদাপ্রভুই তোমার সাথে আছেন; তিনি কখনো তোমাকে ত্যাগ করবেন না।",
+        "textEnglish": "Be strong and courageous. Do not be afraid, for the Lord your God goes with you; he will never leave you nor forsake you."
+      }
+    ]
+  },
+  {
+    "id": "bible_6",
+    "chapterNumber": 6,
+    "nameBn": "যিহোশূয়",
+    "nameOriginal": "יְהוֹשֻׁעַ",
+    "nameEn": "Joshua",
+    "classificationBn": "পুরাতন নিয়ম (ঐতিহাসিক গ্রন্থ)",
+    "verseCount": 24,
+    "summaryBn": "【পবিত্র বাইবেল (bible.com)】যিহোশূয় (Joshua)। পুরাতন নিয়ম-এর 6তম পুস্তক। মোট অধ্যায়: 24টি, মোট পদ: 658টি। রচনাকাল: খ্রিস্টপূর্ব আনু. ১৩৭৫ অব্দ। লেখক: যিহোশূয় (ইউশা ইবনে নূন)। মূল বার্তা: মোশির মৃত্যুর পর সেনাপতি যিহোশূয়ের নেতৃত্বে যর্দান নদী পার হওয়া, যিরীহো প্রাচীর পতন ও কনান দেশ বিজয়।",
+    "bismillahRequired": false,
+    "verses": [
+      {
+        "verseNumber": 1,
+        "reference": "যিহোশূয় ১:৮",
+        "textPrimary": "לֹֽא־יָמ֡וּשׁ סֵפֶר֩ הַתּוֹרָ֨ה הַזֶּ֜ה מִפִּ֗יךָ וְהָגִ֤יתָ בּוֹ֙ יוֹמָ֣ם וָלַ֔יְלָה",
+        "textBangla": "এই বিধিব্যবস্থা গ্রন্থ যেন তোমার মুখ থেকে দূর না হয়; দিবারাত্র তা ধ্যান কর, যেন যা কিছু লেখা আছে তা নিষ্ঠার সাথে পালন করতে পার।",
+        "textEnglish": "Keep this Book of the Law always on your lips; meditate on it day and night."
+      },
+      {
+        "verseNumber": 2,
+        "reference": "যিহোশূয় ১:৯",
+        "textPrimary": "חֲזַ֥ק וֶאֱמָץ כִּ֚י עִמְּךָ֙ יְהוָ֣ה אֱלֹהֶ֔יךָ בְּכֹ֖ל אֲשֶׁ֥ר תֵּלֵֽךְ׃",
+        "textBangla": "আমি কি তোমাকে আদেশ দিইনি? সাহসী ও সুদৃঢ় হও! ভীত বা নিরাশ হয়ো না; কারণ তুমি যেখানেই যাবে তোমার ঈশ্বর সদাপ্রভু তোমার সঙ্গে আছেন।",
+        "textEnglish": "Be strong and courageous. Do not be afraid; do not be discouraged, for the Lord your God will be with you wherever you go."
+      },
+      {
+        "verseNumber": 3,
+        "reference": "যিহোশূয় ২৪:১৫",
+        "textPrimary": "וַאֲנִ֣י וּבֵיתִ֔י נַעֲבֹ֖ד אֶת־יְהוָֽה׃",
+        "textBangla": "তোমরা আজই নির্ধারণ কর কার সেবা করবে; কিন্তু আমি ও আমার পরিবার—আমরা সদাপ্রভুরই সেবা করব।",
+        "textEnglish": "Choose for yourselves this day whom you will serve... But as for me and my household, we will serve the Lord."
+      }
+    ]
+  },
+  {
+    "id": "bible_7",
+    "chapterNumber": 7,
+    "nameBn": "বিচারকর্তৃগণ",
+    "nameOriginal": "שֹׁפְטִים",
+    "nameEn": "Judges",
+    "classificationBn": "পুরাতন নিয়ম (ঐতিহাসিক গ্রন্থ)",
+    "verseCount": 21,
+    "summaryBn": "【পবিত্র বাইবেল (bible.com)】বিচারকর্তৃগণ (Judges)। পুরাতন নিয়ম-এর 7তম পুস্তক। মোট অধ্যায়: 21টি, মোট পদ: 618টি। রচনাকাল: খ্রিস্টপূর্ব আনু. ১০৫০ অব্দ। লেখক: শমূয়েল ভাববাদী। মূল বার্তা: গিদিওন, শিমশোন ও দবোরা প্রমুখ বীর বিচারকর্তাদের নেতৃত্বে শত্রুদের আক্রমণ থেকে জাতির উদ্ধার।",
+    "bismillahRequired": false,
+    "verses": [
+      {
+        "verseNumber": 1,
+        "reference": "বিচারকর্তৃগণ ৫:৩",
+        "textPrimary": "אָנֹכִ֗י לַֽיהוָה֙ אָנֹכִ֣י אָשִׁ֔ירָה",
+        "textBangla": "শোনো হে রাজাগণ, কর্ণপাত কর হে শাসকগণ! আমি সদাপ্রভুর উদ্দেশ্যে গান গাইব, ইস্রায়েলের ঈশ্বর সদাপ্রভুর প্রশংসা কীর্তন করব।",
+        "textEnglish": "Hear this, you kings! Listen, you rulers! I, even I, will sing to the Lord; I will praise the Lord, the God of Israel."
+      },
+      {
+        "verseNumber": 2,
+        "reference": "বিচারকর্তৃগণ ৬:১২",
+        "textPrimary": "וַיֵּרָ֥א אֵלָ֖יו מַלְאַ֣ךְ יְהוָ֑ה וַיֹּ֣אמֶר אֵלָ֔יו יְהוָ֥ה עִמְּךָ֖ גִּבּ֥וֹר הֶחָֽיִל׃",
+        "textBangla": "সদাপ্রভুর দূত গিদিওনকে দর্শন দিয়ে বললেন: হে পরাক্রমশালী বীর যোদ্ধা, সদাপ্রভু তোমার সঙ্গে আছেন!",
+        "textEnglish": "When the angel of the Lord appeared to Gideon, he said, 'The Lord is with you, mighty warrior.'"
+      },
+      {
+        "verseNumber": 3,
+        "reference": "বিচারকর্তৃগণ ১৬:২৮",
+        "textPrimary": "וַיִּקְרָ֥א שִׁמְשׁ֛וֹן אֶל־יְהוָ֖ה וַיֹּאמַ֑ר אֲדֹנָ֣י יֱהוִה֩ זָכְרֵ֨נִי נָ֜א וְחַזְּקֵ֣נִי נָא֩",
+        "textBangla": "শিমশোন সদাপ্রভুকে ডেকে প্রার্থনা করলেন: হে প্রভু সদাপ্রভু, দয়া করে আমাকে স্মরণ করুন, কেবল এই একবারের জন্য আমাকে বলবান করুন!",
+        "textEnglish": "Then Samson prayed to the Lord, 'Sovereign Lord, remember me. Please, God, strengthen me just once more.'"
+      }
+    ]
+  },
+  {
+    "id": "bible_8",
+    "chapterNumber": 8,
+    "nameBn": "রূথ",
+    "nameOriginal": "רוּת",
+    "nameEn": "Ruth",
+    "classificationBn": "পুরাতন নিয়ম (ঐতিহাসিক বিবরণ ও ভক্তির দৃষ্টান্ত)",
+    "verseCount": 4,
+    "summaryBn": "【পবিত্র বাইবেল (bible.com)】রূথ (Ruth)। পুরাতন নিয়ম-এর 8তম পুস্তক। মোট অধ্যায়: 4টি, মোট পদ: 85টি। রচনাকাল: খ্রিস্টপূর্ব আনু. ১০১০ অব্দ। লেখক: শমূয়েল ভাববাদী। মূল বার্তা: মোয়াবীয় কন্যা রূথের অটল বিশ্বস্ততা, প্রেম ও দাউদ রাজার প্রপিতামহী হওয়ার অনুপ্রেরণাদায়ী ইতিহাস।",
+    "bismillahRequired": false,
+    "verses": [
+      {
+        "verseNumber": 1,
+        "reference": "রূথ ১:১৬",
+        "textPrimary": "כִּ֠י אֶל־אֲשֶׁ֨ר תֵּלְכִ֜י אֵלֵ֗ךְ וּבַאֲשֶׁ֤ר תָּלִ֙ינִי֙ אָלִ֔ין עַמֵּ֣ךְ עַמִּ֔י וֵאלֹהַ֖יִךְ אֱלֹהָֽי׃",
+        "textBangla": "রূথ বললেন: আমাকে ছেড়ে চলে যেতে অনুরোধ করবেন না; কারণ আপনি যেখানে যাবেন আমিও সেখানে যাব, যেখানে থাকবেন আমিও থাকব। আপনার জাতিই আমার জাতি, এবং আপনার ঈশ্বরই আমার ঈশ্বর হবেন।",
+        "textEnglish": "Where you go I will go, and where you stay I will stay. Your people will be my people and your God my God."
+      },
+      {
+        "verseNumber": 2,
+        "reference": "রূথ ২:১২",
+        "textPrimary": "יְשַׁלֵּ֥ם יְהוָ֖ה פָּעֳלֵ֑ךְ וּתְהִ֨י מַשְׂכֻּרְתֵּ֜ךְ שְׁלֵמָ֗ה מֵעִ֤ם יְהוָה֙ אֱלֹהֵ֣י יִשְׂרָאֵ֔ל אֲשֶׁר־בָּ֖את לַחֲס֥וֹת תַּֽחַת־כְּנָפָֽיו׃",
+        "textBangla": "বোয়াজ বললেন: সদাপ্রভু তোমার সৎকর্মের উপযুক্ত প্রতিদান দিন; ইস্রায়েলের ঈশ্বর সদাপ্রভু, যাঁর ডানার নিচে তুমি আশ্রয় নিতে এসেছ, তিনি তোমাকে পূর্ণ আশীর্বাদ করুন।",
+        "textEnglish": "May the Lord repay you for what you have done. May you be richly rewarded by the Lord, under whose wings you have come to take refuge."
+      },
+      {
+        "verseNumber": 3,
+        "reference": "রূথ ৪:১৪",
+        "textPrimary": "בָּר֣וּךְ יְהוָ֔ה אֲשֶׁ֠ר לֹ֣א הִשְׁבִּ֥ית לָ֛ךְ גֹּאֵ֖ל הַיּ֑וֹם",
+        "textBangla": "নারীরা বললেন: সদাপ্রভু ধন্য, যিনি আজ তোমাকে উদ্ধারকর্তা থেকে বঞ্চিত করেননি; তাঁর নাম ইস্রায়েলে বিখ্যাত হোক।",
+        "textEnglish": "Praise be to the Lord, who this day has not left you without a guardian-redeemer."
+      }
+    ]
+  },
+  {
+    "id": "bible_9",
+    "chapterNumber": 9,
+    "nameBn": "১ শমূয়েল",
+    "nameOriginal": "שְׁמוּאֵל א",
+    "nameEn": "1 Samuel",
+    "classificationBn": "পুরাতন নিয়ম (ঐতিহাসিক গ্রন্থ)",
+    "verseCount": 31,
+    "summaryBn": "【পবিত্র বাইবেল (bible.com)】১ শমূয়েল (1 Samuel)। পুরাতন নিয়ম-এর 9তম পুস্তক। মোট অধ্যায়: 31টি, মোট পদ: 810টি। রচনাকাল: খ্রিস্টপূর্ব আনু. ৯৩০ অব্দ। লেখক: শমূয়েল, নাথন ও গাদ ভাববাদী। মূল বার্তা: নবী শমূয়েলের শৈশব, ইস্রায়েলের প্রথম রাজা শৌলের অভিষেক এবং বালক দাউদের বীরত্ব ও গলিয়াত বধ।",
+    "bismillahRequired": false,
+    "verses": [
+      {
+        "verseNumber": 1,
+        "reference": "১ শমূয়েল ২:২",
+        "textPrimary": "אֵין־קָד֥וֹשׁ כַּיהוָ֖ה כִּ֣י אֵ֣ין בִּלְתֶּ֑ךָ וְאֵ֥ין צ֥וּר כֵּאלֹהֵֽינוּ׃",
+        "textBangla": "সদাপ্রভুর মতো পবিত্র কেউ নেই, কারণ আপনি ব্যতীত আর কেউই নেই; আমাদের ঈশ্বরের মতো কোনো অটল আশ্রয়শিলা নেই।",
+        "textEnglish": "There is no one holy like the Lord; there is no one besides you; there is no Rock like our God."
+      },
+      {
+        "verseNumber": 2,
+        "reference": "১ শমূয়েল ৩:১০",
+        "textPrimary": "וַיֹּ֥אמֶר שְׁמוּאֵ֖ל דַּבֵּ֥ר כִּ֥י שֹׁמֵ֖עַ עַבְדֶּֽךָ׃",
+        "textBangla": "শমূয়েল বললেন: বলুন প্রভু, কারণ আপনার দাস শুনছে।",
+        "textEnglish": "Samuel said, 'Speak, for your servant is listening.'"
+      },
+      {
+        "verseNumber": 3,
+        "reference": "১ শমূয়েল ১৬:৭",
+        "textPrimary": "כִּ֤י הָאָדָם֙ יִרְאֶ֣ה לַעֵינַ֔יִם וַיהוָ֖ה יִרְאֶ֥ה לַלֵּבָֽב׃",
+        "textBangla": "সদাপ্রভু শমূয়েলকে বললেন: মানুষ কেবল বাহ্যিক রূপ দেখে, কিন্তু সদাপ্রভু মানুষের অন্তঃকরণ প্রত্যক্ষ করেন।",
+        "textEnglish": "The Lord does not look at the things people look at. People look at the outward appearance, but the Lord looks at the heart."
+      },
+      {
+        "verseNumber": 4,
+        "reference": "১ শমূয়েল ১৭:৪৫",
+        "textPrimary": "וַיֹּ֤אמֶר דָּוִד֙ אֶל־הַפְּלִשְׁתִּ֔י אַתָּה֙ בָּ֣א אֵלַ֔י בְּחֶ֖רֶב וּבַחֲנִ֣ית וּבְכִיד֑וֹן וְאָנֹכִ֣י בָֽא־אֵלֶ֗יךָ בְּשֵׁם֙ יְהוָ֣ה צְבָא֔וֹת",
+        "textBangla": "দাউদ গোলিয়াথকে বললেন: তুমি তরবারি, বর্শা ও ঢাল নিয়ে আমার বিরুদ্ধে আসছ; কিন্তু আমি আসছি বাহিনীগণের ঈশ্বর সদাপ্রভুর নামে!",
+        "textEnglish": "David said to the Philistine, 'You come against me with sword and spear... but I come against you in the name of the Lord Almighty.'"
+      }
+    ]
+  },
+  {
+    "id": "bible_10",
+    "chapterNumber": 10,
+    "nameBn": "২ শমূয়েল",
+    "nameOriginal": "שְׁמוּאֵל ב",
+    "nameEn": "2 Samuel",
+    "classificationBn": "পুরাতন নিয়ম (ঐতিহাসিক গ্রন্থ)",
+    "verseCount": 24,
+    "summaryBn": "【পবিত্র বাইবেল (bible.com)】২ শমূয়েল (2 Samuel)। পুরাতন নিয়ম-এর 10তম পুস্তক। মোট অধ্যায়: 24টি, মোট পদ: 695টি। রচনাকাল: খ্রিস্টপূর্ব আনু. ৯৩০ অব্দ। লেখক: নাথন ও গাদ ভাববাদী। মূল বার্তা: দাউদ রাজার রাজত্ব, জেরুজালেমকে রাজধানী স্থাপন, ঐশ্বরিক চুক্তি এবং তাঁর জীবনের পরীক্ষা ও অনুশোচনা।",
+    "bismillahRequired": false,
+    "verses": [
+      {
+        "verseNumber": 1,
+        "reference": "২ শমূয়েল ৭:২২",
+        "textPrimary": "עַל־כֵּ֥ן גָּדַ֖לְתָּ יְהוָ֣ה אֱלֹהִ֑ים כִּֽי־אֵ֣ין כָּמ֗וֹךָ וְאֵ֤ין אֱלֹהִים֙ זֽוּלָ֣תֶ֔ךָ",
+        "textBangla": "হে প্রভু সদাপ্রভু, আপনি কত মহান! আপনার মতো কেউ নেই, এবং আপনি ছাড়া অন্য কোনো সত্য ঈশ্বর নেই।",
+        "textEnglish": "How great you are, Sovereign Lord! There is no one like you, and there is no God but you."
+      },
+      {
+        "verseNumber": 2,
+        "reference": "২ শমূয়েল ২২:২-৩",
+        "textPrimary": "יְהוָ֥ה סַֽלְעִ֛י וּמְצֻדָתִ֖י וּמְפַלְטִי־לִֽי׃ אֱלֹהֵ֥י צוּרִ֖י אֶחֱסֶה־בּ֑וֹ מָגִנִּ֞י וְקֶ֣רֶן יִשְׁעִ֗י",
+        "textBangla": "সদাপ্রভুই আমার আশ্রয়শিলা, আমার সুরক্ষিত দুর্গ ও আমার মুক্তিদাতা; আমার ঈশ্বরই আমার আশ্রয়, আমার ঢাল ও পরিত্রাণের বল।",
+        "textEnglish": "The Lord is my rock, my fortress and my deliverer; my God is my rock, in whom I take refuge."
+      },
+      {
+        "verseNumber": 3,
+        "reference": "২ শমূয়েল ২২:৩১",
+        "textPrimary": "הָאֵ֖ל תָּמִ֣ים דַּרְכּ֑וֹ אִמְרַ֤ת יְהוָה֙ צְרוּפָ֔ה מָגֵ֣ן ה֔וּא לְכֹ֖ל הַחֹסִ֥ים בּֽוֹ׃",
+        "textBangla": "ঈশ্বরের পথ নিখুঁত ও নির্দোষ; সদাপ্রভুর বাণী পরীক্ষিত ও খাঁটি; যারা তাঁর শরণাপন্ন হয় তিনি তাদের সকলের ঢাল।",
+        "textEnglish": "As for God, his way is perfect: The Lord’s word is flawless; he shields all who take refuge in him."
+      }
+    ]
+  },
+  {
+    "id": "bible_11",
+    "chapterNumber": 11,
+    "nameBn": "১ রাজাবলি",
+    "nameOriginal": "מְלָכִים א",
+    "nameEn": "1 Kings",
+    "classificationBn": "পুরাতন নিয়ম (ঐতিহাসিক গ্রন্থ)",
+    "verseCount": 22,
+    "summaryBn": "【পবিত্র বাইবেল (bible.com)】১ রাজাবলি (1 Kings)। পুরাতন নিয়ম-এর 11তম পুস্তক। মোট অধ্যায়: 22টি, মোট পদ: 816টি। রচনাকাল: খ্রিস্টপূর্ব আনু. ৫৬০ অব্দ। লেখক: যিরমিয় ভাববাদী। মূল বার্তা: রাজা শলোমনের অতুলনীয় প্রজ্ঞা, জেরুজালেমের প্রথম পবিত্র উপাসনালয় (Temple) নির্মাণ এবং নবী এলিয়ের অলৌকিক কার্যাবলি।",
+    "bismillahRequired": false,
+    "verses": [
+      {
+        "verseNumber": 1,
+        "reference": "১ রাজাবলি ৩:৯ (শলোমনের প্রজ্ঞার প্রার্থনা)",
+        "textPrimary": "וְנָתַתָּ֨ לְעַבְדְּךָ֜ לֵ֤ב שֹׁמֵ֙עַ֙ לִשְׁפֹּ֣ט אֶֽת־עַמְּךָ֔ לְהָבִ֖ין בֵּֽין־ט֣וֹב לְרָ֑ע",
+        "textBangla": "শলোমন প্রার্থনা করলেন: আপনার প্রজাদের বিচার ও ন্যায় অন্যায়ের পার্থক্য বুঝতে আপনার দাসকে একটি অনুগত ও প্রজ্ঞাবান হৃদয় দিন।",
+        "textEnglish": "Give your servant a discerning heart to govern your people and to distinguish between right and wrong."
+      },
+      {
+        "verseNumber": 2,
+        "reference": "১ রাজাবলি ৩:৯",
+        "textPrimary": "১ রাজাবলি ৩:৯",
+        "textBangla": "অতএব আপনার প্রজা শাসন করার জন্য আপনার দাসকে এক সুবিবেচক অন্তর দান করুন, যেন আমি ভালো ও মন্দের পার্থক্য বুঝতে পারি।",
+        "textEnglish": "Give your servant a discerning heart to govern your people and to distinguish between right and wrong."
+      },
+      {
+        "verseNumber": 3,
+        "reference": "১ রাজাবলি মূল শিক্ষা",
+        "textPrimary": "1 Kings",
+        "textBangla": "রাজা শলোমনের অতুলনীয় প্রজ্ঞা, জেরুজালেমের প্রথম পবিত্র উপাসনালয় (Temple) নির্মাণ এবং নবী এলিয়ের অলৌকিক কার্যাবলি।",
+        "textEnglish": "Core teaching and spiritual guidance of the book of 1 Kings."
+      }
+    ]
+  },
+  {
+    "id": "bible_12",
+    "chapterNumber": 12,
+    "nameBn": "২ রাজাবলি",
+    "nameOriginal": "מְלָכִים ב",
+    "nameEn": "2 Kings",
+    "classificationBn": "পুরাতন নিয়ম (ঐতিহাসিক গ্রন্থ)",
+    "verseCount": 25,
+    "summaryBn": "【পবিত্র বাইবেল (bible.com)】২ রাজাবলি (2 Kings)। পুরাতন নিয়ম-এর 12তম পুস্তক। মোট অধ্যায়: 25টি, মোট পদ: 719টি। রচনাকাল: খ্রিস্টপূর্ব আনু. ৫৬০ অব্দ। লেখক: যিরমিয় ভাববাদী। মূল বার্তা: নবী ইলীশায়ের অলৌকিক কাজ, উত্তর ও দক্ষিণ রাজ্যের বিভাজন এবং পরিশেষে ব্যাবিলনীয় নির্বাসনের ইতিহাস।",
+    "bismillahRequired": false,
+    "verses": [
+      {
+        "verseNumber": 1,
+        "reference": "২ রাজাবলি ৬:১৬ (অদৃশ্য ঐশ্বরিক সৈন্যবাহিনী)",
+        "textPrimary": "וַיֹּ֖אמֶר אַל־תִּירָ֑א כִּ֤י רַבִּים֙ אֲשֶׁ֣ר אִתָּ֔נוּ מֵאֲשֶׁ֥ר אוֹתָֽם׃",
+        "textBangla": "ইলীশায় বললেন: ভয় পেও না! তাদের সঙ্গে যারা আছে, তাদের চেয়ে আমাদের সঙ্গে যারা আছে তাদের সংখ্যা অনেক বেশি।",
+        "textEnglish": "Don’t be afraid, the prophet answered. Those who are with us are more than those who are with them."
+      },
+      {
+        "verseNumber": 2,
+        "reference": "২ রাজাবলি ৬:১৬",
+        "textPrimary": "২ রাজাবলি ৬:১৬",
+        "textBangla": "ইলিশায় বললেন: ভয় পেয়ো না; কারণ তাদের সাথে যারা আছে, তাদের চেয়ে আমাদের সাথে যারা আছে তাদের সংখ্যা বহুগুণ বেশি!",
+        "textEnglish": "Don't be afraid, those who are with us are more than those who are with them."
+      },
+      {
+        "verseNumber": 3,
+        "reference": "২ রাজাবলি মূল শিক্ষা",
+        "textPrimary": "2 Kings",
+        "textBangla": "নবী ইলীশায়ের অলৌকিক কাজ, উত্তর ও দক্ষিণ রাজ্যের বিভাজন এবং পরিশেষে ব্যাবিলনীয় নির্বাসনের ইতিহাস।",
+        "textEnglish": "Core teaching and spiritual guidance of the book of 2 Kings."
+      }
+    ]
+  },
+  {
+    "id": "bible_13",
+    "chapterNumber": 13,
+    "nameBn": "১ বংশাবলি",
+    "nameOriginal": "דִּבְרֵי הַיָּמִים א",
+    "nameEn": "1 Chronicles",
+    "classificationBn": "পুরাতন নিয়ম (ঐতিহাসিক বংশাবলি ও উপাসনা)",
+    "verseCount": 29,
+    "summaryBn": "【পবিত্র বাইবেল (bible.com)】১ বংশাবলি (1 Chronicles)। পুরাতন নিয়ম-এর 13তম পুস্তক। মোট অধ্যায়: 29টি, মোট পদ: 942টি। রচনাকাল: খ্রিস্টপূর্ব আনু. ৪৫০ অব্দ। লেখক: ইষ্রা মহাযাজক ও লেখক। মূল বার্তা: আদম থেকে শুরু করে বংশতালিকা, পবিত্র নিয়ম-সিন্দুক আনয়ন এবং উপাসনালয় নির্মাণের প্রস্তুতি।",
+    "bismillahRequired": false,
+    "verses": [
+      {
+        "verseNumber": 1,
+        "reference": "১ বংশাবলি ২৯:১১ (সার্বভৌমত্ব)",
+        "textPrimary": "לְךָ֣ יְהוָ֠ה הַגְּדֻלָּ֨ה וְהַגְּבוּרָ֤ה וְהַתִּפְאֶ֙רֶת֙ וְהַנֵּ֣צַח וְהַה֔וֹד",
+        "textBangla": "হে সদাপ্রভু, মহত্ত্ব, পরাক্রম, গৌরব, জয় ও প্রতাপ সবই আপনার; কারণ স্বর্গে ও মর্ত্যে যা কিছু আছে সবই আপনার।",
+        "textEnglish": "Yours, Lord, is the greatness and the power and the glory and the majesty and the splendor."
+      },
+      {
+        "verseNumber": 2,
+        "reference": "১ বংশাবলি ১৬:৩৪",
+        "textPrimary": "১ বংশাবলি ১৬:৩৪",
+        "textBangla": "সদাপ্রভুর ধন্যবাদ কর, কারণ তিনি মঙ্গলময়; তাঁর অসীম দয়া চিরকাল অবস্থান করে।",
+        "textEnglish": "Give thanks to the Lord, for he is good; his love endures forever."
+      },
+      {
+        "verseNumber": 3,
+        "reference": "১ বংশাবলি মূল শিক্ষা",
+        "textPrimary": "1 Chronicles",
+        "textBangla": "আদম থেকে শুরু করে বংশতালিকা, পবিত্র নিয়ম-সিন্দুক আনয়ন এবং উপাসনালয় নির্মাণের প্রস্তুতি।",
+        "textEnglish": "Core teaching and spiritual guidance of the book of 1 Chronicles."
+      }
+    ]
+  },
+  {
+    "id": "bible_14",
+    "chapterNumber": 14,
+    "nameBn": "২ বংশাবলি",
+    "nameOriginal": "דִּבְרֵי הַיָּמִים ב",
+    "nameEn": "2 Chronicles",
+    "classificationBn": "পুরাতন নিয়ম (ঐতিহাসিক রাজাদের ইতিবৃত্ত)",
+    "verseCount": 36,
+    "summaryBn": "【পবিত্র বাইবেল (bible.com)】২ বংশাবলি (2 Chronicles)। পুরাতন নিয়ম-এর 14তম পুস্তক। মোট অধ্যায়: 36টি, মোট পদ: 822টি। রচনাকাল: খ্রিস্টপূর্ব আনু. ৪৫০ অব্দ। লেখক: ইষ্রা মহাযাজক ও লেখক। মূল বার্তা: উপাসনালয় উৎসর্গ, হিজকিয় ও যোশিয় রাজার আত্মশুদ্ধি এবং পারস্য সম্রাট কোরশের মুক্তির ঘোষণা।",
+    "bismillahRequired": false,
+    "verses": [
+      {
+        "verseNumber": 1,
+        "reference": "২ বংশাবলি ৭:১৪ (জাতীয় প্রার্থনা ও নিরাময়)",
+        "textPrimary": "וְיִכָּנְע֨וּ עַמִּ֜י אֲשֶׁ֧ר נִקְרָא־שְׁמִ֣י עֲלֵיהֶ֗ם וְיִֽתְפַּלְלוּ֙ וִיבַקְשׁ֣וּ פָנַ֔י",
+        "textBangla": "আমার নামে পরিচিত আমার প্রজারা যদি নিজেদের নম্র করে, প্রার্থনা করে এবং নিজেদের পাপ পথ থেকে ফেরে, তবে আমি স্বর্গ থেকে তাদের প্রার্থনা শুনব এবং তাদের দেশকে সুস্থ করব।",
+        "textEnglish": "If my people, who are called by my name, will humble themselves and pray and seek my face and turn from their wicked ways, then I will hear from heaven."
+      },
+      {
+        "verseNumber": 2,
+        "reference": "২ বংশাবলি ৭:১৪",
+        "textPrimary": "২ বংশাবলি ৭:১৪",
+        "textBangla": "আমার নামে পরিচিত আমার প্রজারা যদি বিনম্র হয়ে প্রার্থনা করে এবং পাপের পথ থেকে ফিরে আসে, তবে আমি তাদের পাপ ক্ষমা করব এবং তাদের দেশ সুস্থ করব।",
+        "textEnglish": "If my people pray and seek my face and turn from their wicked ways, then I will forgive their sin and will heal their land."
+      },
+      {
+        "verseNumber": 3,
+        "reference": "২ বংশাবলি মূল শিক্ষা",
+        "textPrimary": "2 Chronicles",
+        "textBangla": "উপাসনালয় উৎসর্গ, হিজকিয় ও যোশিয় রাজার আত্মশুদ্ধি এবং পারস্য সম্রাট কোরশের মুক্তির ঘোষণা।",
+        "textEnglish": "Core teaching and spiritual guidance of the book of 2 Chronicles."
+      }
+    ]
+  },
+  {
+    "id": "bible_15",
+    "chapterNumber": 15,
+    "nameBn": "ইষ্রা",
+    "nameOriginal": "עֶזְרָא",
+    "nameEn": "Ezra",
+    "classificationBn": "পুরাতন নিয়ম (ঐতিহাসিক প্রত্যাবর্তন ও মন্দির পুনর্নির্মাণ)",
+    "verseCount": 10,
+    "summaryBn": "【পবিত্র বাইবেল (bible.com)】ইষ্রা (Ezra)। পুরাতন নিয়ম-এর 15তম পুস্তক। মোট অধ্যায়: 10টি, মোট পদ: 280টি। রচনাকাল: খ্রিস্টপূর্ব আনু. ৪৪০ অব্দ। লেখক: ইষ্রা লেখক। মূল বার্তা: ব্যাবিলনের বন্দিদশা থেকে স্বদেশে প্রত্যাবর্তন, জেরুজালেমের পবিত্র মন্দির পুনর্নির্মাণ ও তাওরাতের পুনরুজ্জীবন।",
+    "bismillahRequired": false,
+    "verses": [
+      {
+        "verseNumber": 1,
+        "reference": "ইষ্রা ৭:১০ (জ্ঞানের সাধনা)",
+        "textPrimary": "כִּ֤י עֶזְרָא֙ הֵכִ֣ין לְבָב֔וֹ לִדְר֛וֹשׁ אֶת־תּוֹרַ֥ת יְהוָ֖ה וְלַעֲשֹׂ֑ת",
+        "textBangla": "ইষ্রা তাঁর হৃদয় প্রস্তুত করেছিলেন যেন সদাপ্রভুর ব্যবস্থা অনুসন্ধান করতে পারেন, তা পালন করতে পারেন এবং তা শিক্ষা দিতে পারেন।",
+        "textEnglish": "For Ezra had devoted himself to the study and observance of the Law of the Lord, and to teaching its decrees in Israel."
+      },
+      {
+        "verseNumber": 2,
+        "reference": "ইজ্রা ৭:১০",
+        "textPrimary": "ইজ্রা ৭:১০",
+        "textBangla": "ইজ্রা সদাপ্রভুর ব্যবস্থাগ্রন্থে অধ্যয়ন করতে, তা পালন করতে এবং সমাজে শিক্ষা দিতে নিজের অন্তর নিবেদন করেছিলেন।",
+        "textEnglish": "Ezra had devoted himself to the study and observance of the Law of the Lord, and to teaching its decrees."
+      },
+      {
+        "verseNumber": 3,
+        "reference": "ইষ্রা মূল শিক্ষা",
+        "textPrimary": "Ezra",
+        "textBangla": "ব্যাবিলনের বন্দিদশা থেকে স্বদেশে প্রত্যাবর্তন, জেরুজালেমের পবিত্র মন্দির পুনর্নির্মাণ ও তাওরাতের পুনরুজ্জীবন।",
+        "textEnglish": "Core teaching and spiritual guidance of the book of Ezra."
+      }
+    ]
+  },
+  {
+    "id": "bible_16",
+    "chapterNumber": 16,
+    "nameBn": "নহিমিয়",
+    "nameOriginal": "נְחֶמְיָה",
+    "nameEn": "Nehemiah",
+    "classificationBn": "পুরাতন নিয়ম (ঐতিহাসিক জেরুজালেমের প্রাচীর পুনর্নির্মাণ)",
+    "verseCount": 13,
+    "summaryBn": "【পবিত্র বাইবেল (bible.com)】নহিমিয় (Nehemiah)। পুরাতন নিয়ম-এর 16তম পুস্তক। মোট অধ্যায়: 13টি, মোট পদ: 406টি। রচনাকাল: খ্রিস্টপূর্ব আনু. ৪৩০ অব্দ। লেখক: নহিমিয় শাসনকর্তা। মূল বার্তা: জেরুজালেমের ধ্বংসপ্রাপ্ত প্রাচীর মাত্র ৫২ দিনে পুনর্নির্মাণ, সামাজিক সমতা ও নৈতিক পুনর্গঠন।",
+    "bismillahRequired": false,
+    "verses": [
+      {
+        "verseNumber": 1,
+        "reference": "নহিমিয় ৮:১০ (প্রভুর আনন্দই শক্তি)",
+        "textPrimary": "כִּֽי־חֶדְוַ֥ת יְהוָ֖ה הִ֥יא מָֽעֻזְּכֶֽם׃",
+        "textBangla": "শোকার্ত হয়ো না, কারণ সদাপ্রভুর আনন্দই তোমাদের শক্তি ও বল।",
+        "textEnglish": "Do not grieve, for the joy of the Lord is your strength."
+      },
+      {
+        "verseNumber": 2,
+        "reference": "নহিমিয় ৮:১০",
+        "textPrimary": "নহিমিয় ৮:১০",
+        "textBangla": "শোক করো না বা ক্রন্দন করো না; কারণ সদাপ্রভুর আনন্দই তোমাদের প্রকৃত বল ও শক্তি।",
+        "textEnglish": "Do not grieve, for the joy of the Lord is your strength."
+      },
+      {
+        "verseNumber": 3,
+        "reference": "নহিমিয় মূল শিক্ষা",
+        "textPrimary": "Nehemiah",
+        "textBangla": "জেরুজালেমের ধ্বংসপ্রাপ্ত প্রাচীর মাত্র ৫২ দিনে পুনর্নির্মাণ, সামাজিক সমতা ও নৈতিক পুনর্গঠন।",
+        "textEnglish": "Core teaching and spiritual guidance of the book of Nehemiah."
+      }
+    ]
+  },
+  {
+    "id": "bible_17",
+    "chapterNumber": 17,
+    "nameBn": "ইষ্টের",
+    "nameOriginal": "אֶסְתֵּר",
+    "nameEn": "Esther",
+    "classificationBn": "পুরাতন নিয়ম (ঐতিহাসিক সুরক্ষা ও ঈশ্বরের করুণা)",
+    "verseCount": 10,
+    "summaryBn": "【পবিত্র বাইবেল (bible.com)】ইষ্টের (Esther)। পুরাতন নিয়ম-এর 17তম পুস্তক। মোট অধ্যায়: 10টি, মোট পদ: 167টি। রচনাকাল: খ্রিস্টপূর্ব আনু. ৪৭০ অব্দ। লেখক: মর্দখয়। মূল বার্তা: রানী ইষ্টের ও মর্দখয়ের সাহসিকতায় পারস্য সাম্রাজ্যে ইহুদি জাতির ওপর আসন্ন গণহত্যা রুখে দেওয়ার বীরত্বগাথা।",
+    "bismillahRequired": false,
+    "verses": [
+      {
+        "verseNumber": 1,
+        "reference": "ইষ্টের ৪:১৪ (সঠিক সময়ের ভূমিকা)",
+        "textPrimary": "וּמִ֣י יוֹדֵ֔עַ אִם־לְעֵ֣ת כָּזֹ֔את הִגַּ֖עַתְּ לַמַּלְכֽוּת׃",
+        "textBangla": "কে জানে, হয়তো এইরকম সময়ের জন্যই তুমি রানী হয়ে রাজপ্রাসাদে এসেছ!",
+        "textEnglish": "And who knows but that you have come to your royal position for such a time as this?"
+      },
+      {
+        "verseNumber": 2,
+        "reference": "ইষ্টের ৪:১৪",
+        "textPrimary": "ইষ্টের ৪:১৪",
+        "textBangla": "কে জানে হয়তো এমন এক সংকটময় সময়ের জন্যই তুমি রাজকীয় পদে আসীন হয়েছ?",
+        "textEnglish": "And who knows but that you have come to your royal position for such a time as this?"
+      },
+      {
+        "verseNumber": 3,
+        "reference": "ইষ্টের মূল শিক্ষা",
+        "textPrimary": "Esther",
+        "textBangla": "রানী ইষ্টের ও মর্দখয়ের সাহসিকতায় পারস্য সাম্রাজ্যে ইহুদি জাতির ওপর আসন্ন গণহত্যা রুখে দেওয়ার বীরত্বগাথা।",
+        "textEnglish": "Core teaching and spiritual guidance of the book of Esther."
+      }
+    ]
+  },
+  {
+    "id": "bible_18",
+    "chapterNumber": 18,
+    "nameBn": "ইয়োব",
+    "nameOriginal": "אִיּוֹב",
+    "nameEn": "Job",
+    "classificationBn": "পুরাতন নিয়ম (প্রজ্ঞা ও দুঃখকষ্টের আধ্যাত্মিক রহস্য)",
+    "verseCount": 42,
+    "summaryBn": "【পবিত্র বাইবেল (bible.com)】ইয়োব (Job)। পুরাতন নিয়ম-এর 18তম পুস্তক। মোট অধ্যায়: 42টি, মোট পদ: 1070টি। রচনাকাল: খ্রিস্টপূর্ব আনু. ১৯০০ অব্দ। লেখক: অজ্ঞাত ধার্মিক লেখক। মূল বার্তা: ধার্মিক মানুষের দুঃখকষ্টের রহস্য, চরম বিপদের মুখে অবিচল ধৈর্য ও ঈশ্বরের অসীম সার্বভৌমত্ব।",
+    "bismillahRequired": false,
+    "verses": [
+      {
+        "verseNumber": 1,
+        "reference": "ইয়োব ১:২১ (ধৈর্যের মহিমা)",
+        "textPrimary": "יְהוָ֣ה נָתַ֔ן וַיהוָ֖ה לָקָ֑ח יְהִ֛י שֵׁ֥ם יְהוָ֖ה מְבֹרָֽךְ׃",
+        "textBangla": "ইয়োব বললেন: সদাপ্রভুই দিয়েছিলেন, সদাপ্রভুই নিয়ে গেছেন; সদাপ্রভুর নাম চিরধন্য হোক।",
+        "textEnglish": "The Lord gave and the Lord has taken away; may the name of the Lord be praised."
+      },
+      {
+        "verseNumber": 2,
+        "reference": "ইয়োব ১৯:২৫",
+        "textPrimary": "ইয়োব ১৯:২৫",
+        "textBangla": "আমি জানি আমার মুক্তিদাতা চিরকাল জীবিত আছেন, এবং শেষ দিনে তিনি এই ধরণীর ওপর দাঁড়াবেন।",
+        "textEnglish": "I know that my redeemer lives, and that in the end he will stand on the earth."
+      },
+      {
+        "verseNumber": 3,
+        "reference": "ইয়োব মূল শিক্ষা",
+        "textPrimary": "Job",
+        "textBangla": "ধার্মিক মানুষের দুঃখকষ্টের রহস্য, চরম বিপদের মুখে অবিচল ধৈর্য ও ঈশ্বরের অসীম সার্বভৌমত্ব।",
+        "textEnglish": "Core teaching and spiritual guidance of the book of Job."
+      }
+    ]
+  },
+  {
+    "id": "bible_19",
+    "chapterNumber": 19,
+    "nameBn": "গীতসংহিতা",
+    "nameOriginal": "תְּהִלִּים",
+    "nameEn": "Psalms",
+    "classificationBn": "পুরাতন নিয়ম (পবিত্র স্তোত্রাবলী, জিকির ও প্রার্থনা)",
+    "verseCount": 150,
+    "summaryBn": "【পবিত্র বাইবেল (bible.com)】গীতসংহিতা (Psalms)। পুরাতন নিয়ম-এর 19তম পুস্তক। মোট অধ্যায়: 150টি, মোট পদ: 2461টি। রচনাকাল: খ্রিস্টপূর্ব আনু. ১০০০–৪৫০ অব্দ। লেখক: দায়ূদ (দাউদ আ.), আসফ, কোরহ সন্তান ও সলোমন। মূল বার্তা: দাউদ রাজা ও ভক্তদের অন্তরের গভীর প্রার্থনা, বিশ্বাস, সংকটকালে আশ্রয় এবং ঈশ্বরের অসীম করুণার প্রশংসাগীতি।",
+    "bismillahRequired": false,
+    "verses": [
+      {
+        "verseNumber": 1,
+        "reference": "গীতসংহিতা ১:১-২",
+        "textPrimary": "אַ֥שְֽׁרֵי־הָאִ֗ישׁ אֲשֶׁ֤ר ׀ לֹ֥א הָלַךְ֮ בַּעֲצַ֪ת רְשָׁ֫עִ֥ים",
+        "textBangla": "ধন্য সেই ব্যক্তি, যে দুষ্টদের পরামর্শে চলে না, পাপীদের পথে দাঁড়ায় না এবং নিন্দুকদের সভায় বসে না; বরং সদাপ্রভুর ব্যবস্থাতেই সে আনন্দ পায় এবং দিনরাত তাঁর বাক্য ধ্যান করে।",
+        "textEnglish": "Blessed is the one who does not walk in step with the wicked or stand in the way that sinners take or sit in the company of mockers, but whose delight is in the law of the Lord, and who meditates on his law day and night."
+      },
+      {
+        "verseNumber": 2,
+        "reference": "গীতসংহিতা ২৩:১-৩",
+        "textPrimary": "יְהוָ֥ה רֹ֝עִ֗י לֹ֣א אֶחְסָֽר׃ בִּנְא֣וֹת דֶּ֭שֶׁא יַרְבִּיצֵ֑נִי",
+        "textBangla": "সদাপ্রভু আমার মেষপালক; আমার কিছুরই অভাব হবে না। তিনি আমাকে শ্যামল চারণভূমিতে শয়ন করান, তিনি শান্ত জলের তীরে আমাকে পরিচালনা করেন; তিনি আমার প্রাণকে সঞ্জীবিত করেন।",
+        "textEnglish": "The Lord is my shepherd, I lack nothing. He makes me lie down in green pastures, he leads me beside quiet waters, he refreshes my soul."
+      },
+      {
+        "verseNumber": 3,
+        "reference": "গীতসংহিতা ২৩:৪-৬",
+        "textPrimary": "גַּ֤ם כִּֽי־אֵלֵ֨ךְ בְּגֵ֪יא צַלְמָ֡וֶת לֹא־אִ֘ירָ֤א רָ֗ע כִּי־אַתָּ֥ה עִמָּדִ֑י",
+        "textBangla": "যদিও আমি মৃত্যুচ্ছায়ার উপত্যকা দিয়ে হেঁটে যাই, তবুও আমি কোনো অমঙ্গলকে ভয় করব না, কারণ আপনি আমার সঙ্গে আছেন; আপনার যষ্টি ও আপনার লাঠি আমাকে সান্ত্বনা দেয়। করুণা ও দয়া সারাজীবন আমার অনুসরণ করবে এবং আমি চিরদিন সদাপ্রভুর গৃহে বাস করব।",
+        "textEnglish": "Even though I walk through the darkest valley, I will fear no evil, for you are with me; your rod and your staff, they comfort me. Surely your goodness and love will follow me all the days of my life, and I will dwell in the house of the Lord forever."
+      },
+      {
+        "verseNumber": 4,
+        "reference": "গীতসংহিতা ৪৬:১-২",
+        "textPrimary": "אֱלֹהִ֣ים לָ֭נוּ מַחֲסֶ֣ה וָעֹ֑ז עֶזְרָ֥ה בְ֝צָר֗וֹת נִמְצָ֥א מְאֹֽד׃",
+        "textBangla": "ঈশ্বর আমাদের আশ্রয় ও বল, সংকটকালে এক উপস্থিত সহায়। অতএব আমরা ভয় করব না, পৃথিবী উল্টে গেলেও এবং পর্বতমালা সমুদ্রগর্ভে নিক্ষিপ্ত হলেও।",
+        "textEnglish": "God is our refuge and strength, an ever-present help in trouble. Therefore we will not fear, though the earth give way and the mountains fall into the heart of the sea."
+      },
+      {
+        "verseNumber": 5,
+        "reference": "গীতসংহিতা ৯১:১-৪",
+        "textPrimary": "יֹ֭שֵׁב בְּסֵ֣תֶר עֶלְי֑וֹן בְּצֵ֥ל שַׁ֝דַּ֗י יִתְלוֹנָֽן׃",
+        "textBangla": "যে পরাৎপরের গোপন আশ্রয়ে বাস করে, সে সর্বশক্তিমানের ছায়ায় বিশ্রাম পাবে। আমি সদাপ্রভু সম্পর্কে বলব: তিনি আমার আশ্রয় ও আমার দুর্গ, আমার ঈশ্বর, যাঁর উপর আমি নির্ভর করি। তিনি তাঁর পালক দিয়ে তোমাকে ঢেকে রাখবেন।",
+        "textEnglish": "Whoever dwells in the shelter of the Most High will rest in the shadow of the Almighty. I will say of the Lord, \"He is my refuge and my fortress, my God, in whom I trust.\" He will cover you with his feathers, and under his wings you will find refuge."
+      },
+      {
+        "verseNumber": 6,
+        "reference": "গীতসংহিতা ১১৯:১০৫",
+        "textPrimary": "נֵֽר־לְרַגְלִ֥י דְבָרֶ֗ךָ וְא֥וֹר לִנְתִיבָתִֽי׃",
+        "textBangla": "আপনার বাক্য আমার চরণের জন্য প্রদীপ এবং আমার পথের আলো।",
+        "textEnglish": "Your word is a lamp for my feet, a light on my path."
+      },
+      {
+        "verseNumber": 7,
+        "reference": "গীতসংহিতা ১২১:১-২",
+        "textPrimary": "אֶשָּׂ֣א עֵ֭ינַי אֶל־הֶהָרִ֑ים מֵ֝אַ֗יִן יָבֹ֥א עֶזְרִֽי׃",
+        "textBangla": "আমি পর্বতমালার দিকে চোখ তুলি; কোথা হতে আমার সাহায্য আসবে? আমার সাহায্য সদাপ্রভুর নিকট হতেই আসে, যিনি আকাশ ও পৃথিবী সৃষ্টি করেছেন।",
+        "textEnglish": "I lift up my eyes to the mountains—where does my help come from? My help comes from the Lord, the Maker of heaven and earth."
+      },
+      {
+        "verseNumber": 8,
+        "reference": "গীতসংহিতা ১৫০:৬",
+        "textPrimary": "כֹּ֣ל הַ֭נְּשָׁמָה תְּהַלֵּ֥ל יָ֗הּ הַֽלְלוּ־יָֽהּ׃",
+        "textBangla": "নিঃশ্বাসযুক্ত সমস্ত প্রাণী সদাপ্রভুর প্রশংসা করুক! হালেলূইয়া (প্রভুর প্রশংসা হোক)!",
+        "textEnglish": "Let everything that has breath praise the Lord. Praise the Lord."
+      }
+    ]
+  },
+  {
+    "id": "bible_20",
+    "chapterNumber": 20,
+    "nameBn": "হিতোপদেশ",
+    "nameOriginal": "מִשְׁלֵי",
+    "nameEn": "Proverbs",
+    "classificationBn": "পুরাতন নিয়ম (দৈনন্দিন নীতিজ্ঞান, প্রজ্ঞা ও চরিত্রগঠন)",
+    "verseCount": 31,
+    "summaryBn": "【পবিত্র বাইবেল (bible.com)】হিতোপদেশ (Proverbs)। পুরাতন নিয়ম-এর 20তম পুস্তক। মোট অধ্যায়: 31টি, মোট পদ: 915টি। রচনাকাল: খ্রিস্টপূর্ব আনু. ৯৫০ অব্দ। লেখক: সলোমন (সোলায়মান আ.), আগূর ও লমুয়েল। মূল বার্তা: শলোমনের বাস্তবমুখী প্রজ্ঞা, নীতিশাস্ত্র, সততা, পরিবার ও যুবসমাজের প্রতি অমূল্য উপদেশ।",
+    "bismillahRequired": false,
+    "verses": [
+      {
+        "verseNumber": 1,
+        "reference": "হিতোপদেশ ৩:৫-৬ (ঈশ্বরে নির্ভরতা)",
+        "textPrimary": "בְּטַ֣ח אֶל־יְהוָ֣ה בְּכָל־לִבֶּ֑ךָ וְאֶל־בִּֽ֝ינָתְךָ֗ אַל־תִּשָּׁעֵֽן׃",
+        "textBangla": "তোমার সমস্ত অন্তঃকরণ দিয়ে সদাপ্রভুতে নির্ভর কর, এবং নিজের বিবেচনায় নির্ভর করো না; তোমার সমস্ত পথে তাঁকে স্বীকার কর, এবং তিনি তোমার পথ সরল করবেন।",
+        "textEnglish": "Trust in the Lord with all your heart and lean not on your own understanding; in all your ways submit to him, and he will make your paths straight."
+      },
+      {
+        "verseNumber": 2,
+        "reference": "হিতোপদেশ ৩:৫-৬",
+        "textPrimary": "হিতোপদেশ ৩:৫-৬",
+        "textBangla": "তোমার সমস্ত অন্তঃকরণ দিয়ে সদাপ্রভুর ওপর নির্ভর কর, নিজের বুদ্ধির ওপর ভরসা করো না; তোমার সকল পথে তাঁকে স্মরণ কর, তবে তিনি তোমার পথ সুগম করবেন।",
+        "textEnglish": "Trust in the Lord with all your heart and lean not on your own understanding; in all your ways submit to him."
+      },
+      {
+        "verseNumber": 3,
+        "reference": "হিতোপদেশ মূল শিক্ষা",
+        "textPrimary": "Proverbs",
+        "textBangla": "শলোমনের বাস্তবমুখী প্রজ্ঞা, নীতিশাস্ত্র, সততা, পরিবার ও যুবসমাজের প্রতি অমূল্য উপদেশ।",
+        "textEnglish": "Core teaching and spiritual guidance of the book of Proverbs."
+      },
+      {
+        "verseNumber": 4,
+        "reference": "হিতোপদেশ ৩:৫-৬",
+        "textPrimary": "בְּטַ֣ח אֶל־יְ֭הוָה בְּכָל־לִבֶּ֑ךָ וְאֶל־בִּֽ֝ינָתְךָ֗ אַל־תִּשָּׁעֵֽן׃ בְּכָל־דְּרָכֶ֥יךָ דָעֵ֑הוּ וְ֝ה֗וּא יְיַשֵּׁ֥ר אֹֽרְחֹתֶֽיךָ׃",
+        "textBangla": "তোমার সমস্ত অন্তর দিয়ে সদাপ্রভুতে বিশ্বাস কর, এবং তোমার নিজের বুদ্ধির ওপর নির্ভর করো না। তোমার সমস্ত পথে তাঁকে স্বীকার কর, এবং তিনি তোমার পথ সরল করবেন।",
+        "textEnglish": "Trust in the Lord with all your heart and lean not on your own understanding; in all your ways submit to him, and he will make your paths straight."
+      },
+      {
+        "verseNumber": 5,
+        "reference": "হিতোপদেশ ৪:২৩",
+        "textPrimary": "מִֽכָּל־מִ֭שְׁמָר נְצֹ֣ר לִבֶּ֑ךָ כִּֽי־מִ֝מֶּ֗נּוּ תּוֹצְא֥וֹת חַיִּֽים׃",
+        "textBangla": "সমস্ত সুরক্ষার চেয়ে বেশি তোমার হৃদয়কে রক্ষা কর; কারণ তা থেকেই জীবনের উৎস নিঃসৃত হয়।",
+        "textEnglish": "Above all else, guard your heart, for everything you do flows from it."
+      },
+      {
+        "verseNumber": 6,
+        "reference": "হিতোপদেশ ১৬:৩",
+        "textPrimary": "גֹּ֣ל אֶל־יְהוָ֣ה מַעֲשֶׂ֑יךָ וְ֝יִכֹּ֗נוּ מַחְשְׁבֹתֶֽיךָ׃",
+        "textBangla": "তোমার সমস্ত কাজ সদাপ্রভুর চরণে সঁপে দাও, তবে তোমার সমস্ত পরিকল্পনা সফল হবে।",
+        "textEnglish": "Commit to the Lord whatever you do, and he will establish your plans."
+      }
+    ]
+  },
+  {
+    "id": "bible_21",
+    "chapterNumber": 21,
+    "nameBn": "উপদেশক",
+    "nameOriginal": "קֹהֶלֶת",
+    "nameEn": "Ecclesiastes",
+    "classificationBn": "পুরাতন নিয়ম (জীবনের সার্থকতা ও ধর্মপরায়ণতা)",
+    "verseCount": 12,
+    "summaryBn": "【পবিত্র বাইবেল (bible.com)】উপদেশক (Ecclesiastes)। পুরাতন নিয়ম-এর 21তম পুস্তক। মোট অধ্যায়: 12টি, মোট পদ: 222টি। রচনাকাল: খ্রিস্টপূর্ব আনু. ৯৩৫ অব্দ। লেখক: সলোমন (উপদেশক/কোহেলেত)। মূল বার্তা: পার্থিব জীবনের নশ্বরতা, কর্মের ক্ষণস্থায়ী প্রকৃতি এবং স্রষ্টার প্রতি ভয় ও আনুগত্যের চূড়ান্ত আহ্বান।",
+    "bismillahRequired": false,
+    "verses": [
+      {
+        "verseNumber": 1,
+        "reference": "উপদেশক ১২:১৩ (চূড়ান্ত সিদ্ধান্ত)",
+        "textPrimary": "אֶת־הָאֱלֹהִ֤ים יְרָא֙ וְאֶת־מִצְוֺתָ֣יו שְׁמ֔וֹר כִּי־זֶ֖ה כָּל־הָאָדָֽם׃",
+        "textBangla": "সকল কথার সারসংক্ষেপ এই: ঈশ্বরকে ভয় কর এবং তাঁর আজ্ঞা পালন কর; কারণ এটাই মানুষের সমগ্র কর্তব্য।",
+        "textEnglish": "Now all has been heard; here is the conclusion of the matter: Fear God and keep his commandments, for this is the duty of all mankind."
+      },
+      {
+        "verseNumber": 2,
+        "reference": "উপদেশক ৩:১",
+        "textPrimary": "উপদেশক ৩:১",
+        "textBangla": "প্রতিটি বিষয়ের জন্য একটি নির্ধারিত সময় আছে, এবং আকাশের নিচে প্রতিটি কর্মের জন্য একটি উপযুক্ত কাল আছে।",
+        "textEnglish": "There is a time for everything, and a season for every activity under the heavens."
+      },
+      {
+        "verseNumber": 3,
+        "reference": "উপদেশক মূল শিক্ষা",
+        "textPrimary": "Ecclesiastes",
+        "textBangla": "পার্থিব জীবনের নশ্বরতা, কর্মের ক্ষণস্থায়ী প্রকৃতি এবং স্রষ্টার প্রতি ভয় ও আনুগত্যের চূড়ান্ত আহ্বান।",
+        "textEnglish": "Core teaching and spiritual guidance of the book of Ecclesiastes."
+      }
+    ]
+  },
+  {
+    "id": "bible_22",
+    "chapterNumber": 22,
+    "nameBn": "পরমগীত",
+    "nameOriginal": "שִׁיר הַשִּׁירִים",
+    "nameEn": "Song of Solomon",
+    "classificationBn": "পুরাতন নিয়ম (পবিত্র ঈশ্বরীয় প্রেম ও অনুরাগের গীতি)",
+    "verseCount": 8,
+    "summaryBn": "【পবিত্র বাইবেল (bible.com)】পরমগীত (Song of Solomon)। পুরাতন নিয়ম-এর 22তম পুস্তক। মোট অধ্যায়: 8টি, মোট পদ: 117টি। রচনাকাল: খ্রিস্টপূর্ব আনু. ৯৬৫ অব্দ। লেখক: সলোমন (সোলায়মান আ.)। মূল বার্তা: বিশুদ্ধ মানবিক ভালোবাসা ও স্রষ্টার সাথে মানবাত্মার পরম প্রেমের রূপক কাব্যগাথা।",
+    "bismillahRequired": false,
+    "verses": [
+      {
+        "verseNumber": 1,
+        "reference": "পরমগীত ৮:৬-৭ (প্রেমের শক্তি)",
+        "textPrimary": "כִּֽי־עַזָּ֤ה כַמָּ֙וֶת֙ אַהֲבָ֔ה",
+        "textBangla": "প্রেম মৃত্যুর মতোই শক্তিশালী; বহু জলরাশি প্রেমকে নির্বাপিত করতে পারে না, কোনো নদী একে প্লাবিত করতে পারে না।",
+        "textEnglish": "For love is as strong as death, its jealousy unyielding as the grave. Many waters cannot quench love; rivers cannot sweep it away."
+      },
+      {
+        "verseNumber": 2,
+        "reference": "পরমগীত ৮:৭",
+        "textPrimary": "পরমগীত ৮:৭",
+        "textBangla": "মহাজলরাশিও প্রেমকে নির্বাপিত করতে পারে না, এবং নদীর বন্যাও তাকে ভাসিয়ে নিয়ে যেতে পারে না।",
+        "textEnglish": "Many waters cannot quench love; rivers cannot sweep it away."
+      },
+      {
+        "verseNumber": 3,
+        "reference": "পরমগীত মূল শিক্ষা",
+        "textPrimary": "Song of Solomon",
+        "textBangla": "বিশুদ্ধ মানবিক ভালোবাসা ও স্রষ্টার সাথে মানবাত্মার পরম প্রেমের রূপক কাব্যগাথা।",
+        "textEnglish": "Core teaching and spiritual guidance of the book of Song of Solomon."
+      }
+    ]
+  },
+  {
+    "id": "bible_23",
+    "chapterNumber": 23,
+    "nameBn": "যিশাইয়",
+    "nameOriginal": "יְשַׁעְיָהוּ",
+    "nameEn": "Isaiah",
+    "classificationBn": "পুরাতন নিয়ম (মসিহ ও শান্তিরাজ্যের মহাভবিষ্যদ্বাণী)",
+    "verseCount": 66,
+    "summaryBn": "【পবিত্র বাইবেল (bible.com)】যিশাইয় (Isaiah)। পুরাতন নিয়ম-এর 23তম পুস্তক। মোট অধ্যায়: 66টি, মোট পদ: 1292টি। রচনাকাল: খ্রিস্টপূর্ব আনু. ৭০০ অব্দ। লেখক: যিশাইয় ভাববাদী। মূল বার্তা: ঈশ্বরের পবিত্রতা, ভবিষ্যৎ উদ্ধারকর্তা মসীহের আগমনবার্তা ও শান্তি ও ন্যায়বিচারের চিরন্তন রাজ্য।",
+    "bismillahRequired": false,
+    "verses": [
+      {
+        "verseNumber": 1,
+        "reference": "যিশাইয় ৯:৬ (শান্তিরাজ)",
+        "textPrimary": "כִּי־יֶ֣לֶד יֻלַּד־לָ֗נוּ בֵּ֚ן נִתַּן־לָ֔נוּ וַתְּהִ֥י הַמִּשְׂרָ֖ה עַל־שִׁכְמ֑וֹ",
+        "textBangla": "কারণ আমাদের জন্য এক বালক জন্মগ্রহণ করেছেন, আমাদের একটি পুত্র সন্তান দেওয়া হয়েছে; তাঁর কাঁধে শাসনভার থাকবে এবং তাঁর নাম হবে শান্তির রাজকুমার।",
+        "textEnglish": "For to us a child is born, to us a son is given, and the government will be on his shoulders. And he will be called Prince of Peace."
+      },
+      {
+        "verseNumber": 2,
+        "reference": "যিশাইয় ৪০:৩১",
+        "textPrimary": "যিশাইয় ৪০:৩১",
+        "textBangla": "যারা সদাপ্রভুর আশায় অপেক্ষা করে তারা নতুন শক্তি লাভ করবে; তারা ঈগলের মতো ডানা মেলে আকাশে উঠবে।",
+        "textEnglish": "Those who hope in the Lord will renew their strength. They will soar on wings like eagles."
+      },
+      {
+        "verseNumber": 3,
+        "reference": "যিশাইয় মূল শিক্ষা",
+        "textPrimary": "Isaiah",
+        "textBangla": "ঈশ্বরের পবিত্রতা, ভবিষ্যৎ উদ্ধারকর্তা মসীহের আগমনবার্তা ও শান্তি ও ন্যায়বিচারের চিরন্তন রাজ্য।",
+        "textEnglish": "Core teaching and spiritual guidance of the book of Isaiah."
+      },
+      {
+        "verseNumber": 4,
+        "reference": "যিশাইয় ৪০:৩১",
+        "textPrimary": "וְקוֹיֵ֤ יְהוָה֙ יַחֲלִ֣יפוּ כֹ֔חַ יַעֲל֥וּ אֵ֖בֶר כַּנְּשָׁרִ֑ים יָרRunוּ וְלֹ֣א יִיגָ֔עוּ יֵלְכ֖וּ וְלֹ֥א יִיעָֽפוּ׃",
+        "textBangla": "কিন্তু যারা সদাপ্রভুর ওপর ভরসা রাখে, তারা নতুন শক্তি পাবে; তারা ঈগলের মতো ডানা মেলে ওপরে উঠবে; তারা দৌড়াবে কিন্তু ক্লান্ত হবে না, তারা হাঁটবে কিন্তু দুর্বল হবে না।",
+        "textEnglish": "Those who hope in the Lord will renew their strength. They will soar on wings like eagles; they will run and not grow weary, they will walk and not be faint."
+      },
+      {
+        "verseNumber": 5,
+        "reference": "যিশাইয় ৪১:১০",
+        "textPrimary": "אַל־תִּירָא֙ כִּ֣י עִמְּךָ־אָ֔נִי אַל־תִּשְׁתָּ֖ע כִּֽי־אֲנִ֣י אֱלֹהֶ֑יךָ אִמַּצְתִּ֙יךָ֙ אַף־עֲזַרְתִּ֔יךָ",
+        "textBangla": "ভয় পেয়ো না, কারণ আমি তোমার সঙ্গে আছি; হতাশ হয়ো না, কারণ আমি তোমার ঈশ্বর। আমি তোমাকে শক্তিশালী করব ও সাহায্য করব; আমি আমার ধার্মিকতার ডান হাত দিয়ে তোমাকে ধরে রাখব।",
+        "textEnglish": "So do not fear, for I am with you; do not be dismayed, for I am your God. I will strengthen you and help you; I will uphold you with my righteous right hand."
+      }
+    ]
+  },
+  {
+    "id": "bible_24",
+    "chapterNumber": 24,
+    "nameBn": "যিরমিয়",
+    "nameOriginal": "יִרְמְיָהוּ",
+    "nameEn": "Jeremiah",
+    "classificationBn": "পুরাতন নিয়ম (নূতন নিয়ম ও অনুতাপের মহা আহ্বান)",
+    "verseCount": 52,
+    "summaryBn": "【পবিত্র বাইবেল (bible.com)】যিরমিয় (Jeremiah)। পুরাতন নিয়ম-এর 24তম পুস্তক। মোট অধ্যায়: 52টি, মোট পদ: 1364টি। রচনাকাল: খ্রিস্টপূর্ব আনু. ৫৮৫ অব্দ। লেখক: যিরমিয় ভাববাদী। মূল বার্তা: কান্নার ভাববাদী যিরমিয়ের সতর্কবাণী, অন্তরের রূপান্তর এবং একটি নতুন চিরন্তন চুক্তির প্রতিশ্রুতি।",
+    "bismillahRequired": false,
+    "verses": [
+      {
+        "verseNumber": 1,
+        "reference": "যিরমিয় ২৯:১১ (কল্যাণময় পরিকল্পনা)",
+        "textPrimary": "כִּ֠י אָנֹכִ֞י יָדַ֣עְתִּי אֶת־הַמַּחֲשָׁבֹ֗ת אֲשֶׁ֧ר אָנֹכִ֛י חֹשֵׁ֥ב עֲלֵיכֶ֖ם נְאֻם־יְהוָ֑ה",
+        "textBangla": "সদাপ্রভু বলেন: আমি তোমাদের জন্য যে সংকল্প করেছি তা আমি ভালোভাবেই জানি; তা মঙ্গলেরই সংকল্প, অমঙ্গলের নয়, তোমাদের ভবিষ্যৎ ও আশাপূর্ণ সমাপ্তি দিতে।",
+        "textEnglish": "For I know the plans I have for you, declares the Lord, plans to prosper you and not to harm you, plans to give you hope and a future."
+      },
+      {
+        "verseNumber": 2,
+        "reference": "যিরমিয় ২৯:১১",
+        "textPrimary": "যিরমিয় ২৯:১১",
+        "textBangla": "কারণ আমি তোমাদের বিষয়ে যে সংকল্প পোষণ করি তা আমি জানি; তা মঙ্গলের সংকল্প, অমঙ্গলের নয়—তোমাদের এক সুন্দর ভবিষ্যৎ ও প্রত্যাশা দান করতে।",
+        "textEnglish": "For I know the plans I have for you, plans to prosper you and not to harm you, plans to give you hope and a future."
+      },
+      {
+        "verseNumber": 3,
+        "reference": "যিরমিয় মূল শিক্ষা",
+        "textPrimary": "Jeremiah",
+        "textBangla": "কান্নার ভাববাদী যিরমিয়ের সতর্কবাণী, অন্তরের রূপান্তর এবং একটি নতুন চিরন্তন চুক্তির প্রতিশ্রুতি।",
+        "textEnglish": "Core teaching and spiritual guidance of the book of Jeremiah."
+      }
+    ]
+  },
+  {
+    "id": "bible_25",
+    "chapterNumber": 25,
+    "nameBn": "বিলাপ",
+    "nameOriginal": "אֵיכָה",
+    "nameEn": "Lamentations",
+    "classificationBn": "পুরাতন নিয়ম (জেরুজালেমের পতনে বিলাপ ও ঈশ্বরের অটল কৃপা)",
+    "verseCount": 5,
+    "summaryBn": "【পবিত্র বাইবেল (bible.com)】বিলাপ (Lamentations)। পুরাতন নিয়ম-এর 25তম পুস্তক। মোট অধ্যায়: 5টি, মোট পদ: 154টি। রচনাকাল: খ্রিস্টপূর্ব আনু. ৫৮৬ অব্দ। লেখক: যিরমিয় ভাববাদী। মূল বার্তা: জেরুজালেমের ধ্বংসের ওপর গভীর শোকগাথা ও অন্ধকারের মধ্যেও সদাপ্রভুর প্রতিদিনের নতুন করুণার প্রকাশ।",
+    "bismillahRequired": false,
+    "verses": [
+      {
+        "verseNumber": 1,
+        "reference": "বিলাপ ৩:২২-২৩ (প্রতি প্রভাতে নতুন দয়া)",
+        "textPrimary": "חַסְדֵ֤י יְהוָה֙ כִּ֣י לֹא־תָ֔מְנוּ כִּ֥י לֹא־כָל֖וּ רַחֲמָֽיו׃ חֲדָשִׁים֙ לַבְּקָרִ֔ים",
+        "textBangla": "সদাপ্রভুর অসীম করুণার জন্যই আমরা ধ্বংস হইনি, কারণ তাঁর দয়ার শেষ নেই; প্রতি প্রভাতে তা নতুন হয়ে ওঠে; আপনার বিশ্বস্ততা অপার!",
+        "textEnglish": "Because of the Lord’s great love we are not consumed, for his compassions never fail. They are new every morning; great is your faithfulness."
+      },
+      {
+        "verseNumber": 2,
+        "reference": "বিলাপ ৩:২২-২৩",
+        "textPrimary": "বিলাপ ৩:২২-২৩",
+        "textBangla": "সদাপ্রভুর করুণার কারণেই আমরা ধ্বংস হইনি; প্রতি প্রভাতে তাঁর দয়া নতুনভাবে আবির্ভূত হয়।",
+        "textEnglish": "Because of the Lord’s great love we are not consumed, for his compassions never fail. They are new every morning."
+      },
+      {
+        "verseNumber": 3,
+        "reference": "বিলাপ মূল শিক্ষা",
+        "textPrimary": "Lamentations",
+        "textBangla": "জেরুজালেমের ধ্বংসের ওপর গভীর শোকগাথা ও অন্ধকারের মধ্যেও সদাপ্রভুর প্রতিদিনের নতুন করুণার প্রকাশ।",
+        "textEnglish": "Core teaching and spiritual guidance of the book of Lamentations."
+      }
+    ]
+  },
+  {
+    "id": "bible_26",
+    "chapterNumber": 26,
+    "nameBn": "যিহিষ্কেল",
+    "nameOriginal": "יְחֶזְקֵאל",
+    "nameEn": "Ezekiel",
+    "classificationBn": "পুরাতন নিয়ম (ঈশ্বরের মহিমা, নতুন আত্মা ও জীবন্ত অস্থি)",
+    "verseCount": 48,
+    "summaryBn": "【পবিত্র বাইবেল (bible.com)】যিহিষ্কেল (Ezekiel)। পুরাতন নিয়ম-এর 26তম পুস্তক। মোট অধ্যায়: 48টি, মোট পদ: 1273টি। রচনাকাল: খ্রিস্টপূর্ব আনু. ৫৭০ অব্দ। লেখক: যিহিষ্কেল ভাববাদী। মূল বার্তা: স্বর্গীয় রথের অলৌকিক দর্শন, শুষ্ক অস্থির উপত্যকায় জীবনদান এবং নতুন উপাসনালয়ের রূপরেখা।",
+    "bismillahRequired": false,
+    "verses": [
+      {
+        "verseNumber": 1,
+        "reference": "যিহিষ্কেল ৩৬:২৬ (নতুন হৃদয়)",
+        "textPrimary": "וְנָתַתִּ֤י לָכֶם֙ לֵ֣ב חָדָ֔שׁ וְר֥וּחַ חֲדָשָׁ֖ה אֶתֵּ֣ן בְּקִרְבְּכֶ֑ם",
+        "textBangla": "আমি তোমাদের একটি নতুন হৃদয় দেব এবং তোমাদের অন্তরে একটি নতুন আত্মা স্থাপন করব; তোমাদের শরীর থেকে পাথুরে হৃদয় তুলে নিয়ে মাংসের হৃদয় দান করব।",
+        "textEnglish": "I will give you a new heart and put a new spirit in you; I will remove from you your heart of stone and give you a heart of flesh."
+      },
+      {
+        "verseNumber": 2,
+        "reference": "যিহিষ্কেল ৩৬:২৬",
+        "textPrimary": "যিহিষ্কেল ৩৬:২৬",
+        "textBangla": "আমি তোমাদের এক নতুন অন্তর দান করব এবং তোমাদের মধ্যে এক নতুন আত্মা স্থাপন করব; আমি পাষাণ হৃদয় দূর করে মাংসল কোমল হৃদয় দান করব।",
+        "textEnglish": "I will give you a new heart and put a new spirit in you; I will remove from you your heart of stone and give you a heart of flesh."
+      },
+      {
+        "verseNumber": 3,
+        "reference": "যিহিষ্কেল মূল শিক্ষা",
+        "textPrimary": "Ezekiel",
+        "textBangla": "স্বর্গীয় রথের অলৌকিক দর্শন, শুষ্ক অস্থির উপত্যকায় জীবনদান এবং নতুন উপাসনালয়ের রূপরেখা।",
+        "textEnglish": "Core teaching and spiritual guidance of the book of Ezekiel."
+      }
+    ]
+  },
+  {
+    "id": "bible_27",
+    "chapterNumber": 27,
+    "nameBn": "দানিয়েল",
+    "nameOriginal": "דָּנִיֵּאל",
+    "nameEn": "Daniel",
+    "classificationBn": "পুরাতন নিয়ম (ঈশ্বরের সার্বভৌমত্ব ও শেষ জামানার দর্শন)",
+    "verseCount": 12,
+    "summaryBn": "【পবিত্র বাইবেল (bible.com)】দানিয়েল (Daniel)। পুরাতন নিয়ম-এর 27তম পুস্তক। মোট অধ্যায়: 12টি, মোট পদ: 357টি। রচনাকাল: খ্রিস্টপূর্ব আনু. ৫৩০ অব্দ। লেখক: দানিয়েল ভাববাদী। মূল বার্তা: সিংহের গুহায় দানিয়েলের অলৌকিক সুরক্ষা, অগ্নিকুণ্ডে তিন যুবকের রক্ষা এবং শেষ জমানার ভবিষ্যৎবাণী।",
+    "bismillahRequired": false,
+    "verses": [
+      {
+        "verseNumber": 1,
+        "reference": "দানিয়েল ১২:৩ (জ্ঞানীদের জ্যোতি)",
+        "textPrimary": "וְהַ֨מַּשְׂכִּלִ֔ים יַזְהִ֖רוּ כְּזֹ֣הַר הָרָקִ֑יעַ וּמַצְדִּיקֵי֙ הָֽרַבִּ֔ים כַּכּוֹכָבִ֖ים",
+        "textBangla": "জ্ঞানী ব্যক্তিরা আকাশের তারার মতো উজ্জ্বল হয়ে উঠবে, এবং যারা অনেককে ধর্মের পথে পরিচালিত করেছে তারা চিরকালের জন্য নক্ষত্রের মতো প্রদীপ্ত থাকবে।",
+        "textEnglish": "Those who are wise will shine like the brightness of the heavens, and those who lead many to righteousness, like the stars for ever and ever."
+      },
+      {
+        "verseNumber": 2,
+        "reference": "দানিয়েল ১২:৩",
+        "textPrimary": "দানিয়েল ১২:৩",
+        "textBangla": "যারা প্রজ্ঞাবান তারা আকাশের দীপ্তির মতো উজ্জ্বল হবে, এবং যারা বহু মানুষকে ন্যায়ের পথে পরিচালিত করে তারা চিরকাল তারকারাজির মতো জ্বলজ্বল করবে।",
+        "textEnglish": "Those who are wise will shine like the brightness of the heavens, and those who lead many to righteousness, like the stars forever and ever."
+      },
+      {
+        "verseNumber": 3,
+        "reference": "দানিয়েল মূল শিক্ষা",
+        "textPrimary": "Daniel",
+        "textBangla": "সিংহের গুহায় দানিয়েলের অলৌকিক সুরক্ষা, অগ্নিকুণ্ডে তিন যুবকের রক্ষা এবং শেষ জমানার ভবিষ্যৎবাণী।",
+        "textEnglish": "Core teaching and spiritual guidance of the book of Daniel."
+      }
+    ]
+  },
+  {
+    "id": "bible_28",
+    "chapterNumber": 28,
+    "nameBn": "হোশেয়",
+    "nameOriginal": "הוֹשֵׁעַ",
+    "nameEn": "Hosea",
+    "classificationBn": "পুরাতন নিয়ম (ঈশ্বরের অকৃত্রিম ও ক্ষমাশীল প্রেম)",
+    "verseCount": 14,
+    "summaryBn": "【পবিত্র বাইবেল (bible.com)】হোশেয় (Hosea)। পুরাতন নিয়ম-এর 28তম পুস্তক। মোট অধ্যায়: 14টি, মোট পদ: 197টি। রচনাকাল: খ্রিস্টপূর্ব আনু. ৭১৫ অব্দ। লেখক: হোশেয় ভাববাদী। মূল বার্তা: অবিশ্বস্ত স্ত্রীর প্রতি বিশ্বস্ত স্বামীর প্রেমকে রূপক হিসেবে তুলে ধরে স্রষ্টার অটুট ভালোবাসার বার্তা।",
+    "bismillahRequired": false,
+    "verses": [
+      {
+        "verseNumber": 1,
+        "reference": "হোশেয় ৬:৬ (প্রেম ও করুণা)",
+        "textPrimary": "כִּ֛י חֶ֥סֶד חָפַ֖צְתִּי וְלֹא־זָ֑בַח וְדַ֥עַת אֱלֹהִ֖ים מֵעֹלֽוֹת׃",
+        "textBangla": "আমি বলিদান নয়, বরং দয়া ও ভালোবাসায় সন্তুষ্ট হই; হোমবলির চেয়ে ঈশ্বরের প্রকৃত জ্ঞানই আমার কাম্য।",
+        "textEnglish": "For I desire mercy, not sacrifice, and acknowledgment of God rather than burnt offerings."
+      },
+      {
+        "verseNumber": 2,
+        "reference": "হোশেয় ৬:৬",
+        "textPrimary": "হোশেয় ৬:৬",
+        "textBangla": "কারণ আমি পশু বলিদান নয় বরং প্রেম ও দয়া চাই; হোমবলির চেয়ে ঈশ্বরের জ্ঞানই আমার অধিক প্রিয়।",
+        "textEnglish": "For I desire mercy, not sacrifice, and acknowledgment of God rather than burnt offerings."
+      },
+      {
+        "verseNumber": 3,
+        "reference": "হোশেয় মূল শিক্ষা",
+        "textPrimary": "Hosea",
+        "textBangla": "অবিশ্বস্ত স্ত্রীর প্রতি বিশ্বস্ত স্বামীর প্রেমকে রূপক হিসেবে তুলে ধরে স্রষ্টার অটুট ভালোবাসার বার্তা।",
+        "textEnglish": "Core teaching and spiritual guidance of the book of Hosea."
+      }
+    ]
+  },
+  {
+    "id": "bible_29",
+    "chapterNumber": 29,
+    "nameBn": "যোয়েল",
+    "nameOriginal": "יוֹאֵל",
+    "nameEn": "Joel",
+    "classificationBn": "পুরাতন নিয়ম (পবিত্র আত্মার অভিষেক ও প্রভুর মহান দিবস)",
+    "verseCount": 3,
+    "summaryBn": "【পবিত্র বাইবেল (bible.com)】যোয়েল (Joel)। পুরাতন নিয়ম-এর 29তম পুস্তক। মোট অধ্যায়: 3টি, মোট পদ: 73টি। রচনাকাল: খ্রিস্টপূর্ব আনু. ৮৩৫ অব্দ। লেখক: যোয়েল ভাববাদী। মূল বার্তা: পঙ্গপালের দুর্যোগ, অনুশোচনার ডাক এবং শেষ জমানায় সকল মানুষের ওপর পবিত্র আত্মার বর্ষণের প্রতিশ্রুতি।",
+    "bismillahRequired": false,
+    "verses": [
+      {
+        "verseNumber": 1,
+        "reference": "যোয়েল ২:২৮ (আত্মার বর্ষণ)",
+        "textPrimary": "אֶשְׁפּ֤וֹךְ אֶת־רוּחִי֙ עַל־כָּל־בָּשָׂ֔ר",
+        "textBangla": "এর পর আমি সকল মানুষের ওপর আমার আত্মা বর্ষণ করব; তোমাদের ছেলেমেয়েরা ভবিষ্যৎবাণী করবে এবং বৃদ্ধরা স্বপ্ন দেখবে।",
+        "textEnglish": "And afterward, I will pour out my Spirit on all people. Your sons and daughters will prophesy, your old men will dream dreams."
+      },
+      {
+        "verseNumber": 2,
+        "reference": "যোয়েল ২:২৮",
+        "textPrimary": "যোয়েল ২:২৮",
+        "textBangla": "এরপর আমি সমস্ত মানুষের ওপর আমার আত্মা বর্ষণ করব; তোমাদের ছেলেমেয়েরা ভবিষ্যৎবাণী বলবে এবং বৃদ্ধরা স্বপ্ন দর্শন করবে।",
+        "textEnglish": "And afterward, I will pour out my Spirit on all people. Your sons and daughters will prophesy."
+      },
+      {
+        "verseNumber": 3,
+        "reference": "যোয়েল মূল শিক্ষা",
+        "textPrimary": "Joel",
+        "textBangla": "পঙ্গপালের দুর্যোগ, অনুশোচনার ডাক এবং শেষ জমানায় সকল মানুষের ওপর পবিত্র আত্মার বর্ষণের প্রতিশ্রুতি।",
+        "textEnglish": "Core teaching and spiritual guidance of the book of Joel."
+      }
+    ]
+  },
+  {
+    "id": "bible_30",
+    "chapterNumber": 30,
+    "nameBn": "আমোষ",
+    "nameOriginal": "עָמוֹס",
+    "nameEn": "Amos",
+    "classificationBn": "পুরাতন নিয়ম (সামাজিক সুবিচার ও ন্যায়ের আহ্বান)",
+    "verseCount": 9,
+    "summaryBn": "【পবিত্র বাইবেল (bible.com)】আমোষ (Amos)। পুরাতন নিয়ম-এর 30তম পুস্তক। মোট অধ্যায়: 9টি, মোট পদ: 146টি। রচনাকাল: খ্রিস্টপূর্ব আনু. ৭৬০ অব্দ। লেখক: আমোষ ভাববাদী। মূল বার্তা: সামাজিক অবিচার, দুর্নীতি ও দুর্বলদের শোষণের বিরুদ্ধে তীব্র গর্জন এবং ন্যায়বিচারের প্লাবনের আহ্বান।",
+    "bismillahRequired": false,
+    "verses": [
+      {
+        "verseNumber": 1,
+        "reference": "আমোষ ৫:২৪ (ন্যায়ের প্রবাহ)",
+        "textPrimary": "וְיִגַּ֥ל כַּמַּ֖יִם מִשְׁפָּ֑ט וּצְדָקָ֖ה כְּנַ֥חַל אֵיתָֽן׃",
+        "textBangla": "বরং ন্যায়বিচার জলধারার মতো এবং সততা চিরপ্রবাহী নদীর মতো বয়ে চলুক!",
+        "textEnglish": "But let justice roll on like a river, righteousness like a never-failing stream!"
+      },
+      {
+        "verseNumber": 2,
+        "reference": "আমোস ৫:২৪",
+        "textPrimary": "আমোস ৫:২৪",
+        "textBangla": "বরং ন্যায়বিচার জলস্রোতের মতো প্রবাহিত হোক, এবং ধার্মিকতা এক অবিরত প্রবহমান নদীর মতো বয়ে চলুক।",
+        "textEnglish": "But let justice roll on like a river, righteousness like a never-failing stream!"
+      },
+      {
+        "verseNumber": 3,
+        "reference": "আমোষ মূল শিক্ষা",
+        "textPrimary": "Amos",
+        "textBangla": "সামাজিক অবিচার, দুর্নীতি ও দুর্বলদের শোষণের বিরুদ্ধে তীব্র গর্জন এবং ন্যায়বিচারের প্লাবনের আহ্বান।",
+        "textEnglish": "Core teaching and spiritual guidance of the book of Amos."
+      }
+    ]
+  },
+  {
+    "id": "bible_31",
+    "chapterNumber": 31,
+    "nameBn": "ওবদিয়",
+    "nameOriginal": "עֹבַדְיָה",
+    "nameEn": "Obadiah",
+    "classificationBn": "পুরাতন নিয়ম (ইদোমের বিচার ও ঈশ্বরের ন্যায়পরায়ণতা)",
+    "verseCount": 1,
+    "summaryBn": "【পবিত্র বাইবেল (bible.com)】ওবদিয় (Obadiah)। পুরাতন নিয়ম-এর 31তম পুস্তক। মোট অধ্যায়: 1টি, মোট পদ: 21টি। রচনাকাল: খ্রিস্টপূর্ব আনু. ৫৮৫ অব্দ। লেখক: ওবদিয় ভাববাদী। মূল বার্তা: ইদোম জাতির অহংকারের পতন এবং ঈশ্বরের সার্বজনীন ন্যায়বিচারের দিনের ঘোষণা।",
+    "bismillahRequired": false,
+    "verses": [
+      {
+        "verseNumber": 1,
+        "reference": "ওবদিয় ১:২১ (পরম রাজত্ব)",
+        "textPrimary": "וְהָיְתָ֥ה לַֽיהוָ֖ה הַמְּלוּכָֽה׃",
+        "textBangla": "এবং সার্বভৌমিক রাজত্ব একমাত্র সদাপ্রভুরই হবে।",
+        "textEnglish": "And the kingdom will be the Lord’s."
+      },
+      {
+        "verseNumber": 2,
+        "reference": "ওবদিয় ১:২১",
+        "textPrimary": "ওবদিয় ১:২১",
+        "textBangla": "উদ্ধারকর্তাগণ সিয়োন পর্বতে আরোহণ করবেন, এবং সমস্ত রাজত্ব সদাপ্রভুরই অধীনে থাকবে।",
+        "textEnglish": "Deliverers will go up on Mount Zion, and the kingdom will be the Lord’s."
+      },
+      {
+        "verseNumber": 3,
+        "reference": "ওবদিয় মূল শিক্ষা",
+        "textPrimary": "Obadiah",
+        "textBangla": "ইদোম জাতির অহংকারের পতন এবং ঈশ্বরের সার্বজনীন ন্যায়বিচারের দিনের ঘোষণা।",
+        "textEnglish": "Core teaching and spiritual guidance of the book of Obadiah."
+      }
+    ]
+  },
+  {
+    "id": "bible_32",
+    "chapterNumber": 32,
+    "nameBn": "যোনা",
+    "nameOriginal": "יוֹנָה",
+    "nameEn": "Jonah",
+    "classificationBn": "পুরাতন নিয়ম (নীনবী শহরের অনুতাপ ও ঈশ্বরের অপার দয়া)",
+    "verseCount": 4,
+    "summaryBn": "【পবিত্র বাইবেল (bible.com)】যোনা (Jonah)। পুরাতন নিয়ম-এর 32তম পুস্তক। মোট অধ্যায়: 4টি, মোট পদ: 48টি। রচনাকাল: খ্রিস্টপূর্ব আনু. ৭৬০ অব্দ। লেখক: যোনা (ইউনুস আ.)। মূল বার্তা: নবী যোনার পলায়ন, তিমি মাছের পেটে তিন দিন তিন রাত, নীনবী নগরীর তওবা এবং স্রষ্টার সার্বজনীন দয়ার শিক্ষণ।",
+    "bismillahRequired": false,
+    "verses": [
+      {
+        "verseNumber": 1,
+        "reference": "যোনা ২:৯ (পরিত্রাণ)",
+        "textPrimary": "יְשׁוּעָ֖תָה לַיהוָֽה׃",
+        "textBangla": "পরিত্রাণ একমাত্র সদাপ্রভুরই নিকট হতে আসে।",
+        "textEnglish": "Salvation comes from the Lord."
+      },
+      {
+        "verseNumber": 2,
+        "reference": "যোনা ২:৯",
+        "textPrimary": "যোনা ২:৯",
+        "textBangla": "আমি কৃতজ্ঞতার স্বরে আপনার উদ্দেশ্যে বলিদান করব; পরিত্রাণ সদাপ্রভুরই দান!",
+        "textEnglish": "Salvation comes from the Lord."
+      },
+      {
+        "verseNumber": 3,
+        "reference": "যোনা মূল শিক্ষা",
+        "textPrimary": "Jonah",
+        "textBangla": "নবী যোনার পলায়ন, তিমি মাছের পেটে তিন দিন তিন রাত, নীনবী নগরীর তওবা এবং স্রষ্টার সার্বজনীন দয়ার শিক্ষণ।",
+        "textEnglish": "Core teaching and spiritual guidance of the book of Jonah."
+      }
+    ]
+  },
+  {
+    "id": "bible_33",
+    "chapterNumber": 33,
+    "nameBn": "মীখা",
+    "nameOriginal": "מִיכָה",
+    "nameEn": "Micah",
+    "classificationBn": "পুরাতন নিয়ম (ন্যায় আচরণ, দয়া ও নম্রভাবে চলা)",
+    "verseCount": 7,
+    "summaryBn": "【পবিত্র বাইবেল (bible.com)】মীখা (Micah)। পুরাতন নিয়ম-এর 33তম পুস্তক। মোট অধ্যায়: 7টি, মোট পদ: 105টি। রচনাকাল: খ্রিস্টপূর্ব আনু. ৭০০ অব্দ। লেখক: মীখা ভাববাদী। মূল বার্তা: বৈৎলেহমে মসীহের জন্মস্থান নির্দেশ এবং স্রষ্টার কাছে মানুষের প্রকৃত আবশ্যকীয় গুণের পরিচয়।",
+    "bismillahRequired": false,
+    "verses": [
+      {
+        "verseNumber": 1,
+        "reference": "মীখা ৬:৮ (ঈশ্বরের প্রত্যাশা)",
+        "textPrimary": "מָֽה־יְהוָ֞ה דּוֹרֵ֣שׁ מִמְּךָ֗ כִּ֣י אִם־עֲשׂ֤וֹת מִשְׁפָּט֙ וְאַ֣הֲבַת חֶ֔סֶד וְהַצְנֵ֥עַ לֶ֖כֶת עִם־אֱלֹהֶֽיךָ׃",
+        "textBangla": "হে মানুষ, তিনি তোমাকে জানিয়েছেন কোনটি ভালো; সদাপ্রভু তোমার কাছে কেবল এটাই চান: ন্যায়বিচার করা, দয়া ভালোবাসায় থাকা এবং বিনম্রভাবে ঈশ্বরের সাথে চলা।",
+        "textEnglish": "He has shown you, O mortal, what is good. And what does the Lord require of you? To act justly and to love mercy and to walk humbly with your God."
+      },
+      {
+        "verseNumber": 2,
+        "reference": "মীখা ৬:৮",
+        "textPrimary": "মীখা ৬:৮",
+        "textBangla": "হে মানব, যা ভালো তা তিনি তোমাকে জানিয়েছেন। সদাপ্রভু তোমার কাছে কী চান? কেবল ন্যায় আচরণ করা, দয়াকে ভালোবাসা এবং নম্রভাবে ঈশ্বরের সাথে চলা।",
+        "textEnglish": "He has shown you, O mortal, what is good. And what does the Lord require of you? To act justly and to love mercy and to walk humbly with your God."
+      },
+      {
+        "verseNumber": 3,
+        "reference": "মীখা মূল শিক্ষা",
+        "textPrimary": "Micah",
+        "textBangla": "বৈৎলেহমে মসীহের জন্মস্থান নির্দেশ এবং স্রষ্টার কাছে মানুষের প্রকৃত আবশ্যকীয় গুণের পরিচয়।",
+        "textEnglish": "Core teaching and spiritual guidance of the book of Micah."
+      }
+    ]
+  },
+  {
+    "id": "bible_34",
+    "chapterNumber": 34,
+    "nameBn": "নহূম",
+    "nameOriginal": "נַחוּם",
+    "nameEn": "Nahum",
+    "classificationBn": "পুরাতন নিয়ম (অত্যাচারীর পতন ও সংকটকালে ঈশ্বরের আশ্রয়)",
+    "verseCount": 3,
+    "summaryBn": "【পবিত্র বাইবেল (bible.com)】নহূম (Nahum)। পুরাতন নিয়ম-এর 34তম পুস্তক। মোট অধ্যায়: 3টি, মোট পদ: 47টি। রচনাকাল: খ্রিস্টপূর্ব আনু. ৬৬০ অব্দ। লেখক: নহূম ভাববাদী। মূল বার্তা: অত্যাচারী সাম্রাজ্যের পতন এবং নিপীড়িতদের জন্য সুসংবাদ বহনকারী দূত।",
+    "bismillahRequired": false,
+    "verses": [
+      {
+        "verseNumber": 1,
+        "reference": "নহূম ১:৭ (আশ্রয়স্থল)",
+        "textPrimary": "ט֤וֹב יְהוָה֙ לְמָע֔וֹז בְּי֥וֹם צָרָ֑ה וְיֹדֵ֖עַ חֹ֥סֵי בֽוֹ׃",
+        "textBangla": "সদাপ্রভু মঙ্গলময়; সংকটের দিনে তিনি সুদৃঢ় আশ্রয়দুর্গ; যারা তাঁর শরণাপন্ন হয় তিনি তাদের চেনেন।",
+        "textEnglish": "The Lord is good, a refuge in times of trouble. He cares for those who trust in him."
+      },
+      {
+        "verseNumber": 2,
+        "reference": "নহূম ১:৭",
+        "textPrimary": "নহূম ১:৭",
+        "textBangla": "সদাপ্রভু মঙ্গলময়, সংকটের দিনে তিনি এক নিরাপদ আশ্রয়দুর্গ; যারা তাঁর শরণাপন্ন হয় তিনি তাদের চেনেন।",
+        "textEnglish": "The Lord is good, a refuge in times of trouble. He cares for those who trust in him."
+      },
+      {
+        "verseNumber": 3,
+        "reference": "নহূম মূল শিক্ষা",
+        "textPrimary": "Nahum",
+        "textBangla": "অত্যাচারী সাম্রাজ্যের পতন এবং নিপীড়িতদের জন্য সুসংবাদ বহনকারী দূত।",
+        "textEnglish": "Core teaching and spiritual guidance of the book of Nahum."
+      }
+    ]
+  },
+  {
+    "id": "bible_35",
+    "chapterNumber": 35,
+    "nameBn": "হবক্কূক",
+    "nameOriginal": "חֲבַקּוּק",
+    "nameEn": "Habakkuk",
+    "classificationBn": "পুরাতন নিয়ম (বিশ্বাসীর অটল ভরসা ও আনন্দ)",
+    "verseCount": 3,
+    "summaryBn": "【পবিত্র বাইবেল (bible.com)】হবক্কূক (Habakkuk)। পুরাতন নিয়ম-এর 35তম পুস্তক। মোট অধ্যায়: 3টি, মোট পদ: 56টি। রচনাকাল: খ্রিস্টপূর্ব আনু. ৬০৫ অব্দ। লেখক: হবক্কূক ভাববাদী। মূল বার্তা: পৃথিবীতে মন্দের উপস্থিতির গভীর প্রশ্ন এবং বিশ্বাসের মাধ্যমে ধার্মিকের বেঁচে থাকার নীতি।",
+    "bismillahRequired": false,
+    "verses": [
+      {
+        "verseNumber": 1,
+        "reference": "হবক্কূক ২:৪ (বিশ্বাসে জীবন)",
+        "textPrimary": "וְצַדִּ֖יק בֶּאֱמוּנָת֥וֹ יִחְיֶֽה׃",
+        "textBangla": "কিন্তু ধার্মিক ব্যক্তি নিজের বিশ্বাসের মধ্য দিয়েই জীবিত থাকবে।",
+        "textEnglish": "The righteous person may live by their faithfulness."
+      },
+      {
+        "verseNumber": 2,
+        "reference": "হবক্কূক ৩:১৭-১৮",
+        "textPrimary": "হবক্কূক ৩:১৭-১৮",
+        "textBangla": "যদিও ডুমুর গাছে কুঁড়ি না ধরে এবং দ্রাক্ষালতায় ফল না থাকে, তবুও আমি সদাপ্রভুতে আনন্দ করব এবং আমার উদ্ধারকারী ঈশ্বরে উল্লাস করব।",
+        "textEnglish": "Yet I will rejoice in the Lord, I will be joyful in God my Savior."
+      },
+      {
+        "verseNumber": 3,
+        "reference": "হবক্কূক মূল শিক্ষা",
+        "textPrimary": "Habakkuk",
+        "textBangla": "পৃথিবীতে মন্দের উপস্থিতির গভীর প্রশ্ন এবং বিশ্বাসের মাধ্যমে ধার্মিকের বেঁচে থাকার নীতি।",
+        "textEnglish": "Core teaching and spiritual guidance of the book of Habakkuk."
+      }
+    ]
+  },
+  {
+    "id": "bible_36",
+    "chapterNumber": 36,
+    "nameBn": "সফনিয়",
+    "nameOriginal": "צְפַנְיָה",
+    "nameEn": "Zephaniah",
+    "classificationBn": "পুরাতন নিয়ম (প্রভুর মহান দিন ও আনন্দের জয়ধ্বনি)",
+    "verseCount": 3,
+    "summaryBn": "【পবিত্র বাইবেল (bible.com)】সফনিয় (Zephaniah)। পুরাতন নিয়ম-এর 36তম পুস্তক। মোট অধ্যায়: 3টি, মোট পদ: 53টি। রচনাকাল: খ্রিস্টপূর্ব আনু. ৬২৫ অব্দ। লেখক: সফনিয় ভাববাদী। মূল বার্তা: পাপের শুদ্ধিকরণ এবং বিশ্বব্যাপী সকল জাতির এক পবিত্র ভাষায় প্রভুর সেবা করার স্বপ্ন।",
+    "bismillahRequired": false,
+    "verses": [
+      {
+        "verseNumber": 1,
+        "reference": "সফনিয় ৩:১৭ (রক্ষাকারী আনন্দ)",
+        "textPrimary": "יְהוָ֧ה אֱלֹהַ֛יִךְ בְּקִרְבֵּ֖ךְ גִּבּ֣וֹר יוֹשִׁ֑יעַ יָשִׂ֨ישׂ עָלַ֜יִךְ בְּשִׂמְחָ֗ה",
+        "textBangla": "তোমার ঈশ্বর সদাপ্রভু তোমার সাথে আছেন, তিনি মহাশক্তিশালী ত্রাণকর্তা; তিনি মহা আনন্দে তোমার প্রতি আনন্দ প্রকাশ করবেন ও তাঁর ভালোবাসায় তোমাকে শান্ত করবেন।",
+        "textEnglish": "The Lord your God is with you, the Mighty Warrior who saves. He will take great delight in you; in his love he will no longer rebuke you."
+      },
+      {
+        "verseNumber": 2,
+        "reference": "সফনিয় ৩:১৭",
+        "textPrimary": "সফনিয় ৩:১৭",
+        "textBangla": "তোমার ঈশ্বর সদাপ্রভু তোমার মাঝে আছেন, তিনি এক বিজয়ী যোদ্ধা; তিনি আনন্দের সাথে তোমার ওপর উল্লাস করবেন।",
+        "textEnglish": "The Lord your God is with you, the Mighty Warrior who saves. He will take great delight in you."
+      },
+      {
+        "verseNumber": 3,
+        "reference": "সফনিয় মূল শিক্ষা",
+        "textPrimary": "Zephaniah",
+        "textBangla": "পাপের শুদ্ধিকরণ এবং বিশ্বব্যাপী সকল জাতির এক পবিত্র ভাষায় প্রভুর সেবা করার স্বপ্ন।",
+        "textEnglish": "Core teaching and spiritual guidance of the book of Zephaniah."
+      }
+    ]
+  },
+  {
+    "id": "bible_37",
+    "chapterNumber": 37,
+    "nameBn": "হগয়",
+    "nameOriginal": "חַגַּי",
+    "nameEn": "Haggai",
+    "classificationBn": "পুরাতন নিয়ম (ঈশ্বরের গৃহ নির্মাণের অগ্রাধিকার)",
+    "verseCount": 2,
+    "summaryBn": "【পবিত্র বাইবেল (bible.com)】হগয় (Haggai)। পুরাতন নিয়ম-এর 37তম পুস্তক। মোট অধ্যায়: 2টি, মোট পদ: 38টি। রচনাকাল: খ্রিস্টপূর্ব আনু. ৫২০ অব্দ। লেখক: হগয় ভাববাদী। মূল বার্তা: পবিত্র মন্দির পুনর্নির্মাণে আত্মনিয়োগের আহ্বান এবং ভবিষ্যৎ মন্দিরের অতুলনীয় মহিমা।",
+    "bismillahRequired": false,
+    "verses": [
+      {
+        "verseNumber": 1,
+        "reference": "হগয় ২:৯ (ভবিষ্যতের গৌরব)",
+        "textPrimary": "גָּד֣וֹל יִֽהְיֶ֠ה כְּבוֹד֩ הַבַּ֨יִת הַזֶּ֤ה הָאַֽחֲרוֹן֙ מִן־הָ֣רִאשׁ֔וֹן",
+        "textBangla": "পূর্বের মহিমার চেয়ে এই শেষ গৃহের মহিমা আরও উজ্জ্বল হবে, এবং এই স্থানে আমি শান্তি স্থাপন করব।",
+        "textEnglish": "The glory of this present house will be greater than the glory of the former house, and in this place I will grant peace."
+      },
+      {
+        "verseNumber": 2,
+        "reference": "হগয় ২:৯",
+        "textPrimary": "হগয় ২:৯",
+        "textBangla": "এই উত্তরকালীন গৃহের মহিমা পূর্বের চেয়েও মহিমান্বিত হবে; এবং এই স্থানে আমি শান্তি স্থাপন করব।",
+        "textEnglish": "The glory of this present house will be greater than the glory of the former house, and in this place I will grant peace."
+      },
+      {
+        "verseNumber": 3,
+        "reference": "হগয় মূল শিক্ষা",
+        "textPrimary": "Haggai",
+        "textBangla": "পবিত্র মন্দির পুনর্নির্মাণে আত্মনিয়োগের আহ্বান এবং ভবিষ্যৎ মন্দিরের অতুলনীয় মহিমা।",
+        "textEnglish": "Core teaching and spiritual guidance of the book of Haggai."
+      }
+    ]
+  },
+  {
+    "id": "bible_38",
+    "chapterNumber": 38,
+    "nameBn": "সখরিয়",
+    "nameOriginal": "זְכַרְיָה",
+    "nameEn": "Zechariah",
+    "classificationBn": "পুরাতন নিয়ম (মসিহের আগমন ও আত্মায় বিজয়)",
+    "verseCount": 14,
+    "summaryBn": "【পবিত্র বাইবেল (bible.com)】সখরিয় (Zechariah)। পুরাতন নিয়ম-এর 38তম পুস্তক। মোট অধ্যায়: 14টি, মোট পদ: 211টি। রচনাকাল: খ্রিস্টপূর্ব আনু. ৫২০ অব্দ। লেখক: সখরিয় ভাববাদী। মূল বার্তা: নম্র রাজা হিসেবে গাধার পিঠে মসীহের জেরুজালেমে প্রবেশ ও শান্তি স্থাপনের রূপরেখা।",
+    "bismillahRequired": false,
+    "verses": [
+      {
+        "verseNumber": 1,
+        "reference": "সখরিয় ৪:৬ (আত্মার শক্তি)",
+        "textPrimary": "לֹ֤א בְחַ֙יִל֙ וְלֹ֣א בְכֹ֔חַ כִּ֣י אִם־בְּרוּחִ֔י אָמַ֖ר יְהוָ֥ה צְבָאֽוֹת׃",
+        "textBangla": "বাহুবল দিয়ে নয়, কিংবা শক্তির দ্বারা নয়, বরং একমাত্র আমার আত্মার দ্বারাই এই কার্য সম্পন্ন হবে।",
+        "textEnglish": "Not by might nor by power, but by my Spirit, says the Lord Almighty."
+      },
+      {
+        "verseNumber": 2,
+        "reference": "সখরিয় ৪:৬",
+        "textPrimary": "সখরিয় ৪:৬",
+        "textBangla": "বাহুবল দিয়ে নয় কিংবা সৈন্যসামর্থ্য দিয়ে নয়, বরং আমার পবিত্র আত্মার দ্বারাই তা সম্পন্ন হবে।",
+        "textEnglish": "Not by might nor by power, but by my Spirit, says the Lord Almighty."
+      },
+      {
+        "verseNumber": 3,
+        "reference": "সখরিয় মূল শিক্ষা",
+        "textPrimary": "Zechariah",
+        "textBangla": "নম্র রাজা হিসেবে গাধার পিঠে মসীহের জেরুজালেমে প্রবেশ ও শান্তি স্থাপনের রূপরেখা।",
+        "textEnglish": "Core teaching and spiritual guidance of the book of Zechariah."
+      }
+    ]
+  },
+  {
+    "id": "bible_39",
+    "chapterNumber": 39,
+    "nameBn": "মালাখি",
+    "nameOriginal": "מַלְאָכִי",
+    "nameEn": "Malachi",
+    "classificationBn": "পুরাতন নিয়ম (ধর্মীয় বিশ্বস্ততা ও ধার্মিকতার সূর্য)",
+    "verseCount": 4,
+    "summaryBn": "【পবিত্র বাইবেল (bible.com)】মালাখি (Malachi)। পুরাতন নিয়ম-এর 39তম পুস্তক। মোট অধ্যায়: 4টি, মোট পদ: 55টি। রচনাকাল: খ্রিস্টপূর্ব আনু. ৪৩০ অব্দ। লেখক: মালাখি ভাববাদী। মূল বার্তা: ঈশ্বরের অপরিবর্তনীয় প্রেম, পরিবারের মিলন এবং আলোকিত ভবিষ্যৎ প্রভাতের প্রতিশ্রুতি।",
+    "bismillahRequired": false,
+    "verses": [
+      {
+        "verseNumber": 1,
+        "reference": "মালাখি ৪:২ (ধার্মিকতার সূর্য)",
+        "textPrimary": "וְזָרְחָ֨ה לָכֶ֜ם יִרְאֵ֤י שְׁמִי֙ שֶׁ֣מֶשׁ צְדָקָ֔ה וּמַרְפֵּ֥א בִּכְנָפֶ֑יהָ",
+        "textBangla": "কিন্তু তোমরা যারা আমার নামকে ভয় কর, তোমাদের জন্য ধার্মিকতার সূর্য আরোগ্যময় কিরণ বিস্তার করে উদিত হবে।",
+        "textEnglish": "For you who revere my name, the sun of righteousness will rise with healing in its rays."
+      },
+      {
+        "verseNumber": 2,
+        "reference": "মালাখি ৩:১০",
+        "textPrimary": "মালাখি ৩:১০",
+        "textBangla": "তোমরা সমস্ত দশমাংশ ভাণ্ডারে নিয়ে আস; এবং সদাপ্রভু পরীক্ষা করে দেখুন তিনি আকাশের দুয়ার খুলে অপরিমেয় আশীর্বাদ বর্ষণ করেন কি না।",
+        "textEnglish": "Test me in this, says the Lord Almighty, and see if I will not throw open the floodgates of heaven and pour out so much blessing."
+      },
+      {
+        "verseNumber": 3,
+        "reference": "মালাখি মূল শিক্ষা",
+        "textPrimary": "Malachi",
+        "textBangla": "ঈশ্বরের অপরিবর্তনীয় প্রেম, পরিবারের মিলন এবং আলোকিত ভবিষ্যৎ প্রভাতের প্রতিশ্রুতি।",
+        "textEnglish": "Core teaching and spiritual guidance of the book of Malachi."
+      }
+    ]
+  },
+  {
+    "id": "bible_40",
+    "chapterNumber": 40,
+    "nameBn": "মথি লিখিত সুসমাচার",
+    "nameOriginal": "Κατὰ Μαθθαῖον",
+    "nameEn": "Matthew",
+    "classificationBn": "নতুন নিয়ম (যীশু মসিহের জীবন, পর্বতের উপদেশ ও অলৌকিক কার্য)",
+    "verseCount": 28,
+    "summaryBn": "【পবিত্র বাইবেল (bible.com)】মথি লিখিত সুসমাচার (Matthew)। নতুন নিয়ম-এর 1তম পুস্তক। মোট অধ্যায়: 28টি, মোট পদ: 1071টি। রচনাকাল: খ্রিস্টীয় আনু. ৫০–৬০ অব্দ। লেখক: মথি (করগ্রাহী শিষ্য)। মূল বার্তা: যীশুর বংশাবলি, কুমারী মরিয়মের গর্ভে জন্ম, পর্বতপ্রবচন (Beatitudes), অলৌকিক আরোগ্যদান, ক্রুশারোহণ ও পুনরুত্থান।",
+    "bismillahRequired": false,
+    "verses": [
+      {
+        "verseNumber": 1,
+        "reference": "মথি ৫:৩-১২ (পর্বতের উপদেশ - ধন্যবাণী)",
+        "textPrimary": "Μακάριοι οἱ πτωχοὶ τῷ πνεύματι, ὅτι αὐτῶν ἐστιν ἡ βασιλεία τῶν οὐρανῶν.",
+        "textBangla": "যীশু বললেন: ধন্য তারা, যারা আত্মায় দীনহীন, কারণ স্বর্গরাজ্য তাদেরই। ধন্য শোকাকুল ব্যক্তিরা, কারণ তারা সান্ত্বনা পাবে। ধন্য নম্র ব্যক্তিরা, কারণ তারা পৃথিবীর অধিকারী হবে। ধন্য শান্তি স্থাপনকারীরা, কারণ তারা ঈশ্বরের সন্তান বলে খ্যাত হবে।",
+        "textEnglish": "Blessed are the poor in spirit, for theirs is the kingdom of heaven. Blessed are those who mourn, for they will be comforted. Blessed are the meek, for they will inherit the earth. Blessed are the peacemakers, for they will be called children of God."
+      },
+      {
+        "verseNumber": 2,
+        "reference": "মথি ৫:১৪-১৬",
+        "textPrimary": "Ὑμεῖς ἐστε τὸ φῶς τοῦ κόσμου.",
+        "textBangla": "তোমরা জগতের আলো; পাহাড়ের ওপর অবস্থিত নগর গোপন থাকতে পারে না। তেমনি তোমাদের আলো মানুষের সামনে উজ্জ্বল হোক, যেন তারা তোমাদের সৎকাজ দেখে তোমাদের স্বর্গস্থ পিতার মহিমা কীর্তন করে।",
+        "textEnglish": "You are the light of the world. A town built on a hill cannot be hidden. In the same way, let your light shine before others, that they may see your good deeds and glorify your Father in heaven."
+      },
+      {
+        "verseNumber": 3,
+        "reference": "মথি ৬:৯-১৩ (প্রভুর আদর্শ প্রার্থনা)",
+        "textPrimary": "Πάτερ ἡμῶν ὁ ἐν τοῖς οὐρανοῖς, ἁγιασθήτω τὸ ὄνομά σου",
+        "textBangla": "হে আমাদের স্বর্গস্থ পিতা, তোমার নাম পবিত্র বলে মান্য হোক। তোমার রাজ্য আসুক; তোমার ইচ্ছা যেমন স্বর্গে তেমনি পৃথিবীতেও পূর্ণ হোক। আমাদের দৈনন্দিন অন্ন আজ আমাদের দাও। আর আমাদের অপরাধ ক্ষমা কর, যেমন আমরাও নিজেদের অপরাধীদের ক্ষমা করেছি। আর আমাদের প্রলোভনে পড়তে দিও না, কিন্তু মন্দ থেকে উদ্ধার কর।",
+        "textEnglish": "Our Father in heaven, hallowed be your name, your kingdom come, your will be done, on earth as it is in heaven. Give us today our daily bread. And forgive us our debts, as we also have forgiven our debtors. And lead us not into temptation, but deliver us from the evil one."
+      },
+      {
+        "verseNumber": 4,
+        "reference": "মথি ৭:৭-৮",
+        "textPrimary": "Αἰτεῖτε, καὶ δοθήσεται ὑμῖν· ζητεῖτε, καὶ εὑρήσετε",
+        "textBangla": "চাও, তবেই তোমাদের দেওয়া হবে; খোঁজ কর, তবেই পাবে; দরজায় আঘাত কর, তবেই তোমাদের জন্য খুলে দেওয়া হবে। কারণ যে চায় সে পায়, যে খোঁজে সে পায়, আর যে আঘাত করে তার জন্য খুলে দেওয়া হয়।",
+        "textEnglish": "Ask and it will be given to you; seek and you will find; knock and the door will be opened to you. For everyone who asks receives; the one who seeks finds; and to the one who knocks, the door will be opened."
+      },
+      {
+        "verseNumber": 5,
+        "reference": "মথি ১১:২৮-৩০",
+        "textPrimary": "Δεῦτε πρός με πάντες οἱ κοπιῶντες καὶ πεφορτισμένοι",
+        "textBangla": "হে পরিশ্রান্ত ও ভারাক্রান্ত সকল লোক, আমার কাছে এসো, আমি তোমাদের বিশ্রাম দেব। আমার জোয়াল তোমাদের ওপর তুলে নাও এবং আমার কাছ থেকে শেখো, কারণ আমি শান্ত ও নম্র হৃদয়; আর তোমরা নিজেদের অন্তরে বিশ্রাম পাবে।",
+        "textEnglish": "Come to me, all you who are weary and burdened, and I will give you rest. Take my yoke upon you and learn from me, for I am gentle and humble in heart, and you will find rest for your souls."
+      },
+      {
+        "verseNumber": 6,
+        "reference": "মথি ২৮:১৮-২০ (মহান আদেশ)",
+        "textPrimary": "Πορευθέντες οὖν μαθητεύσατε πάντα τὰ ἔθνη",
+        "textBangla": "যীশু বললেন: স্বর্গে ও পৃথিবীতে সমস্ত কর্তৃত্ব আমাকে দেওয়া হয়েছে। অতএব তোমরা যাও এবং সমস্ত জাতিকে শিষ্য কর; পিতা, পুত্র ও পবিত্র আত্মার নামে তাদের বাপ্তাইজ কর। আর দেখো, যুগান্ত পর্যন্ত আমি সর্বদাই তোমাদের সঙ্গে সঙ্গে আছি।",
+        "textEnglish": "Then Jesus said, \"All authority in heaven and on earth has been given to me. Therefore go and make disciples of all nations, baptizing them in the name of the Father and of the Son and of the Holy Spirit. And surely I am with you always, to the very end of the age.\""
+      }
+    ]
+  },
+  {
+    "id": "bible_41",
+    "chapterNumber": 41,
+    "nameBn": "মার্ক লিখিত সুসমাচার",
+    "nameOriginal": "Κατὰ Μᾶρκον",
+    "nameEn": "Mark",
+    "classificationBn": "নতুন নিয়ম (দাসরূপী মসিহের দ্রুত সেবা ও আত্মদান)",
+    "verseCount": 16,
+    "summaryBn": "【পবিত্র বাইবেল (bible.com)】মার্ক লিখিত সুসমাচার (Mark)। নতুন নিয়ম-এর 2তম পুস্তক। মোট অধ্যায়: 16টি, মোট পদ: 678টি। রচনাকাল: খ্রিস্টীয় আনু. ৫৫–৬৫ অব্দ। লেখক: যোহন মার্ক (পিতরের সঙ্গী)। মূল বার্তা: যীশুর সক্রিয় পরিচর্যা, অন্ধকে দৃষ্টিদান, সমুদ্রের ঝড় শান্ত করা ও আত্মবলিদানের জীবন্ত দলিল।",
+    "bismillahRequired": false,
+    "verses": [
+      {
+        "verseNumber": 1,
+        "reference": "মার্ক ১০:৪৫ (সেবার আদর্শ)",
+        "textPrimary": "καὶ γὰρ ὁ Υἱὸς τοῦ ἀνθρώπου οὐκ ἦλθεν διακονηθῆναι ἀλλὰ διακονῆσαι",
+        "textBangla": "কারণ মানবপুত্রও সেবা পেতে আসেননি, বরং সেবা করতে এবং বহু মানুষের মুক্তির মূল্যের জন্য নিজের প্রাণ দিতে এসেছেন।",
+        "textEnglish": "For even the Son of Man did not come to be served, but to serve, and to give his life as a ransom for many."
+      },
+      {
+        "verseNumber": 2,
+        "reference": "মার্ক ১০:৪৫",
+        "textPrimary": "মার্ক ১০:৪৫",
+        "textBangla": "কারণ মানবপুত্রও সেবা পেতে আসেননি, বরং সেবা করতে এবং বহু মানুষের মুক্তির মূল্যের জন্য নিজের প্রাণ দান করতে এসেছেন।",
+        "textEnglish": "For even the Son of Man did not come to be served, but to serve, and to give his life as a ransom for many."
+      },
+      {
+        "verseNumber": 3,
+        "reference": "মার্ক লিখিত সুসমাচার মূল শিক্ষা",
+        "textPrimary": "Mark",
+        "textBangla": "যীশুর সক্রিয় পরিচর্যা, অন্ধকে দৃষ্টিদান, সমুদ্রের ঝড় শান্ত করা ও আত্মবলিদানের জীবন্ত দলিল।",
+        "textEnglish": "Core teaching and spiritual guidance of the book of Mark."
+      }
+    ]
+  },
+  {
+    "id": "bible_42",
+    "chapterNumber": 42,
+    "nameBn": "লূক লিখিত সুসমাচার",
+    "nameOriginal": "Κατὰ Λουκᾶν",
+    "nameEn": "Luke",
+    "classificationBn": "নতুন নিয়ম (দয়ার্দ্র উদ্ধারকর্তা ও পরিত্রাণের সুসংবাদ)",
+    "verseCount": 24,
+    "summaryBn": "【পবিত্র বাইবেল (bible.com)】লূক লিখিত সুসমাচার (Luke)। নতুন নিয়ম-এর 3তম পুস্তক। মোট অধ্যায়: 24টি, মোট পদ: 1151টি। রচনাকাল: খ্রিস্টীয় আনু. ৬০–৬৮ অব্দ। লেখক: লূক (চিকিৎসক ও সুসমাচার প্রচারক)। মূল বার্তা: উদার সামারীয়ের রূপক, হারানো পুত্রের প্রত্যাবর্তন, দরিদ্র ও সমাজে অবহেলিতদের প্রতি করুণার বিস্তারিত ইতিহাস।",
+    "bismillahRequired": false,
+    "verses": [
+      {
+        "verseNumber": 1,
+        "reference": "লূক ১৫:২৪ (হারানো পুত্রের আনন্দ)",
+        "textPrimary": "ὅτι οὗτος ὁ υἱός μου νεκρὸς ἦν καὶ ἀνέζησεν",
+        "textBangla": "কারণ আমার এই সন্তান তো মৃত ছিল, সে আবার জীবন ফিরে পেয়েছে; সে হারিয়ে গিয়েছিল, তাকে আবার খুঁজে পাওয়া গেছে!",
+        "textEnglish": "For this son of mine was dead and is alive again; he was lost and is found."
+      },
+      {
+        "verseNumber": 2,
+        "reference": "লূক ৪:১৮",
+        "textPrimary": "লূক ৪:১৮",
+        "textBangla": "প্রভুর আত্মা আমার ওপর আছেন, কারণ তিনি আমাকে দরিদ্রদের কাছে সুসংবাদ প্রচার করতে এবং বন্দীদের মুক্তির ঘোষণা দিতে অভিষিক্ত করেছেন।",
+        "textEnglish": "The Spirit of the Lord is on me, because he has anointed me to proclaim good news to the poor."
+      },
+      {
+        "verseNumber": 3,
+        "reference": "লূক লিখিত সুসমাচার মূল শিক্ষা",
+        "textPrimary": "Luke",
+        "textBangla": "উদার সামারীয়ের রূপক, হারানো পুত্রের প্রত্যাবর্তন, দরিদ্র ও সমাজে অবহেলিতদের প্রতি করুণার বিস্তারিত ইতিহাস।",
+        "textEnglish": "Core teaching and spiritual guidance of the book of Luke."
+      }
+    ]
+  },
+  {
+    "id": "bible_43",
+    "chapterNumber": 43,
+    "nameBn": "যোহন লিখিত সুসমাচার",
+    "nameOriginal": "Κατὰ Ἰωάννην",
+    "nameEn": "John",
+    "classificationBn": "নতুন নিয়ম (আদিতে বাক্য ছিলেন ও ঈশ্বরের একজাত পুত্র)",
+    "verseCount": 21,
+    "summaryBn": "【পবিত্র বাইবেল (bible.com)】যোহন লিখিত সুসমাচার (John)। নতুন নিয়ম-এর 4তম পুস্তক। মোট অধ্যায়: 21টি, মোট পদ: 879টি। রচনাকাল: খ্রিস্টীয় আনু. ৮৫–৯৫ অব্দ। লেখক: যোহন প্রেরিত। মূল বার্তা: বাক্যই ঈশ্বর ছিলেন (The Word was God), নিস্তারিণী মেষশাবক, অনন্ত জীবন ও আধ্যাত্মিক সত্যের প্রকাশ।",
+    "bismillahRequired": false,
+    "verses": [
+      {
+        "verseNumber": 1,
+        "reference": "যোহন ১:১-৫",
+        "textPrimary": "Ἐν ἀρχῇ ἦν ὁ λόγος, καὶ ὁ λόγος ἦν πρὸς τὸν θεόν, καὶ θεὸς ἦν ὁ λόγος.",
+        "textBangla": "আদিতে বাক্য ছিলেন, এবং বাক্য ঈশ্বরের সঙ্গে ছিলেন, আর বাক্যই ঈশ্বর ছিলেন। তিনি আদিতে ঈশ্বরের সঙ্গে ছিলেন। তাঁর মাধ্যমেই সব কিছু সৃষ্টি হয়েছিল। তাঁর মধ্যে জীবন ছিল, আর সেই জীবনই ছিল মানুষের আলো। আর সেই আলো অন্ধকারে দীপ্তি দিচ্ছে, অন্ধকার তাকে পরাভূত করতে পারেনি।",
+        "textEnglish": "In the beginning was the Word, and the Word was with God, and the Word was God. He was with God in the beginning. Through him all things were made. In him was life, and that life was the light of all mankind. The light shines in the darkness, and the darkness has not overcome it."
+      },
+      {
+        "verseNumber": 2,
+        "reference": "যোহন ৩:১৬-১৭",
+        "textPrimary": "Οὕτως γὰρ ἠγάπησεν ὁ θεὸς τὸν κόσμον, ὥστε τὸν υἱὸν τὸν μονογενῆ ἔδωκεν",
+        "textBangla": "কারণ ঈশ্বর জগতকে এমন ভালোবেসেছেন যে, তিনি নিজের একমাত্র পুত্রকে দান করলেন, যেন যে কেউ তাঁর ওপর বিশ্বাস করে সে বিনষ্ট না হয়, বরং অনন্ত জীবন পায়। কারণ ঈশ্বর জগতকে দোষী সাব্যস্ত করার জন্য তাঁর পুত্রকে জগতে পাঠাননি, বরং তাঁর মাধ্যমে জগত যেন পরিত্রাণ পায়।",
+        "textEnglish": "For God so loved the world that he gave his one and only Son, that whoever believes in him shall not perish but have eternal life. For God did not send his Son into the world to condemn the world, but to save the world through him."
+      },
+      {
+        "verseNumber": 3,
+        "reference": "যোহন ৮:১২",
+        "textPrimary": "Ἐγώ εἰμι τὸ φῶς τοῦ κόσμου",
+        "textBangla": "যীশু আবার লোকদের বললেন: আমিই জগতের আলো; যে আমাকে অনুসরণ করে সে কখনো অন্ধকারে হাঁটবে না, কিন্তু জীবনের আলো পাবে।",
+        "textEnglish": "Jesus spoke to the people: \"I am the light of the world. Whoever follows me will never walk in darkness, but will have the light of life.\""
+      },
+      {
+        "verseNumber": 4,
+        "reference": "যোহন ১০:১১",
+        "textPrimary": "Ἐγώ εἰμι ὁ ποιμὴν ὁ καλός",
+        "textBangla": "আমিই উত্তম মেষপালক; উত্তম মেষপালক মেষদের জন্য নিজের প্রাণ সমর্পণ করে।",
+        "textEnglish": "I am the good shepherd. The good shepherd lays down his life for the sheep."
+      },
+      {
+        "verseNumber": 5,
+        "reference": "যোহন ১৪:৬",
+        "textPrimary": "Ἐγώ εἰμι ἡ ὁδὸς καὶ ἡ ἀλήθεια καὶ ἡ ζωή",
+        "textBangla": "যীশু তাঁকে বললেন: আমিই পথ, সত্য ও জীবন; আমাকে ছাড়া কেউ পিতার কাছে আসতে পারে না।",
+        "textEnglish": "Jesus answered, \"I am the way and the truth and the life. No one comes to the Father except through me.\""
+      }
+    ]
+  },
+  {
+    "id": "bible_44",
+    "chapterNumber": 44,
+    "nameBn": "প্রেরিতদের কার্য",
+    "nameOriginal": "Πράξεις τῶν Ἀποστόλων",
+    "nameEn": "Acts",
+    "classificationBn": "নতুন নিয়ম (পবিত্র আত্মার অবতরণ ও আদিমণ্ডলীর বিস্তার)",
+    "verseCount": 28,
+    "summaryBn": "【পবিত্র বাইবেল (bible.com)】প্রেরিতদের কার্য (Acts)। নতুন নিয়ম-এর 5তম পুস্তক। মোট অধ্যায়: 28টি, মোট পদ: 1007টি। রচনাকাল: খ্রিস্টীয় আনু. ৬২ অব্দ। লেখক: লূক ভাববাদী ও ইতিহাসবিদ। মূল বার্তা: পবিত্র আত্মার আগমন, আদি মণ্ডলীর প্রতিষ্ঠা, স্তিফানের আত্মদান ও পৌলের সুদূরপ্রসারী প্রচারযাত্রা।",
+    "bismillahRequired": false,
+    "verses": [
+      {
+        "verseNumber": 1,
+        "reference": "প্রেরিত ১:৮ (সাক্ষ্যদানের শক্তি)",
+        "textPrimary": "ἀλλὰ λήμψεσθε δύναμιν ἐπελθόντος τοῦ Ἁγίου Πνεύματος ἐφ’ ὑμᾶς",
+        "textBangla": "কিন্তু পবিত্র আত্মা তোমাদের ওপর এলে তোমরা শক্তি পাবে; এবং তোমরা পৃথিবীর প্রান্ত পর্যন্ত আমার সাক্ষী হবে।",
+        "textEnglish": "You will receive power when the Holy Spirit comes on you; and you will be my witnesses to the ends of the earth."
+      },
+      {
+        "verseNumber": 2,
+        "reference": "প্রেরিত ১:৮",
+        "textPrimary": "প্রেরিত ১:৮",
+        "textBangla": "কিন্তু যখন পবিত্র আত্মা তোমাদের ওপর আসবেন, তখন তোমরা অলৌকিক শক্তি পাবে এবং পৃথিবীর শেষ সীমা পর্যন্ত আমার সাক্ষী হবে।",
+        "textEnglish": "But you will receive power when the Holy Spirit comes on you; and you will be my witnesses to the ends of the earth."
+      },
+      {
+        "verseNumber": 3,
+        "reference": "প্রেরিতদের কার্য মূল শিক্ষা",
+        "textPrimary": "Acts",
+        "textBangla": "পবিত্র আত্মার আগমন, আদি মণ্ডলীর প্রতিষ্ঠা, স্তিফানের আত্মদান ও পৌলের সুদূরপ্রসারী প্রচারযাত্রা।",
+        "textEnglish": "Core teaching and spiritual guidance of the book of Acts."
+      }
+    ]
+  },
+  {
+    "id": "bible_45",
+    "chapterNumber": 45,
+    "nameBn": "রোমীয়",
+    "nameOriginal": "Πρὸς Ῥωμαίους",
+    "nameEn": "Romans",
+    "classificationBn": "নতুন নিয়ম (বিশ্বাস দ্বারা ধার্মিকতা ও আত্মিক মুক্তি)",
+    "verseCount": 16,
+    "summaryBn": "【পবিত্র বাইবেল (bible.com)】রোমীয় (Romans)। নতুন নিয়ম-এর 6তম পুস্তক। মোট অধ্যায়: 16টি, মোট পদ: 433টি। রচনাকাল: খ্রিস্টীয় আনু. ৫৭ অব্দ। লেখক: পৌল প্রেরিত (হযরত পৌল)। মূল বার্তা: বিশ্বাসের মাধ্যমে ধার্মিক গণ্য হওয়া, অনুগ্রহের প্রাচুর্য ও ঐশ্বরিক প্রেমের অপরাজেয় শক্তি।",
+    "bismillahRequired": false,
+    "verses": [
+      {
+        "verseNumber": 1,
+        "reference": "রোমীয় ৮:২৮ (সকল কিছুর সমন্বয়)",
+        "textPrimary": "οἴδαμεν δὲ ὅτι τοῖς ἀγαπῶσιν τὸν Θεὸν πάντα συνεργεῖ εἰς ἀγαθόν",
+        "textBangla": "আমরা জানি, যারা ঈশ্বরকে ভালোবাসে তাদের সব কিছু মঙ্গলের জন্যই একসঙ্গে কার্য সাধন করে।",
+        "textEnglish": "And we know that in all things God works for the good of those who love him, who have been called according to his purpose."
+      },
+      {
+        "verseNumber": 2,
+        "reference": "রোমীয় ৮:২৮",
+        "textPrimary": "রোমীয় ৮:২৮",
+        "textBangla": "আমরা জানি যারা ঈশ্বরকে ভালোবাসে এবং তাঁর সংকল্প অনুসারে আহ্বান পেয়েছে, তাদের মঙ্গলের জন্যই সমস্ত বিষয় একসাথে কাজ করে।",
+        "textEnglish": "And we know that in all things God works for the good of those who love him, who have been called according to his purpose."
+      },
+      {
+        "verseNumber": 3,
+        "reference": "রোমীয় মূল শিক্ষা",
+        "textPrimary": "Romans",
+        "textBangla": "বিশ্বাসের মাধ্যমে ধার্মিক গণ্য হওয়া, অনুগ্রহের প্রাচুর্য ও ঐশ্বরিক প্রেমের অপরাজেয় শক্তি।",
+        "textEnglish": "Core teaching and spiritual guidance of the book of Romans."
+      },
+      {
+        "verseNumber": 4,
+        "reference": "রোমীয় ৮:২৮",
+        "textPrimary": "οἴδαμεν δὲ ὅτι τοῖς ἀγαπῶσιν τὸν θεὸν πάντα συνεργεῖ εἰς ἀγαθόν",
+        "textBangla": "আমরা জানি যে, যারা ঈশ্বরকে প্রেম করে এবং তাঁর সংকল্প অনুসারে আহূত হয়েছে, তাদের মঙ্গলের জন্য ঈশ্বর সমস্ত বিষয় একত্রে সমন্বয় করেন।",
+        "textEnglish": "And we know that in all things God works for the good of those who love him, who have been called according to his purpose."
+      },
+      {
+        "verseNumber": 5,
+        "reference": "রোমীয় ৮:৩১",
+        "textPrimary": "εἰ ὁ θεὸς ὑπὲρ ἡμῶν, τίς καθ’ ἡμῶν;",
+        "textBangla": "ঈশ্বর যদি আমাদের পক্ষে থাকেন, তবে আমাদের বিপক্ষে কে দাঁড়াতে পারে?",
+        "textEnglish": "If God is for us, who can be against us?"
+      },
+      {
+        "verseNumber": 6,
+        "reference": "রোমীয় ১২:২",
+        "textPrimary": "καὶ μὴ συσχηματίζεσθε τῷ αἰῶνι τούτῳ, ἀλλὰ μεταμορφοῦσθε τῇ ἀνακαινώσει τοῦ νοός",
+        "textBangla": "তোমরা এই জগতের অনুরূপ আচরণ করো না, বরং তোমাদের মনের নতুনীকরণের মাধ্যমে রূপান্তরিত হও, যেন তোমরা জানতে পার ঈশ্বরের ইচ্ছা কী—যা উত্তম, গ্রহণযোগ্য ও সিদ্ধ।",
+        "textEnglish": "Do not conform to the pattern of this world, but be transformed by the renewing of your mind."
+      }
+    ]
+  },
+  {
+    "id": "bible_46",
+    "chapterNumber": 46,
+    "nameBn": "১ করিন্থীয়",
+    "nameOriginal": "Πρὸς Κορινθίους Α",
+    "nameEn": "1 Corinthians",
+    "classificationBn": "নতুন নিয়ম (মণ্ডলীর শৃঙ্খলা, পুনরুত্থান ও মহান প্রেমস্তোত্র)",
+    "verseCount": 16,
+    "summaryBn": "【পবিত্র বাইবেল (bible.com)】১ করিন্থীয় (1 Corinthians)। নতুন নিয়ম-এর 7তম পুস্তক। মোট অধ্যায়: 16টি, মোট পদ: 437টি। রচনাকাল: খ্রিস্টীয় আনু. ৫৫ অব্দ। লেখক: পৌল প্রেরিত। মূল বার্তা: আত্মিক বরদানসমূহ, পুনরুত্থানের নিশ্চিত আশা এবং ত্রয়োদশ অধ্যায়ের কালজয়ী প্রেমের সঙ্গীত।",
+    "bismillahRequired": false,
+    "verses": [
+      {
+        "verseNumber": 1,
+        "reference": "১ করিন্থীয় ১৩:১-৩",
+        "textPrimary": "Ἐὰν ταῖς γλώσσαις τῶν ἀνθρώπων λαλῶ καὶ τῶν ἀγγέλων, ἀγάπην δὲ μὴ ἔχω",
+        "textBangla": "আমি যদি মানুষ ও স্বর্গদূতদের ভাষায় কথা বলি কিন্তু আমার যদি প্রেম না থাকে, তবে আমি শুধু কাঁসর বা করতাল মাত্র। আর আমার যদি ভবিষ্যদ্বাণী করার ক্ষমতা থাকে এবং সমস্ত রহস্য ও জ্ঞান জানি, আর পর্বত স্থানান্তর করার মতো পূর্ণ বিশ্বাসও থাকে, কিন্তু প্রেম না থাকে, তবে আমি কিছুই নই।",
+        "textEnglish": "If I speak in the tongues of men or of angels, but do not have love, I am only a resounding gong or a clanging cymbal. If I have the gift of prophecy and can fathom all mysteries and all knowledge, and if I have a faith that can move mountains, but do not have love, I am nothing."
+      },
+      {
+        "verseNumber": 2,
+        "reference": "১ করিন্থীয় ১৩:৪-৮ (প্রেমের রূপ)",
+        "textPrimary": "Ἡ ἀγάπη μακροθυμεῖ, χρηστεύεται ἡ ἀγάπη, οὐ ζηλοῖ",
+        "textBangla": "প্রেম চিরসহিষ্ণু, প্রেম দয়ালু; প্রেম হিংসা করে না, অহংকার করে না, স্পর্ধা দেখায় না; তা অভদ্র আচরণ করে না, নিজের স্বার্থ খোঁজে না, রুষ্ট হয় না, অপকারের হিসাব রাখে না; অন্যায়ে আনন্দিত হয় না, কিন্তু সত্যের সাথে আনন্দ প্রকাশ করে। প্রেম সব কিছু সহ্য করে, সব কিছু বিশ্বাস করে, সব কিছুতে আশা রাখে, সব কিছু বহন করে। প্রেম কখনো শেষ হয় না।",
+        "textEnglish": "Love is patient, love is kind. It does not envy, it does not boast, it is not proud. It does not dishonor others, it is not self-seeking, it is not easily angered, it keeps no record of wrongs. Love does not delight in evil but rejoices with the truth. It always protects, always trusts, always hopes, always perseveres. Love never fails."
+      },
+      {
+        "verseNumber": 3,
+        "reference": "১ করিন্থীয় ১৩:১৩",
+        "textPrimary": "Νυνὶ δὲ μένει πίστις, ἐλπίς, ἀγάπη, τὰ τρία ταῦτα· μείζων δὲ τούτων ἡ ἀγάπη.",
+        "textBangla": "এখন তবে বিশ্বাস, আশা ও প্রেম—এই তিনটি টিকে থাকে; কিন্তু এদের মধ্যে প্রেমই শ্রেষ্ঠতম।",
+        "textEnglish": "And now these three remain: faith, hope and love. But the greatest of these is love."
+      }
+    ]
+  },
+  {
+    "id": "bible_47",
+    "chapterNumber": 47,
+    "nameBn": "২ করিন্থীয়",
+    "nameOriginal": "Πρὸς Κορινθίους Β",
+    "nameEn": "2 Corinthians",
+    "classificationBn": "নতুন নিয়ম (ঈশ্বরের অনুগ্রহ, সান্ত্বনা ও নতুন সৃষ্টি)",
+    "verseCount": 13,
+    "summaryBn": "【পবিত্র বাইবেল (bible.com)】২ করিন্থীয় (2 Corinthians)। নতুন নিয়ম-এর 8তম পুস্তক। মোট অধ্যায়: 13টি, মোট পদ: 256টি। রচনাকাল: খ্রিস্টীয় আনু. ৫৬ অব্দ। লেখক: পৌল প্রেরিত। মূল বার্তা: দুর্বলতার মাঝে ঐশ্বরিক শক্তির পূর্ণতা, সান্ত্বনা ও এক নতুন সৃষ্টি হওয়ার আনন্দ।",
+    "bismillahRequired": false,
+    "verses": [
+      {
+        "verseNumber": 1,
+        "reference": "২ করিন্থীয় ১২:৯ (অনগ্রহের প্রাচুর্য)",
+        "textPrimary": "Ἀρκεῖ σοι ἡ χάρις μου· ἡ γὰρ δύναμις ἐν ἀσθενείᾳ τελεῖται.",
+        "textBangla": "প্রভু বললেন: আমার অনুগ্রহই তোমার জন্য যথেষ্ট, কারণ দুর্বলতার মাঝেই আমার পরাক্রম পূর্ণতা পায়।",
+        "textEnglish": "My grace is sufficient for you, for my power is made perfect in weakness."
+      },
+      {
+        "verseNumber": 2,
+        "reference": "২ করিন্থীয় ৫:১৭",
+        "textPrimary": "২ করিন্থীয় ৫:১৭",
+        "textBangla": "অতএব কেউ যদি খ্রীষ্টে থাকে, সে এক নতুন সৃষ্টি; পুরাতন সবকিছু অতীত হয়েছে, দেখো, নতুন সবকিছু আবির্ভূত হয়েছে!",
+        "textEnglish": "Therefore, if anyone is in Christ, the new creation has come: The old has gone, the new is here!"
+      },
+      {
+        "verseNumber": 3,
+        "reference": "২ করিন্থীয় মূল শিক্ষা",
+        "textPrimary": "2 Corinthians",
+        "textBangla": "দুর্বলতার মাঝে ঐশ্বরিক শক্তির পূর্ণতা, সান্ত্বনা ও এক নতুন সৃষ্টি হওয়ার আনন্দ।",
+        "textEnglish": "Core teaching and spiritual guidance of the book of 2 Corinthians."
+      }
+    ]
+  },
+  {
+    "id": "bible_48",
+    "chapterNumber": 48,
+    "nameBn": "গালাতীয়",
+    "nameOriginal": "Πρὸς Γαλάτας",
+    "nameEn": "Galatians",
+    "classificationBn": "নতুন নিয়ম (ব্যবস্থার অধীনতা থেকে মুক্তি ও আত্মার ফল)",
+    "verseCount": 6,
+    "summaryBn": "【পবিত্র বাইবেল (bible.com)】গালাতীয় (Galatians)। নতুন নিয়ম-এর 9তম পুস্তক। মোট অধ্যায়: 6টি, মোট পদ: 149টি। রচনাকাল: খ্রিস্টীয় আনু. ৪৯ অব্দ। লেখক: পৌল প্রেরিত। মূল বার্তা: আত্মিক স্বাধীনতা এবং পবিত্র আত্মার নয়টি অপূর্ব ফল (Fruit of the Spirit)।",
+    "bismillahRequired": false,
+    "verses": [
+      {
+        "verseNumber": 1,
+        "reference": "গালাতীয় ৫:২২-২৩ (আত্মার ফল)",
+        "textPrimary": "ὁ δὲ καρπὸς τοῦ Πνεύματός ἐστιν ἀγάπη, χαρά, εἰρήνη",
+        "textBangla": "কিন্তু আত্মার ফল হলো: প্রেম, আনন্দ, শান্তি, ধৈর্য, দয়া, মঙ্গলভাব, বিশ্বস্ততা, নম্রতা ও আত্মনিয়ন্ত্রণ।",
+        "textEnglish": "The fruit of the Spirit is love, joy, peace, forbearance, kindness, goodness, faithfulness, gentleness and self-control."
+      },
+      {
+        "verseNumber": 2,
+        "reference": "গালাতীয় ৫:২২-২৩",
+        "textPrimary": "গালাতীয় ৫:২২-২৩",
+        "textBangla": "কিন্তু আত্মার ফল হলো প্রেম, আনন্দ, শান্তি, ধৈর্য, দয়া, মঙ্গলভাব, বিশ্বস্ততা, নম্রতা ও আত্মসংযম।",
+        "textEnglish": "But the fruit of the Spirit is love, joy, peace, forbearance, kindness, goodness, faithfulness, gentleness and self-control."
+      },
+      {
+        "verseNumber": 3,
+        "reference": "গালাতীয় মূল শিক্ষা",
+        "textPrimary": "Galatians",
+        "textBangla": "আত্মিক স্বাধীনতা এবং পবিত্র আত্মার নয়টি অপূর্ব ফল (Fruit of the Spirit)।",
+        "textEnglish": "Core teaching and spiritual guidance of the book of Galatians."
+      }
+    ]
+  },
+  {
+    "id": "bible_49",
+    "chapterNumber": 49,
+    "nameBn": "ইফিষীয়",
+    "nameOriginal": "Πρὸς Ἐφεσίους",
+    "nameEn": "Ephesians",
+    "classificationBn": "নতুন নিয়ম (অনুগ্রহের পরিত্রাণ ও ঈশ্বরের পূর্ণাঙ্গ সমরসজ্জা)",
+    "verseCount": 6,
+    "summaryBn": "【পবিত্র বাইবেল (bible.com)】ইফিষীয় (Ephesians)। নতুন নিয়ম-এর 10তম পুস্তক। মোট অধ্যায়: 6টি, মোট পদ: 155টি। রচনাকাল: খ্রিস্টীয় আনু. ৬০ অব্দ। লেখক: পৌল প্রেরিত। মূল বার্তা: ঈশ্বরের অনুগ্রহে পরিত্রাণ ও অশুভ শক্তির বিরুদ্ধে ঈশ্বরের পূর্ণ রণসজ্জা (Armor of God)।",
+    "bismillahRequired": false,
+    "verses": [
+      {
+        "verseNumber": 1,
+        "reference": "ইফিষীয় ২:৮-৯ (অনুগ্রহে উদ্ধার)",
+        "textPrimary": "τῇ γὰρ χάριτί ἐστε σεσῳσμένοι διὰ πίστεως",
+        "textBangla": "কারণ অনুগ্রহের দ্বারাই বিশ্বাসের মাধ্যমে তোমরা পরিত্রাণ পেয়েছ; এটা তোমাদের নিজের কাজ নয়, ঈশ্বরেরই নিখরচায় দান।",
+        "textEnglish": "For it is by grace you have been saved, through faith—and this is not from yourselves, it is the gift of God."
+      },
+      {
+        "verseNumber": 2,
+        "reference": "ইফিষীয় ২:৮-৯",
+        "textPrimary": "ইফিষীয় ২:৮-৯",
+        "textBangla": "কারণ অনুগ্রহের মাধ্যমেই বিশ্বাসের দ্বারা তোমরা পরিত্রাণ পেয়েছ; এটি তোমাদের নিজেদের থেকে নয়, এটি ঈশ্বরের দান।",
+        "textEnglish": "For it is by grace you have been saved, through faith—and this is not from yourselves, it is the gift of God."
+      },
+      {
+        "verseNumber": 3,
+        "reference": "ইফিষীয় মূল শিক্ষা",
+        "textPrimary": "Ephesians",
+        "textBangla": "ঈশ্বরের অনুগ্রহে পরিত্রাণ ও অশুভ শক্তির বিরুদ্ধে ঈশ্বরের পূর্ণ রণসজ্জা (Armor of God)।",
+        "textEnglish": "Core teaching and spiritual guidance of the book of Ephesians."
+      }
+    ]
+  },
+  {
+    "id": "bible_50",
+    "chapterNumber": 50,
+    "nameBn": "ফিলিপীয়",
+    "nameOriginal": "Πρὸς Φιλιππησίους",
+    "nameEn": "Philippians",
+    "classificationBn": "নতুন নিয়ম (প্রভুতে সর্বদা আনন্দ ও সকল কিছু করার শক্তি)",
+    "verseCount": 4,
+    "summaryBn": "【পবিত্র বাইবেল (bible.com)】ফিলিপীয় (Philippians)। নতুন নিয়ম-এর 11তম পুস্তক। মোট অধ্যায়: 4টি, মোট পদ: 104টি। রচনাকাল: খ্রিস্টীয় আনু. ৬১ অব্দ। লেখক: পৌল প্রেরিত। মূল বার্তা: কারাগারের শিকলেও আনন্দের গান, খ্রীষ্টের নম্রতা এবং অনন্ত বলের সন্ধান।",
+    "bismillahRequired": false,
+    "verses": [
+      {
+        "verseNumber": 1,
+        "reference": "ফিলিপীয় ৪:১৩ (সীমাহীন সামর্থ্য)",
+        "textPrimary": "πάντα ἰσχύω ἐν τῷ ἐνδυναμοῦντί με.",
+        "textBangla": "যিনি আমাকে শক্তি জোগান, তাঁর মধ্য দিয়ে আমি সব কিছু করতে পারি।",
+        "textEnglish": "I can do all this through him who gives me strength."
+      },
+      {
+        "verseNumber": 2,
+        "reference": "ফিলিপীয় ৪:১৩",
+        "textPrimary": "ফিলিপীয় ৪:১৩",
+        "textBangla": "যিনি আমাকে শক্তি দেন, তাঁর মাধ্যমে আমি সমস্ত কিছু সম্পন্ন করতে পারি।",
+        "textEnglish": "I can do all this through him who gives me strength."
+      },
+      {
+        "verseNumber": 3,
+        "reference": "ফিলিপীয় মূল শিক্ষা",
+        "textPrimary": "Philippians",
+        "textBangla": "কারাগারের শিকলেও আনন্দের গান, খ্রীষ্টের নম্রতা এবং অনন্ত বলের সন্ধান।",
+        "textEnglish": "Core teaching and spiritual guidance of the book of Philippians."
+      },
+      {
+        "verseNumber": 4,
+        "reference": "ফিলিপীয় ৪:৬-৭",
+        "textPrimary": "μηδὲν μεριμνᾶτε, ἀλλ’ ἐν παντὶ τῇ προσευχῇ καὶ τῇ δεήσει μετὰ εὐχαριστίας",
+        "textBangla": "কোনো বিষয়ে উদ্বিগ্ন হয়ো না, বরং সর্বাবস্থায় প্রার্থনা ও বিনতির মাধ্যমে কৃতজ্ঞতাসহ তোমাদের নিবেদন ঈশ্বরের কাছে জ্ঞাপন কর। তাহলে ঈশ্বরের সেই শান্তি, যা সমস্ত বোধগম্যতার অতীত, তোমাদের হৃদয় ও মনকে সুরক্ষিত রাখবে।",
+        "textEnglish": "Do not be anxious about anything, but in every situation, by prayer and petition, with thanksgiving, present your requests to God. And the peace of God will guard your hearts."
+      },
+      {
+        "verseNumber": 5,
+        "reference": "ফিলিপীয় ৪:১৩",
+        "textPrimary": "πάντα ἰσχύω ἐν τῷ ἐνδυναμοῦντί με.",
+        "textBangla": "যিনি আমাকে শক্তি দেন, তাঁর সাহায্যেই আমি সবকিছু করতে সমর্থ।",
+        "textEnglish": "I can do all this through him who gives me strength."
+      }
+    ]
+  },
+  {
+    "id": "bible_51",
+    "chapterNumber": 51,
+    "nameBn": "কলসীয়",
+    "nameOriginal": "Πρὸς Κολοσσαεῖς",
+    "nameEn": "Colossians",
+    "classificationBn": "নতুন নিয়ম (খ্রীষ্টের পরিপূর্ণতা ও প্রেমময় জীবনধারা)",
+    "verseCount": 4,
+    "summaryBn": "【পবিত্র বাইবেল (bible.com)】কলসীয় (Colossians)। নতুন নিয়ম-এর 12তম পুস্তক। মোট অধ্যায়: 4টি, মোট পদ: 95টি। রচনাকাল: খ্রিস্টীয় আনু. ৬১ অব্দ। লেখক: পৌল প্রেরিত। মূল বার্তা: সৃষ্টির কেন্দ্রে খ্রীষ্টের শ্রেষ্ঠত্ব এবং স্বর্গীয় বিষয়ের ওপর মন নিবদ্ধ করার প্রেরণা।",
+    "bismillahRequired": false,
+    "verses": [
+      {
+        "verseNumber": 1,
+        "reference": "কলসীয় ৩:১২ (দয়ার ভূষণ)",
+        "textPrimary": "Ἐνδύσασθε οὖν ὡς ἐκλεκτοὶ τοῦ Θεοῦ σπλάγχνα οἰκτιρμοῦ, χρηστότητα",
+        "textBangla": "অতএব ঈশ্বরের মনোনীত লোকদের মতো দয়া, মঙ্গলভাব, নম্রতা, মৃদুভাব ও দীর্ঘসহিষ্ণুতার ভূষণ পরিধান কর।",
+        "textEnglish": "Clothe yourselves with compassion, kindness, humility, gentleness and patience."
+      },
+      {
+        "verseNumber": 2,
+        "reference": "কলসীয় ৩:১২-১৪",
+        "textPrimary": "কলসীয় ৩:১২-১৪",
+        "textBangla": "তোমরা করুণাপূর্ণ হৃদয়, দয়া, বিনয়, নম্রতা ও ধৈর্য পরিধান কর; এবং এই সবকিছুর ওপর প্রেম পরিধান কর, যা নিখুঁত ঐক্যের বন্ধন।",
+        "textEnglish": "Clothe yourselves with compassion, kindness, humility, gentleness and patience. And over all these virtues put on love, which binds them all together."
+      },
+      {
+        "verseNumber": 3,
+        "reference": "কলসীয় মূল শিক্ষা",
+        "textPrimary": "Colossians",
+        "textBangla": "সৃষ্টির কেন্দ্রে খ্রীষ্টের শ্রেষ্ঠত্ব এবং স্বর্গীয় বিষয়ের ওপর মন নিবদ্ধ করার প্রেরণা।",
+        "textEnglish": "Core teaching and spiritual guidance of the book of Colossians."
+      }
+    ]
+  },
+  {
+    "id": "bible_52",
+    "chapterNumber": 52,
+    "nameBn": "১ থিষলনীকীয়",
+    "nameOriginal": "Πρὸς Θεσσαλονικεῖς Α",
+    "nameEn": "1 Thessalonians",
+    "classificationBn": "নতুন নিয়ম (পবিত্রতা, নিরন্তর প্রার্থনা ও মসিহের দ্বিতীয় আগমন)",
+    "verseCount": 5,
+    "summaryBn": "【পবিত্র বাইবেল (bible.com)】১ থিষলনীকীয় (1 Thessalonians)। নতুন নিয়ম-এর 13তম পুস্তক। মোট অধ্যায়: 5টি, মোট পদ: 89টি। রচনাকাল: খ্রিস্টীয় আনু. ৫১ অব্দ। লেখক: পৌল প্রেরিত। মূল বার্তা: প্রভুর দ্বিতীয় আগমনের আশা, অটুট প্রার্থনা ও সকল পরিস্থিতিতে কৃতজ্ঞতা।",
+    "bismillahRequired": false,
+    "verses": [
+      {
+        "verseNumber": 1,
+        "reference": "১ থিষলনীকীয় ৫:১৬-১৮ (অবিরাম প্রার্থনা)",
+        "textPrimary": "Πάντοτε χαίρετε, ἀδιαλείπτως προσεύχεσθε, ἐν παντὶ εὐχαριστεῖτε",
+        "textBangla": "সর্বদা আনন্দ কর, অবিরাম প্রার্থনা কর, এবং সব অবস্থাতেই কৃতজ্ঞতা প্রকাশ কর।",
+        "textEnglish": "Rejoice always, pray continually, give thanks in all circumstances."
+      },
+      {
+        "verseNumber": 2,
+        "reference": "১ থিষলনীকীয় ৫:১৬-১৮",
+        "textPrimary": "১ থিষলনীকীয় ৫:১৬-১৮",
+        "textBangla": "সর্বদা আনন্দ কর, বিরতিহীনভাবে প্রার্থনা কর, এবং সকল পরিস্থিতিতে কৃতজ্ঞতা প্রকাশ কর।",
+        "textEnglish": "Rejoice always, pray continually, give thanks in all circumstances."
+      },
+      {
+        "verseNumber": 3,
+        "reference": "১ থিষলনীকীয় মূল শিক্ষা",
+        "textPrimary": "1 Thessalonians",
+        "textBangla": "প্রভুর দ্বিতীয় আগমনের আশা, অটুট প্রার্থনা ও সকল পরিস্থিতিতে কৃতজ্ঞতা।",
+        "textEnglish": "Core teaching and spiritual guidance of the book of 1 Thessalonians."
+      }
+    ]
+  },
+  {
+    "id": "bible_53",
+    "chapterNumber": 53,
+    "nameBn": "২ থিষলনীকীয়",
+    "nameOriginal": "Πρὸς Θεσσαλονικεῖς Β",
+    "nameEn": "2 Thessalonians",
+    "classificationBn": "নতুন নিয়ম (বিশ্বাসে দৃঢ় থাকা ও অলসতা পরিহার)",
+    "verseCount": 3,
+    "summaryBn": "【পবিত্র বাইবেল (bible.com)】২ থিষলনীকীয় (2 Thessalonians)। নতুন নিয়ম-এর 14তম পুস্তক। মোট অধ্যায়: 3টি, মোট পদ: 47টি। রচনাকাল: খ্রিস্টীয় আনু. ৫১ অব্দ। লেখক: পৌল প্রেরিত। মূল বার্তা: ধৈর্যের সাথে প্রভুর দিনের প্রতীক্ষা এবং নিষ্ঠার সাথে পরিশ্রমের শিক্ষা।",
+    "bismillahRequired": false,
+    "verses": [
+      {
+        "verseNumber": 1,
+        "reference": "২ থিষলনীকীয় ৩:৩ (বিশ্বস্ত ঈশ্বর)",
+        "textPrimary": "Πιστὸς δέ ἐστιν ὁ Κύριος, ὃς στηρίξει ὑμᾶς καὶ φυλάξει ἀπὸ τοῦ πονηροῦ.",
+        "textBangla": "কিন্তু প্রভু বিশ্বস্ত; তিনি তোমাদের সুদৃঢ় করবেন এবং মন্দের হাত থেকে সুরক্ষিত রাখবেন।",
+        "textEnglish": "The Lord is faithful, and he will strengthen you and protect you from the evil one."
+      },
+      {
+        "verseNumber": 2,
+        "reference": "২ থিষলনীকীয় ৩:৩",
+        "textPrimary": "২ থিষলনীকীয় ৩:৩",
+        "textBangla": "কিন্তু প্রভু বিশ্বস্ত; তিনি তোমাদের সুদৃঢ় করবেন এবং সমস্ত অনিষ্ট থেকে সুরক্ষিত রাখবেন।",
+        "textEnglish": "But the Lord is faithful, and he will strengthen you and protect you from the evil one."
+      },
+      {
+        "verseNumber": 3,
+        "reference": "২ থিষলনীকীয় মূল শিক্ষা",
+        "textPrimary": "2 Thessalonians",
+        "textBangla": "ধৈর্যের সাথে প্রভুর দিনের প্রতীক্ষা এবং নিষ্ঠার সাথে পরিশ্রমের শিক্ষা।",
+        "textEnglish": "Core teaching and spiritual guidance of the book of 2 Thessalonians."
+      }
+    ]
+  },
+  {
+    "id": "bible_54",
+    "chapterNumber": 54,
+    "nameBn": "১ তীমথিয়",
+    "nameOriginal": "Πρὸς Τιμόθεον Α",
+    "nameEn": "1 Timothy",
+    "classificationBn": "নতুন নিয়ম (মণ্ডলীর পরিচালনা ও বিশ্বাসের উত্তম যুদ্ধ)",
+    "verseCount": 6,
+    "summaryBn": "【পবিত্র বাইবেল (bible.com)】১ তীমথিয় (1 Timothy)। নতুন নিয়ম-এর 15তম পুস্তক। মোট অধ্যায়: 6টি, মোট পদ: 113টি। রচনাকাল: খ্রিস্টীয় আনু. ৬৩ অব্দ। লেখক: পৌল প্রেরিত। মূল বার্তা: মণ্ডলীর নেতৃত্ব, বিশুদ্ধ নীতিশিক্ষা ও সন্তোষের সাথে ভক্তির মহামূল্য ধন।",
+    "bismillahRequired": false,
+    "verses": [
+      {
+        "verseNumber": 1,
+        "reference": "১ তীমথিয় ৬:৬ (সন্তোষের ঐশ্বর্য)",
+        "textPrimary": "Ἔστιν δὲ πορισμὸς μέγας ἡ εὐσέβεια μετὰ αὐταρκείας·",
+        "textBangla": "কিন্তু যে সন্তুষ্ট থাকতে জানে, তার কাছে ভক্তিই হলো মহা লাভের বিষয়।",
+        "textEnglish": "Godliness with contentment is great gain."
+      },
+      {
+        "verseNumber": 2,
+        "reference": "১ তীমথিয় ৬:৬",
+        "textPrimary": "১ তীমথিয় ৬:৬",
+        "textBangla": "সন্তোষের সাথে ঈশ্বরের প্রতি ভক্তি এক মহাধন।",
+        "textEnglish": "Godliness with contentment is great gain."
+      },
+      {
+        "verseNumber": 3,
+        "reference": "১ তীমথিয় মূল শিক্ষা",
+        "textPrimary": "1 Timothy",
+        "textBangla": "মণ্ডলীর নেতৃত্ব, বিশুদ্ধ নীতিশিক্ষা ও সন্তোষের সাথে ভক্তির মহামূল্য ধন।",
+        "textEnglish": "Core teaching and spiritual guidance of the book of 1 Timothy."
+      }
+    ]
+  },
+  {
+    "id": "bible_55",
+    "chapterNumber": 55,
+    "nameBn": "২ তীমথিয়",
+    "nameOriginal": "Πρὸς Τιμόθεον Β",
+    "nameEn": "2 Timothy",
+    "classificationBn": "নতুন নিয়ম (ঐশ্বরিক অনুপ্রেরণায় শাস্ত্র ও জীবনের দৌড় সম্পন্ন)",
+    "verseCount": 4,
+    "summaryBn": "【পবিত্র বাইবেল (bible.com)】২ তীমথিয় (2 Timothy)। নতুন নিয়ম-এর 16তম পুস্তক। মোট অধ্যায়: 4টি, মোট পদ: 83টি। রচনাকাল: খ্রিস্টীয় আনু. ৬৭ অব্দ। লেখক: পৌল প্রেরিত। মূল বার্তা: বিশ্বাসের সুযুদ্ধ সম্পন্ন করা, শাস্ত্রের ঐশ্বরিক প্রেরণা এবং সাহসিকতার আত্মা।",
+    "bismillahRequired": false,
+    "verses": [
+      {
+        "verseNumber": 1,
+        "reference": "২ তীমথিয় ১:৭ (সাহস ও প্রেম)",
+        "textPrimary": "οὐ γὰρ ἔδωκεν ἡμῖν ὁ Θεὸς πνεῦμα δειλίας, ἀλλὰ δυνάμεως καὶ ἀγάπης",
+        "textBangla": "কারণ ঈশ্বর আমাদের ভয়ের আত্মা দেননি, বরং শক্তি, প্রেম ও আত্মসংযমের আত্মা দিয়েছেন।",
+        "textEnglish": "For the Spirit God gave us does not make us timid, but gives us power, love and self-discipline."
+      },
+      {
+        "verseNumber": 2,
+        "reference": "২ তীমথিয় ১:৭",
+        "textPrimary": "২ তীমথিয় ১:৭",
+        "textBangla": "কারণ ঈশ্বর আমাদের ভয়ের আত্মা দেননি, বরং শক্তি, প্রেম ও আত্মসংযমের আত্মা দিয়েছেন।",
+        "textEnglish": "For the Spirit God gave us does not make us timid, but gives us power, love and self-discipline."
+      },
+      {
+        "verseNumber": 3,
+        "reference": "২ তীমথিয় মূল শিক্ষা",
+        "textPrimary": "2 Timothy",
+        "textBangla": "বিশ্বাসের সুযুদ্ধ সম্পন্ন করা, শাস্ত্রের ঐশ্বরিক প্রেরণা এবং সাহসিকতার আত্মা।",
+        "textEnglish": "Core teaching and spiritual guidance of the book of 2 Timothy."
+      }
+    ]
+  },
+  {
+    "id": "bible_56",
+    "chapterNumber": 56,
+    "nameBn": "তীত",
+    "nameOriginal": "Πρὸς Τίτον",
+    "nameEn": "Titus",
+    "classificationBn": "নতুন নিয়ম (ধার্মিক নেতৃত্ব ও সৎকাজের শিক্ষা)",
+    "verseCount": 3,
+    "summaryBn": "【পবিত্র বাইবেল (bible.com)】তীত (Titus)। নতুন নিয়ম-এর 17তম পুস্তক। মোট অধ্যায়: 3টি, মোট পদ: 46টি। রচনাকাল: খ্রিস্টীয় আনু. ৬৫ অব্দ। লেখক: পৌল প্রেরিত। মূল বার্তা: সৎকাজের অনুপ্রেরণা, পরিবারের সুশৃঙ্খলা ও উদ্ধারকারী অনুগ্রহের শিক্ষা।",
+    "bismillahRequired": false,
+    "verses": [
+      {
+        "verseNumber": 1,
+        "reference": "তীত ২:১১ (সার্বজনীন অনুগ্রহ)",
+        "textPrimary": "Ἐπεφάνη γὰρ ἡ χάρις τοῦ Θεοῦ σωτήριος πᾶσιν ἀνθρώποις",
+        "textBangla": "কারণ ঈশ্বরের পরিত্রাণকারী অনুগ্রহ সমস্ত মানুষের উদ্দেশ্যে প্রকাশিত হয়েছে।",
+        "textEnglish": "For the grace of God has appeared that offers salvation to all people."
+      },
+      {
+        "verseNumber": 2,
+        "reference": "তীত ২:১১",
+        "textPrimary": "তীত ২:১১",
+        "textBangla": "কারণ ঈশ্বরের অনুগ্রহ আবির্ভূত হয়েছে, যা সমস্ত মানুষের জন্য পরিত্রাণ বয়ে আনে।",
+        "textEnglish": "For the grace of God has appeared that offers salvation to all people."
+      },
+      {
+        "verseNumber": 3,
+        "reference": "তীত মূল শিক্ষা",
+        "textPrimary": "Titus",
+        "textBangla": "সৎকাজের অনুপ্রেরণা, পরিবারের সুশৃঙ্খলা ও উদ্ধারকারী অনুগ্রহের শিক্ষা।",
+        "textEnglish": "Core teaching and spiritual guidance of the book of Titus."
+      }
+    ]
+  },
+  {
+    "id": "bible_57",
+    "chapterNumber": 57,
+    "nameBn": "ফিলীমন",
+    "nameOriginal": "Πρὸς Φιλήμονα",
+    "nameEn": "Philemon",
+    "classificationBn": "নতুন নিয়ম (ক্ষমা, ভ্রাতৃত্ববোধ ও খ্রীষ্টীয় ভালোবাসা)",
+    "verseCount": 1,
+    "summaryBn": "【পবিত্র বাইবেল (bible.com)】ফিলীমন (Philemon)। নতুন নিয়ম-এর 18তম পুস্তক। মোট অধ্যায়: 1টি, মোট পদ: 25টি। রচনাকাল: খ্রিস্টীয় আনু. ৬০ অব্দ। লেখক: পৌল প্রেরিত। মূল বার্তা: ক্ষমা, মানবমর্যাদা এবং পলাতক দাস ওনেষিমকে ভালোবাসার ভাই হিসেবে বরণের আবেদন।",
+    "bismillahRequired": false,
+    "verses": [
+      {
+        "verseNumber": 1,
+        "reference": "ফিলীমন ১:১৬ (ভাই হিসেবে গ্রহণ)",
+        "textPrimary": "οὐκέτι ὡς δοῦλον ἀλλὰ ὑπὲρ δοῦλον, ἀδελφὸν ἀγαπητόν",
+        "textBangla": "আর দাস হিসেবে নয়, বরং দাসের চেয়েও উত্তম—একজন অতি প্রিয় ভাই হিসেবে।",
+        "textEnglish": "No longer as a slave, but better than a slave, as a dear brother."
+      },
+      {
+        "verseNumber": 2,
+        "reference": "ফিলীমন ১:৬",
+        "textPrimary": "ফিলীমন ১:৬",
+        "textBangla": "আমি প্রার্থনা করি যেন তোমাদের বিশ্বাসের সহভাগিতা খ্রীষ্টের মধ্যে আমাদের সমস্ত কল্যাণের গভীর উপলব্ধিতে ফলপ্রসূ হয়।",
+        "textEnglish": "I pray that your partnership with us in the faith may be effective in deepening your understanding of every good thing."
+      },
+      {
+        "verseNumber": 3,
+        "reference": "ফিলীমন মূল শিক্ষা",
+        "textPrimary": "Philemon",
+        "textBangla": "ক্ষমা, মানবমর্যাদা এবং পলাতক দাস ওনেষিমকে ভালোবাসার ভাই হিসেবে বরণের আবেদন।",
+        "textEnglish": "Core teaching and spiritual guidance of the book of Philemon."
+      }
+    ]
+  },
+  {
+    "id": "bible_58",
+    "chapterNumber": 58,
+    "nameBn": "ইব্রীয়",
+    "nameOriginal": "Πρὸς Ἑβραίους",
+    "nameEn": "Hebrews",
+    "classificationBn": "নতুন নিয়ম (মহাযাজক যীশু ও বিশ্বাসের মহিমান্বিত আদর্শ)",
+    "verseCount": 13,
+    "summaryBn": "【পবিত্র বাইবেল (bible.com)】ইব্রীয় (Hebrews)। নতুন নিয়ম-এর 19তম পুস্তক। মোট অধ্যায়: 13টি, মোট পদ: 303টি। রচনাকাল: খ্রিস্টীয় আনু. ৬৮ অব্দ। লেখক: অজ্ঞাত প্রেরিতিক শিক্ষক। মূল বার্তা: মহাযাজক হিসেবে খ্রীষ্টের শ্রেষ্ঠত্ব এবং একাদশ অধ্যায়ের বিশ্বাসের বীরদের গৌরবময় ইতিহাস।",
+    "bismillahRequired": false,
+    "verses": [
+      {
+        "verseNumber": 1,
+        "reference": "ইব্রীয় ১১:১ (বিশ্বাসের সংজ্ঞা)",
+        "textPrimary": "Ἔστιν δὲ πίστις ἐλπιζομένων ὑπόστασις, πραγμάτων ἔλεγχος οὐ βλεπομένων.",
+        "textBangla": "বিশ্বাস হলো যা আমরা আশা করি তার দৃঢ় প্রত্যয়, এবং যা আমরা চোখে দেখি না তার সত্যতার প্রমাণ।",
+        "textEnglish": "Now faith is confidence in what we hope for and assurance about what we do not see."
+      },
+      {
+        "verseNumber": 2,
+        "reference": "ইব্রীয় ১১:১",
+        "textPrimary": "ইব্রীয় ১১:১",
+        "textBangla": "বিশ্বাস হলো যা আশা করা যায় তার সুনিশ্চিত প্রত্যয় এবং যা দেখা যায় না তার অকাট্য প্রমাণ।",
+        "textEnglish": "Now faith is confidence in what we hope for and assurance about what we do not see."
+      },
+      {
+        "verseNumber": 3,
+        "reference": "ইব্রীয় মূল শিক্ষা",
+        "textPrimary": "Hebrews",
+        "textBangla": "মহাযাজক হিসেবে খ্রীষ্টের শ্রেষ্ঠত্ব এবং একাদশ অধ্যায়ের বিশ্বাসের বীরদের গৌরবময় ইতিহাস।",
+        "textEnglish": "Core teaching and spiritual guidance of the book of Hebrews."
+      }
+    ]
+  },
+  {
+    "id": "bible_59",
+    "chapterNumber": 59,
+    "nameBn": "যাকোব",
+    "nameOriginal": "Ἰακώβου",
+    "nameEn": "James",
+    "classificationBn": "নতুন নিয়ম (কার্যকারী বাস্তব বিশ্বাস ও জিহ্বা সংযম)",
+    "verseCount": 5,
+    "summaryBn": "【পবিত্র বাইবেল (bible.com)】যাকোব (James)। নতুন নিয়ম-এর 20তম পুস্তক। মোট অধ্যায়: 5টি, মোট পদ: 108টি। রচনাকাল: খ্রিস্টীয় আনু. ৪৮ অব্দ। লেখক: যাকোব (প্রভুর ভ্রাতা)। মূল বার্তা: কর্মে রূপায়িত জীবন্ত বিশ্বাস, জিহ্বা সংযম ও প্রার্থনার অলৌকিক শক্তি।",
+    "bismillahRequired": false,
+    "verses": [
+      {
+        "verseNumber": 1,
+        "reference": "যাকোব ২:২৬ (কর্মে বিশ্বাস)",
+        "textPrimary": "ὥσπερ γὰρ τὸ σῶμα χωρὶς πνεύματος νεκρόν ἐστιν, οὕτως καὶ ἡ πίστις χωρὶς ἔργων νεκρά ἐστιν.",
+        "textBangla": "কারণ আত্মা ছাড়া দেহ যেমন মৃত, তেমনই কর্ম ছাড়া বিশ্বাসও মৃত।",
+        "textEnglish": "As the body without the spirit is dead, so faith without deeds is dead."
+      },
+      {
+        "verseNumber": 2,
+        "reference": "যাকোব ১:২২",
+        "textPrimary": "যাকোব ১:২২",
+        "textBangla": "তোমরা বাণীর কার্যকারী হও, কেবল শ্রোতা হয়ে নিজেদের প্রতারিত করো না।",
+        "textEnglish": "Do not merely listen to the word, and so deceive yourselves. Do what it says."
+      },
+      {
+        "verseNumber": 3,
+        "reference": "যাকোব মূল শিক্ষা",
+        "textPrimary": "James",
+        "textBangla": "কর্মে রূপায়িত জীবন্ত বিশ্বাস, জিহ্বা সংযম ও প্রার্থনার অলৌকিক শক্তি।",
+        "textEnglish": "Core teaching and spiritual guidance of the book of James."
+      }
+    ]
+  },
+  {
+    "id": "bible_60",
+    "chapterNumber": 60,
+    "nameBn": "১ পিতর",
+    "nameOriginal": "Πέτρου Α",
+    "nameEn": "1 Peter",
+    "classificationBn": "নতুন নিয়ম (কষ্টে আশা ও ঈশ্বরের দৃষ্টিতে মূল্যবান পাথর)",
+    "verseCount": 5,
+    "summaryBn": "【পবিত্র বাইবেল (bible.com)】১ পিতর (1 Peter)। নতুন নিয়ম-এর 21তম পুস্তক। মোট অধ্যায়: 5টি, মোট পদ: 105টি। রচনাকাল: খ্রিস্টীয় আনু. ৬৩ অব্দ। লেখক: পিতর প্রেরিত (সিমোন পিতর)। মূল বার্তা: কষ্টের মাঝে জীবন্ত আশা, পবিত্র রাজকীয় যাজকদল এবং সমস্ত দুশ্চিন্তা ঈশ্বরে অর্পণের প্রেরণা।",
+    "bismillahRequired": false,
+    "verses": [
+      {
+        "verseNumber": 1,
+        "reference": "১ পিতর ৫:৭ (সকল ভার অর্পণ)",
+        "textPrimary": "πᾶσαν τὴν μέριμναν ὑμῶν ἐπιρίψαντες ἐπ’ αὐτόν, ὅτι αὐτῷ μέλει περὶ ὑμῶν.",
+        "textBangla": "তোমাদের সমস্ত দুশ্চিন্তা ও উদ্বেগ তাঁর উপর সমর্পণ কর, কারণ তিনি তোমাদের যত্ন নেন।",
+        "textEnglish": "Cast all your anxiety on him because he cares for you."
+      },
+      {
+        "verseNumber": 2,
+        "reference": "১ পিতর ৫:৭",
+        "textPrimary": "১ পিতর ৫:৭",
+        "textBangla": "তোমাদের সমস্ত উদ্বেগ ও দুশ্চিন্তা তাঁর ওপর অর্পণ কর, কারণ তিনি তোমাদের যত্ন নেন।",
+        "textEnglish": "Cast all your anxiety on him because he cares for you."
+      },
+      {
+        "verseNumber": 3,
+        "reference": "১ পিতর মূল শিক্ষা",
+        "textPrimary": "1 Peter",
+        "textBangla": "কষ্টের মাঝে জীবন্ত আশা, পবিত্র রাজকীয় যাজকদল এবং সমস্ত দুশ্চিন্তা ঈশ্বরে অর্পণের প্রেরণা।",
+        "textEnglish": "Core teaching and spiritual guidance of the book of 1 Peter."
+      }
+    ]
+  },
+  {
+    "id": "bible_61",
+    "chapterNumber": 61,
+    "nameBn": "২ পিতর",
+    "nameOriginal": "Πέτρου Β",
+    "nameEn": "2 Peter",
+    "classificationBn": "নতুন নিয়ম (ঐশ্বরিক স্বভাব ও প্রভুর আগমন প্রতীক্ষা)",
+    "verseCount": 3,
+    "summaryBn": "【পবিত্র বাইবেল (bible.com)】২ পিতর (2 Peter)। নতুন নিয়ম-এর 22তম পুস্তক। মোট অধ্যায়: 3টি, মোট পদ: 61টি। রচনাকাল: খ্রিস্টীয় আনু. ৬৭ অব্দ। লেখক: পিতর প্রেরিত। মূল বার্তা: ঈশ্বরের স্বভাবের অংশীদার হওয়া, প্রজ্ঞার বৃদ্ধি ও প্রভুর দীর্ঘসহিষ্ণুতার রহস্য।",
+    "bismillahRequired": false,
+    "verses": [
+      {
+        "verseNumber": 1,
+        "reference": "২ পিতর ৩:৯ (ঈশ্বরের ধৈর্য)",
+        "textPrimary": "οὐ βραδύνει Κύριος τῆς ἐπαγγελίας... ἀλλὰ μακροθυμεῖ εἰς ὑμᾶς",
+        "textBangla": "প্রভু তাঁর প্রতিশ্রুতি রক্ষায় বিলম্ব করেন না; তিনি চান না যে কেউ বিনষ্ট হোক, বরং চান সকলেই মন ফিরাক।",
+        "textEnglish": "The Lord is patient with you, not wanting anyone to perish, but everyone to come to repentance."
+      },
+      {
+        "verseNumber": 2,
+        "reference": "২ পিতর ৩:৯",
+        "textPrimary": "২ পিতর ৩:৯",
+        "textBangla": "প্রভু তাঁর প্রতিজ্ঞা পালনে বিলম্ব করেন না; বরং তিনি ধৈর্য ধারণ করেন, কারণ তিনি চান না কেউ বিনষ্ট হোক, বরং সকলে অনুশোচনা করুক।",
+        "textEnglish": "The Lord is not slow in keeping his promise... Instead he is patient with you, not wanting anyone to perish."
+      },
+      {
+        "verseNumber": 3,
+        "reference": "২ পিতর মূল শিক্ষা",
+        "textPrimary": "2 Peter",
+        "textBangla": "ঈশ্বরের স্বভাবের অংশীদার হওয়া, প্রজ্ঞার বৃদ্ধি ও প্রভুর দীর্ঘসহিষ্ণুতার রহস্য।",
+        "textEnglish": "Core teaching and spiritual guidance of the book of 2 Peter."
+      }
+    ]
+  },
+  {
+    "id": "bible_62",
+    "chapterNumber": 62,
+    "nameBn": "১ যোহন",
+    "nameOriginal": "Ἰωάννου Α",
+    "nameEn": "1 John",
+    "classificationBn": "নতুন নিয়ম (ঈশ্বর প্রেম ও সত্যে গমনাগমন)",
+    "verseCount": 5,
+    "summaryBn": "【পবিত্র বাইবেল (bible.com)】১ যোহন (1 John)। নতুন নিয়ম-এর 23তম পুস্তক। মোট অধ্যায়: 5টি, মোট পদ: 105টি। রচনাকাল: খ্রিস্টীয় আনু. ৯০ অব্দ। লেখক: যোহন প্রেরিত। মূল বার্তা: ঈশ্বরই প্রেম (God is love), পাপের স্বীকৃতি ও নির্ভীক ভালোবাসার বার্তা।",
+    "bismillahRequired": false,
+    "verses": [
+      {
+        "verseNumber": 1,
+        "reference": "১ যোহন ৪:১৮ (নিখুঁত প্রেম)",
+        "textPrimary": "φόβος οὐκ ἔστιν ἐν τῇ ἀγάπῃ, ἀλλ’ ἡ τελεία ἀγάπη ἔξω βάλλει τὸν φόβον",
+        "textBangla": "প্রেমে কোনো ভয় নেই; বরং নিখুঁত প্রেম ভয়কে তাড়িয়ে দেয়।",
+        "textEnglish": "There is no fear in love. But perfect love drives out fear."
+      },
+      {
+        "verseNumber": 2,
+        "reference": "১ যোহন ৪:৭-৮",
+        "textPrimary": "১ যোহন ৪:৭-৮",
+        "textBangla": "প্রিয়জনরা, আসুন আমরা একে অপরকে ভালোবাসি, কারণ প্রেম ঈশ্বর থেকে উৎপন্ন; যে ভালোবাসে না সে ঈশ্বরকে জানে না, কারণ ঈশ্বরই প্রেম।",
+        "textEnglish": "Dear friends, let us love one another, for love comes from God. Whoever does not love does not know God, because God is love."
+      },
+      {
+        "verseNumber": 3,
+        "reference": "১ যোহন মূল শিক্ষা",
+        "textPrimary": "1 John",
+        "textBangla": "ঈশ্বরই প্রেম (God is love), পাপের স্বীকৃতি ও নির্ভীক ভালোবাসার বার্তা।",
+        "textEnglish": "Core teaching and spiritual guidance of the book of 1 John."
+      }
+    ]
+  },
+  {
+    "id": "bible_63",
+    "chapterNumber": 63,
+    "nameBn": "২ যোহন",
+    "nameOriginal": "Ἰωάννου Β",
+    "nameEn": "2 John",
+    "classificationBn": "নতুন নিয়ম (সত্যে ও প্রেমে চলার আদেশ)",
+    "verseCount": 1,
+    "summaryBn": "【পবিত্র বাইবেল (bible.com)】২ যোহন (2 John)। নতুন নিয়ম-এর 24তম পুস্তক। মোট অধ্যায়: 1টি, মোট পদ: 13টি। রচনাকাল: খ্রিস্টীয় আনু. ৯০ অব্দ। লেখক: যোহন প্রেরিত। মূল বার্তা: সত্য ও প্রেমে পথচলা এবং ভ্রান্ত শিক্ষা থেকে সাবধান থাকার উপদেশ।",
+    "bismillahRequired": false,
+    "verses": [
+      {
+        "verseNumber": 1,
+        "reference": "২ যোহন ১:৬ (প্রেমের জীবন)",
+        "textPrimary": "καὶ αὕτη ἐστὶν ἡ ἀγάπη, ἵνα περιπατῶμεν κατὰ τὰς ἐντολὰς αὐτοῦ·",
+        "textBangla": "প্রেমের অর্থ হলো: আমরা তাঁর আজ্ঞা অনুসারে জীবন পরিচালনা করব।",
+        "textEnglish": "And this is love: that we walk in obedience to his commands."
+      },
+      {
+        "verseNumber": 2,
+        "reference": "২ যোহন ১:৬",
+        "textPrimary": "২ যোহন ১:৬",
+        "textBangla": "এবং এই হলো প্রেম: আমরা যেন তাঁর আদেশানুসারে জীবন পরিচালনা করি।",
+        "textEnglish": "And this is love: that we walk in obedience to his commands."
+      },
+      {
+        "verseNumber": 3,
+        "reference": "২ যোহন মূল শিক্ষা",
+        "textPrimary": "2 John",
+        "textBangla": "সত্য ও প্রেমে পথচলা এবং ভ্রান্ত শিক্ষা থেকে সাবধান থাকার উপদেশ।",
+        "textEnglish": "Core teaching and spiritual guidance of the book of 2 John."
+      }
+    ]
+  },
+  {
+    "id": "bible_64",
+    "chapterNumber": 64,
+    "nameBn": "৩ যোহন",
+    "nameOriginal": "Ἰωάννου Γ",
+    "nameEn": "3 John",
+    "classificationBn": "নতুন নিয়ম (সৎকাজের অনুকরণ ও মেহমানদারি)",
+    "verseCount": 1,
+    "summaryBn": "【পবিত্র বাইবেল (bible.com)】৩ যোহন (3 John)। নতুন নিয়ম-এর 25তম পুস্তক। মোট অধ্যায়: 1টি, মোট পদ: 14টি। রচনাকাল: খ্রিস্টীয় আনু. ৯০ অব্দ। লেখক: যোহন প্রেরিত। মূল বার্তা: অতিথিপরায়ণতা, সততা এবং অন্যের আত্মিক ও শারীরিক মঙ্গলের জন্য সুকামনা।",
+    "bismillahRequired": false,
+    "verses": [
+      {
+        "verseNumber": 1,
+        "reference": "৩ যোহন ১:২ (সর্বাঙ্গীন মঙ্গল)",
+        "textPrimary": "Ἀγαπητέ, περὶ πάντων εὔχομαί σε εὐοδοῦσθαι καὶ ὑγιαίνειν",
+        "textBangla": "প্রিয় ভাই, তোমার আত্মা যেমন সমৃদ্ধিশালী, তেমনই সব বিষয়ে তোমার মঙ্গল ও সুস্বাস্থ্য কামনা করি।",
+        "textEnglish": "Dear friend, I pray that you may enjoy good health and that all may go well with you."
+      },
+      {
+        "verseNumber": 2,
+        "reference": "৩ যোহন ১:১১",
+        "textPrimary": "৩ যোহন ১:১১",
+        "textBangla": "প্রিয় ভাই, মন্দের অনুকরণ করো না, যা ভালো তারই অনুকরণ কর; যে সৎকাজ করে সে ঈশ্বরের সন্তান।",
+        "textEnglish": "Dear friend, do not imitate what is evil but what is good. Anyone who does what is good is from God."
+      },
+      {
+        "verseNumber": 3,
+        "reference": "৩ যোহন মূল শিক্ষা",
+        "textPrimary": "3 John",
+        "textBangla": "অতিথিপরায়ণতা, সততা এবং অন্যের আত্মিক ও শারীরিক মঙ্গলের জন্য সুকামনা।",
+        "textEnglish": "Core teaching and spiritual guidance of the book of 3 John."
+      }
+    ]
+  },
+  {
+    "id": "bible_65",
+    "chapterNumber": 65,
+    "nameBn": "যিহূদা",
+    "nameOriginal": "Ἰούδα",
+    "nameEn": "Jude",
+    "classificationBn": "নতুন নিয়ম (পবিত্র বিশ্বাসের জন্য সংগ্রাম ও পরম প্রভুর প্রশংসা)",
+    "verseCount": 1,
+    "summaryBn": "【পবিত্র বাইবেল (bible.com)】যিহূদা (Jude)। নতুন নিয়ম-এর 26তম পুস্তক। মোট অধ্যায়: 1টি, মোট পদ: 25টি। রচনাকাল: খ্রিস্টীয় আনু. ৬৫ অব্দ। লেখক: যিহূদা (যাকোবের ভ্রাতা)। মূল বার্তা: সত্য বিশ্বাসের জন্য প্রাণপণ সংগ্রাম এবং পরম প্রশংসাগীতি।",
+    "bismillahRequired": false,
+    "verses": [
+      {
+        "verseNumber": 1,
+        "reference": "যিহূদা ১:২৪ (পতনহীন রক্ষা)",
+        "textPrimary": "Τῷ δὲ δυναμένῳ φυλάξαι ὑμᾶς ἀπταίστους",
+        "textBangla": "যিনি তোমাদের পতন থেকে রক্ষা করতে এবং মহা আনন্দের সাথে তাঁর মহিমার সামনে নিষ্পাপ উপস্থিত করতে সমর্থ।",
+        "textEnglish": "To him who is able to keep you from stumbling and to present you before his glorious presence without fault."
+      },
+      {
+        "verseNumber": 2,
+        "reference": "যিহূদা ১:২০-২১",
+        "textPrimary": "যিহূদা ১:২০-২১",
+        "textBangla": "তোমরা নিজেদের পরম পবিত্র বিশ্বাসের ওপর গড়ে তোলো, পবিত্র আত্মায় প্রার্থনা কর এবং ঈশ্বরের প্রেমের মাঝে সুরক্ষিত থাকো।",
+        "textEnglish": "Build yourselves up in your most holy faith and pray in the Holy Spirit, keep yourselves in God’s love."
+      },
+      {
+        "verseNumber": 3,
+        "reference": "যিহূদা মূল শিক্ষা",
+        "textPrimary": "Jude",
+        "textBangla": "সত্য বিশ্বাসের জন্য প্রাণপণ সংগ্রাম এবং পরম প্রশংসাগীতি।",
+        "textEnglish": "Core teaching and spiritual guidance of the book of Jude."
+      }
+    ]
+  },
+  {
+    "id": "bible_66",
+    "chapterNumber": 66,
+    "nameBn": "প্রকাশিত বাক্য",
+    "nameOriginal": "Ἀποκάλυψις Ἰωάννου",
+    "nameEn": "Revelation",
+    "classificationBn": "নতুন নিয়ম (আলফা ও ওমেগা, নতুন আকাশ ও অনন্ত শান্তির বিজয়)",
+    "verseCount": 22,
+    "summaryBn": "【পবিত্র বাইবেল (bible.com)】প্রকাশিত বাক্য (Revelation)। নতুন নিয়ম-এর 27তম পুস্তক। মোট অধ্যায়: 22টি, মোট পদ: 404টি। রচনাকাল: খ্রিস্টীয় আনু. ৯৫ অব্দ। লেখক: যোহন প্রেরিত। মূল বার্তা: নতুন স্বর্গ ও নতুন পৃথিবী, চোখের জল মোছানো, চিরন্তন জীবনের বৃক্ষ ও প্রভুর জয়যাত্রা।",
+    "bismillahRequired": false,
+    "verses": [
+      {
+        "verseNumber": 1,
+        "reference": "প্রকাশিত বাক্য ১:৮",
+        "textPrimary": "Ἐγώ εἰμι τὸ Ἄλφα καὶ τὸ Ὦ, λέγει κύριος ὁ θεός",
+        "textBangla": "প্রভু ঈশ্বর বলছেন: আমিই আলফা ও ওমেগা, যিনি আছেন, যিনি ছিলেন ও যিনি আসছেন, সেই সর্বশক্তিমান।",
+        "textEnglish": "\"I am the Alpha and the Omega,\" says the Lord God, \"who is, and who was, and who is to come, the Almighty.\""
+      },
+      {
+        "verseNumber": 2,
+        "reference": "প্রকাশিত বাক্য ৩:২০",
+        "textPrimary": "Ἰδοὺ ἕστηκα ἐπὶ τὴν θύραν καὶ κρούω",
+        "textBangla": "দেখো, আমি দরজায় দাঁড়িয়ে কড়া নাড়ছি; কেউ যদি আমার কণ্ঠস্বর শোনে ও দরজা খুলে দেয়, তবে আমি তার কাছে প্রবেশ করব এবং তার সাথে আহার করব, আর সেও আমার সাথে আহার করবে।",
+        "textEnglish": "Here I am! I stand at the door and knock. If anyone hears my voice and opens the door, I will come in and eat with that person, and they with me."
+      },
+      {
+        "verseNumber": 3,
+        "reference": "প্রকাশিত বাক্য ২১:১-৫",
+        "textPrimary": "Καὶ εἶδον οὐρανὸν καινὸν καὶ γῆν καινήν",
+        "textBangla": "তারপর আমি নতুন আকাশ ও নতুন পৃথিবী দেখলাম; আর ঈশ্বর স্বয়ং তাদের সাথে থাকবেন এবং তাদের ঈশ্বর হবেন। তিনি তাদের চোখের সমস্ত জল মুছিয়ে দেবেন; আর মৃত্যু আর থাকবে না, শোক বা আর্তনাদ বা ব্যথা আর কখনো থাকবে না, কারণ পূর্বের সমস্ত বিষয় বিলুপ্ত হয়ে গেছে।",
+        "textEnglish": "Then I saw a new heaven and a new earth. God himself will be with them and be their God. He will wipe every tear from their eyes. There will be no more death or mourning or crying or pain, for the old order of things has passed away."
+      },
+      {
+        "verseNumber": 4,
+        "reference": "প্রকাশিত বাক্য ২২:১২, ২০",
+        "textPrimary": "Ἰδοὺ ἔρχομαι ταχύ, καὶ ὁ μισθός μου μετ’ ἐμοῦ... Ἀμήν, ἔρχου κύριε Ἰησοῦ.",
+        "textBangla": "দেখো, আমি শীঘ্রই আসছি! যিনি এই সমস্ত বিষয়ের সাক্ষ্য দিচ্ছেন তিনি বললেন: হ্যাঁ, আমি শীঘ্রই আসছি। আমেন; হে প্রভু যীশু, আসুন!",
+        "textEnglish": "\"Look, I am coming soon! My reward is with me...\" He who testifies to these things says, \"Yes, I am coming soon.\" Amen. Come, Lord Jesus."
+      }
+    ]
+  }
+]

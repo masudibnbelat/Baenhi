@@ -20,7 +20,7 @@ class BackupRestoreManager(private val repository: AppRepository) {
         try {
             val root = JSONObject()
             root.put("version", 1)
-            root.put("appName", "Bangla Calendar")
+            root.put("appName", "Baenhi")
             root.put("exportedAt", System.currentTimeMillis())
 
             // Events

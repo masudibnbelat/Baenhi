@@ -104,7 +104,8 @@ object BangladeshSunTithiCalculator {
         val sunsetTime: String,  // e.g. "১৮:১১"
         val sunriseEn: String,   // e.g. "05:47 AM"
         val sunsetEn: String,    // e.g. "06:11 PM"
-        val dayDurationBn: String // e.g. "১২ ঘণ্টা ২২ মিনিট"
+        val dayDurationBn: String, // e.g. "১২ ঘণ্টা ২২ মিনিট"
+        val dayDurationEn: String = "" // e.g. "12 hrs 22 mins"
     )
 
     data class TithiInfo(
@@ -113,28 +114,32 @@ object BangladeshSunTithiCalculator {
         val pakshaBn: String,        // e.g. "কৃষ্ণ পক্ষ" or "শুক্ল পক্ষ"
         val detailsBn: String,       // Full panjika description with end times
         val moonPhaseIcon: String,    // e.g. "🌘", "🌕", "🌑", "🌒"
-        val nextTithiBn: String = "" // Next tithi info
+        val nextTithiBn: String = "", // Next tithi info
+        val detailsEn: String = ""
     )
 
     data class NakshatraInfo(
         val nameBn: String,          // e.g. "পুনর্বসু"
         val nameEn: String,
         val detailsBn: String,       // Description with end times
-        val nextNakshatraBn: String
+        val nextNakshatraBn: String,
+        val detailsEn: String = ""
     )
 
     data class JogInfo(
         val nameBn: String,          // e.g. "পরিঘ যোগ"
         val nameEn: String,
         val detailsBn: String,       // Description with end times
-        val nextJogBn: String
+        val nextJogBn: String,
+        val detailsEn: String = ""
     )
 
     data class KoronInfo(
         val nameBn: String,          // e.g. "বালব করণ"
         val nameEn: String,
         val detailsBn: String,       // Description with end times
-        val nextKoronBn: String
+        val nextKoronBn: String,
+        val detailsEn: String = ""
     )
 
     data class RashiInfo(
@@ -227,24 +232,28 @@ object BangladeshSunTithiCalculator {
         val setH = sunsetHours.toInt().coerceIn(0, 23)
         val setM = ((sunsetHours - setH) * 60.0).roundToInt().coerceIn(0, 59)
 
-        val riseBn = "%02d:%02d".format(riseH, riseM).toBnDigits()
-        val setBn = "%02d:%02d".format(setH, setM).toBnDigits()
+        val rise12H = if (riseH % 12 == 0) 12 else riseH % 12
+        val set12H = if (setH % 12 == 0) 12 else setH % 12
 
-        val riseEn = "%02d:%02d AM".format(riseH, riseM)
-        val set12H = if (setH > 12) setH - 12 else setH
+        val riseBn = "%02d:%02d AM".format(rise12H, riseM).toBnDigits()
+        val setBn = "%02d:%02d PM".format(set12H, setM).toBnDigits()
+
+        val riseEn = "%02d:%02d AM".format(rise12H, riseM)
         val setEn = "%02d:%02d PM".format(set12H, setM)
 
         val durationMinutes = ((sunsetHours - sunriseHours) * 60.0).roundToInt()
         val durH = (durationMinutes / 60).toString().toBnDigits()
         val durM = (durationMinutes % 60).toString().toBnDigits()
         val dayDurationBn = "$durH ঘণ্টা $durM মিনিট"
+        val dayDurationEn = "${durationMinutes / 60} hrs ${durationMinutes % 60} mins"
 
         return SunTimes(
             sunriseTime = riseBn,
             sunsetTime = setBn,
             sunriseEn = riseEn,
             sunsetEn = setEn,
-            dayDurationBn = dayDurationBn
+            dayDurationBn = dayDurationBn,
+            dayDurationEn = dayDurationEn
         )
     }
 
@@ -271,8 +280,7 @@ object BangladeshSunTithiCalculator {
         val endPeriod = if (endH in 5..11) "সকাল" else if (endH in 12..15) "দুপুর" else if (endH in 16..18) "বিকাল" else "রাত"
         val end12H = if (endH == 0) 12 else if (endH > 12) endH - 12 else endH
         val endAmPm = if (endH >= 12) "PM" else "AM"
-        val end24Str = "%02d:%02d".format(endH, endM).toBnDigits()
-        val end12Str = "%02d:%02d%s".format(end12H, endM, endAmPm)
+        val end12Formatted = "%02d:%02d %s".format(end12H, endM, endAmPm).toBnDigits()
 
         val nextDate = date.plusDays(1)
         val nextEndH = ((endH + 22) % 24).coerceIn(0, 23)
@@ -280,8 +288,7 @@ object BangladeshSunTithiCalculator {
         val nextPeriod = if (nextEndH in 5..11) "সকাল" else if (nextEndH in 12..15) "দুপুর" else if (nextEndH in 16..18) "বিকাল" else "রাত"
         val next12H = if (nextEndH == 0) 12 else if (nextEndH > 12) nextEndH - 12 else nextEndH
         val nextAmPm = if (nextEndH >= 12) "PM" else "AM"
-        val next24Str = "%02d:%02d".format(nextEndH, nextEndM).toBnDigits()
-        val next12Str = "%02d:%02d%s".format(next12H, nextEndM, nextAmPm)
+        val next12Formatted = "%02d:%02d %s".format(next12H, nextEndM, nextAmPm).toBnDigits()
 
         val dateDayBn = date.dayOfMonth.toString().toBnDigits()
         val dateMonthBn = BENGALI_MONTHS[date.monthValue - 1]
@@ -332,7 +339,7 @@ object BangladeshSunTithiCalculator {
             icon = "🌑"
         }
 
-        val details = "$currentName $dateDayBn $dateMonthBn,$dateWeekdayBn $endPeriod $end24Str ($end12Str) পর্যন্ত। পরে $nextName, $nextDateDayBn $nextDateMonthBn,$nextDateWeekdayBn $nextPeriod $next24Str ($next12Str) পর্যন্ত।"
+        val details = "$currentName $dateDayBn $dateMonthBn, $dateWeekdayBn $endPeriod $end12Formatted পর্যন্ত। পরে $nextName, $nextDateDayBn $nextDateMonthBn, $nextDateWeekdayBn $nextPeriod $next12Formatted পর্যন্ত।"
 
         return TithiInfo(
             nameBn = currentName,

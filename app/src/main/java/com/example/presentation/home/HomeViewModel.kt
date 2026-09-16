@@ -59,6 +59,12 @@ class HomeViewModel(private val repository: AppRepository) : ViewModel() {
         }
     }
 
+    fun setSelectedReligion(religion: String) {
+        viewModelScope.launch {
+            repository.setSelectedReligion(religion)
+        }
+    }
+
     fun setThemeMode(mode: String) {
         viewModelScope.launch {
             repository.setThemeMode(mode)

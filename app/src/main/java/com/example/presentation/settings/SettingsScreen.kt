@@ -6,6 +6,7 @@ import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.widget.Toast
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -17,16 +18,19 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.filled.PushPin
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -58,13 +62,10 @@ fun SettingsScreen(
 
     // Dialog states
     var showCityDialog by remember { mutableStateOf(false) }
-    var showWeekStartDialog by remember { mutableStateOf(false) }
-    var showFontDialog by remember { mutableStateOf(false) }
     var showSubscriptionDialog by remember { mutableStateOf(false) }
 
-    // Selected city & week start
+    // Selected city
     var selectedCity by remember { mutableStateOf(settings.district) }
-    var weekStartDay by remember { mutableStateOf(if (settings.firstDayOfWeek == "sunday") "রবিবার" else "শনিবার") }
 
     val greenColor = colors.green
     val dividerColor = colors.divider
@@ -76,20 +77,6 @@ fun SettingsScreen(
         uncheckedThumbColor = Color.White,
         uncheckedTrackColor = if (colors.isDark) Color(0xFF424242) else Color(0xFFB0BEC5),
         uncheckedBorderColor = Color.Transparent
-    )
-
-    // Palette definition for icon-only theme selector:
-    // (themeKey, primaryPreviewColor, secondaryBorderColor)
-    val themeColorList = listOf(
-        Triple("light", Color(0xFF1B5E20), Color(0xFF81C784)),      // Emerald Green
-        Triple("blue", Color(0xFF0D47A1), Color(0xFF64B5F6)),       // Royal Blue
-        Triple("teal", Color(0xFF004D40), Color(0xFF4DB6AC)),       // Teal
-        Triple("purple", Color(0xFF4A148C), Color(0xFFBA68C8)),     // Purple
-        Triple("crimson", Color(0xFF9F1239), Color(0xFFFDA4AF)),    // Crimson
-        Triple("amber", Color(0xFFD97706), Color(0xFFFDE68A)),      // Amber
-        Triple("pink", Color(0xFFDB2777), Color(0xFFF9A8D4)),       // Pink
-        Triple("dark", Color(0xFF1E293B), Color(0xFF64748B)),       // Dark
-        Triple("amoled", Color(0xFF000000), Color(0xFF424242))      // AMOLED Black
     )
 
     Box(
@@ -116,55 +103,130 @@ fun SettingsScreen(
                     .testTag("settings_title")
             )
 
-            // 1. থিম কালার (Theme Palette Icons - No text, click to set immediately)
+            // 1. থিম নির্বাচন (Only 2 Themes: Light Blue and Dark Blue)
             Text(
-                text = if (isBn) "থিম কালার" else "Theme Palette",
+                text = if (isBn) "থিম নির্বাচন" else "Theme Selection",
                 fontSize = 17.sp,
                 fontWeight = FontWeight.Bold,
                 color = greenColor,
                 modifier = Modifier.padding(vertical = 4.dp)
             )
             Text(
-                text = if (isBn) "পছন্দের কালার আইকনে ক্লিক করে সরাসরি থিম সেট করুন" else "Tap a color icon to instantly apply the theme",
+                text = if (isBn) "অ্যাপের থিম নির্বাচন করুন (হালকা নীল বা গাঢ় নীল)" else "Select app theme (Light Blue or Deep Dark Blue)",
                 fontSize = 13.sp,
                 color = colors.textSecondary,
-                modifier = Modifier.padding(bottom = 10.dp)
+                modifier = Modifier.padding(bottom = 12.dp)
             )
 
             Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .horizontalScroll(rememberScrollState())
-                    .padding(vertical = 6.dp),
-                horizontalArrangement = Arrangement.spacedBy(14.dp),
-                verticalAlignment = Alignment.CenterVertically
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(12.dp)
             ) {
-                themeColorList.forEach { (key, primaryColor, accentColor) ->
-                    val isSelected = settings.themeMode == key
-                    Box(
-                        modifier = Modifier
-                            .size(46.dp)
-                            .clip(CircleShape)
-                            .background(primaryColor)
-                            .border(
-                                width = if (isSelected) 3.5.dp else 1.5.dp,
-                                color = if (isSelected) greenColor else accentColor,
-                                shape = CircleShape
-                            )
-                            .clickable {
-                                viewModel.setThemeMode(key)
-                            }
-                            .testTag("theme_color_$key"),
-                        contentAlignment = Alignment.Center
+                // Light Blue Option
+                val isLightSelected = settings.themeMode != "dark"
+                Surface(
+                    modifier = Modifier
+                        .weight(1f)
+                        .clip(RoundedCornerShape(16.dp))
+                        .clickable { viewModel.setThemeMode("light") }
+                        .testTag("theme_option_light"),
+                    shape = RoundedCornerShape(16.dp),
+                    color = if (isLightSelected) colors.greenPillBg else colors.cardBg,
+                    border = BorderStroke(
+                        width = if (isLightSelected) 2.dp else 1.dp,
+                        color = if (isLightSelected) greenColor else colors.divider
+                    )
+                ) {
+                    Column(
+                        modifier = Modifier.padding(14.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally
                     ) {
-                        if (isSelected) {
-                            Icon(
-                                imageVector = Icons.Filled.Check,
-                                contentDescription = "Selected",
-                                tint = Color.White,
-                                modifier = Modifier.size(24.dp)
-                            )
+                        Box(
+                            modifier = Modifier
+                                .size(42.dp)
+                                .clip(CircleShape)
+                                .background(Color(0xFF059669))
+                                .border(2.dp, Color(0xFFD1FAE5), CircleShape),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            if (isLightSelected) {
+                                Icon(
+                                    imageVector = Icons.Filled.Check,
+                                    contentDescription = "Selected",
+                                    tint = Color.White,
+                                    modifier = Modifier.size(22.dp)
+                                )
+                            }
                         }
+                        Spacer(modifier = Modifier.height(10.dp))
+                        Text(
+                            text = if (isBn) "হালকা মোড" else "Light Mode",
+                            fontSize = 14.5.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = colors.textPrimary,
+                            textAlign = TextAlign.Center
+                        )
+                        Spacer(modifier = Modifier.height(2.dp))
+                        Text(
+                            text = if (isBn) "মার্জিত ও পরিষ্কার" else "Clean & Bright",
+                            fontSize = 12.sp,
+                            color = colors.textSecondary,
+                            textAlign = TextAlign.Center
+                        )
+                    }
+                }
+
+                // Deep Midnight Dark Mode Option
+                val isDarkSelected = settings.themeMode == "dark"
+                Surface(
+                    modifier = Modifier
+                        .weight(1f)
+                        .clip(RoundedCornerShape(16.dp))
+                        .clickable { viewModel.setThemeMode("dark") }
+                        .testTag("theme_option_dark"),
+                    shape = RoundedCornerShape(16.dp),
+                    color = if (isDarkSelected) colors.greenPillBg else colors.cardBg,
+                    border = BorderStroke(
+                        width = if (isDarkSelected) 2.dp else 1.dp,
+                        color = if (isDarkSelected) greenColor else colors.divider
+                    )
+                ) {
+                    Column(
+                        modifier = Modifier.padding(14.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally
+                    ) {
+                        Box(
+                            modifier = Modifier
+                                .size(42.dp)
+                                .clip(CircleShape)
+                                .background(Color(0xFF0B111A))
+                                .border(2.dp, Color(0xFF34D399), CircleShape),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            if (isDarkSelected) {
+                                Icon(
+                                    imageVector = Icons.Filled.Check,
+                                    contentDescription = "Selected",
+                                    tint = Color(0xFF34D399),
+                                    modifier = Modifier.size(22.dp)
+                                )
+                            }
+                        }
+                        Spacer(modifier = Modifier.height(10.dp))
+                        Text(
+                            text = if (isBn) "ডার্ক মোড" else "Dark Mode",
+                            fontSize = 14.5.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = colors.textPrimary,
+                            textAlign = TextAlign.Center
+                        )
+                        Spacer(modifier = Modifier.height(2.dp))
+                        Text(
+                            text = if (isBn) "রাতের শান্ত রূপ" else "Midnight Mint",
+                            fontSize = 12.sp,
+                            color = colors.textSecondary,
+                            textAlign = TextAlign.Center
+                        )
                     }
                 }
             }
@@ -244,41 +306,31 @@ fun SettingsScreen(
                 }
             }
 
-            // Global Font Selection
-            val currentFontLabel = when (settings.appFont) {
-                "serif" -> if (isBn) "সেরিফ (Serif)" else "Serif"
-                "sans" -> if (isBn) "স্যান্স-সেরিফ (Sans-Serif)" else "Sans-Serif"
-                "monospace" -> if (isBn) "মনোস্পেস (Monospace)" else "Monospace"
-                "cursive" -> if (isBn) "কার্সিভ (Cursive)" else "Cursive"
-                else -> if (isBn) "সিস্টেম ডিফল্ট (Default)" else "System Default"
-            }
+            Spacer(modifier = Modifier.height(10.dp))
+            HorizontalDivider(color = dividerColor, thickness = 1.dp)
+            Spacer(modifier = Modifier.height(10.dp))
 
-            SettingsRowWithSubtitle(
-                title = if (isBn) "ফন্ট নির্বাচন (Font Style)" else "App Font Style",
-                subtitle = currentFontLabel,
-                testTag = "setting_font_style",
-                onClick = { showFontDialog = true }
+            // 3. নামাজের অবস্থান ও জেলা (Location / District)
+            Text(
+                text = if (isBn) "অবস্থান ও নামাজের সময়" else "Location & Prayer Times",
+                fontSize = 17.sp,
+                fontWeight = FontWeight.Bold,
+                color = greenColor,
+                modifier = Modifier.padding(vertical = 4.dp)
             )
 
             SettingsRowWithSubtitle(
-                title = if (isBn) "শহর নির্বাচন করুন" else "Select District / City",
+                title = if (isBn) "শহর / জেলা নির্বাচন করুন" else "Select District / City",
                 subtitle = selectedCity,
                 testTag = "setting_city",
                 onClick = { showCityDialog = true }
-            )
-
-            SettingsRowWithSubtitle(
-                title = if (isBn) "সপ্তাহ শুরু" else "First Day of Week",
-                subtitle = weekStartDay,
-                testTag = "setting_week_start",
-                onClick = { showWeekStartDialog = true }
             )
 
             Spacer(modifier = Modifier.height(10.dp))
             HorizontalDivider(color = dividerColor, thickness = 1.dp)
             Spacer(modifier = Modifier.height(10.dp))
 
-            // 3. হোম স্ক্রিন উইজেট (Home Screen Widgets & Live seconds toggle)
+            // 4. হোম স্ক্রিন উইজেট (Home Screen Widgets & Live seconds toggle)
             Text(
                 text = if (isBn) "হোম স্ক্রিন উইজেট" else "Home Screen Widgets",
                 fontSize = 17.sp,
@@ -300,11 +352,15 @@ fun SettingsScreen(
                 switchColors = switchColors
             )
 
-            SettingsRowWithSubtitle(
-                title = if (isBn) "১ম উইজেট: স্বচ্ছ ঘড়ি ও বিস্তারিত দিনপঞ্জি" else "Widget 1: Transparent Clock & Unified Calendar",
-                subtitle = if (isBn) "হোম স্ক্রিনে স্বচ্ছ দিনপঞ্জি ও ঘড়ি পিন করুন" else "Pin transparent clock & Bengali calendar to home screen",
+            Spacer(modifier = Modifier.height(6.dp))
+
+            // Visual Widget 1 Preview Card
+            WidgetVisualPreviewCard(
+                title = if (isBn) "১ম উইজেট: স্বচ্ছ ঘড়ি ও পূর্ণাঙ্গ দিনপঞ্জি" else "Widget 1: Transparent Clock & Calendar",
+                subtitle = if (isBn) "হোম স্ক্রিনে সরাসরি ৪x২ আকারের স্বচ্ছ দিনপঞ্জি উইজেট" else "4x2 transparent live clock & full calendar widget",
+                buttonText = if (isBn) "হোম স্ক্রিনে পিন করুন" else "Pin to Home Screen",
                 testTag = "setting_pin_widget_1",
-                onClick = {
+                onPinClick = {
                     CalendarAppWidgetProvider.requestPinWidget(context)
                     Toast.makeText(
                         context,
@@ -312,13 +368,106 @@ fun SettingsScreen(
                         Toast.LENGTH_SHORT
                     ).show()
                 }
-            )
+            ) {
+                // Realistic Widget 1 Mockup
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(16.dp))
+                        .background(
+                            Brush.linearGradient(
+                                colors = listOf(Color(0xFF1E3A2F), Color(0xFF0F2027), Color(0xFF203A43))
+                            )
+                        )
+                        .padding(12.dp)
+                ) {
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clip(RoundedCornerShape(12.dp))
+                            .background(Color.White.copy(alpha = 0.12f))
+                            .border(1.dp, Color.White.copy(alpha = 0.25f), RoundedCornerShape(12.dp))
+                            .padding(10.dp)
+                    ) {
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                Text(
+                                    text = if (isBn) "১০:৪৫" else "10:45",
+                                    fontSize = 24.sp,
+                                    fontWeight = FontWeight.Bold,
+                                    color = Color.White
+                                )
+                                Spacer(modifier = Modifier.width(4.dp))
+                                Text(
+                                    text = if (isBn) "২৬" else "26",
+                                    fontSize = 12.sp,
+                                    fontWeight = FontWeight.Bold,
+                                    color = Color(0xFF4ADE80)
+                                )
+                                Spacer(modifier = Modifier.width(4.dp))
+                                Text(
+                                    text = if (isBn) "সকাল" else "AM",
+                                    fontSize = 11.sp,
+                                    color = Color.White.copy(alpha = 0.8f)
+                                )
+                            }
+                            Text(
+                                text = if (isBn) "📍 ঢাকা" else "📍 Dhaka",
+                                fontSize = 11.sp,
+                                fontWeight = FontWeight.SemiBold,
+                                color = Color(0xFF99F6E4)
+                            )
+                        }
+                        Spacer(modifier = Modifier.height(4.dp))
+                        Text(
+                            text = if (isBn) "২৩ ভাদ্র ১৪৩৩, শরৎকাল" else "23 Bhadra 1433, Autumn",
+                            fontSize = 13.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = Color.White
+                        )
+                        Text(
+                            text = if (isBn) "০৭ সেপ্টেম্বর ২০২৬, সোমবার | ২৫ রবিউল আউয়াল" else "07 Sep 2026, Monday | 25 Rabiul Awwal",
+                            fontSize = 11.sp,
+                            color = Color.White.copy(alpha = 0.85f)
+                        )
+                        Spacer(modifier = Modifier.height(4.dp))
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceBetween
+                        ) {
+                            Text(
+                                text = if (isBn) "🌅 ০৫:৪৫" else "🌅 05:45",
+                                fontSize = 10.5.sp,
+                                color = Color(0xFFFED7AA)
+                            )
+                            Text(
+                                text = if (isBn) "🌇 ০৬:১০" else "🌇 06:10",
+                                fontSize = 10.5.sp,
+                                color = Color(0xFFFED7AA)
+                            )
+                            Text(
+                                text = if (isBn) "⏱️ ১২ঘ ২৫মি" else "⏱️ 12h 25m",
+                                fontSize = 10.5.sp,
+                                color = Color(0xFFFED7AA)
+                            )
+                        }
+                    }
+                }
+            }
 
-            SettingsRowWithSubtitle(
-                title = if (isBn) "২য় উইজেট: মিনিমাল স্বচ্ছ ঘড়ি ও নামাজের সময়" else "Widget 2: Minimal Transparent Clock & Prayer Times",
-                subtitle = if (isBn) "হোম স্ক্রিনে সরাসরি নামাজের ওয়াক্তসহ ঘড়ি পিন করুন" else "Pin minimal transparent clock & live prayer time widget",
+            Spacer(modifier = Modifier.height(14.dp))
+
+            // Visual Widget 2 Preview Card
+            WidgetVisualPreviewCard(
+                title = if (isBn) "২য় উইজেট: মিনিমাল স্বচ্ছ ঘড়ি ও নামাজের সময়" else "Widget 2: Minimal Transparent Clock & Prayer",
+                subtitle = if (isBn) "হোম স্ক্রিনে সরাসরি নামাজের ওয়াক্তসহ মিনিমাল উইজেট" else "Minimal transparent clock with live waqt & iftar widget",
+                buttonText = if (isBn) "হোম স্ক্রিনে পিন করুন" else "Pin to Home Screen",
                 testTag = "setting_pin_widget_2",
-                onClick = {
+                onPinClick = {
                     MinimalTransparentWidgetProvider.requestPinWidget(context)
                     Toast.makeText(
                         context,
@@ -326,7 +475,79 @@ fun SettingsScreen(
                         Toast.LENGTH_SHORT
                     ).show()
                 }
-            )
+            ) {
+                // Realistic Widget 2 Mockup
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(16.dp))
+                        .background(
+                            Brush.linearGradient(
+                                colors = listOf(Color(0xFF0F172A), Color(0xFF1E1B4B), Color(0xFF172554))
+                            )
+                        )
+                        .padding(12.dp)
+                ) {
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clip(RoundedCornerShape(12.dp))
+                            .background(Color.White.copy(alpha = 0.12f))
+                            .border(1.dp, Color.White.copy(alpha = 0.25f), RoundedCornerShape(12.dp))
+                            .padding(10.dp)
+                    ) {
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Text(
+                                text = if (isBn) "১০:৪৫" else "10:45",
+                                fontSize = 24.sp,
+                                fontWeight = FontWeight.Bold,
+                                color = Color.White
+                            )
+                            Surface(
+                                shape = RoundedCornerShape(8.dp),
+                                color = Color(0xFF16A34A).copy(alpha = 0.4f),
+                                border = BorderStroke(0.8.dp, Color(0xFF4ADE80))
+                            ) {
+                                Text(
+                                    text = if (isBn) "🕌 যোহর ওয়াক্ত" else "🕌 Dhuhr Waqt",
+                                    fontSize = 11.5.sp,
+                                    fontWeight = FontWeight.Bold,
+                                    color = Color(0xFF86EFAC),
+                                    modifier = Modifier.padding(horizontal = 7.dp, vertical = 3.dp)
+                                )
+                            }
+                        }
+                        Spacer(modifier = Modifier.height(4.dp))
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceBetween
+                        ) {
+                            Text(
+                                text = if (isBn) "পরবর্তী: আসর ০৩:৪৫" else "Next: Asr 03:45",
+                                fontSize = 11.5.sp,
+                                fontWeight = FontWeight.Medium,
+                                color = Color.White.copy(alpha = 0.9f)
+                            )
+                            Text(
+                                text = if (isBn) "ইফতার: ০৬:১৫" else "Iftar: 06:15",
+                                fontSize = 11.5.sp,
+                                fontWeight = FontWeight.Bold,
+                                color = Color(0xFFFDE68A)
+                            )
+                        }
+                        Spacer(modifier = Modifier.height(3.dp))
+                        Text(
+                            text = if (isBn) "সেহরি শেষ: ০৪:২৩ | সূর্যোদয়: ০৫:৪৫" else "Sehri End: 04:23 | Sunrise: 05:45",
+                            fontSize = 10.5.sp,
+                            color = Color.White.copy(alpha = 0.75f)
+                        )
+                    }
+                }
+            }
 
             Spacer(modifier = Modifier.height(10.dp))
             HorizontalDivider(color = dividerColor, thickness = 1.dp)
@@ -350,7 +571,7 @@ fun SettingsScreen(
                     val email = "masudibnbelat@gmail.com"
                     val intent = Intent(Intent.ACTION_SENDTO).apply {
                         data = Uri.parse("mailto:$email")
-                        putExtra(Intent.EXTRA_SUBJECT, "Bangla Calendar App Feedback (v9.0)")
+                        putExtra(Intent.EXTRA_SUBJECT, "Baenhi App Feedback (v9.0)")
                     }
                     try {
                         context.startActivity(intent)
@@ -367,7 +588,7 @@ fun SettingsScreen(
                 subtitle = "v9.0",
                 testTag = "setting_version",
                 onClick = {
-                    Toast.makeText(context, if (isBn) "বাংলা ক্যালেন্ডার v9.0" else "Bangla Calendar v9.0", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(context, "Baenhi v9.0", Toast.LENGTH_SHORT).show()
                 }
             )
 
@@ -383,63 +604,6 @@ fun SettingsScreen(
     }
 
     // --- Dialogs ---
-
-    // Font Selection Dialog
-    if (showFontDialog) {
-        AlertDialog(
-            onDismissRequest = { showFontDialog = false },
-            containerColor = colors.cardBg,
-            title = {
-                Text(
-                    text = if (isBn) "অ্যাপের ফন্ট নির্বাচন করুন" else "Choose App Font",
-                    fontWeight = FontWeight.Bold,
-                    color = greenColor
-                )
-            },
-            text = {
-                val fontList = listOf(
-                    "default" to (if (isBn) "ডিফল্ট (System Default)" else "System Default"),
-                    "serif" to (if (isBn) "সেরিফ ক্লাসিক (Serif Classic)" else "Serif Classic"),
-                    "sans" to (if (isBn) "স্যান্স-সেরিফ ক্লিন (Sans-Serif Clean)" else "Sans-Serif Clean"),
-                    "monospace" to (if (isBn) "মনোস্পেস (Monospace Code)" else "Monospace"),
-                    "cursive" to (if (isBn) "কার্সিভ শৈল্পিক (Cursive Stylish)" else "Cursive")
-                )
-                Column {
-                    fontList.forEach { (key, label) ->
-                        Row(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .clickable {
-                                    viewModel.setAppFont(key)
-                                    showFontDialog = false
-                                }
-                                .padding(vertical = 12.dp),
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            RadioButton(
-                                selected = settings.appFont == key,
-                                onClick = {
-                                    viewModel.setAppFont(key)
-                                    showFontDialog = false
-                                },
-                                colors = RadioButtonDefaults.colors(
-                                    selectedColor = greenColor,
-                                    unselectedColor = colors.textSecondary
-                                )
-                            )
-                            Spacer(modifier = Modifier.width(8.dp))
-                            Text(label, fontSize = 15.5.sp, color = colors.textPrimary)
-                        }
-                    }
-                }
-            },
-            confirmButton = {
-                TextButton(onClick = { showFontDialog = false }) {
-                    Text(if (isBn) "বাতিল" else "Cancel", color = greenColor)
-                }
-            }
-        )
-    }
 
     // City Selector Dialog
     if (showCityDialog) {
@@ -507,58 +671,6 @@ fun SettingsScreen(
             },
             confirmButton = {
                 TextButton(onClick = { showCityDialog = false }) {
-                    Text(if (isBn) "বাতিল" else "Cancel", color = greenColor)
-                }
-            }
-        )
-    }
-
-    // Week Start Dialog
-    if (showWeekStartDialog) {
-        AlertDialog(
-            onDismissRequest = { showWeekStartDialog = false },
-            containerColor = colors.cardBg,
-            title = {
-                Text(
-                    text = if (isBn) "সপ্তাহ শুরুর দিন" else "First Day of Week",
-                    fontWeight = FontWeight.Bold,
-                    color = greenColor
-                )
-            },
-            text = {
-                Column {
-                    listOf("শনিবার" to "saturday", "রবিবার" to "sunday", "সোমবার" to "monday").forEach { (label, key) ->
-                        Row(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .clickable {
-                                    weekStartDay = label
-                                    viewModel.setFirstDayOfWeek(key)
-                                    showWeekStartDialog = false
-                                }
-                                .padding(vertical = 12.dp),
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            RadioButton(
-                                selected = weekStartDay == label,
-                                onClick = {
-                                    weekStartDay = label
-                                    viewModel.setFirstDayOfWeek(key)
-                                    showWeekStartDialog = false
-                                },
-                                colors = RadioButtonDefaults.colors(
-                                    selectedColor = greenColor,
-                                    unselectedColor = colors.textSecondary
-                                )
-                            )
-                            Spacer(modifier = Modifier.width(8.dp))
-                            Text(label, fontSize = 16.sp, color = colors.textPrimary)
-                        }
-                    }
-                }
-            },
-            confirmButton = {
-                TextButton(onClick = { showWeekStartDialog = false }) {
                     Text(if (isBn) "বাতিল" else "Cancel", color = greenColor)
                 }
             }
@@ -667,5 +779,75 @@ private fun SettingsRowWithSwitch(
             onCheckedChange = onCheckedChange,
             colors = switchColors
         )
+    }
+}
+
+@Composable
+private fun WidgetVisualPreviewCard(
+    title: String,
+    subtitle: String,
+    buttonText: String,
+    testTag: String,
+    onPinClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    previewContent: @Composable () -> Unit
+) {
+    val colors = rememberAppColors()
+    Card(
+        shape = RoundedCornerShape(18.dp),
+        colors = CardDefaults.cardColors(containerColor = colors.cardBg),
+        border = BorderStroke(1.dp, colors.border),
+        elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
+        modifier = modifier.fillMaxWidth()
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(14.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp)
+        ) {
+            Column {
+                Text(
+                    text = title,
+                    fontSize = 16.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = colors.textPrimary
+                )
+                Spacer(modifier = Modifier.height(2.dp))
+                Text(
+                    text = subtitle,
+                    fontSize = 13.sp,
+                    color = colors.textSecondary
+                )
+            }
+
+            // Visual Rendering Mockup
+            previewContent()
+
+            // Pin Action Button
+            Button(
+                onClick = onPinClick,
+                colors = ButtonDefaults.buttonColors(containerColor = colors.green),
+                shape = RoundedCornerShape(12.dp),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .testTag(testTag),
+                contentPadding = PaddingValues(vertical = 10.dp)
+            ) {
+                Icon(
+                    imageVector = Icons.Filled.PushPin,
+                    contentDescription = buttonText,
+                    tint = Color.White,
+                    modifier = Modifier.size(18.dp)
+                )
+                Spacer(modifier = Modifier.width(8.dp))
+                Text(
+                    text = buttonText,
+                    fontSize = 14.5.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = Color.White
+                )
+            }
+        }
     }
 }

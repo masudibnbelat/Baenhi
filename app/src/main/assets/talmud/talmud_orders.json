@@ -1,0 +1,334 @@
+[
+  {
+    "id": "talmud_1",
+    "chapterNumber": 1,
+    "nameBn": "পিরকেই আভোট (পূর্বপুরুষদের নীতিশাস্ত্র)",
+    "nameOriginal": "פִּרְקֵי אָבוֹת",
+    "nameEn": "Pirkei Avot (Ethics of the Fathers)",
+    "classificationBn": "মিশনাহ • নীতিশাস্ত্র ও প্রজ্ঞা",
+    "verseCount": 6,
+    "summaryBn": "জ্ঞানীদের গভীর প্রজ্ঞা, বিনম্রতা, অধ্যবসায় এবং পৃথিবীর তিনটি স্তম্ভ: সত্য, ন্যায়বিচার ও শান্তি।",
+    "bismillahRequired": false,
+    "verses": [
+      {
+        "verseNumber": 1,
+        "reference": "পিরকেই আভোট ১:১৪ (ব্যক্তি ও সমাজ)",
+        "textPrimary": "אִם אֵין אֲנִי לִי, מִי לִי? וּכְשֶׁאֲנִי לְעַצְמִי, מָה אֲנִי? וְאִם לֹא עַכְשָׁיו, אֵימָתָי?",
+        "textBangla": "মহাজ্ঞানী হিলেল বলতেন: আমি যদি নিজের দায়িত্ব নিজে না নিই, তবে কে আমার জন্য নেবে? কিন্তু আমি যদি কেবল নিজের স্বার্থপর চিন্তাতেই মগ্ন থাকি, তবে আমার মনুষ্যত্বের মূল্য কী? আর যদি এখনই সৎকাজ না করি, তবে আর কখন করব?",
+        "textEnglish": "If I am not for myself, who will be for me? But if I am only for myself, what am I? And if not now, when?"
+      },
+      {
+        "verseNumber": 2,
+        "reference": "পিরকেই আভোট ১:১৮ (পৃথিবীর তিন মূল ভিত্তি)",
+        "textPrimary": "עַל שְׁלשָׁה דְבָרִים הָעוֹלָם עוֹמֵד, עַל הַדִּין וְעַל הָאֱמֶת וְעַל הַשָּׁלוֹם",
+        "textBangla": "রাব্বান শিমন বলেছিলেন: সমগ্র বিশ্বজগত ও মানবসমাজ তিনটি ভিত্তির ওপর প্রতিষ্ঠিত—সুবিচার (Justice), শাশ্বত সত্য (Truth) এবং আন্তরিক শান্তি (Peace)।",
+        "textEnglish": "On three things the world stands: on justice, on truth, and on peace."
+      },
+      {
+        "verseNumber": 3,
+        "reference": "পিরকেই আভোট ২:১ (সঠিক জীবনপথের নির্বাচন)",
+        "textPrimary": "אֵיזוֹהִי דֶרֶךְ יְשָׁרָה שֶׁיָּבוֹר לוֹ הָאָדָם, כֹּל שֶׁהִיא תִפְאֶרֶת לְעוֹשֶׂיהָ וְתִפְאֶרֶת לוֹ מִן הָאָדָם",
+        "textBangla": "কোন জীবনপথ একজন মানুষের গ্রহণ করা উচিত? এমন পথ, যা স্রষ্টার সন্তুষ্টি এনে দেয় এবং সমাজের সাধারণ মানুষের নিকটও কল্যাণময় ও প্রশংসনীয় বলে বিবেচিত হয়।",
+        "textEnglish": "Which is the straight path that a person should choose? Any path that is an honor to the one who walks it and brings honor from other people."
+      },
+      {
+        "verseNumber": 4,
+        "reference": "পিরকেই আভোট ২:২১ (কর্তব্য ও সততা)",
+        "textPrimary": "לֹא עָלֶיךָ הַמְּלָאכָה לִגְמוֹר, וְלֹא אַתָּה בֶן חוֹרִין לִבָּטֵל מִמֶּנָּה",
+        "textBangla": "রাব্বি তারফন বলতেন: পৃথিবীর সমস্ত পুণ্যকর্ম একা শেষ করা তোমার দায়িত্ব নয়, কিন্তু তা থেকে উদাসীন হয়ে হাত গুটিয়ে বসে থাকার স্বাধীনতাও তোমার নেই।",
+        "textEnglish": "It is not your duty to finish the work, but neither are you at liberty to neglect it."
+      },
+      {
+        "verseNumber": 5,
+        "reference": "পিরকেই আভোট ৩:২ (সামাজিক স্থিতিশীলতা ও শান্তি)",
+        "textPrimary": "הֱוֵי מִתְפַּלֵּל בִּשְׁלוֹמָהּ שֶׁל מַלְכוּת, שֶׁאִלְמָלֵא מוֹרָאָהּ, אִישׁ אֶת רֵעֵהוּ חַיִּים בְּלָעוֹ",
+        "textBangla": "সর্বদা রাষ্ট্রের সামাজিক শান্তি ও শৃঙ্খলার জন্য প্রার্থনা কর; কারণ যদি আইনের শাসন ও ন্যায়বিচার না থাকে, তবে মানুষ একে অপরকে জীবন্ত গ্রাস করত।",
+        "textEnglish": "Pray for the integrity and peace of the community, for without order, people would swallow one another alive."
+      },
+      {
+        "verseNumber": 6,
+        "reference": "পিরকেই আভোট ৪:১ (প্রকৃত জ্ঞানী ও বীরের পরিচয়)",
+        "textPrimary": "אֵיזֶהוּ חָכָם? הַלּוֹמֵד מִכָּל אָדָם. אֵיזֶהוּ גִבּוֹר? הַכּוֹבֵשׁ אֶת יִצְרוֹ",
+        "textBangla": "বেন জোমা বলতেন: প্রকৃত জ্ঞানী কে? যে প্রতিটি মানুষের কাছ থেকে নতুন কিছু শেখে। প্রকৃত বীর ও বলবান কে? যে নিজের অন্তরের অহংকার ও কুপ্রবৃত্তিকে নিয়ন্ত্রণ করতে পারে।",
+        "textEnglish": "Who is wise? One who learns from every person. Who is mighty? One who subdues their own passions and inclinations."
+      }
+    ]
+  },
+  {
+    "id": "talmud_2",
+    "chapterNumber": 2,
+    "nameBn": "বেরাখোট (দোয়া ও আশীর্বাদ)",
+    "nameOriginal": "בְּרָכוֹת",
+    "nameEn": "Berakhot (Blessings & Prayers)",
+    "classificationBn": "সেদের জেরাইম • প্রার্থনা ও শোকরিয়া",
+    "verseCount": 9,
+    "summaryBn": "প্রতিদিনের জীবন, খাদ্য গ্রহণ, প্রকৃতির সৌন্দর্য দর্শন এবং সংকটের মুখে মহান স্রষ্টার প্রতি শোকরিয়া ও কৃতজ্ঞতার বিধান।",
+    "bismillahRequired": false,
+    "verses": [
+      {
+        "verseNumber": 1,
+        "reference": "বেরাখোট ৩৫ক (কৃতজ্ঞতা ছাড়া খাদ্য অন্যায়)",
+        "textPrimary": "אָסוּר לוֹ לָאָדָם שֶׁיֵּהָנֶה מִן הָעוֹלָם הַזֶּה בְּלֹא בְּרָכָה",
+        "textBangla": "কোনো মানুষের জন্য সৃষ্টিকর্তার প্রশংসা ও শোকরিয়া আদায় না করে পৃথিবীর কোনো নেয়ামত বা খাদ্য উপভোগ করা উচিত নয়। যে ব্যক্তি শুকরিয়া ছাড়া খায়, সে বিশ্বজগতের পবিত্রতাকে অস্বীকার করে।",
+        "textEnglish": "It is forbidden for a person to enjoy anything of this world without reciting a blessing of gratitude to the Creator."
+      },
+      {
+        "verseNumber": 2,
+        "reference": "বেরাখোট ৩১ক (প্রার্থনায় একাগ্রতা ও বিনীত হৃদয়)",
+        "textPrimary": "אֵין עוֹמְדִין לְהִתְפַּלֵּל אֶלָּא מִתּוֹךְ כֹּבֶד רֹאשׁ",
+        "textBangla": "বিনীত, শান্ত ও নম্র হৃদয় ব্যতীত কখনো প্রার্থনায় দণ্ডায়মান হওয়া উচিত নয়; পার্থিব অহংকার ঝেড়ে ফেলে কেবল স্রষ্টার স্মরণে সমর্পিত হতে হবে।",
+        "textEnglish": "One should not stand up to pray except in a frame of humility and reverent focus."
+      },
+      {
+        "verseNumber": 3,
+        "reference": "বেরাখোট ২ক (সান্ধ্য শমা ও সৃষ্টির আবর্তন)",
+        "textPrimary": "מֵאֵימָתַי קוֹרִין אֶת שְׁמַע בְּעַרְבִית? מִשָּׁעָה שֶׁהַכֹּהֲנִים נִכְנָסִים לֶאֱכוֹל בִּתְרוּמָתָן",
+        "textBangla": "সন্ধ্যার প্রাক্কালে যখন আকাশে তারকারাজি দৃশ্যমান হয়, তখন থেকেই শুরু হয় পরম একত্ববাদের বাণী পাঠের পবিত্র মুহূর্ত; যা দিন ও রাতের পরিবর্তনের মাঝে স্রষ্টার নিয়ন্ত্রণের সাক্ষ্য দেয়।",
+        "textEnglish": "From what time may one recite the evening prayer of Shema? From the hour when the stars appear, bearing witness to the divine rhythm of night and day."
+      },
+      {
+        "verseNumber": 4,
+        "reference": "বেরাখোট ৫৪ক (প্রকৃতির বিস্ময় ও পাহাড়-সমুদ্রের তাসবীহ)",
+        "textPrimary": "הָרוֹאֶה יַמִּים וּנְהָרוֹת, הָרִים וּגְבָעוֹת, אוֹמֵר: בָּרוּךְ עוֹשֵׂה מַעֲשֵׂה בְרֵאשִׁית",
+        "textBangla": "যে ব্যক্তি বিশাল সাগর, সুউচ্চ পর্বত কিংবা প্রবহমান নদী প্রত্যক্ষ করে, সে বলবে: ধন্য সেই মহান স্রষ্টা, যিনি সৃষ্টির আদি থেকেই এই মহিমান্বিত প্রকৃতি সৃষ্টি করেছেন।",
+        "textEnglish": "One who sees oceans, rivers, majestic mountains and vast hills says: 'Blessed is the One who fashioned the wonders of creation.'"
+      },
+      {
+        "verseNumber": 5,
+        "reference": "বেরাখোট ৬০ক (প্রভাতে জাগ্রত হওয়ার শুকরিয়া)",
+        "textPrimary": "אֱלֹהַי, נְשָׁמָה שֶׁנָּתַתָּ בִּי טְהוֹרָה הִיא, אַתָּה בְרָאתָהּ, אַתָּה יְצַרְתָּהּ, אַתָּה נְפַחְתָּהּ בִּי",
+        "textBangla": "ঘুম থেকে জেগে উঠে বলবে: হে আমার ঈশ্বর, যে আত্মা আপনি আমার মধ্যে দান করেছেন তা পরম নির্মল ও পবিত্র; আপনি তা সৃষ্টি করেছেন, আপনি তা রূপ দিয়েছেন এবং আমার শরীরে সঞ্চার করেছেন।",
+        "textEnglish": "My God, the soul You placed within me is pure; You created it, You shaped it, and You breathed it into me."
+      },
+      {
+        "verseNumber": 6,
+        "reference": "বেরাখোট ৫৪খ (বিপদ মুক্তির কৃতজ্ঞতা - বিরকাত হা-গোমেল)",
+        "textPrimary": "אַרְבָּעָה צְרִיכִין לְהוֹדוֹת: יוֹרְדֵי הַיָּם, וְהוֹלְכֵי מִדְבָּרוֹת, וּמִי שֶׁהָיָה חוֹלֶה וְנִתְרַפֵּא",
+        "textBangla": "চার শ্রেণীর মানুষের বিশেষ শোকরিয়া আদায় করা কর্তব্য: যারা সমুদ্রযাত্রায় রক্ষা পেয়েছে, যারা মরুভূমির বিপদসংকুল পথ অতিক্রম করেছে, যারা কঠিন ব্যাধি থেকে আরোগ্য লাভ করেছে এবং যারা কারাবন্দিত্ব থেকে মুক্তি পেয়েছে।",
+        "textEnglish": "Four must offer thanksgiving: those who crossed the sea, those who traversed the desert, those who recovered from serious illness, and those released from captivity."
+      },
+      {
+        "verseNumber": 7,
+        "reference": "বেরাখোট ১০খ (একমাত্র করুণাময়ের কাছেই ভরসা)",
+        "textPrimary": "אֲפִילּוּ חֶרֶב חַדָּה מֻנַּחַת עַל צַוָּארוֹ שֶׁל אָדָם, אַל יִמְנַע עַצְמוֹ מִן הָרַחֲמִים",
+        "textBangla": "এমনকি যদি কোনো মানুষের গলায় ধারালো তরবারি চেপে বসে থাকে, তবুও সে যেন পরম দয়ালু সৃষ্টিকর্তার অনুগ্রহ ও দয়া থেকে কখনো নিরাশ না হয়।",
+        "textEnglish": "Even if a sharp sword rests upon a person’s neck, one should never despair of divine mercy."
+      },
+      {
+        "verseNumber": 8,
+        "reference": "বেরাখোট ৬৪ক (জ্ঞানচর্চাকারীদের মাধ্যমে সমাজে শান্তি)",
+        "textPrimary": "תַּלְמִידֵי חֲכָמִים מַרְבִּים שָׁלוֹם בָּעוֹלָם",
+        "textBangla": "প্রকৃত আলেম ও জ্ঞানীরা সমাজে শান্তি ও সৌহার্দ্যের বিস্তার ঘটান; যেমন লিখিত আছে: তোমার সন্তানেরা সদাপ্রভুর দ্বারা শিক্ষিত হবে এবং তাদের শান্তি হবে অসীম।",
+        "textEnglish": "Scholars and seekers of wisdom increase peace in the world, fostering harmony and understanding."
+      },
+      {
+        "verseNumber": 9,
+        "reference": "বেরাখোট ৪০ক (অন্যের ক্ষুধার প্রতি যত্নশীলতা)",
+        "textPrimary": "אָסוּר לָאָדָם שֶׁיֹּאכַל קֹדֶם שֶׁיִּתֵּן מַאֲכָל לִבְהֶמְתּוֹ",
+        "textBangla": "কোনো ব্যক্তির জন্য নিজের অধীনস্থ পশুপাখি ও গৃহপালিত প্রাণীদের খাদ্য প্রদান করার পূর্বে নিজে আহারে বসা উচিত নয়; কারণ সৃষ্টির প্রতি মমত্ববোধই উপাসনার সারমর্ম।",
+        "textEnglish": "A person is forbidden to sit and eat before first feeding their domestic animals and dependents."
+      }
+    ]
+  },
+  {
+    "id": "talmud_3",
+    "chapterNumber": 3,
+    "nameBn": "সানহেদ্রিন (মানবজীবনের পবিত্রতা ও আদালত)",
+    "nameOriginal": "סַנְהֶדְרִין",
+    "nameEn": "Sanhedrin (Justice & Courts)",
+    "classificationBn": "সেদের নেজিকিন • ন্যায়বিচার ও বিচারব্যবস্থা",
+    "verseCount": 11,
+    "summaryBn": "আদালতের ন্যায়নিষ্ঠা, নিরপেক্ষ সাক্ষ্য এবং প্রতিটি মানবপ্রাণের অপরিসীম মর্যাদা ও পবিত্রতার কালজয়ী বাণী।",
+    "bismillahRequired": false,
+    "verses": [
+      {
+        "verseNumber": 1,
+        "reference": "সানহেদ্রিন ৩৭ক (এক মানবপ্রাণের মূল্য সমগ্র বিশ্বের সমান)",
+        "textPrimary": "כָּל הַמַּצִּיל נֶפֶשׁ אַחַת, כְּאִלּוּ הִצִּיל עוֹלָם מָלֵא",
+        "textBangla": "যে ব্যক্তি একটিমাত্র নিরপরাধ মানবজীবন রক্ষা করে, সে যেন গোটা মানবজাতি ও সমগ্র বিশ্বজগতকে রক্ষা করল। আর যে অন্যায়ভাবে একটি প্রাণ বিনাশ করে, সে যেন সমগ্র বিশ্বজগতকে হত্যা করল।",
+        "textEnglish": "Whoever saves a single life, it is considered as if they had saved the whole world; and whoever destroys a single life, it is as if they had destroyed the whole world."
+      },
+      {
+        "verseNumber": 2,
+        "reference": "সানহেদ্রিন ৭ক (বিচারকের পক্ষপাতহীনতা ও নিষ্ঠা)",
+        "textPrimary": "כָּל דַּיָּן שֶׁדָּן דִּין אֱמֶת לַאֲמִתּוֹ, כְּאִלּוּ נַעֲשָׂה שֻׁתָּף לְהַקָּדוֹשׁ בָּרוּךְ הוּא בְּמַעֲשֵׂה בְרֵאשִׁית",
+        "textBangla": "যে বিচারক শত প্রলোভন ও চাপের মুখেও সম্পূর্ণ ন্যায়সঙ্গত ও সঠিক রায় দেন, তিনি যেন বিশ্বজগতের শৃঙ্খলা রক্ষায় পরমেশ্বরের অংশীদার হলেন।",
+        "textEnglish": "Every judge who judges a case with absolute truth and fairness is regarded as if partnering with the Almighty in the work of creation."
+      },
+      {
+        "verseNumber": 3,
+        "reference": "সানহেদ্রিন ১৮ক (নিজের সংশোধন আগে)",
+        "textPrimary": "קַשֵּׁט עַצְמְךָ וְאַחַר כָּךְ קַשֵּׁט אֲחֵרִים",
+        "textBangla": "অন্যকে নীতিশিক্ষা দেওয়া বা সংশোধন করার পূর্বে আগে নিজের চরিত্র ও কর্মকে সংশোধন কর।",
+        "textEnglish": "Examine and refine yourself first, and only then seek to correct others."
+      },
+      {
+        "verseNumber": 4,
+        "reference": "সানহেদ্রিন ৩২খ (আপোষ ও সমঝোতায় শান্তি)",
+        "textPrimary": "יָפֶה כֹּחַ פְּשָׁרָה מִכֹּחַ הַדִּין",
+        "textBangla": "কঠোর আইনি জয়ের চেয়ে উভয় পক্ষের সম্মতিতে আপোষ ও শান্তিপূর্ণ সমঝোতা প্রতিষ্ঠা করা সমাজের জন্য বহুগুণ শ্রেষ্ঠ।",
+        "textEnglish": "Compromise and peaceful arbitration possess greater enduring virtue than strict, contentious litigation."
+      },
+      {
+        "verseNumber": 5,
+        "reference": "সানহেদ্রিন ৫৯খ (জ্ঞান ও সদাচারের মর্যাদা)",
+        "textPrimary": "אֲפִילּוּ גּוֹי וְעוֹסֵק בַּתּוֹרָה, הֲרֵי הוּא כְּכֹהֵן גָּדוֹל",
+        "textBangla": "যে কোনো মানবসন্তান, বর্ণ বা জাতি নির্বিশেষে, যদি সত্যের বাণী অধ্যয়ন করে এবং ন্যায়ের পথে চলে, সে সর্বোচ্চ পুরোহিতের সমতুল্য সম্মানিত।",
+        "textEnglish": "Any person, regardless of ancestry, who engages sincerely in the pursuit of righteous wisdom is like the High Priest."
+      },
+      {
+        "verseNumber": 6,
+        "reference": "সানহেদ্রিন ৯৮ক (শান্তি ও মুক্তির ডাক)",
+        "textPrimary": "הַיּוֹם, אִם בְּקוֹלוֹ תִשְׁמָעוּ",
+        "textBangla": "শান্তির যুগ কখন আসবে? আজই আসবে—যদি তোমরা আজই তাঁর ন্যায় ও সত্যের আহ্বান শ্রবণ কর এবং অহংকার বর্জন কর।",
+        "textEnglish": "When will redemption and universal peace come? Today—if only you will heed the call of truth and justice."
+      },
+      {
+        "verseNumber": 7,
+        "reference": "সানহেদ্রিন ৮৮ক (প্রজ্ঞাবানদের সম্মান)",
+        "textPrimary": "מִשֶּׁרַבּוּ תַּלְמִידֵי שַׁמַּאי וְהִלֵּל שֶׁלֹּא שִׁמְּשׁוּ כָּל צָרְכָן, רַבְּתָה מַחֲלֹקֶת",
+        "textBangla": "যখন মানুষ গভীর জ্ঞান অর্জন ব্যতীতই তর্ক-বিতর্কে লিপ্ত হয়, তখনই সমাজে অনৈক্য বৃদ্ধি পায়; বিনম্র অধ্যবসায়ই ঐক্যের রক্ষাকবচ।",
+        "textEnglish": "When people dispute without deep study and humility, discord multiplies; diligent learning preserves unity."
+      },
+      {
+        "verseNumber": 8,
+        "reference": "সানহেদ্রিন ৯১ক (শারীরিক ও আত্মিক জবাবদিহিতা)",
+        "textPrimary": "הַגּוּף וְהַנְּשָׁמָה יְכוֹלִין לִפְטוֹר עַצְמָן מִן הַדִּין? מֵבִיא נְשָׁמָה וְזוֹרְקָהּ בַּגּוּף וְדָן אוֹתָם כְּאֶחָד",
+        "textBangla": "দেহ ও আত্মা পরকালে একে অন্যের ওপর দোষ চাপাতে পারবে না; পরমেশ্বর দেহ ও আত্মাকে পুনরায় একত্র করে সামগ্রিক জীবনের হিসাব গ্রহণ করবেন।",
+        "textEnglish": "Body and soul cannot blame one another before Heaven; the Creator unites them to account for the unified choices of life."
+      },
+      {
+        "verseNumber": 9,
+        "reference": "সানহেদ্রিন ১০৬খ (নির্মল মনের সৌভাগ্য)",
+        "textPrimary": "כָּל מִי שֶׁיֵּשׁ בְּיָדוֹ עַיִן טוֹבָה, וְרוּחַ נְמוּכָה, וְנֶפֶשׁ שְׁפָלָה, מִתַּלְמִידָיו שֶׁל אַבְרָהָם",
+        "textBangla": "যার দৃষ্টিতে আছে উদারতা ও শুভকামনা, যার মেজাজে আছে বিনম্রতা এবং যার অন্তরে আছে অহংকারহীন প্রীতি—সে-ই হযরত ইব্রাহিমের প্রকৃত অনুসারী।",
+        "textEnglish": "Whoever possesses a generous eye, a humble spirit, and a modest soul is a true heir of Abraham."
+      },
+      {
+        "verseNumber": 10,
+        "reference": "সানহেদ্রিন ৯২খ (সত্যের পক্ষে দাঁড়ানো)",
+        "textPrimary": "כָּל הַמַּחֲלִיף בְּדִבּוּרוֹ כְּאִלּוּ עוֹבֵד עֲבוֹדָה זָרָה",
+        "textBangla": "যে ব্যক্তি প্রতিনিয়ত সত্যকে পাশ কাটিয়ে মিথ্যা বলে এবং অঙ্গীকার ভঙ্গ করে, সে নৈতিকভাবে চরম সীমালঙ্ঘন করে।",
+        "textEnglish": "One who habitualizes deceit and breaches solemn promises violates the very core of faith."
+      },
+      {
+        "verseNumber": 11,
+        "reference": "সানহেদ্রিন ৩৭খ (প্রতিটি মানবের অনন্য সত্ত্বা)",
+        "textPrimary": "לְהַגִּיד גְּדֻלָּתוֹ שֶׁל הַקָּדוֹשׁ בָּרוּךְ הוּא, שֶׁאָדָם טוֹבֵעַ כַּמָּה מַטְבְּעוֹת בְּחוֹתָם אֶחָד וְכֻלָּן דּוֹמִין, וְהַקָּדוֹשׁ בָּרוּךְ הוּא טָבַע אֶת כָּל אָדָם בְּחוֹתָמוֹ שֶׁל אָדָם הָרִאשׁוֹן וְאֵין אֶחָד מֵהֶם דּוֹמֶה לַחֲבֵרוֹ",
+        "textBangla": "মানুষ যখন মুদ্রার ছাঁচ থেকে মুদ্রা তৈরি করে, সব মুদ্রাই দেখতে এক হয়; কিন্তু মহান স্রষ্টা সমস্ত মানুষকে আদি পিতা আদমের ছাঁচে তৈরি করলেও কোনো একজন মানুষ অন্যজনের অবিকল সমান নয়—প্রতিটি মানুষই অনন্য ও অপরিসীম মর্যাদাবান।",
+        "textEnglish": "When a mortal mints coins with one die, all coins look identical; yet the Holy One formed all humans in the mold of the first human, and no two are completely alike—each is uniquely precious."
+      }
+    ]
+  },
+  {
+    "id": "talmud_4",
+    "chapterNumber": 4,
+    "nameBn": "বাভা মেৎসিয়া (সততা ও শ্রমিকের মর্যাদা)",
+    "nameOriginal": "בָּבָא מְצִיעָא",
+    "nameEn": "Bava Metzia (Civil Ethics & Labor)",
+    "classificationBn": "সেদের নেজিকিন • বাণিজ্যিক সততা",
+    "verseCount": 14,
+    "summaryBn": "ব্যবসায়ে ওজন ও পরিমাপে সততা, ঋণগ্রস্তের প্রতি ক্ষমাশীলতা এবং সময়মতো শ্রমিকের মজুরি পরিশোধের অনুশাসন।",
+    "bismillahRequired": false,
+    "verses": [
+      {
+        "verseNumber": 1,
+        "reference": "বাভা মেৎসিয়া ৮৩ক (শ্রমিকের ন্যায্য পারিশ্রমিক)",
+        "textPrimary": "הַשּׂוֹכֵר אֶת הַפּוֹעֲלִים... לֹא יְקַפֵּחַ שְׂכָרָם",
+        "textBangla": "শ্রমিকদের নিয়োগকারী কখনো তাদের ঘাম শুকানোর পূর্বে তাদের ন্যায্য পারিশ্রমিক দিতে বিলম্ব করবে না। শ্রমিকের মুখের গ্রাস আটকে রাখা স্রষ্টার দৃষ্টিতে এক কঠিন পাপ।",
+        "textEnglish": "An employer must never delay the payment of a laborer’s wages. To withhold what was earned is an offense before Heaven."
+      },
+      {
+        "verseNumber": 2,
+        "reference": "বাভা মেৎসিয়া ৫৮খ (সম্মানহানির ভয়াবহতা)",
+        "textPrimary": "כָּל הַמַּלְבִּין פְּנֵי חֲבֵרוֹ בָּרַבִּים כְּאִלּוּ שׁוֹפֵךְ דָּמִים",
+        "textBangla": "যে ব্যক্তি জনসমক্ষে কারো আত্মমর্যাদায় আঘাত করে বা তাকে লজ্জিত করে, সে যেন তাকে শারীরিকভাবে আঘাত করার সমতুল্য গুরুতর অন্যায় করল।",
+        "textEnglish": "Publicly shaming another human being is likened to shedding their very blood; protect human dignity at all costs."
+      },
+      {
+        "verseNumber": 3,
+        "reference": "বাভা মেৎসিয়া ৫৯ক (নারীদের সম্মান ও তাদের অশ্রু)",
+        "textPrimary": "לְעוֹלָם יְהֵא אָדָם זָהִיר בְּאוֹנָאַת אִשְׁתּוֹ, שֶׁמִּתּוֹךְ שֶׁדִּמְעָתָהּ מְצוּיָה, אוֹנָאָתָהּ קְרוֹבָה",
+        "textBangla": "পুরুষের সর্বদা নিজের স্ত্রীর অনুভূতির প্রতি সংবেদনশীল থাকা উচিত; কারণ তার অশ্রু সহজেই প্রবাহিত হয়, আর আর্তের চোখের পানির বিচার দ্রুত কার্যকর হয়।",
+        "textEnglish": "Be deeply mindful of a spouse's feelings, for her tears flow easily, and the heavenly gates of empathy are always open."
+      },
+      {
+        "verseNumber": 4,
+        "reference": "বাভা মেৎসিয়া ২৬ক (হারানো জিনিস ফেরত দেওয়া)",
+        "textPrimary": "חַיָּב לְהַכְרִיז עַל הָאֲבֵדָה עַד שֶׁיֵּדַע בָּהּ בַּעֲלָהּ",
+        "textBangla": "পথে কোনো মূল্যবান হারানো বস্তু পেলে তা নিজের হস্তগত না করে প্রকৃত মালিকের কাছে পৌঁছে দেওয়ার সর্বোচ্চ চেষ্টা করতে হবে।",
+        "textEnglish": "One who finds a lost object is duty-bound to safeguard it and make every effort to restore it to its rightful owner."
+      },
+      {
+        "verseNumber": 5,
+        "reference": "বাভা মেৎসিয়া ৩২খ (পশুর প্রতি মানবিক মমতা)",
+        "textPrimary": "צַעַר בַּעֲלֵי חַיִּים דְּאוֹרַיְיתָא",
+        "textBangla": "কোনো নির্বাক প্রাণীকে কষ্ট দেওয়া বা তাদের অতিরিক্ত বোঝা বহন করানো ধর্মীয় বিধানে কঠোরভাবে নিষিদ্ধ; বোঝা কমাতে সাহায্য করা কর্তব্য।",
+        "textEnglish": "Preventing cruelty to animals (Tza'ar ba'alei chayim) is a fundamental scriptural mandate; ease their burdens willingly."
+      },
+      {
+        "verseNumber": 6,
+        "reference": "বাভা মেৎসিয়া ৫০ক (ব্যবসায়ে অন্যায্য মুনাফা বর্জন)",
+        "textPrimary": "אָסוּר לְהוֹנוֹת בֵּין בְּמִקָּח וּבֵין בְּמִמְכָּר",
+        "textBangla": "ক্রয় বা বিক্রয়ে ক্রেতার অজ্ঞতার সুযোগ নিয়ে অন্যায্য অতিরিক্ত মূল্য আদায় করা বা ত্রুটিপূর্ণ পণ্য চাপিয়ে দেওয়া নিষিদ্ধ।",
+        "textEnglish": "Exploiting a customer’s lack of knowledge through exorbitant pricing or deceptive marketing is strictly forbidden."
+      },
+      {
+        "verseNumber": 7,
+        "reference": "বাভা মেৎসিয়া ৬০খ (পণ্যের খাদ বা ভেজাল নিষেধ)",
+        "textPrimary": "אֵין מְעָרְבִין פֵּרוֹת בְּפֵרוֹת, אֲפִילּוּ חֲדָשִׁים בַּחֲדָשִׁים",
+        "textBangla": "উন্নত মানের দ্রব্যের সঙ্গে নিম্নমানের দ্রব্য মিশ্রিত করে ক্রেতাকে বিভ্রান্ত করা সততার নীতির পরিপন্থী।",
+        "textEnglish": "Do not mix inferior commodities into high-quality goods to mislead purchasers; transacting with absolute transparency is sacred."
+      },
+      {
+        "verseNumber": 8,
+        "reference": "বাভা মেৎসিয়া ৭৫খ (সুদের কুফল ও নিঃস্বার্থ ঋণদান)",
+        "textPrimary": "כָּל הַמַּלְוֶה בְרִבִּית, נְכָסָיו מִתְמוֹטְטִין",
+        "textBangla": "সুদ গ্রহণকারীর ধনসম্পদ পরিণামে ধ্বংসের মুখোমুখি হয়; অভাবী মানুষকে নিঃশর্ত ও সুদহীন ঋণ দিয়ে সাহায্য করাই সর্বোত্তম পুণ্য।",
+        "textEnglish": "Wealth acquired through usury ultimately crumbles; providing an interest-free loan to the needy is of supreme merit."
+      },
+      {
+        "verseNumber": 9,
+        "reference": "বাভা মেৎসিয়া ৩০খ (আইনের ঊর্ধ্বে উঠে উদারতা)",
+        "textPrimary": "לִפְנִים מִשּׁוּרַת הַדִּין",
+        "textBangla": "জেরুজালেম ধ্বংস হয়েছিল কারণ মানুষ কেবল কঠোর অক্ষরিক আইন প্রয়োগ করত, কিন্তু কেউ অপরকে ক্ষমা বা অতিরিক্ত উদারতা প্রদর্শন করত না। আইনের ঊর্ধ্বে উঠে করুণা প্রদর্শন কর।",
+        "textEnglish": "Jerusalem fell because people insisted only on the strict letter of the law; act beyond the minimum requirement with compassion."
+      },
+      {
+        "verseNumber": 10,
+        "reference": "বাভা মেৎসিয়া ৮৫খ (সন্তানদের কর্মসংস্থান শিক্ষা)",
+        "textPrimary": "כָּל שֶׁאֵינוֹ מְלַמֵּד אֶת בְּנוֹ אֻמָּנוּת, כְּאִלּוּ מְלַמְּדוֹ לִסְטִיּוּת",
+        "textBangla": "যে পিতা তার সন্তানকে সৎ উপার্জনের কোনো কার্যকর কর্মদক্ষতা বা কারিগরি বিদ্যা শিক্ষা দেয় না, সে যেন তাকে পরনির্ভরশীলতার ঝুঁকিতে ঠেলে দেয়।",
+        "textEnglish": "Whoever fails to teach their child a legitimate trade or honest vocation risks leading them toward dependency."
+      },
+      {
+        "verseNumber": 11,
+        "reference": "পিরকেই আবোত ১:১৪ (হিল্লেলের অমর বাণী)",
+        "textPrimary": "אִם אֵין אֲנִי לִי, מִי לִי? וּכְשֶׁאֲנִי לְעַצְמִי, מָה אֲנִי? וְאִם לֹא עַכְשָׁיו, אֵימָתָי?",
+        "textBangla": "হিল্লেল বলতেন: আমি যদি নিজের জন্য না দাঁড়াই, তবে আমার জন্য কে দাঁড়াবে? আর আমি যদি কেবল নিজের স্বার্থেই বেঁচে থাকি, তবে আমি কে? এবং এখনই যদি সৎকাজ না করি, তবে কখন করব?",
+        "textEnglish": "If I am not for myself, who will be for me? But if I am only for myself, what am I? And if not now, when?"
+      },
+      {
+        "verseNumber": 12,
+        "reference": "পিরকেই আবোত ২:৪ (প্রতিবেশীর স্থান)",
+        "textPrimary": "אַל תָּדִין אֶת חֲבֵרְךָ עַד שֶׁתַּגִּיעַ לִמְקוֹמוֹ",
+        "textBangla": "কখনও তোমার প্রতিবেশীকে বা সঙ্গীকে বিচার করো না, যতক্ষণ না তুমি নিজে তার পরিস্থিতিতে পৌঁছেছ।",
+        "textEnglish": "Do not judge your fellow man until you have reached his place."
+      },
+      {
+        "verseNumber": 13,
+        "reference": "স্যানহেড্রিন ৩৭ক (একটি প্রাণের মূল্য)",
+        "textPrimary": "כָּל הַמְקַיֵּם נֶפֶשׁ אַחַת, מַעֲלֶה עָלָיו הַכָּתוּב כְּאִלּוּ קִיֵּם עוֹלָם מָלֵא",
+        "textBangla": "যে ব্যক্তি একটি মানব জীবন রক্ষা করে, সে যেন সমগ্র বিশ্বব্রহ্মাণ্ডকে রক্ষা করল; আর যে একজন নিরীহ মানুষকে হত্যা করে, সে যেন সমগ্র বিশ্বকে ধ্বংস করল।",
+        "textEnglish": "Whoever saves a single life, it is considered as if he saved an entire world."
+      },
+      {
+        "verseNumber": 14,
+        "reference": "পিরকেই আবোত ১:১৮ (শান্তির স্তম্ভ)",
+        "textPrimary": "עַל שְׁלֹשָׁה דְבָרִים הָעוֹלָם עוֹמֵד: עַל הַדִּין, וְעַל הָאֱמֶת, וְעַל הַשָּׁלוֹם",
+        "textBangla": "তিনটি ভিত্তির ওপর এই পৃথিবী টিকে রয়েছে: ন্যায়বিচার, সত্য এবং শান্তি।",
+        "textEnglish": "On three things the world stands: on justice, on truth, and on peace."
+      }
+    ]
+  }
+]

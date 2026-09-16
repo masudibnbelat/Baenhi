@@ -39,18 +39,18 @@ private val DarkColorScheme = darkColorScheme(
 )
 
 private val LightColorScheme = lightColorScheme(
-    primary = EmeraldGreenPrimary,
-    onPrimary = EmeraldGreenOnPrimary,
-    primaryContainer = EmeraldGreenPrimaryContainer,
-    onPrimaryContainer = EmeraldGreenOnPrimaryContainer,
-    secondary = TealSecondary,
-    onSecondary = TealOnSecondary,
-    secondaryContainer = TealSecondaryContainer,
-    onSecondaryContainer = TealOnSecondaryContainer,
-    tertiary = AmberTertiary,
-    onTertiary = AmberOnTertiary,
-    tertiaryContainer = AmberTertiaryContainer,
-    onTertiaryContainer = AmberOnTertiaryContainer,
+    primary = ModernEmeraldPrimary,
+    onPrimary = ModernEmeraldOnPrimary,
+    primaryContainer = ModernEmeraldPrimaryContainer,
+    onPrimaryContainer = ModernEmeraldOnPrimaryContainer,
+    secondary = ModernTealSecondary,
+    onSecondary = ModernTealOnSecondary,
+    secondaryContainer = ModernTealSecondaryContainer,
+    onSecondaryContainer = ModernTealOnSecondaryContainer,
+    tertiary = ModernAmberTertiary,
+    onTertiary = ModernAmberOnTertiary,
+    tertiaryContainer = ModernAmberTertiaryContainer,
+    onTertiaryContainer = ModernAmberOnTertiaryContainer,
     background = LightBackground,
     onBackground = LightOnBackground,
     surface = LightSurface,
@@ -69,8 +69,8 @@ fun BDUtilityTheme(
 ) {
     val isSystemDark = isSystemInDarkTheme()
     val isDark = when (themeMode) {
-        "light", "blue", "teal", "purple", "crimson", "amber", "pink" -> false
-        "dark", "amoled" -> true
+        "dark", "deep_green", "dark_blue" -> true
+        "light", "light_green", "light_blue" -> false
         else -> isSystemDark
     }
 

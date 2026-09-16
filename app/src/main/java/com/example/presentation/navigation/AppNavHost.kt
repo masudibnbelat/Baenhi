@@ -14,7 +14,11 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.NavHostController
 import androidx.navigation.NavType
@@ -36,6 +40,8 @@ import com.example.presentation.home.HomeViewModel
 import com.example.presentation.misc.MiscScreen
 import com.example.presentation.settings.SettingsScreen
 import com.example.presentation.settings.SettingsViewModel
+import com.example.presentation.scriptures.SacredTextsScreen
+import com.example.presentation.scriptures.ScriptureType
 import java.time.LocalDate
 
 object NavRoutes {
@@ -49,6 +55,7 @@ object NavRoutes {
     const val CALCULATOR = "calculator?scientific={scientific}"
     const val CALTAPE = "caltape"
     const val AGE_CALCULATOR = "age_calculator"
+    const val SCRIPTURE = "scripture?type={type}"
 
     // Legacy route
     const val CALENDAR = "calendar?tab={tab}"
@@ -57,6 +64,7 @@ object NavRoutes {
     fun calculatorRoute(scientific: Boolean = false) = "calculator?scientific=$scientific"
     fun settingsRoute(section: String = "") = "settings?section=$section"
     fun dateDetailRoute(date: LocalDate = LocalDate.now()) = "date_detail?date=$date"
+    fun scriptureRoute(type: String = "QURAN") = "scripture?type=$type"
 }
 
 @Composable
@@ -86,11 +94,17 @@ fun AppNavigation(
         else -> BottomTabType.HOME
     }
 
+    var isHomeCardModalOpen by remember { mutableStateOf(false) }
+
+    // Bottom bar MUST stay fixed and stable everywhere as requested by user (never disappear in tools/misc/calculators/settings)
+    val showBottomBar = !isHomeCardModalOpen && (currentRoute?.startsWith("date_detail") != true)
+
     Scaffold(
         bottomBar = {
-            BanglaCalendarBottomBar(
-                currentTab = currentTabType,
-                onTabSelected = { selectedTab ->
+            if (showBottomBar) {
+                BanglaCalendarBottomBar(
+                    currentTab = currentTabType,
+                    onTabSelected = { selectedTab ->
                     when (selectedTab) {
                         BottomTabType.HOME -> {
                             homeViewModel.refreshToday()
@@ -148,13 +162,16 @@ fun AppNavigation(
                     }
                 }
             )
-        },
-        modifier = modifier.fillMaxSize()
+        }
+    },
+    modifier = modifier.fillMaxSize()
     ) { innerPadding ->
         NavHost(
             navController = navController,
             startDestination = NavRoutes.HOME,
-            modifier = Modifier.padding(innerPadding),
+            modifier = Modifier.padding(
+                bottom = if (showBottomBar) innerPadding.calculateBottomPadding() else 0.dp
+            ),
             enterTransition = {
                 fadeIn(animationSpec = tween(120)) + scaleIn(
                     initialScale = 0.94f,
@@ -211,6 +228,9 @@ fun AppNavigation(
                     },
                     onNavigateToMisc = {
                         navController.navigate(NavRoutes.MISC)
+                    },
+                    onModalStateChanged = { isOpen ->
+                        isHomeCardModalOpen = isOpen
                     }
                 )
             }
@@ -290,6 +310,9 @@ fun AppNavigation(
                     },
                     onNavigateToSettings = { section ->
                         navController.navigate(NavRoutes.settingsRoute(section))
+                    },
+                    onNavigateToScripture = { scriptureType ->
+                        navController.navigate(NavRoutes.scriptureRoute(scriptureType.name))
                     }
                 )
             }
@@ -357,6 +380,28 @@ fun AppNavigation(
                 DateDetailScreen(
                     initialDate = parsedDate,
                     viewModel = calendarViewModel,
+                    onBackClick = { navController.popBackStack() }
+                )
+            }
+
+            // Sacred Texts / Scriptures Screen via Path
+            composable(
+                route = NavRoutes.SCRIPTURE,
+                arguments = listOf(
+                    navArgument("type") {
+                        type = NavType.StringType
+                        defaultValue = "QURAN"
+                    }
+                )
+            ) { backStackEntry ->
+                val typeStr = backStackEntry.arguments?.getString("type") ?: "QURAN"
+                val scriptureType = try {
+                    ScriptureType.valueOf(typeStr)
+                } catch (e: Exception) {
+                    ScriptureType.QURAN
+                }
+                SacredTextsScreen(
+                    initialType = scriptureType,
                     onBackClick = { navController.popBackStack() }
                 )
             }

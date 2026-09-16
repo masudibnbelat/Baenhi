@@ -4,11 +4,12 @@
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <!-- Rich emerald/forest green circular background matching user's image exactly -->
+    <!-- Clean pure backdrop -->
     <path
         android:pathData="M0,0h108v108h-108z"
-        android:fillColor="#246830" />
+        android:fillColor="#FFFFFF" />
+    <!-- Soft circular ambient depth -->
     <path
-        android:pathData="M54,54m-42,0a42,42 0 1,0 84,0a42,42 0 1,0 -84,0"
-        android:fillColor="#277034" />
+        android:pathData="M54,12 C30.8,12 12,30.8 12,54 C12,77.2 30.8,96 54,96 C77.2,96 96,77.2 96,54 C96,30.8 77.2,12 54,12 Z"
+        android:fillColor="#F8FAFC" />
 </vector>

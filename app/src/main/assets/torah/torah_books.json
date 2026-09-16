@@ -1,0 +1,464 @@
+[
+  {
+    "id": "torah_1",
+    "chapterNumber": 1,
+    "nameBn": "বেরেশিত (আদিপুস্তক)",
+    "nameOriginal": "בְּרֵאשִׁית",
+    "nameEn": "Bereshit (Genesis)",
+    "classificationBn": "প্রথম খণ্ড • সৃষ্টি ও অঙ্গীকার",
+    "verseCount": 13,
+    "summaryBn": "মহাবিশ্ব ও মানবজাতির সৃষ্টি, মহাপ্লাবন এবং হযরত ইব্রাহিম (আ.), ইসহাক (আ.), ইয়াকুব (আ.) ও ইউসুফ (আ.)-এর পবিত্র ইতিহাস। বেরেশিতে রয়েছে ৫০টি পূর্ণ অধ্যায়, ১৫৩৩টি পদ (পাসুক) এবং ১২টি প্রধান পারাশা।",
+    "bismillahRequired": false,
+    "verses": [
+      {
+        "verseNumber": 1,
+        "reference": "বেরেশিত ১:১-৩ (সৃষ্টির সূচনা ও আলোর উদয়)",
+        "textPrimary": "בְּרֵאשִׁ֖ית בָּרָ֣א אֱלֹהִ֑ים אֵ֥ת הַשָּׁמַ֖יִם וְאֵ֥ת הָאָֽרֶץ׃ וַיֹּ֥אמֶר אֱלֹהִ֖ים יְהִ֣י א֑וֹר וַֽיְהִי־אֽוֹר׃",
+        "textPhonetic": "বেরেশিত বারা এলোহিম এত হাশামায়িম ভে-এত হাআরেৎজ...",
+        "textBangla": "আদিতে পরমেশ্বর আকাশমণ্ডল ও পৃথিবী সৃষ্টি করলেন। পৃথিবী ছিল রূপহীন ও শূন্য, আর অতল জলের ওপর ছিল অন্ধকার। ঈশ্বর বললেন: আলো হোক; আর আলো হয়ে গেল।",
+        "textEnglish": "In the beginning God created the heavens and the earth. And God said, 'Let there be light,' and there was light."
+      },
+      {
+        "verseNumber": 2,
+        "reference": "বেরেশিত ১:২৬-২৭ (মানবমর্যাদা ও সৃষ্টির শ্রেষ্ঠত্ব)",
+        "textPrimary": "וַיֹּ֣אמֶר אֱלֹהִ֔ים נַֽעֲשֶׂ֥ה אָדָ֛ם בְּצַלְמֵ֖נוּ כִּדְמוּתֵ֑נוּ וַיִּבְרָ֨א אֱלֹהִ֤ים ׀ אֶת־הָֽאָדָם֙ בְּצַלְמ֔וֹ",
+        "textBangla": "ঈশ্বর বললেন: আমরা আমাদের প্রতিচ্ছবিতে, আমাদের সদৃশ করে মানুষ সৃষ্টি করি। অতএব ঈশ্বর নিজের প্রতিমূর্তিতে মানুষ সৃষ্টি করলেন; নর ও নারী রূপে তাদের সৃষ্টি করলেন।",
+        "textEnglish": "Then God said, 'Let us make mankind in our image, in our likeness.' So God created mankind in his own image, in the image of God he created them; male and female he created them."
+      },
+      {
+        "verseNumber": 3,
+        "reference": "বেরেশিত ৯:১২-১৩ (মহাপ্লাবন ও শান্তির মেঘধনু)",
+        "textPrimary": "אֶת־קַשְׁתִּ֕י נָתַ֖תִּי בֶּֽעָנָ֑ן וְהָֽיְתָה֙ לְא֣וֹת בְּרִ֔ית בֵּינִ֖י וּבֵ֥ין הָאָֽרֶץ׃",
+        "textBangla": "ঈশ্বর বললেন: এটিই সেই অঙ্গীকারের চিরন্তন চিহ্ন যা আমি মেঘের মাঝে স্থাপন করছি—আমার মেঘধনু; তা আমার ও পৃথিবীর সমস্ত সৃষ্টির মাঝে চিরস্থায়ী শান্তির প্রতীক হবে।",
+        "textEnglish": "I have set my rainbow in the clouds, and it will be the sign of the covenant between me and the earth."
+      },
+      {
+        "verseNumber": 4,
+        "reference": "বেরেশিত ১২:১-৩ (হযরত ইব্রাহিমের মহাপরীক্ষা ও আশীর্বাদ)",
+        "textPrimary": "וַיֹּ֤אמֶר יְהוָה֙ אֶל־אַבְרָ֔ם לֶךְ־לְךָ֛ מֵאַרְצְךָ֥ וּמִמּֽוֹלַדְתְּךָ֖ וְאֶעֶשְׂךָ֙ לְג֣וֹי גָּד֔וֹל וַאֲבָ֣רֶכְךָ֔ וְנִבְרְכ֣וּ בְךָ֔ כֹּ֖ל מִשְׁפְּחֹ֥ת הָאֲדָמָֽה׃",
+        "textBangla": "সদাপ্রভু আব্রামকে বললেন: তোমার দেশ ও আত্মীয়স্বজন ছেড়ে আমি যে দেশ দেখাব সেখানে যাও। আমি তোমাকে এক মহান জাতি করব এবং তোমাকে আশীর্বাদ করব; পৃথিবীর সমস্ত পরিবার তোমার মাধ্যমে কল্যাণ প্রাপ্ত হবে।",
+        "textEnglish": "The Lord had said to Abram, 'Go from your country... and all peoples on earth will be blessed through you.'"
+      },
+      {
+        "verseNumber": 5,
+        "reference": "বেরেশিত ১৫:৫-৬ (তারকারাজি ও অটল ঈমান)",
+        "textPrimary": "וַיּוֹצֵ֨א אֹת֜וֹ הַח֗וּצָה וַיֹּ֙אמֶר֙ הַבֶּט־נָ֣א הַשָּׁמַ֗יְמָה וּסְפֹר֙ הַכּ֣וֹכָבִ֔ים וְהֶאֱמִ֖ן בַּֽיהוָ֑ה וַיַּחְשְׁבֶ֥הָ לּ֖וֹ צְדָקָֽה׃",
+        "textBangla": "তিনি তাকে বাইরে নিয়ে এসে বললেন: আকাশের দিকে দৃষ্টি তোল এবং তারকারাজি গণনা কর; তোমার বংশধরগণ এমনই অগণিত হবে। আব্রাহাম সদাপ্রভুর প্রতি অটল বিশ্বাস স্থাপন করলেন, এবং তিনি তা তাঁর পুণ্য বলে গণ্য করলেন।",
+        "textEnglish": "He took him outside and said, 'Look up at the sky and count the stars... So shall your offspring be.' Abram believed the Lord, and he credited it to him as righteousness."
+      },
+      {
+        "verseNumber": 6,
+        "reference": "বেরেশিত ২৮:১৩-১৫ (ইয়াকুবের দিব্যস্বপ্ন ও অঙ্গীকার)",
+        "textPrimary": "וְהִנֵּ֨ה אָנֹכִ֜י עִמָּ֗ךְ וּשְׁמַרְתִּ֙יךָ֙ בְּכֹ֣ל אֲשֶׁר־תֵּלֵ֔ךְ כִּ֚י לֹ֣א אֶֽעֱזָבְךָ֔ עַ֚ד אֲשֶׁ֣ר אִם־עָשִׂ֔יתִי אֵ֥ת אֲשֶׁר־דִּבַּ֥רְתִּי לָֽךְ׃",
+        "textBangla": "সদাপ্রভু বললেন: দেখো, আমি সর্বদা তোমার সঙ্গে আছি; তুমি যেখানেই যাবে আমি তোমাকে রক্ষা করব এবং এই ভূমিতে ফিরিয়ে আনব। আমি যা বলেছি তা পূর্ণ না করা পর্যন্ত তোমাকে কখনো ত্যাগ করব না।",
+        "textEnglish": "I am with you and will watch over you wherever you go... I will not leave you until I have done what I have promised you."
+      },
+      {
+        "verseNumber": 7,
+        "reference": "বেরেশিত ৫০:১৯-২০ (ইউসুফের পরম ক্ষমা ও প্রজ্ঞা)",
+        "textPrimary": "וַיֹּ֧אמֶר אֲלֵהֶ֛ם יוֹסֵ֖ף אַל־תִּירָ֑אוּ כִּ֥י הֲתַ֥חַת אֱלֹהִ֖ים אָֽנִי׃ וְאַתֶּ֕ם חֲשַׁבְתֶּ֥ם עָלַ֖י רָעָ֑ה אֱלֹהִים֙ חֲשָׁבָ֣הּ לְטֹבָ֔ה",
+        "textBangla": "ইউসুফ তাঁর ভাইদের বললেন: ভয় পেয়ো না; আমি কি ঈশ্বরের স্থলাভিষিক্ত? তোমরা আমার বিরুদ্ধে মন্দের পরিকল্পনা করেছিলে, কিন্তু ঈশ্বর তা মঙ্গলে পরিণত করলেন, যেন বহু মানুষের প্রাণ রক্ষা পায়।",
+        "textEnglish": "Joseph said to them, 'Don’t be afraid. Am I in the place of God? You intended to harm me, but God intended it for good to accomplish what is now being done, the saving of many lives.'"
+      },
+      {
+        "verseNumber": 8,
+        "reference": "আদিপুস্তক ১:৩১",
+        "textPrimary": "וַיַּ֤רְא אֱלֹהִים֙ אֶת־כָּל־אֲשֶׁ֣ר עָשָׂ֔ה וְהִנֵּה־ט֖וֹב מְאֹ֑ד וַֽיְהִי־עֶ֥רֶב וַֽיְהִי־בֹ֖קֶר י֥וֹם הַשִּׁשִּֽׁי׃",
+        "textBangla": "ঈশ্বর যা কিছু সৃষ্টি করেছিলেন তা দেখলেন, এবং দেখ, তা অত্যন্ত উত্তম ছিল। আর সন্ধ্যা হল ও সকাল হল, এই ষষ্ঠ দিন।",
+        "textEnglish": "God saw all that he had made, and it was very good. And there was evening, and there was morning—the sixth day."
+      },
+      {
+        "verseNumber": 9,
+        "reference": "আদিপুস্তক ২:১-৩",
+        "textPrimary": "וַיְכֻלּ֛וּ הַשָּׁמַ֥יִם וְהָאָ֖רֶץ וְכָל־צְבָאָֽם׃ וַיְבָ֤רֶךְ אֱלֹהִים֙ אֶת־י֣וֹם הַשְּׁבִיעִ֔י וַיְקַדֵּ֖שׁ אֹת֑וֹ כִּ֣י ב֤וֹ שָׁבַת֙ מִכָּל־מְלַאכְתּ֔וֹ",
+        "textBangla": "এইরূপে আকাশমণ্ডল ও পৃথিবী এবং তাদের সমস্ত বাহিনী সমাপ্ত হল। ঈশ্বর সপ্তম দিনটিকে আশীর্বাদ করলেন ও পবিত্র করলেন, কারণ সেই দিনে তিনি সমস্ত সৃষ্টির কাজ থেকে বিশ্রাম নিলেন।",
+        "textEnglish": "Thus the heavens and the earth were completed in all their vast array. Then God blessed the seventh day and made it holy, because on it he rested from all the work of creating."
+      },
+      {
+        "verseNumber": 10,
+        "reference": "আদিপুস্তক ২:৭",
+        "textPrimary": "וַיִּיצֶר֩ יְהוָ֨ה אֱלֹהִ֜ים אֶת־הָֽאָדָ֗ם עָפָר֙ מִן־הָ֣אֲדָמָ֔ה וַיִּפַּ֥ח בְּאַפָּ֖יו נִשְׁמַ֣ת חַיִּ֑ים וַֽיְהִ֥י הָֽאָדָ֖ם לְנֶ֥פֶשׁ חַיָּֽה׃",
+        "textBangla": "সদাপ্রভু ঈশ্বর ভূমির ধূলি দিয়ে মানুষ নির্মাণ করলেন এবং তার নাসারন্ধ্রে জীবনদায়িনী শ্বাস ফুঁকে দিলেন; তাতে মানুষ জীবন্ত প্রাণী হল।",
+        "textEnglish": "Then the Lord God formed a man from the dust of the ground and breathed into his nostrils the breath of life, and the man became a living being."
+      },
+      {
+        "verseNumber": 11,
+        "reference": "আদিপুস্তক ১৫:১",
+        "textPrimary": "אַחַ֣ר ׀ הַדְּבָרִ֣ים הָאֵ֗לֶּה הָיָ֤ה דְבַר־יְהוָה֙ אֶל־אַבְרָ֔ם בַּֽמַּחֲזֶ֖ה לֵאמֹ֑ר אַל־תִּירָ֣א אַבְרָ֗ם אָנֹכִי֙ מָגֵ֣ן לָ֔ךְ שְׂכָרְךָ֖ הַרְבֵּ֥ה מְאֹֽד׃",
+        "textBangla": "এই সমস্ত ঘটনার পর দর্শনে অব্রামের কাছে সদাপ্রভুর এই বাক্য উপস্থিত হল: অব্রাম, ভয় পেয়ো না; আমি তোমার ঢাল, তোমার মহাপুরস্কার।",
+        "textEnglish": "After this, the word of the Lord came to Abram in a vision: 'Do not be afraid, Abram. I am your shield, your very great reward.'"
+      },
+      {
+        "verseNumber": 12,
+        "reference": "আদিপুস্তক ১৫:৬",
+        "textPrimary": "וְהֶאֱמִ֖ן בַּֽיהוָ֑ה וַיַּחְשְׁבֶ֥הָ לּ֖וֹ צְדָקָֽה׃",
+        "textBangla": "অব্রাম সদাপ্রভুতে বিশ্বাস করলেন; আর তিনি তা তার পক্ষে ধার্মিকতা বলে গণ্য করলেন।",
+        "textEnglish": "Abram believed the Lord, and he credited it to him as righteousness."
+      },
+      {
+        "verseNumber": 13,
+        "reference": "আদিপুস্তক ২৮:১৫",
+        "textPrimary": "וְהִנֵּ֨ה אָנֹכִ֜י עִמָּ֗ךְ וּשְׁמַרְתִּ֙יךָ֙ בְּכֹ֣ל אֲשֶׁר־תֵּלֵ֔ךְ וַהֲשִׁבֹתִ֙יךָ֙ אֶל־הָאֲדָמָ֣ה הַזֹּ֑את כִּ֚י לֹ֣א אֶֽעֱזָבְךָ֔",
+        "textBangla": "ঈশ্বর যাকোবকে বললেন: দেখ, আমি তোমার সঙ্গে আছি; তুমি যেখানেই যাবে আমি তোমাকে রক্ষা করব এবং তোমাকে এই দেশে ফিরিয়ে আনব; কারণ আমি তোমাকে ত্যাগ করব না।",
+        "textEnglish": "I am with you and will watch over you wherever you go, and I will bring you back to this land. I will not leave you."
+      }
+    ]
+  },
+  {
+    "id": "torah_2",
+    "chapterNumber": 2,
+    "nameBn": "শেমোত (যাত্রাপুস্তক ও দশ আজ্ঞা)",
+    "nameOriginal": "שְׁמוֹת",
+    "nameEn": "Shemot (Exodus)",
+    "classificationBn": "দ্বিতীয় খণ্ড • মুক্তি ও সিনাইয়ের বিধান",
+    "verseCount": 12,
+    "summaryBn": "মিসর থেকে ঐতিহাসিক মুক্তি, লোহিত সাগর অতিক্রম, সিনাই পর্বতের পবিত্র চুক্তি এবং খোদাপ্রদত্ত চিরন্তন দশ আজ্ঞা (আসারাত হা-দিবরোত)। এতে রয়েছে ৪০টি অধ্যায়, ১২০৯টি পদ ও ১১টি পারাশা।",
+    "bismillahRequired": false,
+    "verses": [
+      {
+        "verseNumber": 1,
+        "reference": "শেমোত ৩:১৪ (জ্বলন্ত ঝোপে চিরন্তন স্রষ্টার বাণী)",
+        "textPrimary": "וַיֹּ֤אמֶר אֱלֹהִים֙ אֶל־מֹשֶׁ֔ה אֶֽהְיֶ֖ה אֲשֶׁ֣ר אֶֽהְיֶ֑ה וַיֹּ֗אמֶר כֹּ֤ה תֹאמַר֙ לִבְנֵ֣י יִשְׂרָאֵ֔ל אֶֽהְיֶ֖ה שְׁלָחַ֥נִי אֲלֵיכֶֽם׃",
+        "textBangla": "ঈশ্বর মোশিকে বললেন: 'আমি যিনি আমি' (আমিই চিরন্তন ও শাশ্বত সত্তা)। তিনি বললেন: বনী ইস্রায়েলকে বলবে—'যিনি চিরবিরাজমান তিনিই আমাকে তোমাদের নিকট পাঠিয়েছেন'।",
+        "textEnglish": "God said to Moses, 'I AM WHO I AM. This is what you are to say to the Israelites: I AM has sent me to you.'"
+      },
+      {
+        "verseNumber": 2,
+        "reference": "শেমোত ১৪:১৩-১৪ (লোহিত সাগরের সামনে নির্ভীক নির্ভরতা)",
+        "textPrimary": "וַיֹּ֨אמֶר מֹשֶׁ֣ה אֶל־הָעָם֮ אַל־תִּירָאוּ֒ הִתְיַצְּב֗וּ וּרְאוּ֙ אֶת־יְשׁוּעַ֣ת יְהוָ֔ה יְהוָ֖ה יִלָּחֵ֣ם לָכֶ֑ם וְאַתֶּ֖ם תַּחֲרִישֻֽׁן׃",
+        "textBangla": "মোশি জনগণকে বললেন: ভয় পেয়ো না; শান্ত হয়ে দাঁড়াও এবং সদাপ্রভুর উদ্ধারকার্য প্রত্যক্ষ কর যা তিনি আজ তোমাদের জন্য সাধন করবেন। সদাপ্রভুই তোমাদের পক্ষে লড়াই করবেন, আর তোমরা শান্ত থাকবে।",
+        "textEnglish": "Moses answered the people, 'Do not be afraid. Stand firm and you will see the deliverance the Lord will bring you today... The Lord will fight for you; you need only to be still.'"
+      },
+      {
+        "verseNumber": 3,
+        "reference": "শেমোত ২০:২-৩ (প্রথম আজ্ঞা - পরম একত্ববাদ)",
+        "textPrimary": "אָֽנֹכִ֖י יְהוָ֣ה אֱלֹהֶ֑֔יךָ אֲשֶׁ֧ר הוֹצֵאתִ֛יךָ מֵאֶ֥רֶץ מִצְרַ֖יִם מִבֵּ֣ית עֲבָדִֽים׃ לֹֽא־יִהְיֶ֥ה לְךָ֛ אֱלֹהִ֥ים אֲחֵרִ֖ים עַל־פָּנָֽיַ׃",
+        "textPhonetic": "আনোখি আদোনাই এলোহেখা আশের হোৎজেতিখা মে-এরেৎস মিৎজরায়িম...",
+        "textBangla": "আমিই সদাপ্রভু তোমার ঈশ্বর, যিনি তোমাকে দাসত্বের দেশ মিসর থেকে মুক্ত করে বের করে এনেছি। আমি ব্যতীত অন্য কোনো উপাস্য তোমার না থাকুক।",
+        "textEnglish": "I am the Lord your God, who brought you out of Egypt, out of the land of slavery. You shall have no other gods before me."
+      },
+      {
+        "verseNumber": 4,
+        "reference": "শেমোত ২০:১২ (পিতা-মাতার প্রতি অকৃত্রিম শ্রদ্ধা)",
+        "textPrimary": "כַּבֵּ֥ד אֶת־אָבִ֖יךָ וְאֶת־אִמֶּ֑ךָ לְמַ֙עַן֙ יַאֲרִכ֣וּן יָמֶ֔יךָ עַ֚ל הָאֲדָמָ֔ה אֲשֶׁר־יְהוָ֥ה אֱלֹהֶ֖יךָ נֹתֵ֥ן לָֽךְ׃",
+        "textBangla": "তোমার পিতা ও মাতাকে সম্মান ও শ্রদ্ধা করবে, যেন তোমার ঈশ্বর সদাপ্রভু তোমাকে যে দেশ দিচ্ছেন সেখানে তোমার পরমায়ু দীর্ঘ হয়।",
+        "textEnglish": "Honor your father and your mother, so that you may live long in the land the Lord your God is giving you."
+      },
+      {
+        "verseNumber": 5,
+        "reference": "শেমোত ২০:১৩-১৫ (জীবন, পরিবার ও সম্পত্তির পবিত্রতা)",
+        "textPrimary": "לֹ֥א תִֿרְצָֽח׃ לֹ֥א תִֿנְאָֽף׃ לֹ֥א תִֿגְנֹֽב׃",
+        "textBangla": "নরহত্যা করো না; ব্যভিচার করো না; চুরি করো না। প্রতিটি মানবজীবন ও সমাজের অধিকারকে পবিত্র রাখো।",
+        "textEnglish": "You shall not murder. You shall not commit adultery. You shall not steal."
+      },
+      {
+        "verseNumber": 6,
+        "reference": "শেমোত ২০:১৬ (সত্যবাদিতা ও মিথ্যা সাক্ষ্য নিষেধ)",
+        "textPrimary": "לֹֽא־תַעֲנֶ֥ה בְרֵעֲךָ֖ עֵ֥ד שָֽׁקֶר׃",
+        "textBangla": "তোমার প্রতিবেশীর বিরুদ্ধে মিথ্যা সাক্ষ্য দিও না; অন্যায়ের পক্ষে কথা বলা থেকে নিজেকে সম্পূর্ণ বিরত রাখো।",
+        "textEnglish": "You shall not give false testimony against your neighbor."
+      },
+      {
+        "verseNumber": 7,
+        "reference": "শেমোত ২০:১৭ (লোভহীন নির্মল অন্তঃকরণ)",
+        "textPrimary": "לֹ֥א תַחְמֹ֖ד בֵּ֣ית רֵעֶ֑ךָ לֹֽא־תַחְמֹ֞ד אֵ֣שֶׁת רֵעֶ֗ךָ וְעַבְדּ֤וֹ וַאֲמָתוֹ֙ וְשׁוֹר֣וֹ וַחֲמֹר֔וֹ וְכֹ֖ל אֲשֶׁ֥ר לְרֵעֶֽךָ׃",
+        "textBangla": "তোমার প্রতিবেশীর গৃহের প্রতি লোভ করো না; প্রতিবেশীর স্ত্রী, সেবক, বা তার কোনো কিছুর ওপরই লালসা পোষণ করো না।",
+        "textEnglish": "You shall not covet your neighbor’s house. You shall not covet your neighbor’s wife, or anything that belongs to your neighbor."
+      },
+      {
+        "verseNumber": 8,
+        "reference": "যাত্রাপুস্তক ৩:১৪",
+        "textPrimary": "וַיֹּ֤אמֶר אֱלֹהִים֙ אֶל־מֹשֶׁ֔ה אֶֽהְיֶ֖ה אֲשֶׁ֣ר אֶֽהְיֶ֑ה וַיֹּ֗אמֶר כֹּ֤ה תֹאמַר֙ לִבְנֵ֣י יִשְׂרָאֵ֔ל אֶֽהְיֶ֖ה שְׁלָחַ֥נִי אֲלֵיכֶֽם׃",
+        "textBangla": "ঈশ্বর মূসাকে বললেন: আমি যা, আমি তাই। তিনি আরও বললেন: তুমি ইস্রায়েল-সন্তানদের বলবে: 'আমি স্বয়ং' আমাকে তোমাদের কাছে পাঠিয়েছেন।",
+        "textEnglish": "God said to Moses, 'I AM WHO I AM. This is what you are to say to the Israelites: I AM has sent me to you.'"
+      },
+      {
+        "verseNumber": 9,
+        "reference": "যাত্রাপুস্তক ১৪:১৩-১৪",
+        "textPrimary": "וַיֹּ֨אמֶר מֹשֶׁ֣ה אֶל־הָעָם֮ אַל־תִּירָאוּ֒ הִתְיַצְּב֗וּ וּרְאוּ֙ אֶת־יְשׁוּעַ֣ת יְהוָ֔ה יְהוָ֖ה יִלָּחֵ֣ם לָכֶ֑ם וְאַתֶּ֖ם תַּחֲרִישֽׁוּן׃",
+        "textBangla": "মূসা জনগণকে বললেন: ভয় পেয়ো না, স্থির হয়ে দাঁড়াও এবং সদাপ্রভুর পরিত্রাণ দেখ যা তিনি আজ তোমাদের জন্য সাধন করবেন। সদাপ্রভু তোমাদের জন্য যুদ্ধ করবেন, আর তোমরা নীরব থাকবে।",
+        "textEnglish": "Moses answered the people, 'Do not be afraid. Stand firm and you will see the deliverance the Lord will bring you today. The Lord will fight for you; you need only to be still.'"
+      },
+      {
+        "verseNumber": 10,
+        "reference": "যাত্রাপুস্তক ১৫:২",
+        "textPrimary": "עָזִּ֤י וְזִמְרָת֙ יָ֔הּ וַֽיְהִי־לִ֖י לִֽישׁוּעָ֑ה זֶ֤ה אֵלִי֙ וְאַנְוֵ֔הוּ אֱלֹהֵ֥י אָבִ֖י וַאֲרֹמְמֶֽנְהוּ׃",
+        "textBangla": "সদাপ্রভুই আমার বল ও আমার প্রশংসাগীত, তিনিই আমার পরিত্রাণ হয়েছেন; তিনিই আমার ঈশ্বর, আমি তাঁর প্রশংসা করব; তিনিই আমার পিতার ঈশ্বর, আমি তাঁকে মহিমান্বিত করব।",
+        "textEnglish": "The Lord is my strength and my defense; he has become my salvation. He is my God, and I will praise him, my father's God, and I will exalt him."
+      },
+      {
+        "verseNumber": 11,
+        "reference": "যাত্রাপুস্তক ৩৩:১৪",
+        "textPrimary": "וַיֹּאמַ֑ר פָּנַ֥י יֵלֵ֖כוּ וַהֲנִחֹ֥תִי לָֽךְ׃",
+        "textBangla": "ঈশ্বর বললেন: আমার উপস্থিতি স্বয়ং তোমার সঙ্গে যাবে, এবং আমি তোমাকে বিশ্রাম দান করব।",
+        "textEnglish": "The Lord replied, 'My Presence will go with you, and I will give you rest.'"
+      },
+      {
+        "verseNumber": 12,
+        "reference": "যাত্রাপুস্তক ৩৪:৬-৭",
+        "textPrimary": "יְהוָ֣ה ׀ יְהוָ֔ה אֵ֥ל רַח֖וּם וְחַנּ֑וּן אֶ֥רֶךְ אַפַּ֖יִם וְרַב־חֶ֥סֶד וֶאֱמֶֽת׃",
+        "textBangla": "সদাপ্রভু করুণাময় ও কৃপানিধি ঈশ্বর, ক্রোধে ধীর এবং দয়া ও সত্যে পরিপূর্ণ; হাজার হাজার পুরুষের জন্য প্রেম রক্ষাকারী এবং অপরাধ ও পাপ ক্ষমাকারী।",
+        "textEnglish": "The Lord, the Lord, the compassionate and gracious God, slow to anger, abounding in love and faithfulness, maintaining love to thousands, and forgiving wickedness, rebellion and sin."
+      }
+    ]
+  },
+  {
+    "id": "torah_3",
+    "chapterNumber": 3,
+    "nameBn": "ভাইকরা (লেবীয় পুস্তক)",
+    "nameOriginal": "וַיִּקְרָא",
+    "nameEn": "Vayikra (Leviticus)",
+    "classificationBn": "তৃতীয় খণ্ড • পবিত্রতা ও ন্যায়সংহিতা",
+    "verseCount": 10,
+    "summaryBn": "পবিত্র উপাসনা পদ্ধতি, নৈতিক নীতিশাস্ত্র, ইয়োম কিপ্পুর (প্রায়শ্চিত্ত দিবস) এবং বিখ্যাত প্রেমবিধান: \"প্রতিবেশীকে নিজের মতো ভালোবাসবে\"। এতে রয়েছে ২৭টি অধ্যায়, ৮৫৯টি পদ ও ১০টি পারাশা।",
+    "bismillahRequired": false,
+    "verses": [
+      {
+        "verseNumber": 1,
+        "reference": "ভাইকরা ১৯:১৮ (পরম ভ্রাতৃত্ববোধ ও সুবর্ণ নীতি)",
+        "textPrimary": "לֹֽא־תִקֹּ֤ם וְלֹֽא־תִטֹּר֙ אֶת־בְּנֵ֣י עַמֶּ֔ךָ וְאָֽהַבְתָּ֥ לְרֵעֲךָ֖ כָּמ֑וֹךָ אֲנִ֖י יְהוָֽה׃",
+        "textPhonetic": "ভে-আহাভতা লে-রে'আখা খামোখা, আনি আদোনাই...",
+        "textBangla": "প্রতিশোধ গ্রহণ করো না এবং তোমার জাতির কারো বিরুদ্ধে ক্ষোভ পুষে রেখো না; বরং তুমি তোমার প্রতিবেশীকে নিজের মতো ভালোবাসবে; আমিই সদাপ্রভু।",
+        "textEnglish": "Do not seek revenge or bear a grudge against anyone among your people, but love your neighbor as yourself. I am the Lord."
+      },
+      {
+        "verseNumber": 2,
+        "reference": "ভাইকরা ১৯:৩৪ (বিদেশি ও শরণার্থীদের অধিকার)",
+        "textPrimary": "כְּאֶזְרָ֣ח מִכֶּם֩ יִהְיֶ֨ה לָכֶ֜ם הַגֵּ֣ר ׀ הַגָּ֣ר אִתְּכֶ֗ם וְאָהַבְתָּ֥ לוֹ֙ כָּמ֔וֹךָ כִּֽי־גֵרִ֥ים הֱיִיתֶ֖ם בְּאֶ֣רֶץ מִצְרָ֑יִם",
+        "textBangla": "তোমাদের দেশে যে প্রবাসী বা বিদেশি বাস করে, তাকে স্বদেশীয়ের মতো গণ্য করবে এবং তাকে নিজের মতো ভালোবাসবে; কারণ তোমরাও মিসর দেশে বিদেশি ছিলে।",
+        "textEnglish": "The foreigner residing among you must be treated as your native-born. Love them as yourself, for you were foreigners in Egypt."
+      },
+      {
+        "verseNumber": 3,
+        "reference": "ভাইকরা ১৯:৯-১০ (দরিদ্র ও নিঃস্বদের অধিকার)",
+        "textPrimary": "וּֽבְקֻצְרְכֶם֙ אֶת־קְצִ֣יר אַרְצְכֶ֔ם לֹ֧א תְכַלֶּ֛ה פְּאַ֥ת שָׂדְךָ֖ לִקְצֹ֑ר וְעֹלֵ֥ל כַּרְמְךָ֖ לֹ֣א תְלַקֵּ֑ט לֶֽעָנִ֥י וְלַגֵּ֛ר תַּעֲזֹ֥ב אֹתָ֖ם",
+        "textBangla": "জমির ফসল কাটার সময় ক্ষেতের কিনারা সম্পূর্ণ নিঃশেষ করে কাটবে না, এবং অবশিষ্ট ফসল কুড়াবে না; তা নিঃস্ব, দরিদ্র ও পথিকদের জন্য রেখে দেবে; আমিই তোমাদের ঈশ্বর।",
+        "textEnglish": "When you reap the harvest of your land, do not reap to the very edges... Leave them for the poor and the foreigner."
+      },
+      {
+        "verseNumber": 4,
+        "reference": "ভাইকরা ১৯:৩৫-৩৬ (পরিমাপ ও ব্যবসায় সততা)",
+        "textPrimary": "לֹא־תַעֲשׂ֥וּ עָ֖וֶל בַּמִּשְׁפָּ֑ט בַּמִּדָּ֕ה בַּמִּשְׁקָ֖ל וּבַמְּשׂוּרָֽה׃ מֹ֧אזְנֵי צֶ֛דֶק אַבְנֵי־צֶ֧דֶק יִהְיֶ֥ה לָכֶ֑ם",
+        "textBangla": "বিচারে এবং দৈর্ঘ্য, ওজন বা আয়তনের পরিমাপে কখনো অন্যায় করবে না। তোমাদের দাঁড়িপাল্লা, বাটখারা ও পরিমাপক পাত্র যেন সম্পূর্ণ সঠিক ও নিখুঁত হয়।",
+        "textEnglish": "Do not use dishonest standards when measuring length, weight or quantity. Use honest scales and honest weights."
+      },
+      {
+        "verseNumber": 5,
+        "reference": "ভাইকরা ১৯:১৭ (ঘৃণাহীন হৃদয় ও সংশোধন)",
+        "textPrimary": "לֹֽא־תִשְׂנָ֥א אֶת־אָחִ֖יךָ בִּלְבָבֶ֑ךָ הוֹכֵ֤חַ תּוֹכִ֙יחַ֙ אֶת־עֲמִיתֶ֔ךָ וְלֹא־תִשָּׂ֥א עָלָ֖יו חֵֽטְא׃",
+        "textBangla": "তোমার হৃদয়ে তোমার ভাইয়ের প্রতি কখনো বিদ্বেষ ও ঘৃণা পোষণ করবে না; কোনো মতভেদ থাকলে খোলাখুলি মীমাংসা কর, যেন পাপের বোঝা বহন করতে না হয়।",
+        "textEnglish": "Do not hate a fellow Israelite in your heart. Rebuke your neighbor frankly so you will not share in their guilt."
+      },
+      {
+        "verseNumber": 6,
+        "reference": "ভাইকরা ১৬:৩০ (ইয়োম কিপ্পুর - মহা প্রায়শ্চিত্ত দিবস)",
+        "textPrimary": "כִּֽי־בַיּ֥וֹם הַזֶּ֛ה יְכַפֵּ֥ר עֲלֵיכֶ֖ם לְטַהֵ֣ר אֶתְכֶ֑ם מִכֹּל֙ חַטֹּ֣אתֵיכֶ֔ם לִפְנֵ֥י יְהוָ֖ה תִּטְהָֽרוּ׃",
+        "textBangla": "কারণ এই দিনে তোমাদের জন্য প্রায়শ্চিত্ত করা হবে যেন তোমরা শুচি হতে পার; সদাপ্রভুর সম্মুখে তোমরা তোমাদের সমস্ত পাপ ও অপরাধ থেকে মুক্ত হয়ে পবিত্র হবে।",
+        "textEnglish": "Because on this day atonement will be made for you, to cleanse you. Then, before the Lord, you will be clean from all your sins."
+      },
+      {
+        "verseNumber": 7,
+        "reference": "লেবীয় পুস্তক ১১:৪৪",
+        "textPrimary": "כִּ֠י אֲנִ֨י יְהוָ֜ה אֱלֹהֵיכֶ֗ם וְהִתְקַדִּשְׁתֶּם֙ וִהְיִיתֶ֣ם קְדֹשִׁ֔ים כִּ֥י קָד֖וֹשׁ אָ֑נִי",
+        "textBangla": "কারণ আমিই সদাপ্রভু তোমাদের ঈশ্বর; অতএব তোমরা নিজেদের পবিত্র কর ও পবিত্র হও, কেননা আমি পবিত্র।",
+        "textEnglish": "I am the Lord your God; consecrate yourselves and be holy, because I am holy."
+      },
+      {
+        "verseNumber": 8,
+        "reference": "লেবীয় পুস্তক ১৯:২",
+        "textPrimary": "דַּבֵּ֞ר אֶל־כָּל־עֲדַ֧ת בְּנֵי־יִשְׂרָאֵ֛ל וְאָמַרְתָּ֥ אֲלֵהֶ֖ם קְדֹשִׁ֣ים תִּהְי֑וּ כִּ֣י קָד֔וֹשׁ אֲנִ֖י יְהוָ֥ה אֱלֹהֵיכֶֽם׃",
+        "textBangla": "তুমি সমগ্র ইস্রায়েল-মণ্ডলীকে বল: তোমরা পবিত্র হও; কারণ আমি তোমাদের ঈশ্বর সদাপ্রভু পবিত্র।",
+        "textEnglish": "Speak to the entire assembly of Israel and say to them: 'Be holy because I, the Lord your God, am holy.'"
+      },
+      {
+        "verseNumber": 9,
+        "reference": "লেবীয় পুস্তক ১৯:৩৪",
+        "textPrimary": "כְּאֶזְרָ֣ח מִכֶּם֩ יִהְיֶ֨ה לָכֶ֜ם הַגֵּ֣ר ׀ הַגָּ֣ר אִתְּכֶ֗ם וְאָהַבְתָּ֥ לוֹ֙ כָּמ֔וֹךָ כִּֽי־גֵרִ֥ים הֱיִיתֶ֖ם בְּאֶ֣רֶץ מִצְרָ֑יִם",
+        "textBangla": "তোমাদের মাঝে যে বিদেশী বাস করে, তাকে স্বদেশীয় লোকের মতো গণ্য করবে এবং তাকে নিজের মতো ভালোবাসবে; কারণ তোমরাও মিসর দেশে বিদেশী ছিলে।",
+        "textEnglish": "The foreigner residing among you must be treated as your native-born. Love them as yourself, for you were foreigners in Egypt."
+      },
+      {
+        "verseNumber": 10,
+        "reference": "লেবীয় পুস্তক ২৫:১০",
+        "textPrimary": "וְקִדַּשְׁתֶּ֗ם אֵ֣ת שְׁנַ֤ת הַחֲמִשִּׁים֙ שָׁנָ֔ה וּקְרָאתֶ֥ם דְּר֛וֹר בָּאָ֖רֶץ לְכָל־יֹשְׁבֶ֑יהָ",
+        "textBangla": "তোমরা পঞ্চাশতম বছরটিকে পবিত্র করবে এবং দেশের সমস্ত অধিবাসীদের জন্য মুক্তি ঘোষণা করবে; এটা তোমাদের জন্য জয়ন্তী বর্ষ হবে।",
+        "textEnglish": "Consecrate the fiftieth year and proclaim liberty throughout the land to all its inhabitants. It shall be a jubilee for you."
+      }
+    ]
+  },
+  {
+    "id": "torah_4",
+    "chapterNumber": 4,
+    "nameBn": "বামিদবার (গণনা পুস্তক)",
+    "nameOriginal": "בְּמִדְבַּר",
+    "nameEn": "Bamidbar (Numbers)",
+    "classificationBn": "চতুর্থ খণ্ড • মরুযাত্রা ও পরীক্ষা",
+    "verseCount": 9,
+    "summaryBn": "মরুযাত্রার বিবরণ, পুরোহিতদের তিন স্তরের মহিমান্বিত আশীর্বাদ (বিরকাত কোহানিম) এবং আল্লাহর পথনির্দেশ। এতে রয়েছে ৩৬টি অধ্যায়, ১২৮৮টি পদ ও ১০টি পারাশা।",
+    "bismillahRequired": false,
+    "verses": [
+      {
+        "verseNumber": 1,
+        "reference": "বামিদবার ৬:২৪-২৬ (ঐশ্বরিক আশীর্বাদ ও পরম শান্তি)",
+        "textPrimary": "יְבָרֶכְךָ֥ יְהוָ֖ה וְיִשְׁמְרֶֽךָ׃ יָאֵ֨ר יְהוָ֧ה פָּנָ֛יו אֵלֶ֖יךָ וִירֻחֻנֶּֽךָּ׃ יִשָּׂ֨א יְהוָ֤ה פָּנָיו֙ אֵלֶ֔יךָ וְיָשֵׂ֥ם לְךָ֖ שָׁלֽוֹם׃",
+        "textPhonetic": "ইভারেখেখা আদোনাই ভে-ইশমেরেখা, ইয়ার আদোনাই পানাভ এলেখা ভিহুরনেক্কা, ইসা আদোনাই পানাভ এলেখা ভে-ইয়াসেম লেখা শালম...",
+        "textBangla": "সদাপ্রভু তোমাকে আশীর্বাদ করুন ও রক্ষা করুন; সদাপ্রভু তোমার ওপর স্বীয় মুখের জ্যোতি বিকিরণ করুন ও তোমাকে দয়া করুন; সদাপ্রভু তোমার প্রতি কৃপাদৃষ্টি দান করুন এবং তোমাকে পরম শান্তি দান করুন।",
+        "textEnglish": "The Lord bless you and keep you; the Lord make his face shine on you and be gracious to you; the Lord turn his face toward you and give you peace."
+      },
+      {
+        "verseNumber": 2,
+        "reference": "বামিদবার ৯:১৭ (ঐশ্বরিক মেঘমালা ও পথনির্দেশ)",
+        "textPrimary": "וּלְפִ֞י הֵעָלֹ֤ת הֶֽעָנָן֙ מֵעַ֣ל הָאֹ֔הֶל וְאַחֲרֵי־כֵ֗ן יִסְעוּ֙ בְּנֵ֣י יִשְׂרָאֵ֔ל וּבִמְק֞וֹם אֲשֶׁ֤ר יִשְׁכָּן־שָׁם֙ הֶֽעָנָ֔ן שָׁ֥ם יַחֲנ֖וּ בְּנֵ֥י יִשְׂרָאֵֽל׃",
+        "textBangla": "যখনই তাঁবুর ওপর থেকে ঐশ্বরিক মেঘ উপরে উঠত, বনী ইস্রায়েল যাত্রা শুরু করত; আর যেখানে মেঘ থেমে যেত, সেখানেই তারা তাঁবু স্থাপন করত।",
+        "textEnglish": "Whenever the cloud lifted from above the tent, the Israelites set out; wherever the cloud settled, the Israelites encamped."
+      },
+      {
+        "verseNumber": 3,
+        "reference": "বামিদবার ১৪:১৮ (স্রষ্টার ধৈর্য ও অসীম ক্ষমা)",
+        "textPrimary": "יְהוָ֗ה אֶ֤רֶךְ אַפַּ֙יִם֙ וְרַב־חֶ֔סֶד נֹשֵׂ֥א עָוֺ֖ן וָפָ֑שַׁע",
+        "textBangla": "সদাপ্রভু ক্রোধে ধীর ও প্রেমে অপার; তিনি অপরাধ ও সীমালঙ্ঘন ক্ষমা করেন।",
+        "textEnglish": "The Lord is slow to anger, abounding in love and forgiving sin and rebellion."
+      },
+      {
+        "verseNumber": 4,
+        "reference": "বামিদবার ১৪:৮-৯ (ঈমান ও নির্ভীক প্রত্যয়)",
+        "textPrimary": "אִם־חָפֵ֥ץ בָּ֙נוּ֙ יְהוָ֔ה וְהֵבִ֤יא אֹתָ֙נוּ֙ אֶל־הָאָ֣רֶץ הַזֹּ֔את אַ֣ךְ בַּֽיהוָה֙ אַל־תִּמְרֹ֔דוּ וְאַתֶּ֕ם אַל־תִּֽירְא֛וּ יְהוָ֥ה אִתָּ֖נוּ אַל־תִּירָאֻֽם׃",
+        "textBangla": "যদি সদাপ্রভু আমাদের প্রতি সন্তুষ্ট থাকেন, তবে তিনি আমাদের সেই দেশে নিয়ে যাবেন এবং তা দান করবেন। তোমরা কেবল সদাপ্রভুর অবাধ্য হয়ো না; দেশের জনগণকে ভয় করো না, কারণ সদাপ্রভু আমাদের সঙ্গে আছেন।",
+        "textEnglish": "If the Lord is pleased with us, he will lead us into that land... Only do not rebel against the Lord. And do not be afraid of the people of the land... The Lord is with us."
+      },
+      {
+        "verseNumber": 5,
+        "reference": "বামিদবার ২১:৮-৯ (পিত্তলের সর্প ও বিশ্বাসের আরোগ্য)",
+        "textPrimary": "וַיַּ֤עַשׂ מֹשֶׁה֙ נְחַ֣שׁ נְחֹ֔שֶׁת וַיְשִׂמֵ֖הוּ עַל־הַנֵּ֑ס וְהָיָ֗ה אִם־נָשַׁ֤ךְ הַנָּחָשׁ֙ אֶת־אִ֔ישׁ וְהִבִּ֛יט אֶל־נְחַ֥שׁ הַנְּחֹ֖שֶׁת וָחָֽי׃",
+        "textBangla": "মোশি একটি পিত্তলের সর্প তৈরি করে তা একটি খুঁটির ওপর স্থাপন করলেন; সর্প কাউকে দংশন করলে সে যখনই বিশ্বাসের সাথে সেটির দিকে তাকাত, তখনই সে প্রাণে বেঁচে যেত।",
+        "textEnglish": "So Moses made a bronze snake and put it up on a pole. Then when anyone was bitten by a snake and looked at the bronze snake, they lived."
+      },
+      {
+        "verseNumber": 6,
+        "reference": "বামিদবার ২৪:১৭ (ভবিষ্যদ্বাণী ও একত্ববাদের আলোকবর্তিকা)",
+        "textPrimary": "אֶרְאֶ֙נּוּ֙ וְלֹ֣א עַתָּ֔ה אֲשׁוּרֶ֖נּוּ וְלֹ֣א קָר֑וֹב דָּרַ֨ךְ כּוֹכָ֜ב מִֽיַּעֲקֹ֗ב וְקָ֥ם שֵׁ֙בֶט֙ מִיִּשְׂרָאֵ֔ל",
+        "textBangla": "আমি তাঁকে দেখছি, কিন্তু এখনই নয়; আমি তাঁকে প্রত্যক্ষ করছি, কিন্তু নিকটবর্তী সময়ে নয়: ইয়াকুব থেকে এক উজ্জ্বল তারকার উদয় হবে, এবং তাঁর হাতে ন্যায় ও সততার রাজদণ্ড প্রতিষ্ঠিত হবে।",
+        "textEnglish": "I see him, but not now; I behold him, but not near. A star will come out of Jacob; a scepter will rise out of Israel."
+      },
+      {
+        "verseNumber": 7,
+        "reference": "গণনা পুস্তক ৬:২৪-২৬",
+        "textPrimary": "יְבָרֶכְךָ֥ יְהוָ֖ה וְיִשְׁמְרֶֽךָ׃ יָאֵ֨ר יְהוָ֧ה ׀ פָּנָ֛יו אֵלֶ֖יךָ וִֽירֻחֻנֶּֽךָּ׃ יִשָּׂ֨א יְהוָ֥ה ׀ פָּנָ֛יו אֵלֶ֖יךָ וְיָשֵׂ֥ם לְךָ֖ שָׁלֽוֹם׃",
+        "textBangla": "সদাপ্রভু তোমাকে আশীর্বাদ করুন ও রক্ষা করুন; সদাপ্রভু তোমার প্রতি স্বীয় মুখের দীপ্তি প্রকাশ করুন ও তোমাকে কৃপা করুন; সদাপ্রভু তোমার দিকে মুখ তুলুন ও তোমাকে শান্তি দান করুন।",
+        "textEnglish": "The Lord bless you and keep you; the Lord make his face shine on you and be gracious to you; the Lord turn his face toward you and give you peace."
+      },
+      {
+        "verseNumber": 8,
+        "reference": "গণনা পুস্তক ২৩:১৯",
+        "textPrimary": "לֹ֣א אִ֥ישׁ אֵל֙ וִֽיכַזֵּ֔ב וּבֶן־אָדָ֖ם וְיִתְנֶחָ֑ם הַה֤וּא אָמַר֙ וְלֹ֣א יַעֲשֶׂ֔ה וְדִבֶּ֖ר וְלֹ֥א יְקִימֶֽנָּה׃",
+        "textBangla": "ঈশ্বর মানুষ নন যে মিথ্যা বলবেন, কিংবা মানব-সন্তান নন যে অনুশোচনা করবেন। তিনি যা বলেছেন, তা কি করবেন না? তিনি যা প্রতিজ্ঞা করেছেন, তা কি পূরণ করবেন না?",
+        "textEnglish": "God is not human, that he should lie, not a human being, that he should change his mind. Does he speak and then not act? Does he promise and not fulfill?"
+      },
+      {
+        "verseNumber": 9,
+        "reference": "গণনা পুস্তক ১০:৩৫",
+        "textPrimary": "וַיְהִ֛י בִּנְסֹ֥עַ הָאָרֹ֖ן וַיֹּ֣אמֶר מֹשֶׁ֑ה קוּמָ֣ה ׀ יְהוָ֗ה וְיָפֻ֙צוּ֙ אֹיְבֶ֔יךָ וְיָנֻ֥סוּ מְשַׂנְאֶ֖יךָ מִפָּנֶֽיךָ׃",
+        "textBangla": "যখন সিন্দুক অগ্রসর হত, মূসা বলতেন: হে সদাপ্রভু, উঠুন! আপনার শত্রুরা ছিন্নভিন্ন হোক, এবং যারা আপনাকে ঘৃণা করে তারা আপনার সম্মুখ থেকে পলায়ন করুক।",
+        "textEnglish": "Whenever the ark set out, Moses said, 'Rise up, Lord! May your enemies be scattered; may your foes flee before you.'"
+      }
+    ]
+  },
+  {
+    "id": "torah_5",
+    "chapterNumber": 5,
+    "nameBn": "দেভারিম (দ্বিতীয় বিবরণ)",
+    "nameOriginal": "דְּבָרִים",
+    "nameEn": "Devarim (Deuteronomy)",
+    "classificationBn": "পঞ্চম খণ্ড • শেষ উপদেশ ও শমা",
+    "verseCount": 12,
+    "summaryBn": "তাওরাতের মূল শিক্ষার সারসংক্ষেপ, শ্যমা ইস্রায়েল (একেশ্বরবাদের মহা ঘোষণা), সত্য ও ন্যায়ের নির্দেশনা এবং হযরত মুসা (আ.)-এর অন্তিম বার্তা। এতে রয়েছে ৩৪টি অধ্যায়, ৯৫৫টি পদ ও ১১টি পারাশা।",
+    "bismillahRequired": false,
+    "verses": [
+      {
+        "verseNumber": 1,
+        "reference": "দেভারিম ৬:৪-৫ (শমা ইস্রায়েল - পরম একত্ববাদ)",
+        "textPrimary": "שְׁמַ֖ע יִשְׂרָאֵ֑ל יְהוָ֥ה אֱלֹהֵ֖ינוּ יְהוָ֥ה ׀ אֶחָֽד׃ וְאָ֣הַבְתָּ֔ אֵ֖ת יְהוָ֣ה אֱלֹהֶ֑יךָ בְּכָל־לְבָבְךָ֥ וּבְכָל־נַפְשְׁךָ֥ וּבְכָל־מְאֹדֶֽךָ׃",
+        "textPhonetic": "শেমা ইস্রায়েল আদোনাই এলোহেইনু আদোনাই এখাদ...",
+        "textBangla": "হে ইস্রায়েল, শোনো: সদাপ্রভু আমাদের ঈশ্বর, সদাপ্রভুই এক ও অদ্বিতীয়। তুমি তোমার সমস্ত অন্তঃকরণ দিয়ে, সমস্ত প্রাণ দিয়ে এবং সমস্ত শক্তি দিয়ে তোমার ঈশ্বর সদাপ্রভুকে ভালোবেসো।",
+        "textEnglish": "Hear, O Israel: The Lord our God, the Lord is one. Love the Lord your God with all your heart and with all your soul and with all your strength."
+      },
+      {
+        "verseNumber": 2,
+        "reference": "দেভারিম ৬:৬-৭ (সন্তানদের সত্য শিক্ষা দান)",
+        "textPrimary": "וְהָי֞וּ הַדְּבָרִ֣ים הָאֵ֗לֶּה אֲשֶׁ֨ר אָנֹכִ֧י מְצַוְּךָ֛ הַיּ֖וֹם עַל־לְבָבֶֽךָ׃ וְשִׁנַּנְתָּ֣ם לְבָנֶ֔יךָ וְדִבַּרְתָּ֖ בָּ֑ם בְּשִׁבְתְּךָ֤ בְּבֵיתֶ֙ךָ֙ וּבְלֶכְתְּךָ֣ בַדֶּ֔רֶךְ וּֽבְשָׁכְבְּךָ֖ וּבְקוּמֶֽךָ׃",
+        "textBangla": "আমি আজ তোমাকে যে সমস্ত আদেশ দিচ্ছি তা তোমার হৃদয়ে গেঁথে রাখো। তোমরা তা তোমাদের সন্তানদের যত্নসহকারে শিক্ষা দেবে; ঘরে বসে থাকার সময়, পথ চলার সময়, শুয়ে পড়ার সময় ও জেগে ওঠার সময় তা আলোচনা করবে।",
+        "textEnglish": "These commandments that I give you today are to be on your hearts. Impress them on your children. Talk about them when you sit at home and when you walk along the road, when you lie down and when you get up."
+      },
+      {
+        "verseNumber": 3,
+        "reference": "দেভারিম ৮:৩ (বাণীর অমরত্ব)",
+        "textPrimary": "כִּ֠י לֹ֣א עַל־הַלֶּ֤חֶם לְבַדּוֹ֙ יִחְיֶ֣ה הָֽאָדָ֔ם כִּ֛י עַל־כָּל־מוֹצָ֥א פִֽי־יְהוָ֖ה יִחְיֶ֥ה הָאָדָֽם׃",
+        "textBangla": "তিনি তোমাদের বুঝিয়ে দিলেন যে মানুষ কেবল পার্থিব খাদ্য বা রুটিতে বাঁচে না, বরং সদাপ্রভুর মুখ থেকে নিঃসৃত প্রতিটি অমর বাণীতেই মানুষ সত্যিকার অর্থে জীবিত থাকে।",
+        "textEnglish": "Man does not live on bread alone but on every word that comes from the mouth of the Lord."
+      },
+      {
+        "verseNumber": 4,
+        "reference": "দেভারিম ১০:১২ (স্রষ্টার প্রতি মানবের মূল কর্তব্য)",
+        "textPrimary": "וְעַתָּה֙ יִשְׂרָאֵ֔ל מָ֚ה יְהוָ֣ה אֱלֹהֶ֔יךָ שֹׁאֵ֖ל מֵעִמָּ֑ךְ כִּ֣י אִם־לְיִרְאָ֞ה אֶת־יְהוָ֣ה אֱלֹהֶ֗יךָ לָלֶ֤כֶת בְּכָל־דְּרָכָיו֙ וּלְאַהֲבָ֣ה אֹת֔וֹ",
+        "textBangla": "এখন তবে তোমার ঈশ্বর সদাপ্রভু তোমার কাছে কী চান? কেবল এই যে, তুমি তোমার ঈশ্বর সদাপ্রভুকে ভক্তি করবে, তাঁর সকল পথে চলবে, তাঁকে মনপ্রাণ দিয়ে ভালোবাসবে এবং তাঁর সেবা করবে।",
+        "textEnglish": "And now, Israel, what does the Lord your God ask of you but to fear the Lord your God, to walk in obedience to him, to love him, to serve the Lord your God with all your heart."
+      },
+      {
+        "verseNumber": 5,
+        "reference": "দেভারিম ১৬:২০ (পরম ন্যায়বিচার)",
+        "textPrimary": "צֶ֥דֶק צֶ֖דֶק תִּרְדֹּ֑ף לְמַ֤עַן תִּֽחְיֶה֙ וְיָרַשְׁתָּ֣ אֶת־הָאָ֔רֶץ אֲשֶׁר־יְהוָ֥ה אֱלֹהֶ֖יךָ נֹתֵ֥ן לָֽךְ׃",
+        "textBangla": "ন্যায়বিচার, কেবল নিখুঁত ন্যায়বিচারই তোমরা একাগ্রচিত্তে অনুসরণ করবে; যেন তোমরা সুন্দরভাবে বেঁচে থাকতে পার এবং তোমাদের ঈশ্বর সদাপ্রভু তোমাদের যে দেশ দিচ্ছেন তা অধিকার করতে পার।",
+        "textEnglish": "Justice, and only justice, you are to pursue, so that you may live and possess the land the Lord your God is giving you."
+      },
+      {
+        "verseNumber": 6,
+        "reference": "দেভারিম ৩০:১৯-২০ (জীবন ও কল্যাণকে নির্বাচন)",
+        "textPrimary": "הַעִידֹ֨תִי בָכֶ֣ם הַיּוֹם֮ אֶת־הַשָּׁמַ֣יִם וְאֶת־הָאָרֶץ֒ הַחַיִּ֤ים וְהַמָּ֙וֶת֙ נָתַ֣תִּי לְפָנֶ֔יךָ הַבְּרָכָ֖ה וְהַקְּלָלָ֑ה וּבָחַרְתָּ֙ בַּחַיִּ֔ים לְמַ֥עַן תִּחְיֶ֖ה אַתָּ֥ה וְזַרְעֶֽךָ׃",
+        "textBangla": "আমি আজ আকাশ ও পৃথিবীকে তোমাদের বিরুদ্ধে সাক্ষী রাখছি; আমি তোমাদের সম্মুখে জীবন ও মৃত্যু, আশীর্বাদ ও অমঙ্গল উপস্থিত করেছি। অতএব তোমরা জীবনকেই বেছে নাও, যাতে তোমরা ও তোমাদের বংশধরেরা বেঁচে থাকতে পার।",
+        "textEnglish": "This day I call the heavens and the earth as witnesses against you that I have set before you life and death, blessings and curses. Now choose life, so that you and your children may live."
+      },
+      {
+        "verseNumber": 7,
+        "reference": "দেভারিম ৩১:৬ (সাহসী ও নির্ভীক আত্মা)",
+        "textPrimary": "חִזְק֣וּ וְאִמְצ֔וּ אַל־תִּֽירְא֥וּ וְאַל־תַּעַרְצ֖וּ מִפְּנֵיהֶ֑ם כִּ֚י יְהוָ֣ה אֱלֹהֶ֔יךָ ה֚וּא הַהֹלֵ֣ךְ עִמָּ֔ךְ לֹ֥א יַרְפְּךָ֖ וְלֹ֥א יַעַזְבֶֽךָּ׃",
+        "textBangla": "সুদৃঢ় ও সাহসী হও, কারো ভয়ে ভীত বা শঙ্কিত হয়ো না; কারণ তোমার ঈশ্বর সদাপ্রভুই তোমার সাথে সাথে গমন করছেন; তিনি কখনো তোমাকে নিরাশ করবেন না এবং কখনো তোমাকে ত্যাগ করবেন না।",
+        "textEnglish": "Be strong and courageous. Do not be afraid or terrified because of them, for the Lord your God goes with you; he will never leave you nor forsake you."
+      },
+      {
+        "verseNumber": 8,
+        "reference": "দ্বিতীয় বিবরণ ৪:২৯",
+        "textPrimary": "וּבִקַּשְׁתֶּ֥ם מִשָּׁ֛ם אֶת־יְהוָ֥ה אֱלֹהֶ֖יךָ וּמָצָ֑אתָ כִּ֣י תִדְרְשֶׁ֔נּוּ בְּכָל־לְבָבְךָ֖ וּבְכָל־נַפְשֶֽׁךָ׃",
+        "textBangla": "সেখান থেকেও যদি তোমরা তোমাদের ঈশ্বর সদাপ্রভুকে অনুসন্ধান কর, তবে তাঁকে পাবে, যদি তোমরা সমস্ত হৃদয় ও সমস্ত প্রাণ দিয়ে তাঁকে খোঁজ।",
+        "textEnglish": "But if from there you seek the Lord your God, you will find him if you seek him with all your heart and with all your soul."
+      },
+      {
+        "verseNumber": 9,
+        "reference": "দ্বিতীয় বিবরণ ১০:১২-১৩",
+        "textPrimary": "וְעַתָּה֙ יִשְׂרָאֵ֔ל מָ֚ה יְהוָ֣ה אֱלֹהֶ֔יךָ שֹׁאֵ֖ל מֵעִמָּ֑ךְ כִּ֣י אִם־לְיִרְאָ֞ה אֶת־יְהוָ֣ה אֱלֹהֶ֗יךָ לָלֶ֤כֶת בְּכָל־דְּרָכָיו֙ וּלְאַהֲבָ֣ה אֹת֔וֹ",
+        "textBangla": "এখন, হে ইস্রায়েল, তোমার ঈশ্বর সদাপ্রভু তোমার কাছে কী চান? কেবল এই যে, তুমি তোমার ঈশ্বর সদাপ্রভুকে ভয় করবে, তাঁর সমস্ত পথে চলবে, তাঁকে প্রেম করবে এবং সমস্ত হৃদয় ও সমস্ত প্রাণ দিয়ে তাঁর সেবা করবে।",
+        "textEnglish": "And now, Israel, what does the Lord your God ask of you but to fear the Lord your God, to walk in obedience to him, to love him, to serve the Lord your God with all your heart and with all your soul."
+      },
+      {
+        "verseNumber": 10,
+        "reference": "দ্বিতীয় বিবরণ ৩০:১৯-২০",
+        "textPrimary": "הַעִידֹ֨תִי בָכֶ֣ם הַיּוֹם֮ אֶת־הַשָּׁמַ֣יִם וְאֶת־הָאָרֶץ֒ הַחַיִּ֤ים וְהַמָּ֙וֶת֙ נָתַ֣תִּי לְפָנֶ֔יךָ הַבְּרָכָ֖ה וְהַקְּלָלָ֑ה וּבָחַרְתָּ֙ בַּחַיִּ֔ים",
+        "textBangla": "আমি আজ তোমাদের বিরুদ্ধে আকাশ ও পৃথিবীকে সাক্ষী রাখছি; আমি তোমার সম্মুখে জীবন ও মৃত্যু, আশীর্বাদ ও অভিশাপ স্থাপন করেছি। অতএব জীবনকে মনোনীত কর, যেন তুমি ও তোমার বংশধরেরা বেঁচে থাকতে পার।",
+        "textEnglish": "I call the heavens and the earth as witnesses against you, that I have set before you life and death, blessings and curses. Now choose life, so that you and your children may live."
+      },
+      {
+        "verseNumber": 11,
+        "reference": "দ্বিতীয় বিবরণ ৩১:৬",
+        "textPrimary": "חִזְק֣וּ וְאִמְצ֔וּ אַל־תִּֽירְא֥וּ וְאַל־תַּעַרְצ֖וּ מִפְּנֵיהֶ֑ם כִּ֚י יְהוָ֣ה אֱלֹהֶ֔יךָ ה֚וּא הַהֹלֵ֣ךְ עִמָּ֔ךְ לֹ֥א יַרְפְּךָ֖ וְלֹ֥א יַעֲזָבֶֽךָּ׃",
+        "textBangla": "বলবান ও সাহসী হও, ভয় পেয়ো না এবং তাদের দেখে আতঙ্কিত হয়ো না; কারণ তোমার ঈশ্বর সদাপ্রভু স্বয়ং তোমার সঙ্গে যাচ্ছেন; তিনি তোমাকে ত্যাগ করবেন না এবং পরিত্যাগ করবেন না।",
+        "textEnglish": "Be strong and courageous. Do not be afraid or terrified because of them, for the Lord your God goes with you; he will never leave you nor forsake you."
+      },
+      {
+        "verseNumber": 12,
+        "reference": "দ্বিতীয় বিবরণ ৩৩:২৭",
+        "textPrimary": "מְעֹנָה֙ אֱלֹ֣הֵי קֶ֔דֶם וּמִתַּ֖חַת זְרֹעֹ֣ת עוֹלָ֑ם",
+        "textBangla": "সনাতন ঈশ্বরই তোমার চিরন্তন আশ্রয়স্থল, এবং নিচে রয়েছে তাঁর অনন্ত বাহু।",
+        "textEnglish": "The eternal God is your refuge, and underneath are the everlasting arms."
+      }
+    ]
+  }
+]

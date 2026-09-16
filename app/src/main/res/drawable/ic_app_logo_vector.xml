@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="96dp"
+    android:height="96dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Central Vertical Trunk (Dark Green) -->
+    <path
+        android:pathData="M54,16 L54,92"
+        android:strokeColor="#0F5426"
+        android:strokeWidth="5.5"
+        android:strokeLineCap="round" />
+
+    <!-- Top-Left Diagonal Branch (Dark Green) -->
+    <path
+        android:pathData="M54,39 L28,21"
+        android:strokeColor="#0F5426"
+        android:strokeWidth="5.5"
+        android:strokeLineCap="round" />
+
+    <!-- Upper-Right Diagonal Stripe (Bright Red) -->
+    <path
+        android:pathData="M54.5,61 L79,43"
+        android:strokeColor="#ED1C24"
+        android:strokeWidth="5.5"
+        android:strokeLineCap="round" />
+
+    <!-- Lower-Right Diagonal Stripe (Bright Red) -->
+    <path
+        android:pathData="M54.5,77 L79,59"
+        android:strokeColor="#ED1C24"
+        android:strokeWidth="5.5"
+        android:strokeLineCap="round" />
+
+</vector>

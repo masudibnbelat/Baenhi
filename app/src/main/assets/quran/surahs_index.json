@@ -1,0 +1,1142 @@
+[
+  {
+    "number": 1,
+    "nameAr": "سُورَةُ ٱلْفَاتِحَةِ",
+    "nameEn": "Al-Faatiha",
+    "nameEnMeaning": "The Opening",
+    "revelationBn": "মাক্কী",
+    "ayahCount": 7,
+    "nameBn": "আল-ফাতিহা",
+    "nameBnMeaning": "উদ্বোধন / সূচনা"
+  },
+  {
+    "number": 2,
+    "nameAr": "سُورَةُ البَقَرَةِ",
+    "nameEn": "Al-Baqara",
+    "nameEnMeaning": "The Cow",
+    "revelationBn": "মাদানী",
+    "ayahCount": 286,
+    "nameBn": "আল-বাক্বারাহ",
+    "nameBnMeaning": "গাভী"
+  },
+  {
+    "number": 3,
+    "nameAr": "سُورَةُ آلِ عِمۡرَانَ",
+    "nameEn": "Aal-i-Imraan",
+    "nameEnMeaning": "The Family of Imraan",
+    "revelationBn": "মাদানী",
+    "ayahCount": 200,
+    "nameBn": "আলে-ইমরান",
+    "nameBnMeaning": "ইমরানের পরিবার"
+  },
+  {
+    "number": 4,
+    "nameAr": "سُورَةُ النِّسَاءِ",
+    "nameEn": "An-Nisaa",
+    "nameEnMeaning": "The Women",
+    "revelationBn": "মাদানী",
+    "ayahCount": 176,
+    "nameBn": "আন-নিসা",
+    "nameBnMeaning": "নারী"
+  },
+  {
+    "number": 5,
+    "nameAr": "سُورَةُ المَائـِدَةِ",
+    "nameEn": "Al-Maaida",
+    "nameEnMeaning": "The Table",
+    "revelationBn": "মাদানী",
+    "ayahCount": 120,
+    "nameBn": "আল-মায়িদাহ",
+    "nameBnMeaning": "খাদ্য পরিবেশিত টেবিল"
+  },
+  {
+    "number": 6,
+    "nameAr": "سُورَةُ الأَنۡعَامِ",
+    "nameEn": "Al-An'aam",
+    "nameEnMeaning": "The Cattle",
+    "revelationBn": "মাক্কী",
+    "ayahCount": 165,
+    "nameBn": "আল-আনআম",
+    "nameBnMeaning": "গৃহপালিত পশু"
+  },
+  {
+    "number": 7,
+    "nameAr": "سُورَةُ الأَعۡرَافِ",
+    "nameEn": "Al-A'raaf",
+    "nameEnMeaning": "The Heights",
+    "revelationBn": "মাক্কী",
+    "ayahCount": 206,
+    "nameBn": "আল-আরাফ",
+    "nameBnMeaning": "উঁচু স্থানসমূহ"
+  },
+  {
+    "number": 8,
+    "nameAr": "سُورَةُ الأَنفَالِ",
+    "nameEn": "Al-Anfaal",
+    "nameEnMeaning": "The Spoils of War",
+    "revelationBn": "মাদানী",
+    "ayahCount": 75,
+    "nameBn": "আল-আনফাল",
+    "nameBnMeaning": "যুদ্ধলব্ধ সম্পদ"
+  },
+  {
+    "number": 9,
+    "nameAr": "سُورَةُ التَّوۡبَةِ",
+    "nameEn": "At-Tawba",
+    "nameEnMeaning": "The Repentance",
+    "revelationBn": "মাদানী",
+    "ayahCount": 129,
+    "nameBn": "আত-তাওবাহ",
+    "nameBnMeaning": "অনুশোচনা / ক্ষমা"
+  },
+  {
+    "number": 10,
+    "nameAr": "سُورَةُ يُونُسَ",
+    "nameEn": "Yunus",
+    "nameEnMeaning": "Jonas",
+    "revelationBn": "মাক্কী",
+    "ayahCount": 109,
+    "nameBn": "ইউনুস",
+    "nameBnMeaning": "নবী ইউনুস (আ.)"
+  },
+  {
+    "number": 11,
+    "nameAr": "سُورَةُ هُودٍ",
+    "nameEn": "Hud",
+    "nameEnMeaning": "Hud",
+    "revelationBn": "মাক্কী",
+    "ayahCount": 123,
+    "nameBn": "হুদ",
+    "nameBnMeaning": "নবী হুদ (আ.)"
+  },
+  {
+    "number": 12,
+    "nameAr": "سُورَةُ يُوسُفَ",
+    "nameEn": "Yusuf",
+    "nameEnMeaning": "Joseph",
+    "revelationBn": "মাক্কী",
+    "ayahCount": 111,
+    "nameBn": "ইউসুফ",
+    "nameBnMeaning": "নবী ইউসুফ (আ.)"
+  },
+  {
+    "number": 13,
+    "nameAr": "سُورَةُ الرَّعۡدِ",
+    "nameEn": "Ar-Ra'd",
+    "nameEnMeaning": "The Thunder",
+    "revelationBn": "মাদানী",
+    "ayahCount": 43,
+    "nameBn": "আর-রাদ",
+    "nameBnMeaning": "বজ্রপাত"
+  },
+  {
+    "number": 14,
+    "nameAr": "سُورَةُ إِبۡرَاهِيمَ",
+    "nameEn": "Ibrahim",
+    "nameEnMeaning": "Abraham",
+    "revelationBn": "মাক্কী",
+    "ayahCount": 52,
+    "nameBn": "ইব্রাহিম",
+    "nameBnMeaning": "নবী ইব্রাহিম (আ.)"
+  },
+  {
+    "number": 15,
+    "nameAr": "سُورَةُ الحِجۡرِ",
+    "nameEn": "Al-Hijr",
+    "nameEnMeaning": "The Rock",
+    "revelationBn": "মাক্কী",
+    "ayahCount": 99,
+    "nameBn": "আল-হিজর",
+    "nameBnMeaning": "পাথুরে পাহাড়"
+  },
+  {
+    "number": 16,
+    "nameAr": "سُورَةُ النَّحۡلِ",
+    "nameEn": "An-Nahl",
+    "nameEnMeaning": "The Bee",
+    "revelationBn": "মাক্কী",
+    "ayahCount": 128,
+    "nameBn": "আন-নাহল",
+    "nameBnMeaning": "মৌমাছি"
+  },
+  {
+    "number": 17,
+    "nameAr": "سُورَةُ الإِسۡرَاءِ",
+    "nameEn": "Al-Israa",
+    "nameEnMeaning": "The Night Journey",
+    "revelationBn": "মাক্কী",
+    "ayahCount": 111,
+    "nameBn": "আল-ইসরা",
+    "nameBnMeaning": "নিশারাভিসার / বনী ইসরাঈল"
+  },
+  {
+    "number": 18,
+    "nameAr": "سُورَةُ الكَهۡفِ",
+    "nameEn": "Al-Kahf",
+    "nameEnMeaning": "The Cave",
+    "revelationBn": "মাক্কী",
+    "ayahCount": 110,
+    "nameBn": "আল-কাহফ",
+    "nameBnMeaning": "গুহা"
+  },
+  {
+    "number": 19,
+    "nameAr": "سُورَةُ مَرۡيَمَ",
+    "nameEn": "Maryam",
+    "nameEnMeaning": "Mary",
+    "revelationBn": "মাক্কী",
+    "ayahCount": 98,
+    "nameBn": "মারইয়াম",
+    "nameBnMeaning": "মারইয়াম (আ.)"
+  },
+  {
+    "number": 20,
+    "nameAr": "سُورَةُ طه",
+    "nameEn": "Taa-Haa",
+    "nameEnMeaning": "Taa-Haa",
+    "revelationBn": "মাক্কী",
+    "ayahCount": 135,
+    "nameBn": "ত্বা-হা",
+    "nameBnMeaning": "ত্বা-হা"
+  },
+  {
+    "number": 21,
+    "nameAr": "سُورَةُ الأَنبِيَاءِ",
+    "nameEn": "Al-Anbiyaa",
+    "nameEnMeaning": "The Prophets",
+    "revelationBn": "মাক্কী",
+    "ayahCount": 112,
+    "nameBn": "আল-আম্বিয়া",
+    "nameBnMeaning": "নবীগণ"
+  },
+  {
+    "number": 22,
+    "nameAr": "سُورَةُ الحَجِّ",
+    "nameEn": "Al-Hajj",
+    "nameEnMeaning": "The Pilgrimage",
+    "revelationBn": "মাদানী",
+    "ayahCount": 78,
+    "nameBn": "আল-হাজ্জ",
+    "nameBnMeaning": "হজ"
+  },
+  {
+    "number": 23,
+    "nameAr": "سُورَةُ المُؤۡمِنُونَ",
+    "nameEn": "Al-Muminoon",
+    "nameEnMeaning": "The Believers",
+    "revelationBn": "মাক্কী",
+    "ayahCount": 118,
+    "nameBn": "আল-মুমিনুন",
+    "nameBnMeaning": "বিশ্বাসীগণ"
+  },
+  {
+    "number": 24,
+    "nameAr": "سُورَةُ النُّورِ",
+    "nameEn": "An-Noor",
+    "nameEnMeaning": "The Light",
+    "revelationBn": "মাদানী",
+    "ayahCount": 64,
+    "nameBn": "আন-নূর",
+    "nameBnMeaning": "আলো / জ্যোতি"
+  },
+  {
+    "number": 25,
+    "nameAr": "سُورَةُ الفُرۡقَانِ",
+    "nameEn": "Al-Furqaan",
+    "nameEnMeaning": "The Criterion",
+    "revelationBn": "মাক্কী",
+    "ayahCount": 77,
+    "nameBn": "আল-ফুরকান",
+    "nameBnMeaning": "সত্য ও মিথ্যার পার্থক্যকারী"
+  },
+  {
+    "number": 26,
+    "nameAr": "سُورَةُ الشُّعَرَاءِ",
+    "nameEn": "Ash-Shu'araa",
+    "nameEnMeaning": "The Poets",
+    "revelationBn": "মাক্কী",
+    "ayahCount": 227,
+    "nameBn": "আশ-শুআরা",
+    "nameBnMeaning": "কবিগণ"
+  },
+  {
+    "number": 27,
+    "nameAr": "سُورَةُ النَّمۡلِ",
+    "nameEn": "An-Naml",
+    "nameEnMeaning": "The Ant",
+    "revelationBn": "মাক্কী",
+    "ayahCount": 93,
+    "nameBn": "আন-নামল",
+    "nameBnMeaning": "পিপীলিকা"
+  },
+  {
+    "number": 28,
+    "nameAr": "سُورَةُ القَصَصِ",
+    "nameEn": "Al-Qasas",
+    "nameEnMeaning": "The Stories",
+    "revelationBn": "মাক্কী",
+    "ayahCount": 88,
+    "nameBn": "আল-কাসাস",
+    "nameBnMeaning": "ইতিহাস / কাহিনী"
+  },
+  {
+    "number": 29,
+    "nameAr": "سُورَةُ العَنكَبُوتِ",
+    "nameEn": "Al-Ankaboot",
+    "nameEnMeaning": "The Spider",
+    "revelationBn": "মাক্কী",
+    "ayahCount": 69,
+    "nameBn": "আল-আনকাবুত",
+    "nameBnMeaning": "মাকড়সা"
+  },
+  {
+    "number": 30,
+    "nameAr": "سُورَةُ الرُّومِ",
+    "nameEn": "Ar-Room",
+    "nameEnMeaning": "The Romans",
+    "revelationBn": "মাক্কী",
+    "ayahCount": 60,
+    "nameBn": "আর-রূম",
+    "nameBnMeaning": "রোমান জাতি"
+  },
+  {
+    "number": 31,
+    "nameAr": "سُورَةُ لُقۡمَانَ",
+    "nameEn": "Luqman",
+    "nameEnMeaning": "Luqman",
+    "revelationBn": "মাক্কী",
+    "ayahCount": 34,
+    "nameBn": "লুকমান",
+    "nameBnMeaning": "জ্ঞানী লুকমান"
+  },
+  {
+    "number": 32,
+    "nameAr": "سُورَةُ السَّجۡدَةِ",
+    "nameEn": "As-Sajda",
+    "nameEnMeaning": "The Prostration",
+    "revelationBn": "মাক্কী",
+    "ayahCount": 30,
+    "nameBn": "আস-সাজদাহ",
+    "nameBnMeaning": "সিজদা"
+  },
+  {
+    "number": 33,
+    "nameAr": "سُورَةُ الأَحۡزَابِ",
+    "nameEn": "Al-Ahzaab",
+    "nameEnMeaning": "The Clans",
+    "revelationBn": "মাদানী",
+    "ayahCount": 73,
+    "nameBn": "আল-আহযাব",
+    "nameBnMeaning": "সম্মিলিত বাহিনী"
+  },
+  {
+    "number": 34,
+    "nameAr": "سُورَةُ سَبَإٍ",
+    "nameEn": "Saba",
+    "nameEnMeaning": "Sheba",
+    "revelationBn": "মাক্কী",
+    "ayahCount": 54,
+    "nameBn": "সাবা",
+    "nameBnMeaning": "সাবা জাতি"
+  },
+  {
+    "number": 35,
+    "nameAr": "سُورَةُ فَاطِرٍ",
+    "nameEn": "Faatir",
+    "nameEnMeaning": "The Originator",
+    "revelationBn": "মাক্কী",
+    "ayahCount": 45,
+    "nameBn": "ফাতির",
+    "nameBnMeaning": "সৃষ্টিকর্তা"
+  },
+  {
+    "number": 36,
+    "nameAr": "سُورَةُ يسٓ",
+    "nameEn": "Yaseen",
+    "nameEnMeaning": "Yaseen",
+    "revelationBn": "মাক্কী",
+    "ayahCount": 83,
+    "nameBn": "ইয়াসীন",
+    "nameBnMeaning": "ইয়াসীন"
+  },
+  {
+    "number": 37,
+    "nameAr": "سُورَةُ الصَّافَّاتِ",
+    "nameEn": "As-Saaffaat",
+    "nameEnMeaning": "Those drawn up in Ranks",
+    "revelationBn": "মাক্কী",
+    "ayahCount": 182,
+    "nameBn": "আস-সাফফাত",
+    "nameBnMeaning": "সারিবদ্ধ দল"
+  },
+  {
+    "number": 38,
+    "nameAr": "سُورَةُ صٓ",
+    "nameEn": "Saad",
+    "nameEnMeaning": "The letter Saad",
+    "revelationBn": "মাক্কী",
+    "ayahCount": 88,
+    "nameBn": "সোয়াদ",
+    "nameBnMeaning": "সোয়াদ"
+  },
+  {
+    "number": 39,
+    "nameAr": "سُورَةُ الزُّمَرِ",
+    "nameEn": "Az-Zumar",
+    "nameEnMeaning": "The Groups",
+    "revelationBn": "মাক্কী",
+    "ayahCount": 75,
+    "nameBn": "আয-যুমার",
+    "nameBnMeaning": "দলসমূহ"
+  },
+  {
+    "number": 40,
+    "nameAr": "سُورَةُ غَافِرٍ",
+    "nameEn": "Ghafir",
+    "nameEnMeaning": "The Forgiver",
+    "revelationBn": "মাক্কী",
+    "ayahCount": 85,
+    "nameBn": "গাফির",
+    "nameBnMeaning": "ক্ষমাকারী"
+  },
+  {
+    "number": 41,
+    "nameAr": "سُورَةُ فُصِّلَتۡ",
+    "nameEn": "Fussilat",
+    "nameEnMeaning": "Explained in detail",
+    "revelationBn": "মাক্কী",
+    "ayahCount": 54,
+    "nameBn": "ফুসসিলাত",
+    "nameBnMeaning": "সুস্পষ্ট বিবরণ"
+  },
+  {
+    "number": 42,
+    "nameAr": "سُورَةُ الشُّورَىٰ",
+    "nameEn": "Ash-Shura",
+    "nameEnMeaning": "Consultation",
+    "revelationBn": "মাক্কী",
+    "ayahCount": 53,
+    "nameBn": "আশ-শুরা",
+    "nameBnMeaning": "পরামর্শ"
+  },
+  {
+    "number": 43,
+    "nameAr": "سُورَةُ الزُّخۡرُفِ",
+    "nameEn": "Az-Zukhruf",
+    "nameEnMeaning": "Ornaments of gold",
+    "revelationBn": "মাক্কী",
+    "ayahCount": 89,
+    "nameBn": "আয-যুখরুফ",
+    "nameBnMeaning": "সোনার অলংকার"
+  },
+  {
+    "number": 44,
+    "nameAr": "سُورَةُ الدُّخَانِ",
+    "nameEn": "Ad-Dukhaan",
+    "nameEnMeaning": "The Smoke",
+    "revelationBn": "মাক্কী",
+    "ayahCount": 59,
+    "nameBn": "আদ-দুখান",
+    "nameBnMeaning": "ধোঁয়া"
+  },
+  {
+    "number": 45,
+    "nameAr": "سُورَةُ الجَاثِيَةِ",
+    "nameEn": "Al-Jaathiya",
+    "nameEnMeaning": "Crouching",
+    "revelationBn": "মাক্কী",
+    "ayahCount": 37,
+    "nameBn": "আল-জাসিয়াহ",
+    "nameBnMeaning": "নতজানু"
+  },
+  {
+    "number": 46,
+    "nameAr": "سُورَةُ الأَحۡقَافِ",
+    "nameEn": "Al-Ahqaf",
+    "nameEnMeaning": "The Dunes",
+    "revelationBn": "মাক্কী",
+    "ayahCount": 35,
+    "nameBn": "আল-আহকাফ",
+    "nameBnMeaning": "বালুর পাহাড়"
+  },
+  {
+    "number": 47,
+    "nameAr": "سُورَةُ مُحَمَّدٍ",
+    "nameEn": "Muhammad",
+    "nameEnMeaning": "Muhammad",
+    "revelationBn": "মাদানী",
+    "ayahCount": 38,
+    "nameBn": "মুহাম্মদ",
+    "nameBnMeaning": "নবী মুহাম্মদ (সা.)"
+  },
+  {
+    "number": 48,
+    "nameAr": "سُورَةُ الفَتۡحِ",
+    "nameEn": "Al-Fath",
+    "nameEnMeaning": "The Victory",
+    "revelationBn": "মাদানী",
+    "ayahCount": 29,
+    "nameBn": "আল-ফাতহ",
+    "nameBnMeaning": "মহাবিজয়"
+  },
+  {
+    "number": 49,
+    "nameAr": "سُورَةُ الحُجُرَاتِ",
+    "nameEn": "Al-Hujuraat",
+    "nameEnMeaning": "The Inner Apartments",
+    "revelationBn": "মাদানী",
+    "ayahCount": 18,
+    "nameBn": "আল-হুজুরাত",
+    "nameBnMeaning": "আবাসগৃহসমূহ"
+  },
+  {
+    "number": 50,
+    "nameAr": "سُورَةُ قٓ",
+    "nameEn": "Qaaf",
+    "nameEnMeaning": "The letter Qaaf",
+    "revelationBn": "মাক্কী",
+    "ayahCount": 45,
+    "nameBn": "ক্বাফ",
+    "nameBnMeaning": "ক্বাফ"
+  },
+  {
+    "number": 51,
+    "nameAr": "سُورَةُ الذَّارِيَاتِ",
+    "nameEn": "Adh-Dhaariyat",
+    "nameEnMeaning": "The Winnowing Winds",
+    "revelationBn": "মাক্কী",
+    "ayahCount": 60,
+    "nameBn": "আয-যারিয়াত",
+    "nameBnMeaning": "বিক্ষিপ্তকারী বাতাস"
+  },
+  {
+    "number": 52,
+    "nameAr": "سُورَةُ الطُّورِ",
+    "nameEn": "At-Tur",
+    "nameEnMeaning": "The Mount",
+    "revelationBn": "মাক্কী",
+    "ayahCount": 49,
+    "nameBn": "আত-তূর",
+    "nameBnMeaning": "তূর পর্বত"
+  },
+  {
+    "number": 53,
+    "nameAr": "سُورَةُ النَّجۡمِ",
+    "nameEn": "An-Najm",
+    "nameEnMeaning": "The Star",
+    "revelationBn": "মাক্কী",
+    "ayahCount": 62,
+    "nameBn": "আন-নাজম",
+    "nameBnMeaning": "নক্ষত্র"
+  },
+  {
+    "number": 54,
+    "nameAr": "سُورَةُ القَمَرِ",
+    "nameEn": "Al-Qamar",
+    "nameEnMeaning": "The Moon",
+    "revelationBn": "মাক্কী",
+    "ayahCount": 55,
+    "nameBn": "আল-কামার",
+    "nameBnMeaning": "চাঁদ"
+  },
+  {
+    "number": 55,
+    "nameAr": "سُورَةُ الرَّحۡمَٰن",
+    "nameEn": "Ar-Rahmaan",
+    "nameEnMeaning": "The Beneficent",
+    "revelationBn": "মাদানী",
+    "ayahCount": 78,
+    "nameBn": "আর-রাহমান",
+    "nameBnMeaning": "পরম দয়ালু"
+  },
+  {
+    "number": 56,
+    "nameAr": "سُورَةُ الوَاقِعَةِ",
+    "nameEn": "Al-Waaqia",
+    "nameEnMeaning": "The Inevitable",
+    "revelationBn": "মাক্কী",
+    "ayahCount": 96,
+    "nameBn": "আল-ওয়াকিয়াহ",
+    "nameBnMeaning": "মহাবিপ্লব / কেয়ামত"
+  },
+  {
+    "number": 57,
+    "nameAr": "سُورَةُ الحَدِيدِ",
+    "nameEn": "Al-Hadid",
+    "nameEnMeaning": "The Iron",
+    "revelationBn": "মাদানী",
+    "ayahCount": 29,
+    "nameBn": "আল-হাদিদ",
+    "nameBnMeaning": "লোহা"
+  },
+  {
+    "number": 58,
+    "nameAr": "سُورَةُ المُجَادلَةِ",
+    "nameEn": "Al-Mujaadila",
+    "nameEnMeaning": "The Pleading Woman",
+    "revelationBn": "মাদানী",
+    "ayahCount": 22,
+    "nameBn": "আল-মুজাদালাহ",
+    "nameBnMeaning": "অনুযোগকারিণী"
+  },
+  {
+    "number": 59,
+    "nameAr": "سُورَةُ الحَشۡرِ",
+    "nameEn": "Al-Hashr",
+    "nameEnMeaning": "The Exile",
+    "revelationBn": "মাদানী",
+    "ayahCount": 24,
+    "nameBn": "আল-হাশর",
+    "nameBnMeaning": "সমাবেশ"
+  },
+  {
+    "number": 60,
+    "nameAr": "سُورَةُ المُمۡتَحنَةِ",
+    "nameEn": "Al-Mumtahana",
+    "nameEnMeaning": "She that is to be examined",
+    "revelationBn": "মাদানী",
+    "ayahCount": 13,
+    "nameBn": "আল-মুমতাহিনাহ",
+    "nameBnMeaning": "পরীক্ষিত নারী"
+  },
+  {
+    "number": 61,
+    "nameAr": "سُورَةُ الصَّفِّ",
+    "nameEn": "As-Saff",
+    "nameEnMeaning": "The Ranks",
+    "revelationBn": "মাদানী",
+    "ayahCount": 14,
+    "nameBn": "আস-সাফ",
+    "nameBnMeaning": "সারিবদ্ধ সৈন্যদল"
+  },
+  {
+    "number": 62,
+    "nameAr": "سُورَةُ الجُمُعَةِ",
+    "nameEn": "Al-Jumu'a",
+    "nameEnMeaning": "Friday",
+    "revelationBn": "মাদানী",
+    "ayahCount": 11,
+    "nameBn": "আল-জুমুআহ",
+    "nameBnMeaning": "শুক্রবার / জামাত"
+  },
+  {
+    "number": 63,
+    "nameAr": "سُورَةُ المُنَافِقُونَ",
+    "nameEn": "Al-Munaafiqoon",
+    "nameEnMeaning": "The Hypocrites",
+    "revelationBn": "মাদানী",
+    "ayahCount": 11,
+    "nameBn": "আল-মুনাফিকুন",
+    "nameBnMeaning": "কপট বিশ্বাসীগণ"
+  },
+  {
+    "number": 64,
+    "nameAr": "سُورَةُ التَّغَابُنِ",
+    "nameEn": "At-Taghaabun",
+    "nameEnMeaning": "Mutual Disillusion",
+    "revelationBn": "মাদানী",
+    "ayahCount": 18,
+    "nameBn": "আত-তাগাবুন",
+    "nameBnMeaning": "লাভ-ক্ষতির দিন"
+  },
+  {
+    "number": 65,
+    "nameAr": "سُورَةُ الطَّلَاقِ",
+    "nameEn": "At-Talaaq",
+    "nameEnMeaning": "Divorce",
+    "revelationBn": "মাদানী",
+    "ayahCount": 12,
+    "nameBn": "আত-তালাক",
+    "nameBnMeaning": "তালাক / বিবাহবিচ্ছেদ"
+  },
+  {
+    "number": 66,
+    "nameAr": "سُورَةُ التَّحۡرِيمِ",
+    "nameEn": "At-Tahrim",
+    "nameEnMeaning": "The Prohibition",
+    "revelationBn": "মাদানী",
+    "ayahCount": 12,
+    "nameBn": "আত-তাহরীম",
+    "nameBnMeaning": "নিষিদ্ধকরণ"
+  },
+  {
+    "number": 67,
+    "nameAr": "سُورَةُ المُلۡكِ",
+    "nameEn": "Al-Mulk",
+    "nameEnMeaning": "The Sovereignty",
+    "revelationBn": "মাক্কী",
+    "ayahCount": 30,
+    "nameBn": "আল-মুলক",
+    "nameBnMeaning": "সার্বভৌম কর্তৃত্ব"
+  },
+  {
+    "number": 68,
+    "nameAr": "سُورَةُ القَلَمِ",
+    "nameEn": "Al-Qalam",
+    "nameEnMeaning": "The Pen",
+    "revelationBn": "মাক্কী",
+    "ayahCount": 52,
+    "nameBn": "আল-কলম",
+    "nameBnMeaning": "কলম"
+  },
+  {
+    "number": 69,
+    "nameAr": "سُورَةُ الحَاقَّةِ",
+    "nameEn": "Al-Haaqqa",
+    "nameEnMeaning": "The Reality",
+    "revelationBn": "মাক্কী",
+    "ayahCount": 52,
+    "nameBn": "আল-হাক্কাহ",
+    "nameBnMeaning": "অবধারিত সত্য"
+  },
+  {
+    "number": 70,
+    "nameAr": "سُورَةُ المَعَارِجِ",
+    "nameEn": "Al-Ma'aarij",
+    "nameEnMeaning": "The Ascending Stairways",
+    "revelationBn": "মাক্কী",
+    "ayahCount": 44,
+    "nameBn": "আল-মাআরিজ",
+    "nameBnMeaning": "উন্নয়নের সোপান"
+  },
+  {
+    "number": 71,
+    "nameAr": "سُورَةُ نُوحٍ",
+    "nameEn": "Nooh",
+    "nameEnMeaning": "Noah",
+    "revelationBn": "মাক্কী",
+    "ayahCount": 28,
+    "nameBn": "নূহ",
+    "nameBnMeaning": "নবী নূহ (আ.)"
+  },
+  {
+    "number": 72,
+    "nameAr": "سُورَةُ الجِنِّ",
+    "nameEn": "Al-Jinn",
+    "nameEnMeaning": "The Jinn",
+    "revelationBn": "মাক্কী",
+    "ayahCount": 28,
+    "nameBn": "আল-জ্বিন",
+    "nameBnMeaning": "জ্বিন জাতি"
+  },
+  {
+    "number": 73,
+    "nameAr": "سُورَةُ المُزَّمِّلِ",
+    "nameEn": "Al-Muzzammil",
+    "nameEnMeaning": "The Enshrouded One",
+    "revelationBn": "মাক্কী",
+    "ayahCount": 20,
+    "nameBn": "আল-মুযযাম্মিল",
+    "nameBnMeaning": "বস্ত্রাবৃত"
+  },
+  {
+    "number": 74,
+    "nameAr": "سُورَةُ المُدَّثِّرِ",
+    "nameEn": "Al-Muddaththir",
+    "nameEnMeaning": "The Cloaked One",
+    "revelationBn": "মাক্কী",
+    "ayahCount": 56,
+    "nameBn": "আল-মুদ্দাচ্ছির",
+    "nameBnMeaning": "পোশাকাবৃত"
+  },
+  {
+    "number": 75,
+    "nameAr": "سُورَةُ القِيَامَةِ",
+    "nameEn": "Al-Qiyaama",
+    "nameEnMeaning": "The Resurrection",
+    "revelationBn": "মাক্কী",
+    "ayahCount": 40,
+    "nameBn": "আল-কিয়ামাহ",
+    "nameBnMeaning": "পুনরুত্থান দিবস"
+  },
+  {
+    "number": 76,
+    "nameAr": "سُورَةُ الإِنسَانِ",
+    "nameEn": "Al-Insaan",
+    "nameEnMeaning": "Man",
+    "revelationBn": "মাদানী",
+    "ayahCount": 31,
+    "nameBn": "আল-ইনসান",
+    "nameBnMeaning": "মানবজাতি"
+  },
+  {
+    "number": 77,
+    "nameAr": "سُورَةُ المُرۡسَلَاتِ",
+    "nameEn": "Al-Mursalaat",
+    "nameEnMeaning": "The Emissaries",
+    "revelationBn": "মাক্কী",
+    "ayahCount": 50,
+    "nameBn": "আল-মুরসালাত",
+    "nameBnMeaning": "প্রেরিত বায়ুমণ্ডলী"
+  },
+  {
+    "number": 78,
+    "nameAr": "سُورَةُ النَّبَإِ",
+    "nameEn": "An-Naba",
+    "nameEnMeaning": "The Announcement",
+    "revelationBn": "মাক্কী",
+    "ayahCount": 40,
+    "nameBn": "আন-নাবা",
+    "nameBnMeaning": "মহাসংবাদ"
+  },
+  {
+    "number": 79,
+    "nameAr": "سُورَةُ النَّازِعَاتِ",
+    "nameEn": "An-Naazi'aat",
+    "nameEnMeaning": "Those who drag forth",
+    "revelationBn": "মাক্কী",
+    "ayahCount": 46,
+    "nameBn": "আন-নাযিআত",
+    "nameBnMeaning": "উৎপাটনকারী ফেরেশতা"
+  },
+  {
+    "number": 80,
+    "nameAr": "سُورَةُ عَبَسَ",
+    "nameEn": "Abasa",
+    "nameEnMeaning": "He frowned",
+    "revelationBn": "মাক্কী",
+    "ayahCount": 42,
+    "nameBn": "আবাসা",
+    "nameBnMeaning": "তিনি ভ্রুকুটি করলেন"
+  },
+  {
+    "number": 81,
+    "nameAr": "سُورَةُ التَّكۡوِيرِ",
+    "nameEn": "At-Takwir",
+    "nameEnMeaning": "The Overthrowing",
+    "revelationBn": "মাক্কী",
+    "ayahCount": 29,
+    "nameBn": "আত-তাকবীর",
+    "nameBnMeaning": "অন্ধকারাচ্ছন্নতা"
+  },
+  {
+    "number": 82,
+    "nameAr": "سُورَةُ الانفِطَارِ",
+    "nameEn": "Al-Infitaar",
+    "nameEnMeaning": "The Cleaving",
+    "revelationBn": "মাক্কী",
+    "ayahCount": 19,
+    "nameBn": "আল-ইনফিতার",
+    "nameBnMeaning": "বিদীর্ণ হওয়া"
+  },
+  {
+    "number": 83,
+    "nameAr": "سُورَةُ المُطَفِّفِينَ",
+    "nameEn": "Al-Mutaffifin",
+    "nameEnMeaning": "Defrauding",
+    "revelationBn": "মাক্কী",
+    "ayahCount": 36,
+    "nameBn": "আল-মুতাফফিফীন",
+    "nameBnMeaning": "ওজনে প্রতারণাকারী"
+  },
+  {
+    "number": 84,
+    "nameAr": "سُورَةُ الانشِقَاقِ",
+    "nameEn": "Al-Inshiqaaq",
+    "nameEnMeaning": "The Splitting Open",
+    "revelationBn": "মাক্কী",
+    "ayahCount": 25,
+    "nameBn": "আল-ইনশিকাক",
+    "nameBnMeaning": "খন্ড-বিখন্ড হওয়া"
+  },
+  {
+    "number": 85,
+    "nameAr": "سُورَةُ البُرُوجِ",
+    "nameEn": "Al-Burooj",
+    "nameEnMeaning": "The Constellations",
+    "revelationBn": "মাক্কী",
+    "ayahCount": 22,
+    "nameBn": "আল-বুরুজ",
+    "nameBnMeaning": "নক্ষত্রপুঞ্জ"
+  },
+  {
+    "number": 86,
+    "nameAr": "سُورَةُ الطَّارِقِ",
+    "nameEn": "At-Taariq",
+    "nameEnMeaning": "The Morning Star",
+    "revelationBn": "মাক্কী",
+    "ayahCount": 17,
+    "nameBn": "আত-তারিক",
+    "nameBnMeaning": "রাত্রিকালীন আগন্তুক"
+  },
+  {
+    "number": 87,
+    "nameAr": "سُورَةُ الأَعۡلَىٰ",
+    "nameEn": "Al-A'laa",
+    "nameEnMeaning": "The Most High",
+    "revelationBn": "মাক্কী",
+    "ayahCount": 19,
+    "nameBn": "আল-আলা",
+    "nameBnMeaning": "সর্বোচ্চ"
+  },
+  {
+    "number": 88,
+    "nameAr": "سُورَةُ الغَاشِيَةِ",
+    "nameEn": "Al-Ghaashiya",
+    "nameEnMeaning": "The Overwhelming",
+    "revelationBn": "মাক্কী",
+    "ayahCount": 26,
+    "nameBn": "আল-গাশিয়াহ",
+    "nameBnMeaning": "আচ্ছন্নকারী মহাঘটনাবলী"
+  },
+  {
+    "number": 89,
+    "nameAr": "سُورَةُ الفَجۡرِ",
+    "nameEn": "Al-Fajr",
+    "nameEnMeaning": "The Dawn",
+    "revelationBn": "মাক্কী",
+    "ayahCount": 30,
+    "nameBn": "আল-ফজর",
+    "nameBnMeaning": "ঊষা / ভোর"
+  },
+  {
+    "number": 90,
+    "nameAr": "سُورَةُ البَلَدِ",
+    "nameEn": "Al-Balad",
+    "nameEnMeaning": "The City",
+    "revelationBn": "মাক্কী",
+    "ayahCount": 20,
+    "nameBn": "আল-বালাদ",
+    "nameBnMeaning": "নগরী"
+  },
+  {
+    "number": 91,
+    "nameAr": "سُورَةُ الشَّمۡسِ",
+    "nameEn": "Ash-Shams",
+    "nameEnMeaning": "The Sun",
+    "revelationBn": "মাক্কী",
+    "ayahCount": 15,
+    "nameBn": "আশ-শামস",
+    "nameBnMeaning": "সূর্য"
+  },
+  {
+    "number": 92,
+    "nameAr": "سُورَةُ اللَّيۡلِ",
+    "nameEn": "Al-Lail",
+    "nameEnMeaning": "The Night",
+    "revelationBn": "মাক্কী",
+    "ayahCount": 21,
+    "nameBn": "আল-লাইল",
+    "nameBnMeaning": "রাত্রি"
+  },
+  {
+    "number": 93,
+    "nameAr": "سُورَةُ الضُّحَىٰ",
+    "nameEn": "Ad-Dhuhaa",
+    "nameEnMeaning": "The Morning Hours",
+    "revelationBn": "মাক্কী",
+    "ayahCount": 11,
+    "nameBn": "আদ-দুহা",
+    "nameBnMeaning": "পূর্বাহ্ন"
+  },
+  {
+    "number": 94,
+    "nameAr": "سُورَةُ الشَّرۡحِ",
+    "nameEn": "Ash-Sharh",
+    "nameEnMeaning": "The Consolation",
+    "revelationBn": "মাক্কী",
+    "ayahCount": 8,
+    "nameBn": "আশ-শারহ",
+    "nameBnMeaning": "বক্ষ প্রশস্তকরণ"
+  },
+  {
+    "number": 95,
+    "nameAr": "سُورَةُ التِّينِ",
+    "nameEn": "At-Tin",
+    "nameEnMeaning": "The Fig",
+    "revelationBn": "মাক্কী",
+    "ayahCount": 8,
+    "nameBn": "আত-তীন",
+    "nameBnMeaning": "ডুমুর"
+  },
+  {
+    "number": 96,
+    "nameAr": "سُورَةُ العَلَقِ",
+    "nameEn": "Al-Alaq",
+    "nameEnMeaning": "The Clot",
+    "revelationBn": "মাক্কী",
+    "ayahCount": 19,
+    "nameBn": "আল-আলাক",
+    "nameBnMeaning": "রক্তপিন্ড"
+  },
+  {
+    "number": 97,
+    "nameAr": "سُورَةُ القَدۡرِ",
+    "nameEn": "Al-Qadr",
+    "nameEnMeaning": "The Power, Fate",
+    "revelationBn": "মাক্কী",
+    "ayahCount": 5,
+    "nameBn": "আল-কদর",
+    "nameBnMeaning": "মহিমান্বিত রজনী"
+  },
+  {
+    "number": 98,
+    "nameAr": "سُورَةُ البَيِّنَةِ",
+    "nameEn": "Al-Bayyina",
+    "nameEnMeaning": "The Evidence",
+    "revelationBn": "মাদানী",
+    "ayahCount": 8,
+    "nameBn": "আল-বাইয়্যিনাহ",
+    "nameBnMeaning": "সুস্পষ্ট প্রমাণ"
+  },
+  {
+    "number": 99,
+    "nameAr": "سُورَةُ الزَّلۡزَلَةِ",
+    "nameEn": "Az-Zalzala",
+    "nameEnMeaning": "The Earthquake",
+    "revelationBn": "মাদানী",
+    "ayahCount": 8,
+    "nameBn": "আল-যিলযাল",
+    "nameBnMeaning": "মহাকম্পন"
+  },
+  {
+    "number": 100,
+    "nameAr": "سُورَةُ العَادِيَاتِ",
+    "nameEn": "Al-Aadiyaat",
+    "nameEnMeaning": "The Chargers",
+    "revelationBn": "মাক্কী",
+    "ayahCount": 11,
+    "nameBn": "আল-আদিয়াত",
+    "nameBnMeaning": "অভিযানকারী অশ্ব"
+  },
+  {
+    "number": 101,
+    "nameAr": "سُورَةُ القَارِعَةِ",
+    "nameEn": "Al-Qaari'a",
+    "nameEnMeaning": "The Calamity",
+    "revelationBn": "মাক্কী",
+    "ayahCount": 11,
+    "nameBn": "আল-কারিয়াহ",
+    "nameBnMeaning": "মহা দুর্ঘটনা"
+  },
+  {
+    "number": 102,
+    "nameAr": "سُورَةُ التَّكَاثُرِ",
+    "nameEn": "At-Takaathur",
+    "nameEnMeaning": "Competition",
+    "revelationBn": "মাক্কী",
+    "ayahCount": 8,
+    "nameBn": "আত-তাকাসুর",
+    "nameBnMeaning": "প্রাচুর্যের প্রতিযোগিতা"
+  },
+  {
+    "number": 103,
+    "nameAr": "سُورَةُ العَصۡرِ",
+    "nameEn": "Al-Asr",
+    "nameEnMeaning": "The Declining Day, Epoch",
+    "revelationBn": "মাক্কী",
+    "ayahCount": 3,
+    "nameBn": "আল-আসর",
+    "nameBnMeaning": "মহাকাল"
+  },
+  {
+    "number": 104,
+    "nameAr": "سُورَةُ الهُمَزَةِ",
+    "nameEn": "Al-Humaza",
+    "nameEnMeaning": "The Traducer",
+    "revelationBn": "মাক্কী",
+    "ayahCount": 9,
+    "nameBn": "আল-হুমাযাহ",
+    "nameBnMeaning": "পরনিন্দাকারী"
+  },
+  {
+    "number": 105,
+    "nameAr": "سُورَةُ الفِيلِ",
+    "nameEn": "Al-Fil",
+    "nameEnMeaning": "The Elephant",
+    "revelationBn": "মাক্কী",
+    "ayahCount": 5,
+    "nameBn": "আল-ফীল",
+    "nameBnMeaning": "হাতি"
+  },
+  {
+    "number": 106,
+    "nameAr": "سُورَةُ قُرَيۡشٍ",
+    "nameEn": "Quraish",
+    "nameEnMeaning": "Quraysh",
+    "revelationBn": "মাক্কী",
+    "ayahCount": 4,
+    "nameBn": "কুরাইশ",
+    "nameBnMeaning": "কুরাইশ বংশ"
+  },
+  {
+    "number": 107,
+    "nameAr": "سُورَةُ المَاعُونِ",
+    "nameEn": "Al-Maa'un",
+    "nameEnMeaning": "Almsgiving",
+    "revelationBn": "মাক্কী",
+    "ayahCount": 7,
+    "nameBn": "আল-মাউন",
+    "nameBnMeaning": "সাহায্য-সহযোগিতা"
+  },
+  {
+    "number": 108,
+    "nameAr": "سُورَةُ الكَوۡثَرِ",
+    "nameEn": "Al-Kawthar",
+    "nameEnMeaning": "Abundance",
+    "revelationBn": "মাক্কী",
+    "ayahCount": 3,
+    "nameBn": "আল-কাউসার",
+    "nameBnMeaning": "প্রাচুর্য / নহর"
+  },
+  {
+    "number": 109,
+    "nameAr": "سُورَةُ الكَافِرُونَ",
+    "nameEn": "Al-Kaafiroon",
+    "nameEnMeaning": "The Disbelievers",
+    "revelationBn": "মাক্কী",
+    "ayahCount": 6,
+    "nameBn": "আল-কাফিরুন",
+    "nameBnMeaning": "অবিশ্বাসীগণ"
+  },
+  {
+    "number": 110,
+    "nameAr": "سُورَةُ النَّصۡرِ",
+    "nameEn": "An-Nasr",
+    "nameEnMeaning": "Divine Support",
+    "revelationBn": "মাদানী",
+    "ayahCount": 3,
+    "nameBn": "আন-নাসর",
+    "nameBnMeaning": "সাহায্য ও বিজয়"
+  },
+  {
+    "number": 111,
+    "nameAr": "سُورَةُ المَسَدِ",
+    "nameEn": "Al-Masad",
+    "nameEnMeaning": "The Palm Fibre",
+    "revelationBn": "মাক্কী",
+    "ayahCount": 5,
+    "nameBn": "আল-লাহাব",
+    "nameBnMeaning": "অগ্নিশিখা"
+  },
+  {
+    "number": 112,
+    "nameAr": "سُورَةُ الإِخۡلَاصِ",
+    "nameEn": "Al-Ikhlaas",
+    "nameEnMeaning": "Sincerity",
+    "revelationBn": "মাক্কী",
+    "ayahCount": 4,
+    "nameBn": "আল-ইখলাস",
+    "nameBnMeaning": "একত্ববাদ"
+  },
+  {
+    "number": 113,
+    "nameAr": "سُورَةُ الفَلَقِ",
+    "nameEn": "Al-Falaq",
+    "nameEnMeaning": "The Dawn",
+    "revelationBn": "মাক্কী",
+    "ayahCount": 5,
+    "nameBn": "আল-ফালাক",
+    "nameBnMeaning": "নিশিভোর"
+  },
+  {
+    "number": 114,
+    "nameAr": "سُورَةُ النَّاسِ",
+    "nameEn": "An-Naas",
+    "nameEnMeaning": "Mankind",
+    "revelationBn": "মাক্কী",
+    "ayahCount": 6,
+    "nameBn": "আন-নাস",
+    "nameBnMeaning": "মানবজাতি"
+  }
+]

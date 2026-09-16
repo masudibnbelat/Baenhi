@@ -22,6 +22,6 @@ dependencyResolutionManagement {
   }
 }
 
-rootProject.name = "Bangla Calendar"
+rootProject.name = "Baenhi"
 
 include(":app")

@@ -38,6 +38,7 @@ class AppRepository(context: Context) {
     ) = preferences.setWidgetSettings(transparency, textColor, showBangla, showHijri, showGregorian, showSeconds)
     suspend fun setWidgetShowSeconds(show: Boolean) = preferences.setWidgetShowSeconds(show)
     suspend fun setDistrict(district: String) = preferences.setDistrict(district)
+    suspend fun setSelectedReligion(religion: String) = preferences.setSelectedReligion(religion)
     suspend fun setAppLanguage(lang: String) = preferences.setAppLanguage(lang)
     suspend fun setAppFont(font: String) = preferences.setAppFont(font)
 

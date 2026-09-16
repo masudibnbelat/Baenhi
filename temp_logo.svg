@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <rect width="1024" height="1024" fill="#FFFFFF"/>
+  <!-- Green Vertical Trunk -->
+  <line x1="512" y1="105" x2="512" y2="915" stroke="#0F5426" stroke-width="58" stroke-linecap="round"/>
+  <!-- Green Top-Left Branch -->
+  <line x1="512" y1="350" x2="255" y2="162" stroke="#0F5426" stroke-width="58" stroke-linecap="round"/>
+  <!-- Red Upper-Right Stripe -->
+  <line x1="518" y1="595" x2="745" y2="425" stroke="#ED1C24" stroke-width="58" stroke-linecap="round"/>
+  <!-- Red Lower-Right Stripe -->
+  <line x1="518" y1="760" x2="745" y2="590" stroke="#ED1C24" stroke-width="58" stroke-linecap="round"/>
+</svg>

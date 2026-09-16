@@ -1,0 +1,580 @@
+[
+  {
+    "id": "bedh_1",
+    "chapterNumber": 1,
+    "nameBn": "ঋগ্বেদ সংহিতা",
+    "nameOriginal": "ऋग्वेदः",
+    "nameEn": "Rigveda Samhita",
+    "classificationBn": "বেদ সংহিতা • জ্ঞান ও সৃষ্টিতত্ত্ব",
+    "verseCount": 13,
+    "summaryBn": "প্রাচীনতম সনাতন শাস্ত্র। সৃষ্টিরহস্যের নাসদীয় সূক্ত, গায়ত্রী মহামন্ত্র, বিশ্বমানবের ঐক্যবাণী এবং পরম সত্যের একত্ববাদ।",
+    "bismillahRequired": false,
+    "verses": [
+      {
+        "verseNumber": 1,
+        "reference": "ঋগ্বেদ ১০.১২৯.১-৩ (নাসদীয় সূক্ত - সৃষ্টিরহস্য)",
+        "textPrimary": "नासदासीन्नो सदासीत्तदानीं नासीद्रजो नो व्योमा परो यत् । किमावरीवः कुह कस्य शर्मन्नम्भः किमासीद्गहनं गभीरम् ॥",
+        "textBangla": "সৃষ্টির পূর্বে অসৎও ছিল না, সৎও ছিল না; অন্তরীক্ষ ছিল না, তার ঊর্ধ্বে আকাশও ছিল না। কিসে আবৃত ছিল এ সমস্ত কিছু? কোথায় ছিল কার আশ্রয়ে? তখন কি অতল গভীর জলরাশি বিদ্যমান ছিল?",
+        "textEnglish": "Then was not non-existence nor existence; there was no realm of air, no sky beyond it. What covered in, and where? And was there water, deep beyond fathom?"
+      },
+      {
+        "verseNumber": 2,
+        "reference": "ঋগ্বেদ ৩.৬২.১০ (গায়ত্রী মহামন্ত্র - পরম সলিতার দীপ্তি)",
+        "textPrimary": "ॐ भूर्भुवः स्वः तत्सवितुर्वरेण्यं भर्गो देवस्य धीमहि धियो यो नः प्रचोदयात् ॥",
+        "textPhonetic": "ওঁ ভূর্ভুবঃ স্বঃ তৎসবিতুর্বরেণ্যং ভর্গো দেবস্য ধীমহি ধিয়ো যো নঃ প্রচোদয়াৎ...",
+        "textBangla": "আমরা সেই জগতপ্রসবিতা পরমেশ্বরের বরণীয় তেজ ধ্যান করি, যিনি আমাদের বুদ্ধিবৃত্তিকে সত্য ও কল্যাণের পথে পরিচালিত করেন।",
+        "textEnglish": "We meditate upon the supreme splendor of the divine Sun, may He illuminate and direct our intellect toward righteousness."
+      },
+      {
+        "verseNumber": 3,
+        "reference": "ঋগ্বেদ ১০.১৯১.২-৪ (সংগচ্ছধ্বং সংবদধ্বং - বিশ্বমানবের মহাঐক্য)",
+        "textPrimary": "संगच्छध्वं संवदध्वं सं वो मनांसि जानताम् । देवा भागं यथा पूर्वे संजानाना उपासते ॥ समानी व आकूतिः समाना हृदयानि वः । समानमस्तु वो मनो यथा वः सुसहासति ॥",
+        "textBangla": "তোমরা সকলে একসাথে চল, একসাথে কথা বল, তোমাদের মন এক হোক। প্রাচীন প্রাজ্ঞগণ যেভাবে ঐক্যবদ্ধ হয়ে কর্তব্য পালন করেছিলেন। তোমাদের সংকল্প এক হোক, তোমাদের হৃদয়সমূহ অভিন্ন হোক, তোমাদের মন সুসংহত হোক, যেন সমাজে নিখুঁত ঐক্য ও সম্প্রীতি প্রতিষ্ঠিত হয়।",
+        "textEnglish": "Come together, speak together, let your minds be in harmony. Let your resolve be one, let your hearts be one, let your mind be united that you may live together in perfect harmony."
+      },
+      {
+        "verseNumber": 4,
+        "reference": "ঋগ্বেদ ১.১.১ (অগ্নি সূক্ত - প্রথম ঋক)",
+        "textPrimary": "अग्निमीळे पुरोहितं यज्ञस्य देवमृत्विजम् । होतारं रत्नधातमम् ॥",
+        "textBangla": "আমরা অগ্রবর্তী প্রকাশময় পরমদেবকে আহ্বান করি, যিনি আত্মত্যাগের পুরোহিত এবং পরম ঐশ্বর্য ও আধ্যাত্মিক রত্নরাজি প্রদানকারী।",
+        "textEnglish": "I praise the Divine Flame, the high priest of sacrifice, the radiant minister who bestows supreme spiritual treasures."
+      },
+      {
+        "verseNumber": 5,
+        "reference": "ঋগ্বেদ ১.১৬৪.৪৬ (একং সদ্ বিপ্রা বহুধা বদন্তি - পরম একত্ববাদ)",
+        "textPrimary": "एकं सद् विप्रा बहुधा वदन्त्यग्निं यमं मातरिश्वानमाहुः ॥",
+        "textBangla": "সত্য এক ও অদ্বিতীয়, প্রাজ্ঞ ব্যক্তিগণ সেই একই পরম সত্যকে অগ্নি, যম, মাতরিশ্বা ইত্যাদি বিভিন্ন নামে বর্ণনা করেন।",
+        "textEnglish": "Truth is One; the wise perceive and call It by many different names."
+      },
+      {
+        "verseNumber": 6,
+        "reference": "ঋগ্বেদ ১০.৯০.১ (পুরুষ সূক্ত - বিশ্বরূপ)",
+        "textPrimary": "सहस्रशीर्षा पुरुषः सहस्राक्षः सहस्रपात् । स भूमिं विश्वतो वृत्वात्यतिष्ठद्दशाङ्गुलम् ॥",
+        "textBangla": "সেই পরম পুরুষ সহস্র মস্তক, সহস্র চক্ষু ও সহস্র চরণের অধিকারী; তিনি সমগ্র পৃথিবীকে সর্বত্র পরিব্যাপ্ত করে সমগ্র মহাবিশ্বকে অতিক্রম করে অবস্থান করছেন।",
+        "textEnglish": "The Supreme Being has thousands of heads, eyes, and feet; pervading the universe on all sides, transcending it infinitely."
+      },
+      {
+        "verseNumber": 7,
+        "reference": "ঋগ্বেদ ৭.৮৬.৫ (পাপমুক্তি ও ক্ষমার কাতর প্রার্থনা)",
+        "textPrimary": "अव द्रुग्धानि पित्र्या सृजा नोऽव या वयं चकृमा तनूभिः । अव राजन् पशुतृपं न तायुं सृजा वत्सं न दाम्नो वसिष्ठम् ॥",
+        "textBangla": "হে পরমেশ্বর, আমাদের পূর্বপুরুষদের কৃত অপরাধ এবং আমাদের নিজেদের শরীরের দ্বারা কৃত সমস্ত ভুলভ্রান্তি ক্ষমা করুন। দড়িতে বাঁধা বাছুরকে যেমন মুক্ত করা হয়, তেমনই আমাদের পাপের বন্ধন থেকে মুক্ত করুন।",
+        "textEnglish": "Release us from the sins committed by our ancestors and from those we have committed ourselves; free us as a calf loosened from its tether."
+      },
+      {
+        "verseNumber": 8,
+        "reference": "ঋগ্বেদ ১.৯০.৬ (মধুমতী সূক্ত - সার্বিক মাধুর্য)",
+        "textPrimary": "मधु वाता ऋतायते मधु क्षरन्ति सिन्धवः । माध्वीर्नः सन्त्वोषधीः ॥",
+        "textBangla": "বায়ু আমাদের জন্য অমৃতময় সুবাস বহন করুক, নদীসমূহ মধুময় ধারা বহন করুক, এবং পৃথিবীর ওষধি-বনস্পতি আমাদের জন্য অমৃততুল্য শান্তিদায়ক হোক।",
+        "textEnglish": "May the winds blow sweetness, may the rivers flow with nectar, may the herbs and plants be sweet and healing to us."
+      },
+      {
+        "verseNumber": 9,
+        "reference": "ঋগ্বেদ ১০.১২১.১ (হিরণ্যগর্ভ সূক্ত - জগতের একমাত্র পতি)",
+        "textPrimary": "हिरण्यगर्भः समवर्तताग्रे भूतस्य जातः पतिरेक आसीत् । स दाधार पृथिवीं द्यामुतेमां कस्मै देवाय हविषा विधेम ॥",
+        "textBangla": "সৃষ্টির প্রারম্ভে হিরণ্যগর্ভ পরমেশ্বরই বিরাজমান ছিলেন; তিনিই সমগ্র চরাচর ও জাত সমস্ত কিছুর একমাত্র ঈশ্বর। তিনি আকাশ ও পৃথিবীকে ধারণ করে আছেন।",
+        "textEnglish": "In the beginning arose the Golden Source of Light, the sole sovereign of all creation, upholding this earth and the heavens above."
+      },
+      {
+        "verseNumber": 10,
+        "reference": "ঋগ্বেদ ৫.৬০.৫ (মানবতার সমমর্যাদা - কেউ ছোট বা বড় নয়)",
+        "textPrimary": "अज्येष्ठासो अकनिष्ठास एते सं भ्रातरो वावृधुः सौभगाय । युवा पिता स्वपा रुद्र एषां सुदुघा पृश्निः सुदिना मरुद्भ्यः ॥",
+        "textBangla": "মানুষের মধ্যে কেউ ছোট বা বড় নয়, কেউ কনিষ্ঠ বা জ্যেষ্ঠ নয়; তারা সকলেই ভ্রাতা, পরস্পরের সুখ ও মঙ্গলের জন্য একসাথে উন্নতি লাভ করুক।",
+        "textEnglish": "None among them is superior or inferior; all are brothers advancing together for universal well-being and prosperity."
+      },
+      {
+        "verseNumber": 11,
+        "reference": "ঋগ্বেদ ১০:১৯১:২ (সংজ্ঞান সূক্ত - ঐক্যের প্রার্থনা)",
+        "textPrimary": "सं गच्छध्वं सं वदध्वं सं वो मनांसि जानताम् । देवा भागं यथा पूर्वे संजानाना उपासते ॥",
+        "textBangla": "তোমরা সকলে একসাথে চল, একসাথে বল, তোমাদের মন এক হোক। প্রাচীন দেবগণ যেমন একমন হয়ে স্ব স্ব ভাগ গ্রহণ করতেন, তোমরাও তেমনি একাত্ম হও।",
+        "textEnglish": "Walk together, speak together, let your minds be of one accord, just as the gods of old sat together in harmony."
+      },
+      {
+        "verseNumber": 12,
+        "reference": "ঋগ্বেদ ১০:১৯১:৪ (হৃদয়ের ঐক্য)",
+        "textPrimary": "समानी व आकूतिः समाना हृदयानि वः । समानमस्तु वो मनो यथा वः सुसहासति ॥",
+        "textBangla": "তোমাদের সংকল্প এক হোক, তোমাদের হৃদয়সমূহ এক হোক, তোমাদের মন অভিন্ন হোক, যেন তোমরা সুন্দরভাবে সুসংবদ্ধ হয়ে বাস করতে পার।",
+        "textEnglish": "United be your intentions, harmonious your hearts, unified your thoughts, so that you may live happily together."
+      },
+      {
+        "verseNumber": 13,
+        "reference": "ঋগ্বেদ ১:১৬৪:৪৬ (একম্ সদ্ বিপ্রা বহুধা বদন্তি)",
+        "textPrimary": "एकं सद् विप्रा बहुधा वदन्त्यग्निं यमं मातरिश्वानमाहुः ॥",
+        "textBangla": "সত্য বা ঈশ্বর এক ও অদ্বিতীয়; জ্ঞানী ও প্রাজ্ঞ ব্যক্তিরা তাঁকে বহু নামে বর্ণনা করেন।",
+        "textEnglish": "Truth is One; the wise call It by various names."
+      }
+    ]
+  },
+  {
+    "id": "bedh_2",
+    "chapterNumber": 2,
+    "nameBn": "সামবেদ সংহিতা",
+    "nameOriginal": "सामवेदः",
+    "nameEn": "Samaveda Samhita",
+    "classificationBn": "বেদ সংহিতা • সংগীত ও উপাসনা",
+    "verseCount": 8,
+    "summaryBn": "সুর ও সংগীতের মাধ্যমে পরমেশ্বরের মহিমা কীর্তন। আত্মশুদ্ধি, একাগ্র ধ্যান এবং অন্তরের দিব্য প্রশান্তির মধুর সুরমালা।",
+    "bismillahRequired": false,
+    "verses": [
+      {
+        "verseNumber": 1,
+        "reference": "সামবেদ ১ (পরম সংগীত ও আবাহন)",
+        "textPrimary": "अग्न आयाहि वीतये गृणानो हव्यदातये । नि होता सत्सि बर्हिषि ॥",
+        "textBangla": "হে প্রকাশময় ঈশ্বর, আমাদের আহ্বানে সাড়া দিয়ে আগমন করুন; আমাদের শ্রদ্ধার্ঘ্য গ্রহণ করে হৃদয়ের পবিত্রাসনে অধিষ্ঠিত হোন।",
+        "textEnglish": "O Radiant Source of Light, come forth at our humble invitation; be seated upon the altar of our devoted hearts."
+      },
+      {
+        "verseNumber": 2,
+        "reference": "সামবেদ ২৪ (মনের পবিত্রতা ও অমীয় সুর)",
+        "textPrimary": "तं ते मदं गृणीमसि वृषणं पृत्सु सासहिम् । उ लोककृत्नुमद्रिवः ॥",
+        "textBangla": "আমরা আপনার সেই পরম আনন্দময় শক্তির গান গাই, যা জীবনের সকল সংগ্রামে বিজয় দান করে এবং অন্তরে অফুরন্ত প্রশান্তি বিস্তার করে।",
+        "textEnglish": "We sing of Your supreme bliss and strength, which grants victory in life's battles and opens boundless realms of peace."
+      },
+      {
+        "verseNumber": 3,
+        "reference": "সামবেদ ৯৮ (মহাজাগতিক ছন্দের গান)",
+        "textPrimary": "प्र वो महे महि नमो भरध्वमङ्गूष्यं शवसानाय साम । येना नः पूर्वे पितरः पदज्ञाः ॥",
+        "textBangla": "সেই মহিমান্বিত পরম সত্তাকে অন্তরের গভীরতম শ্রদ্ধা নিবেদন কর; সামগানের পবিত্র ধ্বনিতে তাঁর স্তব কর, যা আমাদের পূর্বপুরুষদের সত্যের সন্ধান দিয়েছিল।",
+        "textEnglish": "Offer profound reverence to the Supreme Divinity; chant the sacred melody that guided our ancestors to the path of truth."
+      },
+      {
+        "verseNumber": 4,
+        "reference": "সামবেদ ১৬১ (দিব্য আলো ও প্রজ্ঞা)",
+        "textPrimary": "सूर्यस्य चक्षू रजसः प्रताने स नः पातु दुर्गेभ्यः ॥",
+        "textBangla": "জগতের চাক্ষুষ সাক্ষী সূর্যের মতো যিনি নিখিল বিশ্বের সমস্ত আঁধার ভেদ করে সত্যের আলো ছড়ান, তিনি আমাদের সকল সংকট থেকে রক্ষা করুন।",
+        "textEnglish": "May the supreme witness of creation, illuminating all darkness with radiant truth, protect us from all perils."
+      },
+      {
+        "verseNumber": 5,
+        "reference": "সামবেদ ৩২৪ (প্রাণবায়ু ও অভ্যন্তরীণ প্রশান্তি)",
+        "textPrimary": "पवमानस्य ते कवे वाजिन् सर्गा असृक्षत । अर्वाङो देवतातये ॥",
+        "textBangla": "হে অন্তর্যামী সাধক, আপনার পবিত্র আনন্দধারা প্রবহমান নদীর মতো আমাদের আত্মাকে অভিষিক্ত করুক এবং দিব্য অনুভূতির দিকে পরিচালিত করুক।",
+        "textEnglish": "O inner Sage, let the stream of your pure bliss flow through our souls, uplifting us toward divine communion."
+      },
+      {
+        "verseNumber": 6,
+        "reference": "সামবেদ ৫২০ (অহংকার বিনাশ ও সমর্পণ)",
+        "textPrimary": "इन्द्रं वर्धन्तो अप्तुरः कृण्वन्तो विश्वमार्यम् । अपघ्नन्तो अराव्णः ॥",
+        "textBangla": "আসুন আমরা সকলে অন্তরের নীচতা ও সংকীর্ণতাকে বিনাশ করি, এবং বিশ্বমানবের জীবনকে উন্নত, উদার ও মহৎ করে গড়ে তুলি।",
+        "textEnglish": "Let us dispel narrow selfishness and malice, uplifting the entire universe toward nobility and virtue."
+      },
+      {
+        "verseNumber": 7,
+        "reference": "সামবেদ ৮১০ (সকল প্রাণের প্রতি প্রীতির সুর)",
+        "textPrimary": "विश्वे देवास आगत शृणुता म इमं हवम् । एदं बर्हिर्नि षीदत ॥",
+        "textBangla": "বিশ্বজগতের সমস্ত শুভ ও কল্যাণময় শক্তি আমাদের এই প্রার্থনায় জাগ্রত হোক; আমাদের অন্তরের বেদীতে অধিষ্ঠিত হয়ে শান্তি বর্ষণ করুক।",
+        "textEnglish": "May all the benevolent forces of the cosmos awaken to our earnest prayer, bestowing peace upon the altar of the heart."
+      },
+      {
+        "verseNumber": 8,
+        "reference": "সামবেদ ৯৮৫ (অনন্ত আনন্দের মহাধ্বনি)",
+        "textPrimary": "सोमः पवते जनिता मतीनां जनिता दिवो जनिता पृथिव्याः ॥",
+        "textBangla": "সেই পবিত্র অমৃত আনন্দধারা প্রজ্ঞার জন্মদাতা, স্বর্গের স্রষ্টা এবং এই ধরণীর আদি কারণ; তাঁর সুর অনন্তকাল ধ্বনিত হয়।",
+        "textEnglish": "The pure essence of joy is the parent of all wisdom, the maker of heaven and earth; His sacred resonance endures forever."
+      }
+    ]
+  },
+  {
+    "id": "bedh_3",
+    "chapterNumber": 3,
+    "nameBn": "যজুর্বেদ সংহিতা",
+    "nameOriginal": "यजुर्वेदः",
+    "nameEn": "Yajurveda Samhita",
+    "classificationBn": "বেদ সংহিতা • কর্ম ও বিশ্বশান্তি",
+    "verseCount": 10,
+    "summaryBn": "জীবনের প্রতিটি কর্মে নিষ্ঠা, নিখিল বিশ্বের শান্তি প্রার্থনা (শান্তি পাঠ), অহিংসা এবং পরমেশ্বরের প্রতিমাহীন নিরাকার রূপের মহাবাণী।",
+    "bismillahRequired": false,
+    "verses": [
+      {
+        "verseNumber": 1,
+        "reference": "যজুর্বেদ ৩৬.১৭ (বিশ্বশান্তি সূক্ত - নিখিল শান্তি পাঠ)",
+        "textPrimary": "ॐ द्यौः शान्तिरन्तरिक्षं शान्तिः पृथिवी शान्तिरापः शान्तिरोषधयः शान्तिः । वनस्पतयः शान्तिर्विश्वेदेवाः शान्तिर्ब्रह्म शान्तिः सर्वं शान्तिः शान्तिरेव शान्তিः सा मा शान्तिरेधि ॥ ॐ शान्तिः शान्तिः शान्तिः ॥",
+        "textPhonetic": "ওঁ দ্যৌঃ শান্তিরন্তরিক্ষং শান্তিঃ পৃথিবী শান্তিরপঃ শান্তিঃ...",
+        "textBangla": "দ্যুলোকে শান্তি বিরাজ করুক, অন্তরীক্ষে শান্তি নামুক, পৃথিবীতে শান্তি প্রতিষ্ঠিত হোক, জলে শান্তি, বনস্পতি ও ওষধিসমূহে শান্তি আসুক। বিশ্বদেবগণে শান্তি, ব্রহ্মে শান্তি, সর্বত্র কেবল শান্তি আর শান্তি নেমে আসুক; সেই শান্তি যেন আমার হৃদয়েও চিরস্থায়ী হয়। ওঁ শান্তি, শান্তি, শান্তি।",
+        "textEnglish": "May there be peace in heaven, peace in the atmosphere, peace on earth, peace in waters, peace in herbs and vegetation. May peace permeate all beings, may absolute peace prevail everywhere, and may that supreme peace enter my soul."
+      },
+      {
+        "verseNumber": 2,
+        "reference": "যজুর্বেদ ৪০.১ (ঈশা বাস্যমিদং সর্বং - সর্বভূতে ঈশ্বরের ব্যাপ্তি)",
+        "textPrimary": "ॐ ईशा वास्यमिदं सर्वं यत्किञ्च जगत्यां जगत् । तेन त्यक्तेन भुञ्जीथा मा गृधः कस्यस्विद्धनम् ॥",
+        "textBangla": "এই মহাবিশ্বের পরিবর্তনশীল যা কিছু দৃশ্যমান, সবই ঈশ্বরের দ্বারা ব্যাপ্ত। অতএব ত্যাগের ভাব নিয়ে এই জগত উপভোগ কর; অন্যের ধনের প্রতি কখনো লোভ করো না।",
+        "textEnglish": "All this, whatever moves in this moving world, is pervaded by the Divine. Therefore enjoy life with detachment; do not covet the wealth of anyone."
+      },
+      {
+        "verseNumber": 3,
+        "reference": "যজুর্বেদ ৩৪.১ (শিবসংকল্প সূক্ত - শুভ চিন্তার সাধনা)",
+        "textPrimary": "यज्जाग्रतो दूरमुदैति दैवं तदु सुप्तस्य तथैवेति । दूरङ्गमं ज्योतिषां ज्योतिरेकं तन्मे मनः शिवसङ्कल्पमस्तु ॥",
+        "textBangla": "জাগ্রত অবস্থায় যে মন সুদূরে চলে যায়, এবং নিদ্রিত অবস্থায়ও একইভাবে বিচরণ করে; যা সকল ইন্দ্রিয়ের একমাত্র জ্যোতি ও চালিকাশক্তি—সেই আমার মন যেন সদা মঙ্গলময় ও শুভ চিন্তায় রত থাকে।",
+        "textEnglish": "May that mind of mine, which journeys far in waking hours and wanders similarly in sleep—that supreme inner light—be filled with pure, auspicious thoughts."
+      },
+      {
+        "verseNumber": 4,
+        "reference": "যজুর্বেদ ৩২.৩ (ন তস্য প্রতিমা অস্তি - নিরাকার পরমেশ্বর)",
+        "textPrimary": "न तस्य प्रतिमा अस्ति यस्य नाम महद्यशः । हिरण्यगर्भ इत्येष मा मा हिंसीदित्येषा यस्मान्न जात इत्येषः ॥",
+        "textBangla": "সেই পরমেশ্বরের কোনো প্রতিমা বা সমকক্ষ প্রতিরূপ নেই; যাঁর নাম ও মহিমা অনন্তকালব্যাপী সুমহান।",
+        "textEnglish": "There is no likeness, image, or measure of Him whose glory is truly great and boundless."
+      },
+      {
+        "verseNumber": 5,
+        "reference": "যজুর্বেদ ৪০.১৬ (আলো ও সত্যের পথ)",
+        "textPrimary": "अग्ने नय सुपथा राये अस्मान् विश्वानि देव वयुनानि विद्वान् । युयोध्यस्मज्जुहुराणमेनो भूयिष्ठां ते नमउक्तिं विधेम ॥",
+        "textBangla": "হে প্রকাশময় পরমাত্মা, আপনি আমাদের সকল সৎকর্ম জানেন; আমাদের কল্যাণের পথে পরিচালিত করুন। আমাদের কাছ থেকে সমস্ত কুটিল পাপ দূর করুন; আমরা আপনাকে বারবার সশ্রদ্ধ প্রণাম নিবেদন করি।",
+        "textEnglish": "O Radiant Lord, knowing all our ways, lead us along the righteous path to prosperity; remove all deceitful sin from us."
+      },
+      {
+        "verseNumber": 6,
+        "reference": "যজুর্বেদ ১৯.৯ (প্রকৃতি ও স্বাস্থ্যের অনুশাসন)",
+        "textPrimary": "आयुर्यज्ञेन कल्पतां प्राणो यज्ञेन कल्पताम् । चक्षुर्यज्ञेन कल्पतां श्रोत्रं यज्ञेन कल्पताम् ॥",
+        "textBangla": "আমাদের আয়ুষ্কাল যেন সৎকর্ম ও নিঃস্বার্থ সেবায় সার্থক হয়, আমাদের প্রাণশক্তি, দৃষ্টিশক্তি ও শ্রবণশক্তি যেন শুভকাজে পরিচালিত হয়।",
+        "textEnglish": "May our lifespan be sanctified by selfless deeds; may our life-force, vision, and hearing be dedicated to the service of righteousness."
+      },
+      {
+        "verseNumber": 7,
+        "reference": "যজুর্বেদ ১৬.১ (শান্ত রূপ ও অহিংসা)",
+        "textPrimary": "नमस्ते रुद्र मन्यव उतो त इषवे नमः । बाहुभ्यामुत ते नमः ॥",
+        "textBangla": "আমরা আপনার সকল শক্তির প্রতি বিনীত প্রণাম জানাই; যেন কোনো বিনাশক শক্তি জাগ্রত না হয়, বরং তা বিশ্বশান্তিতে রূপান্তরিত হয়।",
+        "textEnglish": "We bow before the fierce forces of transformation, praying that all power dissolves into benevolence and enduring harmony."
+      },
+      {
+        "verseNumber": 8,
+        "reference": "যজুর্বেদ ৩৬.১৮ (মিত্রস্যাহং চক্ষুষা - সকল প্রাণীকে বন্ধুর চোখে দেখা)",
+        "textPrimary": "मित्रस्याहं चक्षुषा सर्वाणि भूतानि समीक्षे । मित्रस्य चक्षुषा समीक्षामहे ॥",
+        "textBangla": "আমি যেন নিখিল বিশ্বের সকল জীব ও প্রাণীকে বন্ধুর দৃষ্টিতে দেখি; আমরা সকলে যেন পরস্পরের দিকে অকৃত্রিম বন্ধুত্বের দৃষ্টিতে তাকাই।",
+        "textEnglish": "May I behold all beings with the affectionate eyes of a friend; may we all look upon one another with genuine friendship and empathy."
+      },
+      {
+        "verseNumber": 9,
+        "reference": "যজুর্বেদ ৪০.১৫ (নশ্বর শরীর ও অবিনশ্বর প্রাণ)",
+        "textPrimary": "वायुरनिलममृतमथेदं भस्मान्तँ शरीरम् । ॐ क्रतो स्मर कृतँ स्मर क्रतो स्मर कृतँ स्मर ॥",
+        "textBangla": "আমাদের এই নশ্বর শরীর একদিন ভস্মে পরিণত হবে, কিন্তু জীবনবায়ু ও আত্মা অবিনশ্বর। হে সচেতন মানবাত্মা, তোমার কৃতকর্মের কথা স্মরণ কর, স্রষ্টাকে স্মরণ কর!",
+        "textEnglish": "The body ends in ashes, but the vital breath is immortal. Remember, O soul, reflect upon your deeds and remember the Eternal!"
+      },
+      {
+        "verseNumber": 10,
+        "reference": "যজুর্বেদ ৩৬.২৪ (শত শরৎ আনন্দময় জীবনের প্রার্থনা)",
+        "textPrimary": "तच्चक्षुर्देवहितं शुक्रमुच्चरत् । पश्येम शरदः शतं जीवेम शरदः शतं शृणुयाम शरदः शतं प्र ब्रवाम शरदः शतमदीनाः स्याम शरदः शतं भूयश्च शरदः शतात् ॥",
+        "textBangla": "আমরা যেন শত বছর চোখ মেলে এই সুন্দর সৃষ্টি দর্শন করতে পারি, শত বছর সুস্থভাবে বেঁচে থাকতে পারি, শত বছর সুন্দর বাণী শুনতে পারি, সত্য বলতে পারি এবং কখনো যেন পরনির্ভরশীল বা দীন না হই।",
+        "textEnglish": "May we see for a hundred autumns, live healthily for a hundred autumns, hear for a hundred autumns, speak truth for a hundred autumns, remaining free and dignified."
+      }
+    ]
+  },
+  {
+    "id": "bedh_4",
+    "chapterNumber": 4,
+    "nameBn": "অথর্ববেদ সংহিতা",
+    "nameOriginal": "अथर्ववेदः",
+    "nameEn": "Atharvaveda Samhita",
+    "classificationBn": "বেদ সংহিতা • ধরিত্রী মাতা ও সমাজকল্যাণ",
+    "verseCount": 8,
+    "summaryBn": "পরিবেশ সুরক্ষা, বিখ্যাত পৃথিবী সূক্ত (মাতা ভূমিঃ পুত্রো অহং পৃথিব্যাঃ), পারিবারিক সৌহার্দ্য ও রোগব্যাধির প্রতিরোধ।",
+    "bismillahRequired": false,
+    "verses": [
+      {
+        "verseNumber": 1,
+        "reference": "অথর্ববেদ ৩.৩০.১ (পারস্পরিক প্রেম ও অহিংসা)",
+        "textPrimary": "सहृदयं सांमनस्यमविद्वेषं कृणोमि वः । अन्यो अन्यमभि हर्यत वत्सं जातमिवाघ्न्या ॥",
+        "textBangla": "আমি তোমাদের এমন এক হৃদয় দান করছি যা সংঘাতমুক্ত, হিংসাহীন ও প্রীতিময়। গাভী যেমন সদ্যজাত বাছুরকে অকৃত্রিম মমতায় ভালোবেসে কাছে টেনে নেয়, তোমরাও একে অপরকে ঠিক তেমনই নিঃস্বার্থ ভালোবাসায় জড়িয়ে রাখো।",
+        "textEnglish": "I grant you unity of heart, concord, and freedom from hostility. Cherish one another as a mother cow cherishes her newborn calf."
+      },
+      {
+        "verseNumber": 2,
+        "reference": "অথর্ববেদ ১২.১.১২ (মাতা ভূমিঃ পুত্রো অহং পৃথিব্যাঃ - পৃথিবী মাতা)",
+        "textPrimary": "माता भूमिः पुत्रो अहं पृथिव्याः । पर्जन्यः पिता स उ नः पिपर्तु ॥",
+        "textBangla": "এই পৃথিবী আমার স্নেহময়ী মাতা, আর আমি এই ধরিত্রীর সুসন্তান। মেঘমালা হলেন আমাদের পালক পিতা, যিনি বৃষ্টির ধারায় আমাদের জীবন ধারণের পুষ্টি জোগান।",
+        "textEnglish": "Earth is my mother; I am her child! The rainclouds are our protecting father; may they sustain us with life-giving showers."
+      },
+      {
+        "verseNumber": 3,
+        "reference": "অথর্ববেদ ১২.১.১ (সত্য ও তপস্যার ওপর ধরিত্রীর স্থায়িত্ব)",
+        "textPrimary": "सत्यं बृहदृतमुग्रं दीक्षा तपो ब्रह्म यज्ञः पृथिवीं धारयन्ति ॥",
+        "textBangla": "সত্য, মহান প্রাকৃতিক নিয়ম, নিষ্ঠাপূর্ণ সংকল্প, তপস্যা, পবিত্র জ্ঞান এবং নিঃস্বার্থ আত্মত্যাগ—এই গুণাবলীর ওপরই সমগ্র পৃথিবী সুরক্ষিত ও প্রতিষ্ঠিত রয়েছে।",
+        "textEnglish": "Truth, vast order, spiritual dedication, rigorous austerity, sacred wisdom, and selfless sacrifice uphold this earth."
+      },
+      {
+        "verseNumber": 4,
+        "reference": "অথর্ববেদ ১৯.১৫.১ (অভয় প্রার্থনা - সকল ভয়মুক্তি)",
+        "textPrimary": "अभयं मित्रादभयममित्रादभयं ज्ञातादभयं पुरो यः । अभयं नक्तमभयं दिवा नः सर्वा आशा मम मित्रं भवन्तु ॥",
+        "textBangla": "বন্ধুর কাছ থেকে আমাদের অভয় হোক, শত্রুর কাছ থেকেও অভয় হোক; চেনা-জানা সবকিছু থেকে এবং ভবিষ্যতের অজানা থেকেও অভয় হোক। রাতে আমাদের নির্ভয় হোক, দিনেও নির্ভয় হোক; সকল দিক যেন আমার পরম মিত্র হয়ে ওঠে।",
+        "textEnglish": "May we have fearlessness from friends and from strangers; fearlessness by night and by day. May all quarters of the cosmos be friendly unto me."
+      },
+      {
+        "verseNumber": 5,
+        "reference": "অথর্ববেদ ৭.৫২.১ (সর্বজনীন সম্প্রীতি)",
+        "textPrimary": "सं वः सृजामि मनसा सं चित्तेन समागताः । समानमस्तु वो हविः समाना हृदयान्युत ॥",
+        "textBangla": "আমরা যেন হৃদয়ের গভীর সংকল্পে ঐক্যবদ্ধ হই; আমাদের চিন্তা এক হোক, আমাদের কল্যাণকর্ম এক হোক এবং আমাদের হৃদয় এক সুরে স্পন্দিত হোক।",
+        "textEnglish": "I unite you with one mind and one heart. Let your aspirations be shared, and let your hearts beat in concord."
+      },
+      {
+        "verseNumber": 6,
+        "reference": "অথর্ববেদ ৩.৩০.৬ (একই অন্ন ও সৌহার্দ্য)",
+        "textPrimary": "समानी प्रपा सह वोऽन्नभागः समाने योक्त्रे सह वो युनज्मि । सम्यञ्चोऽग्निं सपर्यतारा नाभिमिवाभितः ॥",
+        "textBangla": "তোমাদের পানীয় এক হোক, তোমাদের অন্ন এক হোক; তোমরা একই পবিত্র বন্ধনে আবদ্ধ হও। চাকার স্পোক যেমন একটিমাত্র কেন্দ্রবিন্দুকে ঘিরে থাকে, তেমনই তোমরা সকলে এক সৃষ্টিকর্তার উপাসনায় ঐক্যবদ্ধ থেকো।",
+        "textEnglish": "Share your drink together, share your sustenance; I unite you in a single common bond. Circle around the Divine Light as spokes surround the center of a wheel."
+      },
+      {
+        "verseNumber": 7,
+        "reference": "অথর্ববেদ ১৯.৩৪.১ (আরোগ্য ও দীর্ঘায়ু)",
+        "textPrimary": "जङ्गिडेनाङ्गानि मे रक्ष प्राणान् रक्ष मे वर्चः । शतायुषं मां कृणुहि ॥",
+        "textBangla": "ঔষধি ও সুষম জীবনের মাধ্যমে শরীরকে নীরোগ রাখো, প্রাণশক্তিকে সঞ্জীবিত রাখো; মানুষ যেন ব্যাধিমুক্ত হয়ে পূর্ণ আয়ু উপভোগ করতে পারে।",
+        "textEnglish": "May healing remedies protect my limbs, sustain my life energy, and grant radiant vitality to achieve a long and healthy lifespan."
+      },
+      {
+        "verseNumber": 8,
+        "reference": "অথর্ববেদ ১২.১.৪৫ (নানা ভাষা ও সংস্কৃতির ঐক্য)",
+        "textPrimary": "जनं बिभ्रती बहुधा विवाचसं नानाधर्माणं पृथिवी यथौकसम् । सहस्रं धारा द्रविणस्य मे दुहां ध्रुवेव धेनुरनपस्फुरन्ती ॥",
+        "textBangla": "এই ধরণী বিভিন্ন ভাষার কথা বলা এবং নানা পথের মানুষকে একটিই পরিবারের মতো স্নেহে ধারণ করে আছেন। তিনি শান্ত গাভীর মতো আমাদের ওপর সহস্র প্রাচুর্যের ধারা বর্ষণ করুন।",
+        "textEnglish": "This earth supports people speaking varied languages and following diverse customs, sheltering all under one roof like a caring mother."
+      }
+    ]
+  },
+  {
+    "id": "bedh_5",
+    "chapterNumber": 5,
+    "nameBn": "ঈশ উপনিষদ",
+    "nameOriginal": "ईशोपनिषद्",
+    "nameEn": "Isha Upanishad",
+    "classificationBn": "উপনিষদ • আত্মজ্ঞান ও ব্রহ্মদর্শন",
+    "verseCount": 11,
+    "summaryBn": "শুক্ল যজুর্বেদের ৪০তম অধ্যায়। নির্লোভ জীবনযাপন, সর্বভূতে এক আত্মদর্শন, শোক-মোহের অবসান এবং সত্যের জ্যোতির্ময় স্বর্ণদ্বার উন্মোচন।",
+    "bismillahRequired": false,
+    "verses": [
+      {
+        "verseNumber": 1,
+        "reference": "ঈশ উপনিষদ ১ (সর্বভূতে ঈশ্বর ও নির্লোভ জীবন)",
+        "textPrimary": "ॐ ईशा वास्यमिदं सर्वं यत्किञ्च जगत्यां जगत् । तेन त्यक्तेन भुञ्जीथा मा गृधः कस्यस्विद्धनम् ॥",
+        "textBangla": "বিশ্বব্রহ্মাণ্ডের চরাচরে যা কিছু গতিশীল ও দৃশ্যমান, সবই পরমাত্মার দ্বারা আচ্ছাদিত। সেই চেতনা হৃদয়ে ধারণ করে ত্যাগের সাথে জীবন ধারণ কর; অন্যের ধনে কখনো লালায়িত হয়ো না।",
+        "textEnglish": "All this is enveloped by the Supreme Divine, whatever moving there is in the world. With that detachment enjoy; do not crave anyone’s wealth."
+      },
+      {
+        "verseNumber": 2,
+        "reference": "ঈশ উপনিষদ ২ (কর্মে নিষ্ঠা ও শতায়ু সাধনা)",
+        "textPrimary": "कुर्वन्नेवेह कर्माणि जिजीविषेच्छतं समाः । एवं त्वयि नान्यथेतोऽस्ति न कर्म लिप्यते नरे ॥",
+        "textBangla": "নিষ্কামভাবে নিজের কর্তব্য ও সৎকর্ম সম্পাদন করতে করতেই একশত বছর বাঁচার ইচ্ছা পোষণ করবে; আসক্তিহীন কর্মে মানবাত্মায় কোনো পাপ স্পর্শ করে না।",
+        "textEnglish": "Always performing selfless work here, one should desire to live for a hundred years. Thus for you, there is no other way by which work adheres not to you."
+      },
+      {
+        "verseNumber": 3,
+        "reference": "ঈশ উপনিষদ ৫ (পরম সত্যের অচিন্ত্য স্বরূপ)",
+        "textPrimary": "तदेजति तन्नैजति तद्दूरे तद्वन्तिके । तदन्तरस्य सर्वस्य तदु सर्वस्यास्य बाह्यतः ॥",
+        "textBangla": "সেই পরম তত্ত্ব চলেন আবার চলেন না; তিনি অতি দূরে আবার অতি সন্নিকটে। তিনি এই সমস্ত কিছুর অন্তরে অবস্থান করেন, আবার এই সমস্ত কিছুর বাইরেও বিরাজ করেন।",
+        "textEnglish": "It moves and It moves not; It is far away and yet very near. It is within all this, and It is outside of all this."
+      },
+      {
+        "verseNumber": 4,
+        "reference": "ঈশ উপনিষদ ৬ (সকল ভূতে আত্মদর্শন ও অহিংসা)",
+        "textPrimary": "यस्तु सर्वाणि भूतान्यात्मन्येवानुपश्यति । सर्वभूतेषु चात्मानं ततो न विजुगुप्सते ॥",
+        "textBangla": "যিনি সমস্ত জীবকে নিজের অন্তরে প্রত্যক্ষ করেন এবং সমস্ত জীবের অন্তরে সেই পরম আত্মাকে দর্শন করেন, তিনি আর কাউকেই ঘৃণা করতে পারেন না।",
+        "textEnglish": "One who sees all beings in the Self, and the Self in all beings, never despises or hates anyone."
+      },
+      {
+        "verseNumber": 5,
+        "reference": "ঈশ উপনিষদ ৭ (একত্ববোধে শোক ও মোহের বিনাশ)",
+        "textPrimary": "यस्मिन्सर्वाणि भूतान्यात्मैवाभूद्विजानतः । तत्र को मोहः कः शोक एकत्वमनुपश्यतः ॥",
+        "textBangla": "জ্ঞানীর দৃষ্টিতে যখন সমস্ত সৃষ্টি এক পরম সত্তার সঙ্গে অভিন্ন হয়ে ওঠে, তখন সেই সর্বজনীন একত্ব প্রত্যক্ষকারী ব্যক্তির আর কীসের মোহ আর কীসের শোক থাকতে পারে?",
+        "textEnglish": "When to the seer all beings have become the Self in reality, what delusion can there be, what sorrow, for one who beholds that oneness?"
+      },
+      {
+        "verseNumber": 6,
+        "reference": "ঈশ উপনিষদ ১৫ (হিরণ্ময়েন পাত্রেণ - স্বর্ণদ্বার উন্মোচন)",
+        "textPrimary": "हिरण्मयेन पात्रेण सत्यस्यापिहितं मुखम् । तत्त्वं पूषन्नपावृणु सत्यधर्माय दृष्टये ॥",
+        "textBangla": "স্বর্ণময় চকচকে ঢাকনা দিয়ে সত্যের মুখ আবৃত হয়ে আছে। হে জগদ্বিদাতা পরমেশ্বর, সত্য ও ন্যায়ের সাধকের দর্শনের জন্য আপনি সেই আবরণ উন্মোচন করে দিন।",
+        "textEnglish": "The face of Truth is hidden with a golden veil. Unveil it, O Sustainer of the cosmos, that the seeker of righteousness may behold it!"
+      },
+      {
+        "verseNumber": 7,
+        "reference": "ঈশ উপনিষদ ১৬ (পরম জ্যোতির প্রকাশ)",
+        "textPrimary": "पूषन्नेकर्षे यम सूर्य प्राजापत्य व्यूह रश्मीन् समूह तेजः । यत्ते रूपं कल्याणतमं तत्ते पश्यामि योऽसावसौ पुरुषः सोऽहमस्मि ॥",
+        "textBangla": "হে নিখিল পালক, হে এক ও অদ্বিতীয় ঋষি! আপনি আপনার প্রখর রশ্মিজাল সংবরণ করুন; যেন আমি আপনার পরম কল্যাণময় দিব্য রূপ প্রত্যক্ষ করতে পারি।",
+        "textEnglish": "O Nourisher, sole Seer, withdraw Your blinding rays so that I may behold Your most blessed form of pure consciousness."
+      },
+      {
+        "verseNumber": 8,
+        "reference": "ঈশ উপনিষদ ১৮ (কল্যাণের পথে পরিচালনা)",
+        "textPrimary": "अग्ने नय सुपथा राये अस्मान् विश्वानि देव वयुनानि विद्वान् । युयोध्यस्मज्जुहुराणमेनो भूयिष्ठां ते नमउक्तिं विधेम ॥",
+        "textBangla": "হে জ্যোতির্ময় পরমেশ্বর, আমাদের সমস্ত কর্ম আপনি জানেন; আমাদের সকল পাপমুক্ত করে সত্য ও কল্যাণের সরল পথে পরিচালনা করুন।",
+        "textEnglish": "O Radiant Divinity, knowing all our paths, lead us by the righteous way to ultimate fulfillment, freeing us from all corrupting wrongdoing."
+      },
+      {
+        "verseNumber": 9,
+        "reference": "বৃহদারণ্যক উপনিষদ ১:৩:২৮ (শান্তিমন্ত্র)",
+        "textPrimary": "असतो मा सद्गमय । तमसो मा ज्योतिर्गमय । मृत्योर्मा अमृतं गमय ॥ ॐ शान्तिः शान्तिः शान्तिः ॥",
+        "textBangla": "অসত্য হতে আমাকে সত্যে নিয়ে চল। অন্ধকার হতে আমাকে আলোকে নিয়ে চল। মৃত্যু হতে আমাকে অমৃতে নিয়ে চল। ওঁ শান্তি, শান্তি, শান্তি।",
+        "textEnglish": "Lead me from the unreal to the real. Lead me from darkness to light. Lead me from death to immortality."
+      },
+      {
+        "verseNumber": 10,
+        "reference": "ঈশ উপনিষদ ১ (ঈশা বাস্যমিদং সর্বং)",
+        "textPrimary": "ॐ ईशा वास्यमिदं सर्वं यत्किञ्च जगत्यां जगत् । तेन त्यक्तेन भुञ्जीथा मा गृधः कस्यस्विद्धनम् ॥",
+        "textBangla": "এই দৃশ্যমান বিশ্বজগতের যা কিছু সচল, সবই পরমেশ্বর দ্বারা আবৃত। অতএব ত্যাগের মাধ্যমে ভোগ কর, কারও ধনে লোভ করো না।",
+        "textEnglish": "All this, whatever moves in this moving world, is pervaded by God. Therefore, enjoy through renunciation; do not covet anyone's wealth."
+      },
+      {
+        "verseNumber": 11,
+        "reference": "কঠ উপনিষদ ১:৩:১৪ (উত্তিষ্ঠত জাগ্রত)",
+        "textPrimary": "उत्तिष्ठत जाग्रत प्राप्य वरान्निबोधत । क्षुरस्य धारा निशिता दুরत्यया दुर्गं पथस्तत्कवयो वदन्ति ॥",
+        "textBangla": "ওঠ, জাগো, শ্রেষ্ঠ মহাজ্ঞানী গুরুদের নিকট গিয়ে তত্ত্বজ্ঞান লাভ কর। ক্ষুরধার ধারালো দুর্গম পথ অতিক্রমের মতো এই আত্মজ্ঞানের পথ অত্যন্ত দুরূহ।",
+        "textEnglish": "Arise! Awake! Approach the great teachers and realize the Self. The path is sharp like a razor's edge."
+      }
+    ]
+  },
+  {
+    "id": "bedh_6",
+    "chapterNumber": 6,
+    "nameBn": "শ্রীমদ্ভগবদ্গীতা (১৮ অধ্যায়ের সারবাণী)",
+    "nameOriginal": "श्रीमद्भगवद्गीता",
+    "nameEn": "Srimad Bhagavad Gita",
+    "classificationBn": "উপনিষদীয় সার • কর্ম, ভক্তি ও মোক্ষ",
+    "verseCount": 21,
+    "summaryBn": "মহাভারতের ভীষ্মপর্বের অন্তর্গত ১৮টি অধ্যায়ের মূল সারমর্ম। নিষ্কাম কর্মযোগ, আত্মার অমরত্ব, সমদর্শিতা, ভক্তি ও পরম শরণাগতি।",
+    "bismillahRequired": false,
+    "verses": [
+      {
+        "verseNumber": 1,
+        "reference": "গীতা ১.২৮ (অর্জুনের বিষাদ ও অহিংসা)",
+        "textPrimary": "कृपया परयाविष्टो विषीदन्निदमब्रवीत् । दृष्ट्वेमं स्वजनं कृष्ण युयुत्सुं समुपस्थितम् ॥",
+        "textBangla": "যুদ্ধের ময়দানে স্বজন ও আত্মীয়স্বজনদের উপস্থিত দেখে অর্জুন পরম করুণা ও শোকে কাতর হয়ে বললেন: হে শ্রীকৃষ্ণ, যুদ্ধের জন্য সমবেত স্বজনদের দেখে আমার শরীর অবশ হয়ে আসছে।",
+        "textEnglish": "Overwhelmed with deep compassion and sorrow, seeing his kinsmen arrayed for war, Arjuna hesitated to cause bloodshed."
+      },
+      {
+        "verseNumber": 2,
+        "reference": "গীতা ২.৪৭ (কর্মণ্যেবাধিকারস্তে - নিষ্কাম কর্মযোগ)",
+        "textPrimary": "कर्मण्येवाधिकारस्ते मा फलेषु कदाचन । मा कर्मफलहेतुर्भूर्मा ते सङ्गोऽस्त्वकर्मणि ॥",
+        "textPhonetic": "কর্মণ্যেবাধিকারস্তে মা ফলেষু কদাচন, মা কর্মফলহেতুর্ভোর্মা তে সঙ্গোঽস্ত্বকর্মণি...",
+        "textBangla": "কর্মেই কেবল তোমার অধিকার, কর্মের ফলের ওপর কখনো তোমার অধিকার নেই। ফলের প্রত্যাশায় কর্ম করো না, আবার কর্তব্যকর্ম ত্যাগ করে অলস হয়েও বসে থেকো না।",
+        "textEnglish": "You have a right to perform your prescribed duty, but not to the fruits of action. Never consider yourself the cause of results, nor be attached to inaction."
+      },
+      {
+        "verseNumber": 3,
+        "reference": "গীতা ২.২২ (বাসাংসি জীর্ণানি - আত্মার রূপান্তর)",
+        "textPrimary": "वासांसि जीर्णानि यथा विहाय नवानि गृह्णाति नरोऽपराणि । तथा शरीराणि विहाय जीर्णान्यन्यानि संयाति नवानि देही ॥",
+        "textBangla": "মানুষ যেমন পুরাতন ও জীর্ণ বস্ত্র পরিত্যাগ করে নতুন বস্ত্র পরিধান করে, তেমনই দেহী আত্মা জীর্ণ শরীর ত্যাগ করে নতুন শরীর গ্রহণ করে। আত্মা অবিনশ্বর।",
+        "textEnglish": "As a person discards worn-out garments and puts on new ones, so the soul casts off worn-out bodies and enters new ones."
+      },
+      {
+        "verseNumber": 4,
+        "reference": "গীতা ৩.১৯ (আসক্তিহীন কর্মেই পরম সিদ্ধি)",
+        "textPrimary": "तस्मादसक्तः सततं कार्यं कर्म समाचर । असक्तो ह्याचरन्कर्म परमाप्नोति पूरुषः ॥",
+        "textBangla": "অতএব ফলাকাঙ্ক্ষাহীন হয়ে সর্বদা তোমার কর্তব্যকর্ম নিষ্ঠার সাথে সম্পাদন কর; কারণ আসক্তিহীনভাবে কর্ম সম্পাদন করেই মানুষ পরম মুক্তি লাভ করে।",
+        "textEnglish": "Therefore, performing duty without attachment continuously, human achieves the Supreme."
+      },
+      {
+        "verseNumber": 5,
+        "reference": "গীতা ৪.৭-৮ (যদা যদা হি ধর্মস্য - ধর্মের পুনর্জাগরণ)",
+        "textPrimary": "यदा यदा हि धर्मस्य ग्लानिर्भवति भारत । अभ्युत्थानमधर्मस्य तदात्मानं सृजाम्यहम् ॥ परित्राणाय साधूनां विनाशाय च दुष्कृताम् । धर्मसंस्थापनार्थाय संभवामि युगे युगे ॥",
+        "textBangla": "যখনই ধর্মের হানি ঘটে এবং অধর্মের প্রাদুর্ভাব হয়, তখনই আমি নিজেকে প্রকাশ করি। সাধুদের পরিত্রাণ, দুষ্কৃতকারীদের বিনাশ এবং সত্য ও ন্যায়ের পুনঃপ্রতিষ্ঠার জন্য আমি যুগে যুগে আবির্ভূত হই।",
+        "textEnglish": "Whenever there is a decline in righteousness and rise in unrighteousness, I manifest Myself. For the protection of the good and the restoration of justice, I appear age after age."
+      },
+      {
+        "verseNumber": 6,
+        "reference": "গীতা ৫.১৮ (বিদ্যাবিনয়সম্পন্নে - সমদর্শিতা)",
+        "textPrimary": "विद्याविनयसंपन्ने ब्राह्मणे गवि हस्तिनि । शुनि चैव श्वपाके च पण्डिताः समदर्शिनः ॥",
+        "textBangla": "প্রকৃত পণ্ডিত ও জ্ঞানী ব্যক্তি বিদ্যা ও বিনয়সম্পন্ন ব্রাহ্মণ, গাভী, হস্তী, কুকুর এবং অবহেলিত মানুষ—সকলের মাঝেই সমদৃষ্টিতে একই পরমাত্মার দর্শন করেন।",
+        "textEnglish": "The truly wise look with an equal eye upon a learned scholar, a cow, an elephant, a dog, and the humblest human being."
+      },
+      {
+        "verseNumber": 7,
+        "reference": "গীতা ৬.৫ (আত্মোদ্ধার - মনই নিজের বন্ধু)",
+        "textPrimary": "उद्धरेदात्मनात्मानं नात्मानमवसादयेत् । आत्मैव ह्यात्मनो बन्धुरात्मैव रिपुरात्मनः ॥",
+        "textBangla": "মানুষের উচিত নিজের দ্বারা নিজেকে উদ্ধার করা, নিজেকে অধঃপতিত না করা। কারণ নিজের মনই নিজের পরম বন্ধু, আবার অবাধ্য মনই নিজের চরম শত্রু।",
+        "textEnglish": "Elevate yourself through your own mind, and do not degrade yourself. For the controlled mind is indeed one’s friend, but the uncontrolled mind is one’s greatest enemy."
+      },
+      {
+        "verseNumber": 8,
+        "reference": "গীতা ৭.৮ (রসোঽহমপ্সু - সর্বভূতে ঐশ্বরিক প্রকাশ)",
+        "textPrimary": "रसोऽहमप्सु कौन्तेय प्रभास्मि शशिसूर्ययोः । प्रणवः सर्ववेदेषु शब्दः खे पौरुषं नृषु ॥",
+        "textBangla": "হে অর্জুন, জলের মাঝে আমিই তৃষ্ণানিবারক রস; চন্দ্র ও সূর্যের মাঝে আমিই দীপ্তিময় আলো; সমস্ত বেদে আমিই প্রণব ॐ; আকাশে শব্দ এবং মানবের মাঝে আমিই পৌরুষ।",
+        "textEnglish": "I am the taste in water, the radiance of the sun and moon, the sacred syllable OM in all the Vedas, sound in the ether, and the courage in humankind."
+      },
+      {
+        "verseNumber": 9,
+        "reference": "গীতা ৮.৭ (সর্বক্ষণ স্মরণের সাধনা)",
+        "textPrimary": "तस्मात्सर्वेषु कालेषु मामनुस्मर युध्य च । मय्यर्पितमनोबुद्धिर्मामेवैष्यस्यसंशयम् ॥",
+        "textBangla": "অতএব সর্বদা আমাকে স্মরণ কর এবং জীবনে তোমার সংগ্রাম ও কর্তব্য পালন কর। তোমার মন ও বুদ্ধিকে ঈশ্বরে অর্পণ করলে তুমি নিশ্চিত মুক্তি পাবে।",
+        "textEnglish": "Therefore, at all times remember Me and fulfill your duty. With your mind and intellect fixed upon the Divine, you will surely attain peace."
+      },
+      {
+        "verseNumber": 10,
+        "reference": "গীতা ৯.২৬ (পত্রং পুষ্পং ফলং তোয়ং - ভক্তির মর্যাদা)",
+        "textPrimary": "पत्रं पुष्पं फलं तोयं यो मे भक्त्या प्रयच्छति । तदहं भक्त्युपहृतमश्नामि प्रयतात्मनः ॥",
+        "textBangla": "যে ব্যক্তি ভক্তি ও নিষ্কলঙ্ক অন্তঃকরণে আমাকে একটিমাত্র পাতা, একটি ফুল, একটি ফল কিংবা সামান্য জলও উৎসর্গ করে, সেই ভক্তিভরে দেওয়া উপহার আমি সানন্দে গ্রহণ করি।",
+        "textEnglish": "Whoever offers Me with true love and devotion even a simple leaf, a flower, a fruit, or water—that devoted offering I accept gladly."
+      },
+      {
+        "verseNumber": 11,
+        "reference": "গীতা ১০.২০ (অহমাত্মা গুড়াকেশ - হৃদয়ে ঈশ্বর)",
+        "textPrimary": "अहमात्मा गुडाकेश सर्वभूताशयस्थितः । अहमादिश्च मध्यं च भूतानामन्त एव च ॥",
+        "textBangla": "হে অর্জুন, আমিই সমস্ত জীবের হৃদয়ে অবস্থানকারী অন্তর্যামী আত্মা; আমিই সকল সৃষ্টির আদি, মধ্য এবং পরম সমাপ্তি।",
+        "textEnglish": "I am the Self, seated within the hearts of all living beings; I am the beginning, the middle, and the end of all existence."
+      },
+      {
+        "verseNumber": 12,
+        "reference": "গীতা ১১.১২ (দিবি সূর্যসহস্রস্য - বিশ্বরূপের তেজ)",
+        "textPrimary": "दिवि सूर्यसहस्रस्य भवेद्युगपदुत्थिता । यदि भाः सदृशी सा स्याद्भासस्तस्य महात्मनः ॥",
+        "textBangla": "আকাশে যদি একযোগে সহস্র সূর্যের দীপ্তি উদিত হয়, তবে সেই আলো হয়তো সেই পরম মহিমান্বিত বিশ্বরূপের সামান্য তেজের সদৃশ হতে পারে।",
+        "textEnglish": "If the splendor of thousands of suns were to blaze forth simultaneously in the sky, that might resemble the glory of that Supreme Being."
+      },
+      {
+        "verseNumber": 13,
+        "reference": "গীতা ১২.১৩-১৪ (অদ্বেষ্টা সর্বভূতানাং - প্রিয় ভক্তের লক্ষণ)",
+        "textPrimary": "अद्वेष्टा सर्वभूतानां मैत्रः करुण एव च । निर्ममो निरहङ्कारः समदुःखसुखः क्षमी ॥ सन्तुष्टः सततं योगी यतात्मा दृढनिश्चयः । मय्यर्पितमनोबुद्धिर्यो मद्भक्तः स मे प्रियः ॥",
+        "textBangla": "যিনি কোনো প্রাণীকে হিংসা বা দ্বেষ করেন না, যিনি সকলের প্রতি বন্ধুভাবাপন্ন ও দয়ালু; যিনি অহংকারমুক্ত ও মোহহীন, সুখে ও দুঃখে সমভাবাপন্ন, পরম ক্ষমাশীল ও সদা সন্তুষ্ট—সেই ভক্তই আমার পরম প্রিয়।",
+        "textEnglish": "Free from malice toward any being, friendly and compassionate, rid of egoism, forgiving, balanced in joy and sorrow—such a devoted soul is dear to Me."
+      },
+      {
+        "verseNumber": 14,
+        "reference": "গীতা ১৩.২৭ (সমং সর্বেষু ভূতেষু - অবিনশ্বর দৃষ্টি)",
+        "textPrimary": "समं सर्वेषु भूतेषु तिष्ठन्तं परमेश्वरम् । विनश्यत्स्वविनश्यन्तं यः पश्यति स पश्यति ॥",
+        "textBangla": "যিনি সমস্ত নশ্বর জীবের অন্তরে একই অবিনশ্বর পরমাত্মাকে সমভাবে বিরাজমান প্রত্যক্ষ করেন, তিনিই বাস্তবিক সত্য প্রত্যক্ষ করেন।",
+        "textEnglish": "Whoever sees the Supreme Lord dwelling equally within all perishable beings as the imperishable witness, truly sees the truth."
+      },
+      {
+        "verseNumber": 15,
+        "reference": "গীতা ১৪.২৬ (ভক্তিযোগে ত্রিগুণ অতিক্রম)",
+        "textPrimary": "मां च योऽव्यभिचारेण भक्तियोगेन सेवते । स गुणान्समतीत्यैतान्ब्रह्मभूयाय कल्पते ॥",
+        "textBangla": "যিনি একনিষ্ঠ ভক্তিযোগের দ্বারা একমাত্র পরমেশ্বরের উপাসনা করেন, তিনি প্রকৃতির তিন গুণ অতিক্রম করে আত্মিক মুক্তির পরম পদে উন্নীত হন।",
+        "textEnglish": "One who serves with unwavering devotion transcends the material modes of nature and attains the spiritual state of liberation."
+      },
+      {
+        "verseNumber": 16,
+        "reference": "গীতা ১৫.১৫ (সর্বস্য চাহং হৃদি সংনিবিষ্টো - প্রজ্ঞা ও স্মৃতি)",
+        "textPrimary": "सर्वस्य चाहं हृदि संनिविष्टो मत्तः स्मृतिर्ज्ञानमपोहनं च । वेदैश्च सर्वैरहमेव वेद्यो वेदान्तकृद्वेदविदेव चाहम् ॥",
+        "textBangla": "আমি সকলের অন্তরে সংনিবিষ্ট আছি; আমা থেকেই স্মৃতি, জ্ঞান ও সংশয়মুক্তি উৎপন্ন হয়। সমস্ত শাস্ত্রের দ্বারা আমিই জ্ঞেয়, আমিই বেদান্তের প্রণেতা এবং পরম সত্যের জ্ঞাতা।",
+        "textEnglish": "I am seated in the hearts of all; from Me come memory, wisdom, and doubt’s removal. By all the scriptures I alone am to be known."
+      },
+      {
+        "verseNumber": 17,
+        "reference": "গীতা ১৬.১-৩ (অভয়ং সত্ত্বসংগুদ্ধিঃ - দৈবী সম্পদ)",
+        "textPrimary": "अभयं सत्त्वसंशुद्धिर्ज्ञानयोगव्यवस्थितिः । दानं दमश्च यज्ञश्च स्वाध्यायस्तप आर्जवम् ॥ अहिंसा सत्यमक्रोधस्त्यागः शान्तिरपैशुनम् । दया भूतेष्वलोलुप्त्वं मार्दवं ह्रीरचापलम् ॥",
+        "textBangla": "নির্ভীকতা, অন্তঃকরণের শুদ্ধি, প্রজ্ঞা, দানশীলতা, ইন্দ্রিয়সংযম, অহিংসা, সত্যবাদিতা, ক্রোধহীনতা, ত্যাগ, মানসিক শান্তি, পরনিন্দা বর্জন, সকল জীবের প্রতি দয়া, নির্লোভ ভাব ও নম্রতা—এগুলিই স্বর্গীয় দৈবী গুণাবলীর প্রতীক।",
+        "textEnglish": "Fearlessness, purity of heart, steadfastness in knowledge, charity, self-restraint, non-violence, truthfulness, absence of anger, peace, compassion—these are divine virtues."
+      },
+      {
+        "verseNumber": 18,
+        "reference": "গীতা ১৮.৬৬ (সর্বধর্মান্ পরিত্যজ্য - পরম শরণাগতি)",
+        "textPrimary": "सर्वधर्मान्परित्यज्य मामेकं शरणं व्रज । अहं त्वां सर्वपापेभ्यो मोक्षयिष्यामि मा शुचः ॥",
+        "textBangla": "সমস্ত বাহ্যিক আনুষ্ঠানিক বিধির অহংকার ত্যাগ করে কেবল একমাত্র পরমেশ্বরের চরণে শরণাগত হও; তিনি তোমাকে সমস্ত পাপ ও ক্লেশ থেকে মুক্ত করবেন, শোক করো না।",
+        "textEnglish": "Abandon all clinging identities and surrender unto the Supreme alone. I shall liberate you from all consequences of sin; do not grieve."
+      },
+      {
+        "verseNumber": 19,
+        "reference": "শ্রীমদ্ভগবদ্গীতা ২:৪৭ (কর্মযোগ)",
+        "textPrimary": "कर्मण्येवाधिकारस्ते मा फलेषु कदाचन । मा कर्मफलहेतुर्भूर्मा ते सङ्गोऽस्त्वकर्मणि ॥",
+        "textBangla": "কর্মেই তোমার অধিকার, কিন্তু কর্মের ফলে কখনো অধিকার নেই। অতএব কর্মফলের প্রত্যাশী হয়ে কর্ম করো না, এবং কর্মত্যাগেও যেন প্রবৃত্তি না হয়।",
+        "textEnglish": "You have a right to perform your prescribed duty, but you are not entitled to the fruits of action."
+      },
+      {
+        "verseNumber": 20,
+        "reference": "শ্রীমদ্ভগবদ্গীতা ৪:৭-৮ (ধর্ম সংস্থাপন)",
+        "textPrimary": "यदा यदा हि धर्मस्य ग्लानिर्भवति भारत । अभ्युत्थानमधर्मस्य तदात्मानं सृजाम्यहम् ॥ परित्राणाय साधूनां विनाशाय च दुष्कृताम् ॥",
+        "textBangla": "হে ভারত, যখনই ধর্মের গ্লানি ও অধর্মের অভ্যুত্থান ঘটে, তখনই আমি নিজেকে প্রকাশ করি। সাধুদের পরিত্রাণ ও ধর্ম সংস্থাপনের জন্য আমি যুগে যুগে আবির্ভূত হই।",
+        "textEnglish": "Whenever there is a decline of righteousness and a rise of unrighteousness, O Bharata, I manifest Myself for the protection of the good."
+      },
+      {
+        "verseNumber": 21,
+        "reference": "শ্রীমদ্ভগবদ্গীতা ১৮:৬৬ (শরণাগতি)",
+        "textPrimary": "सर्वधर्मान्परित्यज्य मामेकं शरणं व्रज । अहं त्वां सर्वपापेभ्यो मोक्षयिष्यामि मा शुचः ॥",
+        "textBangla": "সমস্ত ধর্ম পরিত্যাগ করে কেবল আমারই শরণাপন্ন হও। আমি তোমাকে সমস্ত পাপ থেকে মুক্ত করব; কোনো শোক পেয়ো না।",
+        "textEnglish": "Abandon all varieties of dharmas and simply surrender unto Me alone. I shall liberate you from all sins; do not grieve."
+      }
+    ]
+  }
+]

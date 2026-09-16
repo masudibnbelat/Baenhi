@@ -1,6 +1,7 @@
 package com.example.presentation.calculator
 
 import androidx.compose.animation.*
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
@@ -414,7 +415,8 @@ private fun CalcKey(
             .testTag("key_$label"),
         shape = RoundedCornerShape(16.dp),
         color = containerColor,
-        shadowElevation = if (isEquals) 3.dp else 1.dp
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f)),
+        shadowElevation = 0.dp
     ) {
         Box(contentAlignment = Alignment.Center) {
             if (icon != null) {

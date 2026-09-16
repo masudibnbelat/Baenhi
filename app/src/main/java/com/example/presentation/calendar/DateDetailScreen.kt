@@ -1,6 +1,7 @@
 package com.example.presentation.calendar
 
 import android.app.DatePickerDialog
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
@@ -36,6 +37,7 @@ import com.example.R
 import com.example.data.database.EventEntity
 import com.example.domain.calendar.BangladeshSunTithiCalculator
 import com.example.domain.calendar.CalendarConversionEngine
+import com.example.ui.theme.rememberAppColors
 import com.example.utils.NumberUtils
 import java.time.LocalDate
 
@@ -142,8 +144,9 @@ fun DateDetailScreen(
 
     val isToday = selectedDate == LocalDate.now()
 
-    // Primary green theme matching the screenshot
-    val emeraldGreen = Color(0xFF2E7D32)
+    val colors = rememberAppColors()
+    // Dynamic theme accent color
+    val emeraldGreen = colors.green
 
     val datePickerDialog = remember(selectedDate) {
         DatePickerDialog(
@@ -651,7 +654,8 @@ fun DateDetailScreen(
                                 Surface(
                                     shape = RoundedCornerShape(12.dp),
                                     color = MaterialTheme.colorScheme.surface,
-                                    shadowElevation = 1.dp,
+                                    shadowElevation = 0.dp,
+                                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f)),
                                     modifier = Modifier.fillMaxWidth()
                                 ) {
                                     Row(

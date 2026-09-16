@@ -1,0 +1,595 @@
+[
+  {
+    "id": "maha_1",
+    "chapterNumber": 1,
+    "nameBn": "আদিপর্ব (Adi Parva)",
+    "nameOriginal": "आदिपर्व",
+    "nameEn": "Adi Parva: The Book of the Beginning",
+    "classificationBn": "মহাভারত • সৃষ্টি ও বংশ বিস্তার",
+    "verseCount": 4,
+    "summaryBn": "মহাভারতের সূত্রপাত। হস্তিনাপুরের চন্দ্রবংশীয় কুরু-পাণ্ডবদের জন্ম, শিক্ষা, দ্রোণাচার্যের অস্ত্রশিক্ষা এবং জতুগৃহের অগ্নিকাণ্ড।",
+    "bismillahRequired": false,
+    "verses": [
+      {
+        "verseNumber": 1,
+        "reference": "আদিপর্ব ১.১ (মঙ্গলাচরণ)",
+        "textPrimary": "नारायणं नमस्कृत्य नरं चैव नरोत्तमम् । देवीं सरस्वतीं व्यासं ततो जयमुदीरयेत् ॥",
+        "textPhonetic": "নারায়ণং নমস্কৃত্য নরং চৈব নরোত্তমম্, দেবীং সরস্বতীং ব্যাসং ততো জয়মুদীরয়েৎ...",
+        "textBangla": "পরমেশ্বর নারায়ণ, শ্রেষ্ঠ মানব নররূপী অর্জুন, দেবী সরস্বতী এবং ভগবান বেদব্যাসকে প্রণাম নিবেদন করে পরম পবিত্র 'জয়' নামক মহাভারত গ্রন্থ কীর্তন করা উচিত।",
+        "textEnglish": "Bowing with devotion to Narayana, and unto Nara the supreme man, to Goddess Saraswati and unto Vyasa, one should recite this heroic history named Jaya."
+      },
+      {
+        "verseNumber": 2,
+        "reference": "আদিপর্ব ১.২৪৮ (ধর্মের সার্বভৌমত্ব)",
+        "textPrimary": "यतो धर्मस्ततो जयः ॥",
+        "textPhonetic": "যতো ধর্মস্ততো জয়ঃ...",
+        "textBangla": "যেখানে ধর্ম ও সত্য বিদ্যমান, সেখানেই বিজয় নিশ্চিত।",
+        "textEnglish": "Where there is righteousness, there alone is true victory."
+      },
+      {
+        "verseNumber": 3,
+        "reference": "আদিপর্ব ১.৫৮ (মহাভারতের ব্যাপকতা)",
+        "textPrimary": "यदिहास्ति तदन्यत्र यन्नेहास्ति न तत्क्वचित् ॥",
+        "textPhonetic": "যদিহাস্তি তদন্যত্র যন্নেহাস্তি ন তৎক্বচিৎ...",
+        "textBangla": "মানবজীবনের চার পুরুষার্থ (ধর্ম, অর্থ, কাম, মোক্ষ) যা এখানে আছে, তা অন্যত্রও পাওয়া যায়; আর যা এই মহাভারতে নেই, তা ত্রিভুবনে কোথাও নেই।",
+        "textEnglish": "Whatever is found here regarding Dharma, Artha, Kama, and Moksha is found elsewhere; what is not found here is nowhere in the universe."
+      },
+      {
+        "verseNumber": 4,
+        "reference": "আদিপর্ব ১৪২.৭ (সত্যের মহিমা)",
+        "textPrimary": "सत्यमेवानुरध्यध्वं सत्यं हि परमं पदम् ॥",
+        "textBangla": "সর্বদা সত্যের অনুধ্যান ও আনুগত্য কর; কেননা সত্যই বিশ্বজগতের পরম ও অবিনশ্বর পদ।",
+        "textEnglish": "Ever abide by the Truth alone; for Truth is indeed the highest and ultimate station."
+      }
+    ]
+  },
+  {
+    "id": "maha_2",
+    "chapterNumber": 2,
+    "nameBn": "সভাপর্ব (Sabha Parva)",
+    "nameOriginal": "सभापर्व",
+    "nameEn": "Sabha Parva: The Book of the Assembly",
+    "classificationBn": "মহাভারত • রাজসূয় ও দ্যূতক্রীড়া",
+    "verseCount": 3,
+    "summaryBn": "ইন্দ্রপ্রস্থে অপূর্ব রাজসভা নির্মাণ, যুধিষ্ঠিরের রাজসূয় যজ্ঞ, শকুনি-দুর্যোধনের কাপট্যপূর্ণ দ্যূতক্রীড়া এবং দ্রৌপদীর বস্ত্রহরণ সংকট।",
+    "bismillahRequired": false,
+    "verses": [
+      {
+        "verseNumber": 1,
+        "reference": "সভাপর্ব ৫.১১৫ (রাজধর্ম ও প্রজার সুখ)",
+        "textPrimary": "कच्चिद् दाराश्च पुत्राश्च भृत्याश्च सुहृदस्तथा । त्वामेवानुप्रपन्नाश्च त्वयि जीवन्ति मानद ॥",
+        "textBangla": "হে নৃপতি, তোমার আশ্রিত প্রজাবৃন্দ, কর্মচারী ও আত্মীয়স্বজন সকলে কি তোমার ন্যায়পরায়ণ শাসনের ছায়ায় সুখে ও নির্ভয়ে জীবিকা নির্বাহ করছে?",
+        "textEnglish": "Do your dependents, subjects, and companions live securely and happily under your just stewardship?"
+      },
+      {
+        "verseNumber": 2,
+        "reference": "সভাপর্ব ৬৮.৪১ (দ্রৌপদীর পরম শরণাগতি)",
+        "textPrimary": "शङ्खचक्रगदापाणे द्वारकानिलयाच्युत । गोविन्द पुण्डरीकाक्ष रक्ष मां शरणागताम् ॥",
+        "textPhonetic": "শঙ্খচক্রগদাপাণে দ্বারকানিলয়াচ্যুত, গোবিন্দ পুণ্ডরীকাক্ষ রক্ষ মাং শরণাগত্ৰাম্...",
+        "textBangla": "হে শঙ্খ-চক্র-গদাধারী দ্বারকাধিপতি অচিন্ত্য অচ্যুতাঙ্গ! হে কমলনয়ন গোবিন্দ! চরম লাঞ্ছনার এই মুহূর্তে তোমার শরণাপন্ন এই অবলাকে রক্ষা করুন।",
+        "textEnglish": "O wielder of conch, discus and mace! O lotus-eyed Govinda residing in Dwaraka! Protect me, who has sought absolute refuge in Thee."
+      },
+      {
+        "verseNumber": 3,
+        "reference": "সভাপর্ব ৬৭.১৮ (সভায় অধর্মের দোষ)",
+        "textPrimary": "न सा सभा यत्र न सन्ति वृद्धा वृद्धा न ते ये न वदन्ति धर्मम् । नासौ धर्मो यत्र न सत्यमस्ति न तत्सत्यं यच्छलेनानुविद्धम् ॥",
+        "textBangla": "সেটি সভা নয় যেখানে প্রাজ্ঞ জ্যেষ্ঠগণ নেই; তাঁরা জ্যেষ্ঠ নন যাঁরা অধর্ম দেখেও সত্য কথা বলেন না; সেটি ধর্ম নয় যেখানে সত্য নেই; আর সেটি সত্য নয় যা কাপট্য ও ছলে কলুষিত।",
+        "textEnglish": "That is no assembly where elders are absent; they are no elders who speak not righteousness; that is no righteousness where truth is absent; and that is no truth which is tainted with deception."
+      }
+    ]
+  },
+  {
+    "id": "maha_3",
+    "chapterNumber": 3,
+    "nameBn": "বনপর্ব / অরণ্যপর্ব (Vana Parva)",
+    "nameOriginal": "वनपर्व",
+    "nameEn": "Vana Parva: The Book of the Forest",
+    "classificationBn": "মহাভারত • দ্বাদশ বর্ষ নির্বাসন",
+    "verseCount": 3,
+    "summaryBn": "পাণ্ডবদের ১২ বছর বনবাসের কঠোর তপস্যা, অর্জুনের দিব্যাস্ত্র লাভ, নল-দময়ন্তীর আখ্যান এবং যক্ষ-যুধিষ্ঠির প্রশ্নোত্তর।",
+    "bismillahRequired": false,
+    "verses": [
+      {
+        "verseNumber": 1,
+        "reference": "বনপর্ব ৩১৩.১১৬ (যক্ষ প্রশ্ন - পরম আশ্চর্য কী?)",
+        "textPrimary": "अहन्यहनि भूतानि गच्छन्तीह यमालयम् । शेषाः स्थावरमिच्छन्ति किमाश्चर्यमतः परम् ॥",
+        "textPhonetic": "অহন্যহনি ভূতানি গচ্ছন্তীহ যমালয়ম্, শেষাঃ স্থাবরমিচ্ছন্তি কিমাশ্চর্যমতঃ পরম্...",
+        "textBangla": "প্রতিদিন অসংখ্য জীব মৃত্যুর কোলে ঢলে পড়ছে জেনেও অবশিষ্ট মানুষ মনে করে সে চিরকাল বেঁচে থাকবে—এর চেয়ে পরম বিস্ময় আর কী হতে পারে?",
+        "textEnglish": "Every single day living creatures depart to the abode of Death, yet those remaining hope to live forever—what greater wonder can there be than this?"
+      },
+      {
+        "verseNumber": 2,
+        "reference": "বনপর্ব ৩১৩.১১৭ (যক্ষ প্রশ্ন - সঠিক পথ কোনটি?)",
+        "textPrimary": "तर्कोऽप्रतिष्ठः श्रुतयो विभिन्ना नैको ऋषिर्यस्य मतं प्रमाणम् । धर्मस्य तत्त्वं निहितं गुहायां महाजनो येन गतः स पन्थाः ॥",
+        "textBangla": "তর্ক দ্বারা চূড়ান্ত সিদ্ধান্তে পৌঁছানো যায় না, বিভিন্ন শাস্ত্র ভিন্ন কথা বলে, এমনকি সব ঋষির মতও এক নয়। ধর্মের গুহ্য রহস্য গভীর গুহায় নিহিত; তাই মহাজনগণ যে পথে চলেছেন, সেটাই অনুসৃতব্য প্রকৃত পথ।",
+        "textEnglish": "Logic is inconclusive, scriptures are diverse, and no single sage’s opinion is absolute. The secret essence of righteousness is hidden in a cave; therefore, the path trodden by the noble and great souls is the true path."
+      },
+      {
+        "verseNumber": 3,
+        "reference": "বনপর্ব ৩১৩.১৩৩ (সুখী কে?)",
+        "textPrimary": "दिवसस्याष्टमे भागे शाकं पचति यो नरः । अनृणी चाप्रवासी च स वारिचर मोदते ॥",
+        "textBangla": "যে ব্যক্তি ঋণহীন, স্বদেশে অবস্থান করে এবং দিনের শেষে সামান্য শাকান্ন গ্রহণ করেও তৃপ্ত থাকে, সেই মানবই প্রকৃত সুখী।",
+        "textEnglish": "He who is debt-free, stays in his own home, and is content eating simple vegetables at day's end—he indeed is truly happy."
+      }
+    ]
+  },
+  {
+    "id": "maha_4",
+    "chapterNumber": 4,
+    "nameBn": "বিরাটপর্ব (Virata Parva)",
+    "nameOriginal": "विराटपर्व",
+    "nameEn": "Virata Parva: The Book of Virata",
+    "classificationBn": "মহাভারত • অজ্ঞাতবাস ও আত্মগোপন",
+    "verseCount": 2,
+    "summaryBn": "পাণ্ডবদের শেষ এক বছর মৎস্যরাজ বিরাটের প্রাসাদে ছদ্মবেশে আত্মগোপন, কীচক বধ এবং উত্তরার সাথে অভিমন্যুর বিবাহ।",
+    "bismillahRequired": false,
+    "verses": [
+      {
+        "verseNumber": 1,
+        "reference": "বিরাটপর্ব ৫.১২ (ধৈর্যের পরীক্ষা)",
+        "textPrimary": "धैर्यवान् सर्वकार्याणि साधयत्यविचक्षणः । कालप्रतीक्षो हि नरो विजयं लभते ध्रुवम् ॥",
+        "textBangla": "ধৈর্যশীল মানুষ সকল কঠিন পরিস্থিতি অতিক্রম করতে পারে। যিনি উপযুক্ত কালের প্রতীক্ষা করে আত্মনিয়ন্ত্রণ বজায় রাখেন, তিনি নিশ্চিত বিজয় লাভ করেন।",
+        "textEnglish": "A patient soul overcomes every adversity. One who waits for the right time with self-control inevitably achieves victory."
+      },
+      {
+        "verseNumber": 2,
+        "reference": "বিরাটপর্ব ৬৮.২১ (সত্য ও আত্মগোপন)",
+        "textPrimary": "सत्येन धार्यते पृथ्वी सत्येन तपते रविः । सत्येन वाति वायुश्च सर्वं सत्ये प्रतिष्ठितम् ॥",
+        "textBangla": "সত্যের দ্বারাই পৃথিবী ধারণকৃত, সত্যের বলেই সূর্য উত্তাপ বিকিরণ করে, সত্যের শক্তিতেই বায়ু প্রবাহিত হয়—সমগ্র বিশ্বজগৎ সত্যেই প্রতিষ্ঠিত।",
+        "textEnglish": "By Truth the earth is sustained, by Truth the sun shines, by Truth the wind blows—everything rests upon Truth."
+      }
+    ]
+  },
+  {
+    "id": "maha_5",
+    "chapterNumber": 5,
+    "nameBn": "উদ্যোগপর্ব (Udyoga Parva)",
+    "nameOriginal": "उद्योगपर्व",
+    "nameEn": "Udyoga Parva: The Book of the Effort",
+    "classificationBn": "মহাভারত • শান্তির দৌত্য ও যুদ্ধপ্রস্তুতি",
+    "verseCount": 3,
+    "summaryBn": "যুদ্ধের প্রস্তুতি, শ্রীকৃষ্ণের শান্তিদূত রূপে হস্তিনাপুর গমন, দুর্যোধনের ঔদ্ধত্য, বিদুরনীতি এবং সনৎসুজাতীয় আধ্যাত্মিক উপদেশ।",
+    "bismillahRequired": false,
+    "verses": [
+      {
+        "verseNumber": 1,
+        "reference": "উদ্যোগপর্ব ৩৩.১৬ (বিদুরনীতি - প্রকৃত জ্ঞানী কে?)",
+        "textPrimary": "यस्य कृत्यं न जानन्ति मन्त्रं वा मन्त्रितं परे । कृतमेवास्य जानन्ति स वै पण्डित उच्यते ॥",
+        "textBangla": "অন্যেরা যাঁর ভবিষ্যৎ পরিকল্পনা কিংবা গুপ্ত পরামর্শ আগে থেকে আঁচ করতে পারে না, কেবল কার্য সম্পন্ন হলেই যাঁর কৃতকর্ম প্রকাশ পায়, তিনিই প্রকৃত পণ্ডিত।",
+        "textEnglish": "He whose intentions and counsels are unknown to others until they are accomplished—he alone is called truly wise."
+      },
+      {
+        "verseNumber": 2,
+        "reference": "উদ্যোগপর্ব ৩৩.৯২ (ক্ষমার মহত্ত্ব)",
+        "textPrimary": "एकः क्षमावतां दोषो द्वितीयो नोपपद्यते । यदेनं क्षमया युक्तमशक्तं मन्यते जनः ॥",
+        "textBangla": "ক্ষমাশীল ব্যক্তির কেবল একটাই দোষ মনে করা হয়, দ্বিতীয় কোনো ত্রুটি নেই—মূর্খ লোকেরা তাঁর অসীম ক্ষমাগুণকে দুর্বলতা বা অক্ষমতা মনে করে ভুল করে।",
+        "textEnglish": "There is only one perceived fault in a forgiving person: foolish people mistake his forbearance for weakness."
+      },
+      {
+        "verseNumber": 3,
+        "reference": "উদ্যোগপর্ব ১২৭.১৫ (শ্রীকৃষ্ণের শেষ শান্তিবাণী)",
+        "textPrimary": "सूनृतां गिरमाभाष्य शमं गच्छ नरर्षभ । मा विनाशं कुरुकुलं प्रापयत्वं सुयोधन ॥",
+        "textBangla": "হে রাজন! মধুর ও কল্যাণকর বাক্যে শান্তির পথে চল। হে দুর্যোধন, তোমার অহংকারের কারণে সমগ্র কুরুকুলকে সমূলে ধ্বংসের মুখে ঠেলে দিও না।",
+        "textEnglish": "Speak gentle and righteous words, and walk the path of peace. O Duryodhana, let not your pride drag the entire lineage into total ruin."
+      }
+    ]
+  },
+  {
+    "id": "maha_6",
+    "chapterNumber": 6,
+    "nameBn": "ভীষ্মপর্ব ও শ্রীমদ্ভগবদ্গীতা (Bhishma Parva & Gita)",
+    "nameOriginal": "भीष्मपर्व • श्रीमद्भगवद्गीता",
+    "nameEn": "Bhishma Parva & The Bhagavad Gita",
+    "classificationBn": "মহাভারত • কুরুক্ষেত্র ও গীতার অমৃতবাণী",
+    "verseCount": 5,
+    "summaryBn": "কুরুক্ষেত্রের সমরক্ষেত্রে ভীষ্মের সেনাপতিত্ব এবং অর্জুনের বিষাদ নিরসনে ভগবান শ্রীকৃষ্ণের শ্রীমদ্ভগবদ্গীতা (কর্মযোগ, জ্ঞানযোগ, ভক্তিযোগ)।",
+    "bismillahRequired": false,
+    "verses": [
+      {
+        "verseNumber": 1,
+        "reference": "গীতা ২.৪৭ (কর্মযোগের মূল সূত্র)",
+        "textPrimary": "कर्मण्येवाधिकारस्ते मा फलेषु कदाचन । मा कर्मफलहेतुर्भूर्मा ते सङ्गोऽस्त्वकर्मणि ॥",
+        "textPhonetic": "কর্মণ্যেবাধিকারস্তে মা ফলেষু কদাচন, মা কর্মফলহেতুর্ভূর্মা তে সঙ্গোঽস্ত্বকর্মণি...",
+        "textBangla": "কর্মে তোমার অধিকার আছে, কিন্তু কর্মের ফলে কখনোই তোমার অধিকার নেই। অতএব কর্মফলের প্রত্যাশী হয়ে কাজ করো না, আবার নিষ্ক্রিয়তার প্রতিও যেন তোমার আসক্তি না জন্মে।",
+        "textEnglish": "You have a right to perform your prescribed duty, but you are not entitled to the fruits of action. Never consider yourself the cause of results, nor be attached to inaction."
+      },
+      {
+        "verseNumber": 2,
+        "reference": "গীতা ২.২২ (আত্মার অবিনশ্বরতা)",
+        "textPrimary": "वासांसि जीर्णानि यथा विहाय नवानि गृह्णाति नरोऽपराणि । तथा शरीराणि विहाय जीर्णा-न्यन्यानि संयाति नवानि देही ॥",
+        "textBangla": "মানুষ যেমন জীর্ণ পুরাতন বস্ত্র ত্যাগ করে নতুন বস্ত্র পরিধান করে, তেমনি অবিনশ্বর আত্মা জীর্ণ শরীর পরিত্যাগ করে অন্য নতুন দেহে প্রবেশ করে।",
+        "textEnglish": "Just as a person casts off worn-out garments and puts on new ones, likewise the embodied soul casts off worn-out bodies and enters into others that are new."
+      },
+      {
+        "verseNumber": 3,
+        "reference": "গীতা ৪.৭-৮ (ধর্ম সংস্থাপন ও অবতারতত্ত্ব)",
+        "textPrimary": "यदा यदा हि धर्मस्य ग्लानिर्भवति भारत । अभ्युत्थानमधर्मस्य तदात्मानं सृजाम्यहम् ॥ परित्राणाय साधूनां विनाशाय च दुष्कृताम् । धर्मसंस्थापनार्थाय सम्भवामि युगे युगे ॥",
+        "textBangla": "যখনই ধর্মের গ্লানি ও অধর্মের প্রাদুর্ভাব ঘটে, তখনই আমি নিজেকে প্রকাশ করি। সাধুগণের পরিত্রাণ, দুষ্কৃতকারীদের বিনাশ এবং ধর্ম পুনঃপ্রতিষ্ঠার জন্য আমি যুগে যুগে আবির্ভূত হই।",
+        "textEnglish": "Whenever there is a decline in righteousness and rise of unrighteousness, then I manifest Myself. For the protection of the good, destruction of evil, and firm establishment of Dharma, I appear age after age."
+      },
+      {
+        "verseNumber": 4,
+        "reference": "গীতা ৯.২২ (অনন্যাশ্চিন্তয়ন্তো মাম্ - ভক্তের সর্বদায়িত্ব)",
+        "textPrimary": "अनन्याश्चिन्तयन्तो मां ये जनाः पर्युपासते । तेषां नित्याभियुक्तानां योगक्षेमं वहाम्यहम् ॥",
+        "textBangla": "যাঁরা অন্য চিন্তা পরিত্যাগ করে অনন্যমনে কেবল আমারই ধ্যান ও উপাসনা করেন, সেই নিত্যযুক্ত ভক্তদের প্রয়োজনীয় অপ্রাপ্ত বস্তু আমি প্রদান করি এবং প্রাপ্ত বস্তুর সার্বিক সুরক্ষা বিধান করি।",
+        "textEnglish": "To those who always think of Me and worship Me with unwavering devotion, I provide what they lack and preserve what they already possess."
+      },
+      {
+        "verseNumber": 5,
+        "reference": "গীতা ১৮.৬৬ (সর্বধর্ম্মান পরিত্যজ্য - চরম শরণাগতি)",
+        "textPrimary": "सर्वधर्मान्परित्यज्य मामेकं शरणं व्रज । अहं त्वां सर्वपापेभ्यो मोक्षयिष्यामि मा शुचः ॥",
+        "textBangla": "সকল আনুষ্ঠানিক বিধি-বিধান পরিত্যাগ করে কেবল আমারই পরম শরণ গ্রহণ কর। আমি তোমাকে সমস্ত পাপ ও মোহ থেকে মুক্তিদান করব; তুমি কোনো শোক করো না।",
+        "textEnglish": "Abandon all varieties of rituals and surrender unto Me alone. I shall deliver you from all sinful reactions; grieve not."
+      }
+    ]
+  },
+  {
+    "id": "maha_7",
+    "chapterNumber": 7,
+    "nameBn": "দ্রোণপর্ব (Drona Parva)",
+    "nameOriginal": "द्रोणपर्व",
+    "nameEn": "Drona Parva: The Book of Drona",
+    "classificationBn": "মহাভারত • চক্রব্যূহ ও আত্মত্যাগ",
+    "verseCount": 3,
+    "summaryBn": "আচার্য দ্রোণের সেনাপতিত্ব, চক্রব্যূহে নির্ভীক কিশোর অভিমন্যুর একাকী সংগ্রাম ও আত্মবলিদান, এবং জয়দ্রথ বধের প্রতিজ্ঞা পূরণ।",
+    "bismillahRequired": false,
+    "verses": [
+      {
+        "verseNumber": 1,
+        "reference": "দ্রোণপর্ব ৪৮.১৫ (বীর অভিমন্যুর আত্মনিবেদন)",
+        "textPrimary": "न भयं विद्यते मेऽद्य समरे शस्त्रधारिणाम् । गमिष्यामि रिपून् हत्वा पितॄणां लोकमुत्तमम् ॥",
+        "textBangla": "আজ যুদ্ধক্ষেত্রে শত্রুর কোনো অস্ত্রকে আমি ভয় করি না। শত্রুবাহিনীকে পরাস্ত করে আত্মবলিদানের মধ্য দিয়ে আমি পূর্বপুরুষদের অক্ষয় স্বর্গে গমন করব।",
+        "textEnglish": "I fear no weapons of the enemy on this field today. Having vanquished the foes, I shall depart to the highest realm of my ancestors."
+      },
+      {
+        "verseNumber": 2,
+        "reference": "দ্রোণপর্ব ৭২.২৩ (বীরত্বের চরম মর্যাদা)",
+        "textPrimary": "शूरा रणमभिमुखा म्रियन्ते यशसा वृताः । तेषां लोकोऽक्षयो राजन् न शोच्या हि रणे हताः ॥",
+        "textBangla": "সম্মুখ সমরে বীরত্ব প্রদর্শন করে যাঁরা প্রাণ বিসর্জন দেন, তাঁরা অম্লান কীর্তিতে ভূষিত হয়ে অক্ষয় স্বর্গ লাভ করেন; রণক্ষেত্রে নিহত বীরদের জন্য শোক করতে নেই।",
+        "textEnglish": "Heroes who perish facing the battle front are crowned with immortal glory and attain imperishable realms; they are not to be grieved."
+      },
+      {
+        "verseNumber": 3,
+        "reference": "দ্রোণপর্ব ১৯০.৫৪ (সত্যের দ্বিধাদ্বন্দ্ব)",
+        "textPrimary": "अश्वत्थामा हतः कुञ्जरः ॥",
+        "textBangla": "অশ্বত্থামা নিহত হয়েছেন—(ইতোমধ্যে একটি হাতি)। সত্যরক্ষার সূক্ষ্ম দ্বিধাদ্বন্দ্বের পরীক্ষা।",
+        "textEnglish": "Ashwatthama is slain—(an elephant of that name). A profound test of truthfulness under moral pressure."
+      }
+    ]
+  },
+  {
+    "id": "maha_8",
+    "chapterNumber": 8,
+    "nameBn": "কর্ণপর্ব (Karna Parva)",
+    "nameOriginal": "कर्णपर्व",
+    "nameEn": "Karna Parva: The Book of Karna",
+    "classificationBn": "মহাভারত • কর্ণ-অর্জুন দ্বৈরথ",
+    "verseCount": 3,
+    "summaryBn": "বীরশ্রেষ্ঠ দাতা কর্ণের সেনাপতিত্ব, শল্যের সারথ্য, কর্ণের রথচক্র ভূমিতে প্রোথিত হওয়া এবং অর্জুনের সাথে ঐতিহাসিক চরম সংগ্রাম।",
+    "bismillahRequired": false,
+    "verses": [
+      {
+        "verseNumber": 1,
+        "reference": "কর্ণপর্ব ৯১.২ (কর্ণের অদৃষ্টের মুখোমুখি হওয়া)",
+        "textPrimary": "दैवायत्तं कुले जन्म मदायत्तं तु पौरुषम् ॥",
+        "textPhonetic": "দৈবায়ত্তং কুলে জন্ম মদায়ত্তং তু পৌরুষম্...",
+        "textBangla": "কোন্ বংশে আমার জন্ম হবে তা বিধাতার হাতে, কিন্তু নিজের পুরুষার্থ, বীরত্ব ও চরিত্র সম্পূর্ণ আমার নিজের হাতে।",
+        "textEnglish": "Birth in a noble family is determined by destiny, but valor, dignity, and character are entirely my own."
+      },
+      {
+        "verseNumber": 2,
+        "reference": "কর্ণপর্ব ৯১.২৩ (দাতা কর্ণের মহাপ্রাণতা)",
+        "textPrimary": "न मे देयं किमपि न विद्यते याचकाय यत् । प्राणांश्चापि प्रदास्यामि धर्मरक्षणहेतवे ॥",
+        "textBangla": "যাচকের জন্য আমার কাছে কোনো কিছুই অদেয় নেই; ধর্মের মর্যাদা রক্ষায় আমি আমার প্রাণও সানন্দে উৎসর্গ করতে প্রস্তুত।",
+        "textEnglish": "There is nothing I would withhold from a seeker; to uphold honor and charity, I am ready to surrender even my very life."
+      },
+      {
+        "verseNumber": 3,
+        "reference": "কর্ণপর্ব ৯৩.৫ (অর্জুনের বাণ ও কর্ণের অবসান)",
+        "textPrimary": "अञ्जलिकेन बाणेन कर्णस्य शिर आददे ॥",
+        "textBangla": "অঞ্জলিক বাণের আঘাতে বীর কর্ণের শিরশ্চ্ছেদ ঘটল এবং এক যুগান্তকারী বীরের সংগ্রাম স্তব্ধ হলো।",
+        "textEnglish": "With the sharp Anjalika arrow, the head of Karna was severed, bringing an end to the heroic warrior's struggle."
+      }
+    ]
+  },
+  {
+    "id": "maha_9",
+    "chapterNumber": 9,
+    "nameBn": "শল্যপর্ব (Shalya Parva)",
+    "nameOriginal": "शल्यपर्व",
+    "nameEn": "Shalya Parva: The Book of Shalya",
+    "classificationBn": "মহাভারত • গদাযুদ্ধ ও দুর্যোধনের পতন",
+    "verseCount": 2,
+    "summaryBn": "শল্যের সেনাপতিত্ব ও পতন, দ্বৈপায়ন হ্রদে দুর্যোধনের আত্মগোপন, এবং ভীম ও দুর্যোধনের মধ্যে চরম গদাযুদ্ধ ও দুর্যোধনের ঊরুভঙ্গ।",
+    "bismillahRequired": false,
+    "verses": [
+      {
+        "verseNumber": 1,
+        "reference": "শল্যপর্ব ৫৯.২১ (দুর্যোধনের অন্তিম উক্তি)",
+        "textPrimary": "अहं जित्वा महीमेतां भोक्ष्यामि च यशोऽर्जितम् । स्वर्गे वा निवसन्नद्य मोदिष्ये वीरपूजितः ॥",
+        "textBangla": "হয় আমি যুদ্ধে জয়লাভ করে পৃথিবী ভোগ করব এবং অক্ষয় যশ অর্জন করব, নতুবা বীরের মতো রণক্ষেত্রে প্রাণ দিয়ে স্বর্গে দেবপূজিত হব।",
+        "textEnglish": "Either having conquered this earth I shall enjoy renowned glory, or falling honorably in battle, I shall dwell revered by heroes in heaven."
+      },
+      {
+        "verseNumber": 2,
+        "reference": "শল্যপর্ব ৬০.৪০ (অধর্মের অবশ্যম্ভাবী পরিণতি)",
+        "textPrimary": "नाधर्मश्चरितो लोके सद्यः फलति गौरिव । शनैरावर्तमानस्तु मूलान्यपि निकृन्तति ॥",
+        "textBangla": "জগতে অনুসৃত অধর্ম গরুর দুধের মতো তৎক্ষণাৎ ফল দেয় না; কিন্তু তা ধীরে ধীরে আবর্তিত হয়ে একসময় অধর্মীর শিকড়শুদ্ধ সমূলে বিনাশ করে।",
+        "textEnglish": "Unrighteousness practiced in this world does not bear immediate fruit like milk; yet slowly turning, it strikes at the very roots of the evil-doer."
+      }
+    ]
+  },
+  {
+    "id": "maha_10",
+    "chapterNumber": 10,
+    "nameBn": "সৌপ্তিকপর্ব (Sauptika Parva)",
+    "nameOriginal": "सौप्तिकपर्व",
+    "nameEn": "Sauptika Parva: The Book of the Sleeping Warriors",
+    "classificationBn": "মহাভারত • নিশাযুদ্ধ ও অনুশোচনা",
+    "verseCount": 2,
+    "summaryBn": "অশ্বত্থামা, কৃপ ও কৃতবর্মার গভীর রাতে পাণ্ডব শিবিরে অতর্কিত আক্রমণ, পঞ্চ উপপাণ্ডব ও ধৃষ্টদ্যুম্নের নিধন এবং চরম অনুশোচনা।",
+    "bismillahRequired": false,
+    "verses": [
+      {
+        "verseNumber": 1,
+        "reference": "সৌপ্তিকপর্ব ১০.১৩ (প্রতিহিংসার অন্ধতা)",
+        "textPrimary": "क्रोधो हि शत्रुः प्रथमो नराणां देहस्थितो देहविनाशनाय । क्रोधप्रबुद्धः कुरुते हि पापं क्रोधेन हन्यात् स्वगुरूंश्च बालान् ॥",
+        "textBangla": "মানুষের শরীরের ভেতরে থাকা ক্রোধই তার পরম শত্রু, যা আত্মবিনাশের কারণ। ক্রোধোন্মত্ত ব্যক্তি মহাপাপ করে এবং গুরু কিংবা শিশুদের হত্যা করতেও দ্বিধা করে না।",
+        "textEnglish": "Anger dwelling within the body is the foremost foe of humans. Awakened by rage, a person commits grave sin, slaying even teachers and innocent children."
+      },
+      {
+        "verseNumber": 2,
+        "reference": "সৌপ্তিকপর্ব ১৫.৩২ (ব্রহ্মশির অস্ত্রের উপশম)",
+        "textPrimary": "शमं नय महाबाहो तेजस्त्वं परमाद्भुतम् ॥",
+        "textBangla": "হে মহাবাহু! সৃষ্টিবিনাশী এই ভয়ঙ্কর দিব্যতেজ প্রশমিত কর এবং পৃথিবীকে রক্ষা কর।",
+        "textEnglish": "O mighty warrior! Withdraw and pacify this terrible world-destroying radiance, and spare humanity."
+      }
+    ]
+  },
+  {
+    "id": "maha_11",
+    "chapterNumber": 11,
+    "nameBn": "স্ত্রীপর্ব (Stri Parva)",
+    "nameOriginal": "स्त्रीपर्व",
+    "nameEn": "Stri Parva: The Book of the Women",
+    "classificationBn": "মহাভারত • গান্ধারীর শোক ও বিলাপ",
+    "verseCount": 2,
+    "summaryBn": "রণক্ষেত্রে নিহত স্বজনদের দেখে গান্ধারী ও কুরুকুল-নারীদের হৃদয়বিদারক বিলাপ, গান্ধারীর অভিশাপ এবং যুদ্ধের ভয়াবহ পরিণতি দর্শন।",
+    "bismillahRequired": false,
+    "verses": [
+      {
+        "verseNumber": 1,
+        "reference": "স্ত্রীপর্ব ২৫.৩৬ (গান্ধারীর বিলাপ ও চরম সত্য)",
+        "textPrimary": "पश्यैतान् पृथिवीपालान् शयानान् रुधिराप्लुतान् । ये पुरा हेमपर्यङ्के सुप्ताश्चन्दनचर्चिताः ॥",
+        "textBangla": "রক্তাপ্লুত রণভূমিতে শায়িত এই সমস্ত ভূপতিদের দেখ! যাঁরা অতীতে চন্দনচর্চিত হয়ে স্বর্ণপালঙ্কে শয়ন করতেন, আজ তাঁরা ধূলি ও রক্তে লুটিয়ে আছেন।",
+        "textEnglish": "Behold these mighty kings lying drenched in blood on the dusty field! They who once rested on golden couches anointed with fragrant sandalwood now sleep on bare earth."
+      },
+      {
+        "verseNumber": 2,
+        "reference": "স্ত্রীপর্ব ৯.১০ (অহিংসার মহাবাণী)",
+        "textPrimary": "अहिंसा परमो धर्मस्तथाहिंसा परं तपः । अहिंसा परमं सत्यं यतो धर्मः प्रवर्तते ॥",
+        "textBangla": "অহিংসাই পরম ধর্ম, অহিংসাই পরম তপস্যা এবং অহিংসাই পরম সত্য, যা থেকে বিশ্বধর্মের সৃষ্টি।",
+        "textEnglish": "Non-violence is the supreme virtue; non-violence is the supreme austerity; non-violence is the highest truth from which all righteousness springs."
+      }
+    ]
+  },
+  {
+    "id": "maha_12",
+    "chapterNumber": 12,
+    "nameBn": "শান্তিপর্ব (Shanti Parva)",
+    "nameOriginal": "शान्तिपर्व",
+    "nameEn": "Shanti Parva: The Book of Peace",
+    "classificationBn": "মহাভারত • রাজধর্ম, আপদ্ধর্ম ও মোক্ষধর্ম",
+    "verseCount": 4,
+    "summaryBn": "শরশয্যায় শায়িত পিতামহ ভীষ্মের কাছ থেকে যুধিষ্ঠিরের রাজধর্ম, নৈতিকতা, আপদ্ধর্ম ও আধ্যাত্মিক মোক্ষধর্মের গভীর উপদেশ লাভ।",
+    "bismillahRequired": false,
+    "verses": [
+      {
+        "verseNumber": 1,
+        "reference": "শান্তিপর্ব ৫৬.৪৪ (প্রজাপালনই রাজার পরম ধর্ম)",
+        "textPrimary": "प्रजासुखे सुखं राज्ञः प्रजानां च हिते हितम् । नात्मप्रियं प्रियं राज्ञः प्रजानां तु प्रियं प्रियम् ॥",
+        "textBangla": "প্রজাদের সুখেই রাজার প্রকৃত সুখ, প্রজাদের কল্যাণেই রাজার কল্যাণ। নিজের ব্যক্তিগত প্রিয় বিষয় রাজার কাম্য নয়, প্রজাদের যা প্রিয় ও হিতকর তাই রাজার প্রিয় হওয়া উচিত।",
+        "textEnglish": "In the happiness of the subjects lies the ruler's true happiness; in their welfare his welfare. Not his own personal pleasure, but what pleases and uplifts the people is the ruler's good."
+      },
+      {
+        "verseNumber": 2,
+        "reference": "শান্তিপর্ব ১৬০.১৬ (সত্যের ১৩টি রূপ)",
+        "textPrimary": "सत्यं दमस्तपः शौचं सन्तोषो ह्रीः क्षमा तथा । आर्जवं ज्ञानशमौ च दया ध्यानं च भारत ॥",
+        "textBangla": "সত্যের তেরোটি বিশিষ্ট লক্ষণ হলো—আত্মসংযম, তপস্যা, শুচিতা, সন্তোষ, নম্রতা, ক্ষমা, সরলতা, জ্ঞান, চিত্তশুদ্ধি, দয়া এবং একাগ্র আত্মধ্যান।",
+        "textEnglish": "Truthfulness manifests in thirteen divine attributes: self-control, austerity, purity, contentment, humility, forgiveness, straightforwardness, wisdom, tranquility, compassion, and focused meditation."
+      },
+      {
+        "verseNumber": 3,
+        "reference": "শান্তিপর্ব ১৭৪.১৬ (শান্তির পরম পথ)",
+        "textPrimary": "यच्च कामसुखं लोके यच्च दिव्यं महत्सुखम् । तृष्णाक्षयसुखस्यैते नार्हतः षोडशीं कलाम् ॥",
+        "textBangla": "এই পৃথিবীতে যত প্রকার ভোগসুখ আছে এবং স্বর্গে যত প্রকার দিব্য আনন্দ আছে, সমস্ত কামনা-বাসনা দূর হলে যে পরম আত্মতৃপ্তি মেলে, তার এক-ষোড়শাংশের সমানও তা নয়।",
+        "textEnglish": "Whatever worldly pleasures exist here, and whatever divine heavenly delights there be—they do not equal even a sixteenth part of the supreme bliss that arises when all craving is eradicated."
+      },
+      {
+        "verseNumber": 4,
+        "reference": "শান্তিপর্ব ১৯৬.১০ (ক্ষমার অমোঘ বিজয়)",
+        "textPrimary": "अक्रोधेन जयेत् क्रोधमसाधुं साधुना जयेत् । जयेत् कदर्यं दानेन जयेत् सत्येन चानृतम् ॥",
+        "textBangla": "ক্রোধকে অক্রোধ ও ক্ষমা দিয়ে জয় কর; অসাধুতাকে সাধুতা দিয়ে জয় কর; কৃপণতাকে উদার দান দিয়ে জয় কর; আর মিথ্যাকে সত্য দিয়ে জয় কর।",
+        "textEnglish": "Conquer anger by serenity; conquer the wicked by goodness; conquer the miser by generosity; and conquer falsehood by truth."
+      }
+    ]
+  },
+  {
+    "id": "maha_13",
+    "chapterNumber": 13,
+    "nameBn": "অনুশাসনপর্ব (Anushasana Parva)",
+    "nameOriginal": "अनुशासनपर्व",
+    "nameEn": "Anushasana Parva: The Book of the Instructions",
+    "classificationBn": "মহাভারত • বিষ্ণু সহস্রনাম ও দানধর্ম",
+    "verseCount": 3,
+    "summaryBn": "ভীষ্মের অন্তিম উপদেশ, দানধর্মের মহত্ত্ব, পরম পবিত্র 'শ্রীবিষ্ণু সহস্রনাম স্তোত্র' প্রকাশ এবং উত্তরায়ণে ভীষ্মের স্বেচ্ছামৃত্যু।",
+    "bismillahRequired": false,
+    "verses": [
+      {
+        "verseNumber": 1,
+        "reference": "অনুশাসনপর্ব ১৪৯.৪ (বিষ্ণু সহস্রনামের সূচনা)",
+        "textPrimary": "यस्य स्मरणमात्रेण जन्मसंसारबन्धनात् । विमुच्यते नमस्तस्मै विष्णवे प्रभविष्णवे ॥",
+        "textPhonetic": "যস্য স্মরণমাত্রেণ জন্মসংসারবন্ধনাৎ, বিমুচ্যতে নমস্তস্মৈ বিষ্ণবে প্রভবিষ্ণবে...",
+        "textBangla": "যাঁকে কেবল স্মরণ করার মাধ্যমে মানুষ সংসার ও জন্মের সকল বন্ধন থেকে মুক্তি লাভ করে, সেই সর্বশক্তিমান পরমেশ্বর শ্রীবিষ্ণুকে প্রণাম।",
+        "textEnglish": "By mere remembrance of Whom a mortal is liberated from the bonds of cyclic existence—salutations unto that all-pervading Supreme Being."
+      },
+      {
+        "verseNumber": 2,
+        "reference": "অনুশাসনপর্ব ১১৩.৮ (আত্মৌপম্য - নিজের মতো অন্যকে দেখা)",
+        "textPrimary": "यदन्येषां हितं न स्याद् आत्मनः कर्म पौरुषम् । अपत्रपेत् वा येन न तत् कुर्यात् कथञ्चन ॥",
+        "textBangla": "যে কাজ নিজের পক্ষে অসহ্য ও ক্ষতিকর বলে মনে হয়, তা কখনোই অন্যের প্রতি আচরণ করা উচিত নয়—ইহাই ধর্মের চিরন্তন সারমর্ম।",
+        "textEnglish": "One should never do unto another what is painful to oneself; this is the succinct essence of all righteousness."
+      },
+      {
+        "verseNumber": 3,
+        "reference": "অনুশাসনপর্ব ১১৫.৪০ (সকল জীবের প্রতি অহিংসা)",
+        "textPrimary": "प्राणिनां वधसङ्कोचात् प्राप्नोत्यायुर्विपुलं यशः । अहिंसा लक्षणो धर्मो ह्यहिंसा परमं सुखम् ॥",
+        "textBangla": "কোনো প্রাণীকে আঘাত বা হত্যা না করলে মানব দীর্ঘায়ু ও অক্ষয় যশ লাভ করে। অহিংসাই ধর্মের সর্বপ্রধান লক্ষণ এবং অহিংসাই পরম সুখের আকর।",
+        "textEnglish": "By refraining from harming living beings, one attains longevity and unblemished renown. Non-injury is the hallmark of Dharma and the fountainhead of highest happiness."
+      }
+    ]
+  },
+  {
+    "id": "maha_14",
+    "chapterNumber": 14,
+    "nameBn": "অশ্বমেধপর্ব (Ashvamedha Parva)",
+    "nameOriginal": "अश्वमेधपर्व",
+    "nameEn": "Ashvamedha Parva: The Book of the Horse Sacrifice",
+    "classificationBn": "মহাভারত • অনুগীতা ও যজ্ঞ",
+    "verseCount": 2,
+    "summaryBn": "যুধিষ্ঠিরের রাজকীয় অশ্বমেধ যজ্ঞের অনুষ্ঠান, অর্জুনের দিগ্বিজয়, অনুগীতা এবং স্বর্ণকায় নকুলের আত্মত্যাগের আখ্যান।",
+    "bismillahRequired": false,
+    "verses": [
+      {
+        "verseNumber": 1,
+        "reference": "অশ্বমেধপর্ব ৯০.৯২ (নকুল বাক্য - ক্ষুদ্র ত্যাগের মহিমা)",
+        "textPrimary": "सक्तुप्रस्थेन यद् दत्तं विप्रेण गृहमेधिना । नानेन सदृशं यज्ञं मन्वे शतक्रतोरपि ॥",
+        "textBangla": "একজন দরিদ্র গৃহস্থ ক্ষুৎপীড়িত অতিথিকে তাঁর একমাত্র সম্বল এক অঞ্জলি যবের ছাতু দান করেছিলেন; সমগ্র অশ্বমেধ যজ্ঞের চেয়েও সেই নিঃস্বার্থ ত্যাগ ঈশ্বরের কাছে অধিক মূল্যবান।",
+        "textEnglish": "A handful of barley offered selflessly by a starving pauper to a hungry guest was far greater in spiritual merit than all the lavish royal sacrifices."
+      },
+      {
+        "verseNumber": 2,
+        "reference": "অশ্বমেধপর্ব ১৬.১২ (অনুগীতা - মনের সংযম)",
+        "textPrimary": "मन एव मनुष्याणां कारणं बन्धमोक्षयोः ॥",
+        "textBangla": "মানুষের মনই তার সকল বন্ধন এবং সকল মুক্তির মূল কারণ।",
+        "textEnglish": "The mind alone is the root cause of both bondage and liberation for mankind."
+      }
+    ]
+  },
+  {
+    "id": "maha_15",
+    "chapterNumber": 15,
+    "nameBn": "আশ্রমবাসিকপর্ব (Ashramavasika Parva)",
+    "nameOriginal": "आश्रमवासिकपर्व",
+    "nameEn": "Ashramavasika Parva: The Book of the Hermitage",
+    "classificationBn": "মহাভারত • বনপ্রবেশ ও তপস্যা",
+    "verseCount": 2,
+    "summaryBn": "ধৃতরাষ্ট্র, গান্ধারী ও কুন্তীর রাজ্যভার ত্যাগ করে অরণ্যে প্রস্থান, বানপ্রস্থ আশ্রমের কঠোর তপস্যা এবং বিদুরের নির্বাণ।",
+    "bismillahRequired": false,
+    "verses": [
+      {
+        "verseNumber": 1,
+        "reference": "আশ্রমবাসিকপর্ব ৩.২৪ (অনাসক্তি ও তিতিক্ষা)",
+        "textPrimary": "अनित्यं यौवनं रूपं जीवितं द्रव्यसञ्चयः । आरोग्यं प्रियसंवासो गृध्येत्तत्र न पण्डितः ॥",
+        "textBangla": "যৌবন, রূপ, জীবন, ধনসম্পদের সঞ্চয়, সুস্বাস্থ্য কিংবা প্রিয়জনের সান্নিধ্য—সবকিছুই অনিত্য ও ক্ষণস্থায়ী; বিজ্ঞ মানুষ কখনো এতে অন্ধভাবে আসক্ত হন না।",
+        "textEnglish": "Youth, beauty, life, accumulated wealth, physical health, and companionship of loved ones are all impermanent; the wise soul attaches not his heart to them."
+      },
+      {
+        "verseNumber": 2,
+        "reference": "আশ্রমবাসিকপর্ব ৩৪.১৫ (মৃত্যুর পরেও আত্মার অমর জ্যোতি)",
+        "textPrimary": "न जायते म्रियते वा कदाचिन् नायं भूत्वा भविता वा न भूयः ॥",
+        "textBangla": "আত্মা কখনো জন্মায়ও না, কখনো মারাও যায় না; এই আত্মা শাশ্বত, সনাতন ও চিরন্তন।",
+        "textEnglish": "The Soul is never born, nor does It ever perish; It is unborn, eternal, ever-existing and primeval."
+      }
+    ]
+  },
+  {
+    "id": "maha_16",
+    "chapterNumber": 16,
+    "nameBn": "মৌসলপর্ব (Mausala Parva)",
+    "nameOriginal": "मौसलपर्व",
+    "nameEn": "Mausala Parva: The Book of the Clubs",
+    "classificationBn": "মহাভারত • প্রভাস তীর্থ ও শ্রীকৃষ্ণের তিরোভাব",
+    "verseCount": 2,
+    "summaryBn": "প্রভাস তীর্থে যদুবংশের পারস্পরিক সংঘাত ও বিনাশ, বলরাম ও ভগবান শ্রীকৃষ্ণের নশ্বর লীলা সংবরণ এবং সমুদ্রগর্ভে দ্বারকার নিমজ্জন।",
+    "bismillahRequired": false,
+    "verses": [
+      {
+        "verseNumber": 1,
+        "reference": "মৌসলপর্ব ৮.১৬ (কালের অমোঘ গতি)",
+        "textPrimary": "कालः सृजति भूतानि कालः संहरति प्रजाः । सर्वे कालवशं यान्ति कालस्यात्मा न विद्यते ॥",
+        "textBangla": "কালই সমস্ত সৃষ্টির উন্মেষ ঘটায়, আবার কালই সকল জীবকে সংহার করে। মহাবিশ্বের প্রত্যেকেই কালের অমোঘ অধীনে আবদ্ধ।",
+        "textEnglish": "Time creates all beings, and Time reclaims all creatures. Everything is subject to the inexorable wheel of Time."
+      },
+      {
+        "verseNumber": 2,
+        "reference": "মৌসলপর্ব ৮.২৯ (শ্রীকৃষ্ণের অন্তিম সমাধি)",
+        "textPrimary": "स संनियम्येन्द्रियग्रामं समाधाय मनस्तथा । योगमास्थाय तेजस्वी तत्याज स्वं वपुः प्रभुः ॥",
+        "textBangla": "সমস্ত ইন্দ্রিয় সংযত করে পরম সমাধিতে নিমগ্ন হয়ে তেজোময় ভগবান শ্রীকৃষ্ণ স্বেচ্ছায় তাঁর পার্থিব লীলাবপু পরিত্যাগ করলেন।",
+        "textEnglish": "Restraining all senses and merging in supreme meditation, the radiant Lord willfully cast off His mortal form."
+      }
+    ]
+  },
+  {
+    "id": "maha_17",
+    "chapterNumber": 17,
+    "nameBn": "মহাপ্রস্থানিকপর্ব (Mahaprasthanika Parva)",
+    "nameOriginal": "महाप्रस्थानिकपर्व",
+    "nameEn": "Mahaprasthanika Parva: The Book of the Great Journey",
+    "classificationBn": "মহাভারত • হিমালয়যাত্রা ও ধর্মপরীক্ষা",
+    "verseCount": 2,
+    "summaryBn": "পাণ্ডব ও দ্রৌপদীর হিমালয় অভিমুখে মহাপ্রস্থান, একে একে সকলের পতন, এবং একমাত্র যুধিষ্ঠিরের সঙ্গে অনুগত সারমেয়রূপী ধর্মের অক্ষয় পরীক্ষা।",
+    "bismillahRequired": false,
+    "verses": [
+      {
+        "verseNumber": 1,
+        "reference": "মহাপ্রস্থানিকপর্ব ৩.১০ (আশ্রিত ত্যাগে অস্বীকৃতি)",
+        "textPrimary": "भक्तत्यागो महादोषो न करिष्ये कथञ्चन । आश्रितं न त्यजेन्मर्त्यः प्राणैरपि धनेन वा ॥",
+        "textBangla": "আশ্রিত ও ভক্তকে পরিত্যাগ করা মহাপাপ; আমি স্বর্গের লোভেও এই অনুগত অবলা সারমেয়টিকে পরিত্যাগ করতে পারব না। নিজের প্রাণ কিংবা সর্বস্ব বিনিময়ে হলেও শরণাপন্নকে রক্ষা করাই ধর্ম।",
+        "textEnglish": "Abandoning a devoted dependent is a grave sin; I shall never do so even for heaven. One must not desert a faithful creature even at the cost of one's own life."
+      },
+      {
+        "verseNumber": 2,
+        "reference": "মহাপ্রস্থানিকপর্ব ৩.১৭ (ধর্মের সন্তোষ)",
+        "textPrimary": "धर्मोऽहं तव कौन्तेय तृप्तोऽस्मि तव सद्गुणैः ॥",
+        "textBangla": "হে কুন্তীনন্দন যুধিষ্ঠির! আমিই স্বয়ং ধর্ম। তোমার দয়া, মমতা ও পরম সত্যনিষ্ঠায় আমি পরমতৃপ্ত।",
+        "textEnglish": "O son of Kunti, I am Dharma Himself! I am profoundly pleased by your compassion, righteousness, and unshakeable truthfulness."
+      }
+    ]
+  },
+  {
+    "id": "maha_18",
+    "chapterNumber": 18,
+    "nameBn": "স্বর্গারোহণপর্ব (Svargarohana Parva)",
+    "nameOriginal": "स्वर्गारोहणपर्व",
+    "nameEn": "Svargarohana Parva: The Book of the Ascent to Heaven",
+    "classificationBn": "মহাভারত • পরম শান্তি ও অক্ষয় স্বর্গ",
+    "verseCount": 3,
+    "summaryBn": "যুধিষ্ঠিরের স্বর্গদর্শন, মায়াময় নরক পরীক্ষার অবসান, সকল কুরু-পাণ্ডবদের বৈরহীন চিরন্তন শান্তি ও ঐশ্বরিক মিলন, এবং ভারতসাবিত্রী স্তব।",
+    "bismillahRequired": false,
+    "verses": [
+      {
+        "verseNumber": 1,
+        "reference": "স্বর্গারোহণপর্ব ৫.৪৯ (ভারতসাবিত্রী - বাহু তুলে চিৎকার)",
+        "textPrimary": "ऊर्ध्वबाहुर्विरौम्येष न च कश्चिच्छृणोति मे । धर्मादर्थश्च कामश्च स किमर्थं न सेव्यते ॥",
+        "textPhonetic": "ঊর্ধ্ববাহুর্বিরৌম্যেষ ন চ কশ্চিচ্ছৃণোতি মে, ধর্মাদর্থশ্চ কামশ্চ স কিমর্থং ন সেব্যতে...",
+        "textBangla": "আমি দুই বাহু ঊর্ধ্বে তুলে উচ্চকণ্ঠে ঘোষণা করছি, অথচ কেউ আমার কথা শুনছে না! ধর্ম থেকেই সৎ অর্থ ও ন্যায্য কামনা লাভ হয়, তবে মানুষ কেন সেই পরম কল্যাণময় ধর্মের সেবা করে না?",
+        "textEnglish": "With upraised arms I proclaim aloud, yet no one heeds my voice! From righteousness flow wealth and fulfilled joy—why then is Dharma not earnestly practiced?"
+      },
+      {
+        "verseNumber": 2,
+        "reference": "স্বর্গারোহণপর্ব ৫.৫০ (ধর্মের নিত্যতা)",
+        "textPrimary": "न जातु कामात् न भयात् न लोभाद् धर्मं त्यजेज्जीवितस्यापि हेतोः । नित्यो धर्मः सुखदुःखे त्वनित्ये जीवो नित्यो हेतुरस्य त्वनित्यः ॥",
+        "textBangla": "কামনা, ভয়, লোভ কিংবা নিজের জীবনের মায়ায়ও কখনো ধর্ম পরিত্যাগ করবে না। ধর্ম চিরন্তন ও নিত্য, সুখ-দুঃখ অনিত্য ও ক্ষণস্থায়ী; আত্মা নিত্য ও অবিনশ্বর, কিন্তু দেহের পার্থিব কারণ অনিত্য।",
+        "textEnglish": "Never abandon righteousness out of passion, fear, greed, or even to preserve one's life. Dharma is eternal; pleasure and pain are transient. The Soul is immortal; its physical vehicle is fleeting."
+      },
+      {
+        "verseNumber": 3,
+        "reference": "স্বর্গারোহণপর্ব ৫.৬৬ (মহাভারত পাঠের অন্তিম কল্যাণ)",
+        "textPrimary": "शान्तं शिवमद्वैतं सर्वकल्याणवर्धनम् । जयो नामेतिहासोऽयं श्रोतव्यो विजिगीषुणा ॥",
+        "textBangla": "এই পরম পবিত্র ইতিহাস শান্ত, পরম কল্যাণময়, অদ্বৈত এবং সর্বমঙ্গলের আকর। মানবজীবনের সার্বিক কল্যাণে এই 'জয়' রূপী মহাভারত শ্রবণ করা উচিত।",
+        "textEnglish": "This sacred chronicle is peaceful, auspicious, transcendent, and bestower of all prosperity. He who aspires to true triumph should hear this epic named Jaya."
+      }
+    ]
+  }
+]

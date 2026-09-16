@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">Bangla Calendar</string>
+    <string name="app_name">Baenhi</string>
 
     <!-- General -->
     <string name="ok">OK</string>
@@ -186,7 +186,7 @@
     <string name="settings_about">About &amp; Privacy</string>
     <string name="settings_general">General &amp; About</string>
     <string name="app_language">App Language</string>
-    <string name="about_app">About Bangla Calendar</string>
+    <string name="about_app">About Baenhi</string>
     <string name="about_desc">Fast, modern, and lightweight utility suite crafted specifically for Bangladesh users. 100% local, offline, and private.</string>
     <string name="app_version">Version 1.0.0</string>
     <string name="privacy_title">Privacy &amp; Security</string>
@@ -201,7 +201,7 @@
     <string name="public_holidays">Public Holidays</string>
     <string name="religious_holidays">Religious Festivals</string>
     <string name="national_holidays">National Days</string>
-    <string name="widget_title">Bangla Calendar Transparent Clock Widget</string>
+    <string name="widget_first_title">Bangla Calendar Transparent Clock Widget</string>
     <string name="widget_second_title">Minimal Transparent Clock &amp; Prayer Widget</string>
     <string name="pin_widget_title">Add Calendar Widget to Home Screen</string>
     <string name="pin_widget_desc">Pin the transparent Bangla, Hijri &amp; English calendar widget directly to your phone screen</string>

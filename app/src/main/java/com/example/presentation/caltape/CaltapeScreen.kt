@@ -185,7 +185,7 @@ fun CaltapeScreen(
                 ListItem(
                     headlineContent = { Text("মাঝখানে নতুন ধাপ যোগ করুন (Insert After)") },
                     supportingContent = { Text("এই ধাপের ঠিক পরে নতুন একটি হিসাব ঢোকান") },
-                    leadingContent = { Icon(Icons.Default.AddCircleOutline, contentDescription = null, tint = Color(0xFF2E7D32)) },
+                    leadingContent = { Icon(Icons.Default.AddCircleOutline, contentDescription = null, tint = MaterialTheme.colorScheme.primary) },
                     modifier = Modifier.clickable {
                         insertingAfterItem = item
                         insertOperator = "+"
@@ -832,7 +832,7 @@ fun CaltapeScreen(
                         )
                         KeypadButton(
                             text = "= / ↵",
-                            backgroundColor = Color(0xFF2E7D32), // Green enter key
+                            backgroundColor = MaterialTheme.colorScheme.primary, // Modern primary enter key
                             textColor = Color.White,
                             modifier = Modifier.weight(1f),
                             onClick = { viewModel.handleEqualsKey() }

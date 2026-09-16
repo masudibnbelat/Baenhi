@@ -1,0 +1,1052 @@
+[
+  {
+    "id": "injeel_1",
+    "chapterNumber": 1,
+    "nameBn": "পবিত্র সুসমাচার: মথি শরিফ",
+    "nameOriginal": "الإنجيل بحسب متى",
+    "nameEn": "The Gospel According to Matthew",
+    "classificationBn": "ইঞ্জিল শরিফ • পাহাড়ের উপদেশ ও মহাসনদ",
+    "verseCount": 20,
+    "summaryBn": "হযরত ঈসা (আ.)-এর বিখ্যাত পাহাড়ের উপদেশ (Sermon on the Mount), ধন্যবাদের অমীয় বাণী, শত্রুকে ভালোবাসা এবং স্বর্ণসূত্র (Golden Rule)।",
+    "bismillahRequired": true,
+    "verses": [
+      {
+        "verseNumber": 1,
+        "reference": "মথি ৫:৩",
+        "textPrimary": "طُوبَى لِلْمَسَاكِينِ بِالرُّوحِ، لأَنَّ لَهُمْ مَلَكُوتَ السَّمَاوَاتِ.",
+        "textPhonetic": "তূবা লিল মাসাকীনি বির-রূহ, লিআন্না লাহুম মালাকূতাস-সামাওয়াত...",
+        "textBangla": "ধন্য তারা যারা আত্মায় নম্র ও বিনয়ী, কারণ স্বর্গরাজ্য তাদেরই অধিকার।",
+        "textEnglish": "Blessed are the poor in spirit, for theirs is the kingdom of heaven."
+      },
+      {
+        "verseNumber": 2,
+        "reference": "মথি ৫:৪",
+        "textPrimary": "طُوبَى لِلْحَزَانَى، لأَنَّهُمْ يَتَعَزَّوْنَ.",
+        "textPhonetic": "তূবা লিল হাযানা, লিআন্নাহুম ইয়াতা'আযযাওন...",
+        "textBangla": "ধন্য তারা যারা শোক করে, কারণ তারা সান্ত্বনা লাভ করবে।",
+        "textEnglish": "Blessed are those who mourn, for they will be comforted."
+      },
+      {
+        "verseNumber": 3,
+        "reference": "মথি ৫:৫",
+        "textPrimary": "طُوبَى لِلْوُدَعَاءِ، لأَنَّهُمْ يَرِثُونَ الأَرْضَ.",
+        "textPhonetic": "তূবা লিল উদা'আ, লিআন্নাহুম ইয়ারিসূনাল আরদ...",
+        "textBangla": "ধন্য তারা যারা মৃদুশীল ও ধৈর্যশীল, কারণ তারা পৃথিবীর উত্তরাধিকারী হবে।",
+        "textEnglish": "Blessed are the meek, for they will inherit the earth."
+      },
+      {
+        "verseNumber": 4,
+        "reference": "মথি ৫:৬",
+        "textPrimary": "طُوبَى لِلْجِيَاعِ وَالْعِطَاشِ إِلَى الْبِرِّ، لأَنَّهُمْ يُשְׁבَعُونَ.",
+        "textPhonetic": "তূবা লিল জিয়া'ই ওয়াল 'ইতাশি ইলাল বির্র...",
+        "textBangla": "ধন্য তারা যারা ধার্মিকতা ও ন্যায়ের জন্য ক্ষুধার্ত ও তৃষ্ণার্ত, কারণ তারা তৃপ্ত হবে।",
+        "textEnglish": "Blessed are those who hunger and thirst for righteousness, for they will be filled."
+      },
+      {
+        "verseNumber": 5,
+        "reference": "মথি ৫:৭",
+        "textPrimary": "طُوبَى لِلرُّحَمَاءِ، لأَنَّهُمْ يُرْحَمُونَ.",
+        "textPhonetic": "তূবা লির-রুহামা, লিআন্নাহুম ইউরহামূন...",
+        "textBangla": "ধন্য তারা যারা দয়ালু ও করুণাময়, কারণ তারা পরম করুণা ও দয়া লাভ করবে।",
+        "textEnglish": "Blessed are the merciful, for they will be shown mercy."
+      },
+      {
+        "verseNumber": 6,
+        "reference": "মথি ৫:৮",
+        "textPrimary": "طُوبَى لأَنْقِيَاءِ الْقَلْبِ، لأَنَّهُمْ يُعَايِنُونَ اللهَ.",
+        "textPhonetic": "তূবা লিআনকিয়া-ইল কালব, লিআন্নাহুম ইউ'আইনূনাল্লাহ...",
+        "textBangla": "ধন্য তারা যাদের অন্তঃকরণ সম্পূর্ণ খাঁটি ও পবিত্র, কারণ তারা ঈশ্বরের সান্নিধ্য দর্শন করবে।",
+        "textEnglish": "Blessed are the pure in heart, for they will see God."
+      },
+      {
+        "verseNumber": 7,
+        "reference": "মথি ৫:৯",
+        "textPrimary": "طُوبَى لِصَانِعِي السَّلاَمِ، لأَنَّهُمْ أَبْنَاءَ اللهِ يُدْعَوْنَ.",
+        "textPhonetic": "তূবা লি সানি'ইস-সালাম, লিআন্নাহুম আবনাআল্লাহি ইউদ'আওন...",
+        "textBangla": "ধন্য তারা যারা সমাজে শান্তি স্থাপন করে, কারণ তারা ঈশ্বরের প্রিয়পাত্র বলে সম্মানিত হবে।",
+        "textEnglish": "Blessed are the peacemakers, for they will be called children of God."
+      },
+      {
+        "verseNumber": 8,
+        "reference": "মথি ৫:১৪",
+        "textPrimary": "أَنْتُمْ نُورُ الْعَالَمِ. لاَ يُمْكِنُ أَنْ تُخْفَى مَدِينَةٌ مَوْضُوعَةٌ عَلَى جَبَلٍ.",
+        "textBangla": "তোমরা এই পৃথিবীর আলো; পাহাড়ের ওপর অবস্থিত কোনো নগর কখনো লুকিয়ে থাকতে পারে না।",
+        "textEnglish": "You are the light of the world. A town built on a hill cannot be hidden."
+      },
+      {
+        "verseNumber": 9,
+        "reference": "মথি ৫:৪৪",
+        "textPrimary": "أَحِبُّوا أَعْدَاءَكُمْ. بَارِكُوا لاَعِنِيكُمْ. أَحْسِنُوا إِلَى مُبْغِضِيكُمْ، وَصَلُّوا لأَجْلِ الَّذِينَ يُسِيئُونَ إِلَيْكُمْ.",
+        "textBangla": "তোমরা তোমাদের শত্রুদেরও ভালোবাসো, যারা তোমাদের অভিশাপ দেয় তাদের আশীর্বাদ কর, এবং যারা তোমাদের নির্যাতন করে তাদের কল্যাণের জন্য প্রার্থনা কর।",
+        "textEnglish": "Love your enemies and pray for those who persecute you."
+      },
+      {
+        "verseNumber": 10,
+        "reference": "মথি ৬:৯-১৩ (প্রার্থনার নিয়ম)",
+        "textPrimary": "أَبَانَا الَّذِي فِي السَّمَاوَاتِ، لِيَتَقَدَّسِ اسْمُكَ. لِيَأْتِ مَلَكُوتُكَ. لِتَكُنْ مَشِيئَتُكَ كَمَا فِي السَّمَاءِ كَذلِكَ عَلَى الأَرْضِ.",
+        "textBangla": "হে আমাদের পরম পিতা, যিনি স্বর্গে বিরাজমান, আপনার নাম মহিমান্বিত ও পবিত্র হোক। আপনার রাজ্য আগমন করুক; স্বর্গে যেমন, এই পৃথিবীতেও তেমনই আপনার পুণ্য ইচ্ছা পূর্ণ হোক। আমাদের প্রাত্যহিক অন্ন আজ আমাদের দান করুন; এবং আমাদের অপরাধ ক্ষমা করুন, যেমন আমরাও আমাদের অপরাধীদের ক্ষমা করি।",
+        "textEnglish": "Our Father in heaven, hallowed be your name, your kingdom come, your will be done, on earth as it is in heaven. Give us today our daily bread. And forgive us our debts, as we also have forgiven our debtors."
+      },
+      {
+        "verseNumber": 11,
+        "reference": "মথি ৬:২১",
+        "textPrimary": "لأَنَّهُ حَيْثُ يَكُونُ كَنْزُكَ هُنَاكَ يَكُونُ قَلْبُكَ أَيْضًا.",
+        "textBangla": "কারণ যেখানে তোমার পরম ধনসম্পদ থাকবে, তোমার হৃদয়ও ঠিক সেখানেই অবস্থান করবে।",
+        "textEnglish": "For where your treasure is, there your heart will be also."
+      },
+      {
+        "verseNumber": 12,
+        "reference": "মথি ৬:৩৩",
+        "textPrimary": "لكِنِ اطْلُبُوا أَوَّلاً مَلَكُوتَ اللهِ وَبِرَّهُ، وَهذِهِ كُلُّهَا تُزَادُ لَكُمْ.",
+        "textBangla": "কিন্তু তোমরা প্রথমে ঈশ্বরের পবিত্র রাজ্য ও তাঁর ধার্মিকতার অন্বেষণ কর, তবে পার্থিব প্রয়োজনীয় সবকিছুই তোমাদের অতিরিক্ত হিসেবে প্রদান করা হবে।",
+        "textEnglish": "But seek first his kingdom and his righteousness, and all these things will be given to you as well."
+      },
+      {
+        "verseNumber": 13,
+        "reference": "মথি ৭:১-২",
+        "textPrimary": "لاَ تَدِينُوا لِكَيْ لاَ تُدَانُوا، لأَنَّكُمْ بِالدَّيْنُونَةِ الَّتِي بِهَا تَدِينُونَ تُدَانُونَ.",
+        "textBangla": "অন্যকে দোষারোপ বা বিচার করো না, যেন তোমাদেরও বিচার না হয়; কারণ তোমরা যে পরিমাপে অন্যকে মাপো, সেই একই মাপে তোমাদেরও পরিমাপ করা হবে।",
+        "textEnglish": "Do not judge, or you too will be judged. For in the same way you judge others, you will be judged."
+      },
+      {
+        "verseNumber": 14,
+        "reference": "মথি ৭:৭",
+        "textPrimary": "اِسْأَلُوا تُعْطَوْا. اُطْلُبُوا تَجِدُوا. اِقْرَعُوا يُفْتَحْ لَكُمْ.",
+        "textBangla": "প্রার্থনা কর, তোমাদের দেওয়া হবে; সন্ধান কর, তোমরা খুঁজে পাবে; কড়া নাড়ো, তোমাদের জন্য দুয়ার খুলে দেওয়া হবে।",
+        "textEnglish": "Ask and it will be given to you; seek and you will find; knock and the door will be opened to you."
+      },
+      {
+        "verseNumber": 15,
+        "reference": "মথি ৭:১২ (স্বর্ণসূত্র - গোল্ডেন রুল)",
+        "textPrimary": "فَكُلُّ مَا تُرِيدُونَ أَنْ يَفْعَلَ النَّاسُ بِكُمُ افْعَلُوا هكَذَا أَنْتُمْ أَيْضًا بِهِمْ.",
+        "textBangla": "অতএব মানুষের কাছ থেকে তোমরা যেমন আচরণ প্রত্যাশা কর, তোমরাও অন্যের প্রতি ঠিক তেমন সদয় আচরণ কর; এটাই মূল বিধানের সারকথা।",
+        "textEnglish": "So in everything, do to others what you would have them do to you, for this sums up the Law and the Prophets."
+      },
+      {
+        "verseNumber": 16,
+        "reference": "মথি ৫:৩-৯ (পর্বতের উপদেশ - ধন্যবচন)",
+        "textPrimary": "Μακάριοι οἱ πτωχοὶ τῷ πνεύματι, ὅτι αὐτῶν ἐστιν ἡ βασιλεία τῶν οὐρανῶν... μακάριοι οἱ εἰρηνοποιοί, ὅτι αὐτοὶ υἱοὶ θεοῦ κληθήσονται.",
+        "textBangla": "ধন্য তারা যারা আত্মায় দীনহীন, কারণ স্বর্গরাজ্য তাদেরই। ধন্য তারা যারা শান্তি স্থাপন করে, কারণ তারা ঈশ্বরের সন্তান বলে খ্যাত হবে।",
+        "textEnglish": "Blessed are the poor in spirit, for theirs is the kingdom of heaven... Blessed are the peacemakers, for they will be called children of God."
+      },
+      {
+        "verseNumber": 17,
+        "reference": "মথি ৫:১৪-১৬ (জগতের আলো)",
+        "textPrimary": "Ὑμεῖς ἐστε τὸ φῶς τοῦ κόσμου... λαμψάτω τὸ φῶς ὑμῶν ἔμπροσθεν τῶν ἀνθρώπων",
+        "textBangla": "তোমরা জগতের আলো। পর্বতের ওপর অবস্থিত নগর কখনো গোপন থাকতে পারে না। তেমনি তোমাদের আলো মানুষের সামনে উজ্জ্বল হোক।",
+        "textEnglish": "You are the light of the world. Let your light shine before others, that they may see your good deeds and glorify your Father in heaven."
+      },
+      {
+        "verseNumber": 18,
+        "reference": "মথি ৬:৯-১৩ (প্রভুর প্রার্থনা)",
+        "textPrimary": "Πάτερ ἡμῶν ὁ ἐν τοῖς οὐρανοῖς, ἁγιασθήτω τὸ ὄνομά σου· ἐλθέτω ἡ βασιλεία σου",
+        "textBangla": "হে আমাদের স্বর্গস্থ পিতা, তোমার নাম পবিত্র বলে গণ্য হোক। তোমার রাজ্য আসুক; তোমার ইচ্ছা যেমন স্বর্গে তেমনি পৃথিবীতে পূর্ণ হোক।",
+        "textEnglish": "Our Father in heaven, hallowed be your name, your kingdom come, your will be done, on earth as it is in heaven."
+      },
+      {
+        "verseNumber": 19,
+        "reference": "মথি ৭:৭-৮ (প্রার্থনার উত্তর)",
+        "textPrimary": "Αἰτεῖτε, καὶ δοθήσεται ὑμῖν· ζητεῖτε, καὶ εὑρήσετε· κρούετε, καὶ ἀνοιγήσεται ὑμῖν·",
+        "textBangla": "চাও, তোমাদের দেওয়া হবে; খোঁজ, তোমরা পাবে; দরজায় আঘাত কর, তোমাদের জন্য খুলে দেওয়া হবে।",
+        "textEnglish": "Ask and it will be given to you; seek and you will find; knock and the door will be opened to you."
+      },
+      {
+        "verseNumber": 20,
+        "reference": "মথি ২৮:১৯-২০ (মহা আদেশ)",
+        "textPrimary": "πορευθέντες οὖν μαθητεύσατε πάντα τὰ ἔθνη... καὶ ἰδοὺ ἐγὼ μεθ’ ὑμῶν εἰμι πάσας τὰς ἡμέρας",
+        "textBangla": "অতএব তোমরা যাও এবং সমস্ত জাতির লোককে শিষ্য কর। আর দেখ, আমি যুগান্ত পর্যন্ত প্রতিদিন তোমাদের সঙ্গে আছি।",
+        "textEnglish": "Therefore go and make disciples of all nations... And surely I am with you always, to the very end of the age."
+      }
+    ]
+  },
+  {
+    "id": "injeel_2",
+    "chapterNumber": 2,
+    "nameBn": "পবিত্র সুসমাচার: মার্ক শরিফ",
+    "nameOriginal": "الإنجيل بحسب مرقس",
+    "nameEn": "The Gospel According to Mark",
+    "classificationBn": "ইঞ্জিল শরিফ • সেবা, ঈমান ও সর্বোচ্চ মহব্বত",
+    "verseCount": 12,
+    "summaryBn": "ঈশ্বরের একমাত্র সত্তার প্রতি অবিচল ঈমান, সর্বোচ্চ ভালোবাসার দুটি মূল বিধান এবং নিঃস্বার্থ মানবসেবা।",
+    "bismillahRequired": true,
+    "verses": [
+      {
+        "verseNumber": 1,
+        "reference": "মার্ক ১:১৫",
+        "textPrimary": "قَدْ كَمَلَ الزَّمَانُ وَاقْتَرَبَ مَلَكُوتُ اللهِ، فَتُوبُوا وَآمِنُوا بِالإِنْجِيلِ.",
+        "textBangla": "সময় পূর্ণ হয়েছে এবং ঈশ্বরের রাজ্য সন্নিকট; অতএব খাঁটি তওবা কর এবং সত্য বাণীতে বিশ্বাস স্থাপন কর।",
+        "textEnglish": "The time has come, the kingdom of God has come near. Repent and believe the good news!"
+      },
+      {
+        "verseNumber": 2,
+        "reference": "মার্ক ৯:২৩",
+        "textPrimary": "كُلُّ شَيْءٍ مُسْتَطَاعٌ لِلْمُؤْمِنِ.",
+        "textBangla": "ঈসা বললেন: যে অবিচল বিশ্বাস রাখে, তার পক্ষে সবকিছুই সম্ভব।",
+        "textEnglish": "Everything is possible for one who believes."
+      },
+      {
+        "verseNumber": 3,
+        "reference": "মার্ক ১০:৪৩-৪৫",
+        "textPrimary": "بَلْ مَنْ أَرَادَ أَنْ يَصِيرَ فِيكُمْ عَظِيمًا، يَكُونُ لَكُمْ خَادِمًا... لأَنَّ ابْنَ الإِنْسَانِ أَيْضًا لَمْ يَأْتِ لِيُخْدَمَ بَلْ لِيَخْدِمَ.",
+        "textBangla": "তোমাদের মধ্যে যে মহৎ ও নেতা হতে চায়, সে যেন সকলের বিনম্র সেবক হয়; কারণ মানবপুত্রও সেবা গ্রহণ করতে আসেননি, বরং সেবা করতে এবং বহু মানুষের মুক্তির জন্য জীবন উৎসর্গ করতে এসেছেন।",
+        "textEnglish": "Whoever wants to become great among you must be your servant... For even the Son of Man did not come to be served, but to serve."
+      },
+      {
+        "verseNumber": 4,
+        "reference": "মার্ক ১২:২৯-৩১ (সর্বশ্রেষ্ঠ হুকুম)",
+        "textPrimary": "أَوَّلُ كُلِّ الْوَصَايَا هِيَ: اسْمَعْ يَا إِسْرَائِيلُ. الرَّبُّ إِلهُنَا رَبٌّ وَاحِدٌ. وَتُحِبُّ الرَّبَّ إِلهَكَ مِنْ كُلِّ قَلْبِكَ، وَمِنْ كُلِّ نَفْسِكَ، وَمِنْ كُلِّ فِكْرِكَ، وَمِنْ كُلِّ قُدْرَتِكَ... وَثَانِيَةٌ مِثْلُهَا هِيَ: تُحِبُّ قَرِيبَكَ كَنَفْسِكَ.",
+        "textBangla": "ঈসা উত্তর দিলেন: সর্বপ্রধান হুকুম হলো—'হে মানব, শোনো: আমাদের প্রভু ঈশ্বর এক ও অদ্বিতীয়। তুমি তোমার সমস্ত অন্তর, সমস্ত প্রাণ, সমস্ত বুদ্ধি ও সমস্ত শক্তি দিয়ে তোমার প্রভু ঈশ্বরকে মহব্বত করবে।' আর দ্বিতীয়টি হলো—'তুমি তোমার প্রতিবেশীকে নিজের মতো ভালোবাসবে।' এর চেয়ে মহৎ কোনো হুকুম নেই।",
+        "textEnglish": "The most important one is this: 'Hear, O Israel: The Lord our God, the Lord is one. Love the Lord your God with all your heart and with all your soul and with all your mind and with all your strength.' The second is this: 'Love your neighbor as yourself.'"
+      },
+      {
+        "verseNumber": 5,
+        "reference": "মার্ক ১১:২৪",
+        "textPrimary": "كُلُّ مَا تَطْلُبُونَهُ حِينَمَا تُصَلُّونَ، فَآمِنُوا أَنْ تَنَالُوهُ، فَيَكُونَ لَكُمْ.",
+        "textBangla": "প্রার্থনা করার সময় তোমরা যা কিছু যাঞ্চা কর, বিশ্বাস রাখো যে তা প্রাপ্ত হয়েছ, তবে তা তোমাদের প্রদান করা হবে।",
+        "textEnglish": "Whatever you ask for in prayer, believe that you have received it, and it will be yours."
+      },
+      {
+        "verseNumber": 6,
+        "reference": "মার্ক ১১:২৫",
+        "textPrimary": "وَمَتَى وَقَفْتُمْ تُصَلُّونَ، فَاغْفِرُوا إِنْ كَانَ لَكُمْ عَلَى أَحَدٍ شَيْءٌ.",
+        "textBangla": "যখন তোমরা প্রার্থনায় দাঁড়াও, যদি কারো প্রতি তোমাদের কোনো ক্ষোভ বা অভিযোগ থাকে তবে তাকে নিঃশর্ত ক্ষমা কর, যেন পরম পিতা তোমাদেরও পাপ মার্জনা করেন।",
+        "textEnglish": "And when you stand praying, if you hold anything against anyone, forgive them."
+      },
+      {
+        "verseNumber": 7,
+        "reference": "মার্ক ৮:৩৬",
+        "textPrimary": "لأَنَّهُ مَاذَا يَنْتَفِعُ الإِنْسَانُ لَوْ رَبِحَ الْعَالَمَ كُلَّهُ وَخَسِرَ نَفْسَهُ؟",
+        "textBangla": "কারণ মানুষ যদি সমগ্র পৃথিবীও লাভ করে কিন্তু নিজের আত্মাকে বিনষ্ট করে, তবে তার কী লাভ হবে?",
+        "textEnglish": "What good is it for someone to gain the whole world, yet forfeit their soul?"
+      },
+      {
+        "verseNumber": 8,
+        "reference": "মার্ক ৯:৫০",
+        "textPrimary": "لِيَكُنْ لَكُمْ فِي أَنْفُسِكُمْ مِلْحٌ، وَسَالِمُوا بَعْضُكُمْ بَعْضًا.",
+        "textBangla": "লবণ উত্তম; তোমরা অন্তরে সেই গুণ ধরে রাখো এবং পরস্পরের মধ্যে পরম শান্তি বজায় রাখো।",
+        "textEnglish": "Have salt among yourselves, and be at peace with each other."
+      },
+      {
+        "verseNumber": 9,
+        "reference": "মার্ক ৪:৩৯",
+        "textPrimary": "فَقَامَ وَانْتَهَرَ الرِّيحَ، وَقَالَ لِلْبَحْرِ: «اسْكُتْ! اِبْكَمْ!». فَسَكَنَتِ الرِّيحُ وَصَارَ هُدُوءٌ عَظِيمٌ.",
+        "textBangla": "তিনি জাগ্রত হয়ে ঝড়ো বাতাসকে ধমক দিলেন এবং সমুদ্রকে বললেন: শান্ত হও! স্থির হও! অমনি ঝড় থেমে গেল এবং চারপাশ শান্ত হয়ে এলো।",
+        "textEnglish": "He got up, rebuked the wind and said to the waves, 'Quiet! Be still!' Then the wind died down and it was completely calm."
+      },
+      {
+        "verseNumber": 10,
+        "reference": "মার্ক ১২:৪৪",
+        "textPrimary": "فَهذِهِ مِنْ إِعْوَازِهَا أَلْقَتْ كُلَّ مَا عِنْدَهَا، كُلَّ مَعِيشَتِهَا.",
+        "textBangla": "এই নিঃস্ব বিধবা নারী নিজের চরম অভাবের মাঝেও তার সঞ্চিত সর্বস্ব পরম শ্রদ্ধায় দান করেছে; ধনীদের প্রাচুর্যের দানের চেয়ে এর মূল্য অনেক বেশি।",
+        "textEnglish": "All gave out of their wealth; but she, out of her poverty, put in everything—all she had to live on."
+      },
+      {
+        "verseNumber": 11,
+        "reference": "মার্ক ১২:২৯-৩১ (সর্বপ্রধান আজ্ঞা)",
+        "textPrimary": "Ἄκουε, Ἰσραήλ, Κύριος ὁ θεὸς ἡμῶν Κύριος εἷς ἐστιν... Ἀγαπήσεις τὸν πλησίον σου ὡς σεαυτόν.",
+        "textBangla": "ঈসা উত্তর দিলেন: প্রধান আজ্ঞা এই—শোন হে ইস্রায়েল, আমাদের প্রভু ঈশ্বর এক। এবং তুমি তোমার সমস্ত হৃদয় ও প্রাণ দিয়ে ঈশ্বরকে ভালোবাসবে, এবং প্রতিবেশীকে নিজের মতো ভালোবাসবে।",
+        "textEnglish": "Hear, O Israel: The Lord our God, the Lord is one. Love the Lord your God with all your heart... Love your neighbor as yourself."
+      },
+      {
+        "verseNumber": 12,
+        "reference": "মার্ক ১০:১৪ (শিশুদের প্রতি স্নেহ)",
+        "textPrimary": "Ἄφετε τὰ παιδία ἔρχεσθαι πρός με... τῶν γὰρ τοιούτων ἐστὶν ἡ βασιλεία τοῦ θεοῦ.",
+        "textBangla": "ঈসা বললেন: শিশুদের আমার কাছে আসতে দাও, তাদের বাধা দিও না; কারণ ঈশ্বরের রাজ্য এমন ব্যক্তিদেরই।",
+        "textEnglish": "Jesus said, 'Let the little children come to me, and do not hinder them, for the kingdom of God belongs to such as these.'"
+      }
+    ]
+  },
+  {
+    "id": "injeel_3",
+    "chapterNumber": 3,
+    "nameBn": "পবিত্র সুসমাচার: লূক শরিফ",
+    "nameOriginal": "الإنجيل بحسب لوقا",
+    "nameEn": "The Gospel According to Luke",
+    "classificationBn": "ইঞ্জিল শরিফ • দয়া, পরোপকার ও ক্ষমাশীলতা",
+    "verseCount": 13,
+    "summaryBn": "দয়ার পরাকাষ্ঠা সামারীয়ের উপমা (Good Samaritan), পথভ্রষ্ট পুত্রের অনুতাপ ও পিতার ক্ষমার গল্প এবং দুর্বল ও নিঃস্বদের প্রতি অপার মমতা।",
+    "bismillahRequired": true,
+    "verses": [
+      {
+        "verseNumber": 1,
+        "reference": "লূক ৪:১৮-১৯",
+        "textPrimary": "رُوحُ الرَّبِّ عَلَيَّ، لأَنَّهُ مَسَحَنِي لأُبَشِّرَ الْمَسَاكِينَ، أَرْسَلَنِي لأَشْفِيَ الْمُنْكَسِرِي الْقُلُوبِ، لأُنَادِيَ لِلْمَأْسُورِينَ بِالإِطْلاَقِ وَلِلْعُمْيِ بِالْبَصَرِ.",
+        "textBangla": "প্রভুর পবিত্র আত্মা আমার ওপর অধিষ্ঠিত, কারণ তিনি আমাকে নিঃস্বদের কাছে সুসংবাদ প্রচার করতে এবং ভগ্নহৃদয়দের আরোগ্য দান করতে, বন্দীদের মুক্তির ঘোষণা দিতে এবং অন্ধদের দৃষ্টি ফিরিয়ে দিতে মনোনীত করেছেন।",
+        "textEnglish": "The Spirit of the Lord is on me, because he has anointed me to proclaim good news to the poor. He has sent me to proclaim freedom for the prisoners and recovery of sight for the blind."
+      },
+      {
+        "verseNumber": 2,
+        "reference": "লূক ৬:৩৬",
+        "textPrimary": "فَكُونُوا رُحَمَاءَ كَمَا أَنَّ أَبَاكُمْ أَيْضًا رَحِيمٌ.",
+        "textBangla": "তোমরা দয়াশীল ও ক্ষমাশীল হও, যেমন তোমাদের করুণাময় সৃষ্টিকর্তাও পরম দয়াময়।",
+        "textEnglish": "Be merciful, just as your Father is merciful."
+      },
+      {
+        "verseNumber": 3,
+        "reference": "লূক ৬:৩৭",
+        "textPrimary": "وَلاَ تَدِينُوا فَلاَ تُدَانُوا. لاَ تَقْضُوا عَلَى أَحَدٍ فَلاَ يُقْضَى عَلَيْكُمْ. اِغْفِرُوا يُغْفَرْ لَكُمْ.",
+        "textBangla": "অন্যকে বিচার করো না, তবে তোমাদেরও বিচার করা হবে না; অন্যকে দোষী সাব্যস্ত করো না, তবে তোমরাও নির্দোষ গণ্য হবে; ক্ষমা কর, তবে তোমরাও ক্ষমা পাবে।",
+        "textEnglish": "Do not judge, and you will not be judged. Do not condemn, and you will not be condemned. Forgive, and you will be forgiven."
+      },
+      {
+        "verseNumber": 4,
+        "reference": "লূক ১০:২৭",
+        "textPrimary": "تُحِبُّ الرَّبَّ إِلهَكَ مِنْ كُلِّ قَلْبِكَ... وَقَرِيبَكَ كَنَفْسِكَ.",
+        "textBangla": "তুমি তোমার সমস্ত অন্তঃকরণ ও সমস্ত প্রাণ দিয়ে সৃষ্টিকর্তাকে মহব্বত করবে, এবং তোমার প্রতিবেশীকে নিজের মতো ভালোবাসবে।",
+        "textEnglish": "Love the Lord your God with all your heart... and love your neighbor as yourself."
+      },
+      {
+        "verseNumber": 5,
+        "reference": "লূক ১০:৩৩-৩৭ (উত্তম সামারীয়ের উপমা)",
+        "textPrimary": "لكِنَّ سَامِرِيًّا مُسَافِرًا جَاءَ إِلَيْهِ، وَلَمَّا رَآهُ تَحَنَّنَ... فَقَالَ لَهُ يَسُوعُ: «اذْهَبْ أَنْتَ أَيْضًا وَاصْنَعْ هكَذَا».",
+        "textBangla": "আহত অসহায় পথচারীকে দেখে একজন মুসাফির পরম মমতায় তার ক্ষতে তেল লাগিয়ে সেবা করলেন এবং আশ্রয় দিলেন। ঈসা বললেন: যাও, তুমিও মানুষের প্রতি এমন নিঃস্বার্থ পরোপকার কর।",
+        "textEnglish": "A Samaritan came where the man was; and when he saw him, he took pity on him... Jesus told him, 'Go and do likewise.'"
+      },
+      {
+        "verseNumber": 6,
+        "reference": "লূক ১২:১৫",
+        "textPrimary": "انْظُرُوا وَتَحَفَّظُوا مِنَ الطَّمَعِ، فَإِنَّهُ مَتَى كَانَ لأَحَدٍ كَثِيرٌ فَلَيْسَتْ حَيَاتُهُ مِنْ أَمْوَالِهِ.",
+        "textBangla": "সতর্ক হও এবং সর্বপ্রকার লোভ-লালসা থেকে নিজেকে রক্ষা কর; কারণ মানুষের প্রচুর সম্পদ থাকলেও সেই ধনে তার প্রকৃত জীবন নির্ভর করে না।",
+        "textEnglish": "Watch out! Be on your guard against all kinds of greed; life does not consist in an abundance of possessions."
+      },
+      {
+        "verseNumber": 7,
+        "reference": "লূক ১৫:২০ (অনুতপ্ত সন্তানের প্রত্যাবর্তন)",
+        "textPrimary": "وَإِذْ كَانَ لَمْ يَزَلْ بَعِيدًا رَآهُ أَبُوهُ، فَتَحَنَّنَ وَرَكَضَ وَوَقَعَ عَلَى عُنُقِهِ وَقَبَّلَهُ.",
+        "textBangla": "অনুতপ্ত সন্তান যখন বহুদূরে ছিল, পিতা তাকে দেখে পরম স্নেহে ছুটে গেলেন, বুকে জড়িয়ে ধরে চুম্বন করলেন এবং আনন্দ উদযাপন করলেন। অনুতপ্ত আত্মায় স্বর্গে এমন মহা আনন্দ হয়।",
+        "textEnglish": "While he was still a long way off, his father saw him and was filled with compassion for him; he ran to his son, threw his arms around him and kissed him."
+      },
+      {
+        "verseNumber": 8,
+        "reference": "লূক ১৫:৭",
+        "textPrimary": "إِنَّهُ هكَذَا يَكُونُ فَرَحٌ فِي السَّمَاءِ بِخَاطِئٍ وَاحِدٍ يَتُوبُ.",
+        "textBangla": "আমি তোমাদের বলছি, একজন পাপীও যদি সত্যিকার অর্থে তওবা ও অনুতাপ করে, তবে তার জন্য ঊর্ধ্বজগতে যে আনন্দ হয় তা বহু আত্মসন্তুষ্ট ব্যক্তির চেয়েও মহিমান্বিত।",
+        "textEnglish": "There will be more rejoicing in heaven over one sinner who repents than over ninety-nine respectable people who do not need to repent."
+      },
+      {
+        "verseNumber": 9,
+        "reference": "লূক ১৮:১৪",
+        "textPrimary": "لأَنَّ كُلَّ مَنْ يَرْفَعُ نَفْسَهُ يَتَّضِعُ، وَمَنْ يَضَعُ نَفْسَهُ يَرْتَفِعُ.",
+        "textBangla": "কারণ যে কেউ নিজেকে বড় ও অহংকারী করে তুলবে তাকে বিনীত করা হবে, আর যে ব্যক্তি নিজেকে বিনীত ও নিরহংকার রাখবে তাকে উচ্চ মর্যাদায় ভূষিত করা হবে।",
+        "textEnglish": "For all those who exalt themselves will be humbled, and those who humble themselves will be exalted."
+      },
+      {
+        "verseNumber": 10,
+        "reference": "লূক ২৩:৩৪",
+        "textPrimary": "يَاأَبَتَاهُ، اغْفِرْ لَهُمْ، لأَنَّهُمْ لاَ يَعْلَمُونَ مَاذَا يَفْعَلُونَ.",
+        "textBangla": "হে পরম পিতা, এদের ক্ষমা করুন; কারণ এরা বুঝতে পারছে না এরা কী করছে।",
+        "textEnglish": "Father, forgive them, for they do not know what they are doing."
+      },
+      {
+        "verseNumber": 11,
+        "reference": "লূক ১:৪৬-৪৯ (মরিয়মের স্তোত্র)",
+        "textPrimary": "Μεγαλύνει ἡ ψυχή μου τὸν Κύριον, καὶ ἠγαλλίασεν τὸ πνεῦμά μου ἐπὶ τῷ θεῷ τῷ σωτῆρί μου",
+        "textBangla": "মরিয়ম বললেন: আমার প্রাণ প্রভুর মহিমা কীর্তন করছে, এবং আমার আত্মা আমার ত্রাণকর্তা ঈশ্বরে আনন্দিত হয়েছে।",
+        "textEnglish": "Mary said: 'My soul glorifies the Lord and my spirit rejoices in God my Savior.'"
+      },
+      {
+        "verseNumber": 12,
+        "reference": "লূক ১০:২৭ (দয়ালু শমরীয়ের প্রেরণা)",
+        "textPrimary": "Ἀγαπήσεις Κύριον τὸν θεόν σου... καὶ τὸν πλησίον σου ὡς σεαυτόν.",
+        "textBangla": "তুমি তোমার ঈশ্বর প্রভুকে তোমার সমস্ত হৃদয় দিয়ে ভালোবাসবে এবং তোমার প্রতিবেশীকে নিজের মতো ভালোবাসবে।",
+        "textEnglish": "Love the Lord your God with all your heart... and, Love your neighbor as yourself."
+      },
+      {
+        "verseNumber": 13,
+        "reference": "লূক ১৫:২৪ (হারানো পুত্রের প্রত্যাবর্তন)",
+        "textPrimary": "ὅτι οὗτος ὁ υἱός μου νεκρὸς ἦν καὶ ἀνέζησεν, ἀπολωλὼς ἦν καὶ εὑρέθη.",
+        "textBangla": "পিতা বললেন: আনন্দ কর, কারণ আমার এই পুত্র মরে গিয়েছিল, আবার জীবিত হয়েছে; হারিয়ে গিয়েছিল, আবার তাকে পাওয়া গেছে।",
+        "textEnglish": "'For this son of mine was dead and is alive again; he was lost and is found.' And they began to celebrate."
+      }
+    ]
+  },
+  {
+    "id": "injeel_4",
+    "chapterNumber": 4,
+    "nameBn": "পবিত্র সুসমাচার: যোহন শরিফ",
+    "nameOriginal": "الإنجيل بحسب يوحنا",
+    "nameEn": "The Gospel According to John",
+    "classificationBn": "ইঞ্জিল শরিফ • কালামুল্লাহ, সত্যের আলো ও পরম মহব্বত",
+    "verseCount": 14,
+    "summaryBn": "আদিতে আল্লাহর পবিত্র বাণী (কালামুল্লাহ), বিশ্বজগতের জ্যোতির্ময় আলো, আধ্যাত্মিক সত্য এবং পরস্পরকে নিঃস্বার্থভাবে ভালোবাসার মহাবাণী।",
+    "bismillahRequired": true,
+    "verses": [
+      {
+        "verseNumber": 1,
+        "reference": "যোহন ১:১-৩",
+        "textPrimary": "فِي الْبَدْءِ كَانَ الْكَلِمَةُ، وَالْكَلِمَةُ كَانَ عِنْدَ اللهِ، وَكَانَ الْكَلِمَةُ اللهَ. هذَا كَانَ فِي الْبَدْءِ عِنْدَ اللهِ. كُلُّ شَيْءٍ بِهِ كَانَ.",
+        "textBangla": "আদিতে বাণী (কালামুল্লাহ) বিদ্যমান ছিলেন; সেই বাণী আল্লাহর সান্নিধ্যে ছিলেন। সৃষ্টির প্রারম্ভেই সেই বাণী আল্লাহর কাছে ছিলেন; তাঁর দ্বারাই সমস্ত কিছু সৃষ্টি হয়েছে।",
+        "textEnglish": "In the beginning was the Word, and the Word was with God, and the Word was divine. Through him all things were made."
+      },
+      {
+        "verseNumber": 2,
+        "reference": "যোহন ১:৪-৫",
+        "textPrimary": "فِيهِ كَانَتِ الْحَيَاةُ، وَالْحَيَاةُ كَانَتْ نُورَ النَّاسِ، وَالنُّورُ يُضِيءُ فِي الظُّلْمَةِ، وَالظُّلْمَةُ لَمْ تُدْرِكْهُ.",
+        "textBangla": "তাঁর মধ্যেই ছিল প্রকৃত জীবন, আর সেই জীবনই ছিল সমগ্র মানবজাতির জন্য আলো। সেই আলো অন্ধকারের মাঝে উদ্ভাসিত হয়, আর অন্ধকার কখনো তাকে পরাজিত করতে পারে না।",
+        "textEnglish": "In him was life, and that life was the light of all mankind. The light shines in the darkness, and the darkness has not overcome it."
+      },
+      {
+        "verseNumber": 3,
+        "reference": "যোহন ৪:২৪",
+        "textPrimary": "اَللهُ رُوحٌ. وَالَّذِينَ يَسْجُدُونَ لَهُ فَبِالرُّوحِ وَالْحَقِّ يَنْبَغِي أَنْ يَسْجُدُوا.",
+        "textBangla": "ঈশ্বর পরম পবিত্র আত্মা; আর যারা তাঁর এবাদত ও উপাসনা করে, তাদের অবশ্যই আত্মায় ও সত্যে একাগ্রচিত্তে তাঁর উপাসনা করতে হবে।",
+        "textEnglish": "God is spirit, and his worshipers must worship in the Spirit and in truth."
+      },
+      {
+        "verseNumber": 4,
+        "reference": "যোহন ৮:১২",
+        "textPrimary": "أَنَا هُوَ نُورُ الْعَالَمِ. مَنْ يَتْبَعْنِي فَلاَ يَمْشِي فِي الظُّلْمَةِ بَلْ يَكُونُ لَهُ نُورُ الْحَيَاةِ.",
+        "textBangla": "আমিই এই পৃথিবীর আলো; যে সত্যকে অনুসরণ করে সে কখনো অন্ধকারে হাঁটবে না, বরং সে জীবনের অফুরন্ত জ্যোতি লাভ করবে।",
+        "textEnglish": "I am the light of the world. Whoever follows me will never walk in darkness, but will have the light of life."
+      },
+      {
+        "verseNumber": 5,
+        "reference": "যোহন ৮:৩২",
+        "textPrimary": "وَتَعْرِفُونَ الْحَقَّ، وَالْحَقُّ يُحَرِّرُكُمْ.",
+        "textBangla": "তোমরা সত্যকে জানতে পারবে, আর সেই সত্যই তোমাদের সমস্ত বন্ধন থেকে মুক্ত করবে।",
+        "textEnglish": "Then you will know the truth, and the truth will set you free."
+      },
+      {
+        "verseNumber": 6,
+        "reference": "যোহন ১৩:৩৪-৩৫",
+        "textPrimary": "وَصِيَّةً جَدِيدَةً أَنَا أُعْطِيكُمْ: أَنْ تُحِبُّوا بَعْضُكُمْ بَعْضًا. كَمَا أَحْبَبْتُكُمْ أَنَا تُحِبُّونَ أَنْتُمْ أَيْضًا بَعْضُكُمْ بَعْضًا. بِهذَا يَعْرِفُ الْجَمِيعُ أَنَّكُمْ تلاَمِيذِي: إِنْ كَانَ لَكُمْ حُبٌّ بَعْضًا لِبَعْضٍ.",
+        "textBangla": "আমি তোমাদের এক নতুন হুকুম দিচ্ছি: তোমরা পরস্পরকে ভালোবাসো। আমি যেমন তোমাদের ভালোবেসেছি, তোমরাও তেমনই পরস্পরকে ভালোবাসবে। তোমরা যদি পরস্পরকে এমন নিঃস্বার্থ ভালোবাসো, তবে এর মাধ্যমেই সকলে জানবে যে তোমরা সত্যের অনুসারী।",
+        "textEnglish": "A new command I give you: Love one another. As I have loved you, so you must love one another. By this everyone will know that you are my disciples, if you love one another."
+      },
+      {
+        "verseNumber": 7,
+        "reference": "যোহন ১৪:২৭",
+        "textPrimary": "سَلاَمًا أَتْرُكُ لَكُمْ. سَلاَمِي أُعْطِيكُمْ. لَيْسَ كَمَا يُعْطِي الْعَالَمُ أُعْطِيكُمْ أَنَا. لاَ تَضْطَرِبْ قُلُوبُكُمْ وَلاَ تَرْهَبْ.",
+        "textBangla": "আমি তোমাদের জন্য শান্তি রেখে যাচ্ছি; আমার পবিত্র শান্তি আমি তোমাদের দান করছি। পৃথিবী যেভাবে দেয় আমি সেভাবে দিই না। তোমাদের হৃদয় যেন কখনো ব্যাকুল বা শঙ্কিত না হয়।",
+        "textEnglish": "Peace I leave with you; my peace I give you. I do not give to you as the world gives. Do not let your hearts be troubled and do not be afraid."
+      },
+      {
+        "verseNumber": 8,
+        "reference": "যোহন ১৫:১২-১৩",
+        "textPrimary": "هذِهِ هِيَ وَصِيَّتِي: أَنْ تُحِبُّوا بَعْضُكُمْ بَعْضًا كَمَا أَحْبَبْتُكُمْ. لَيْسَ لأَحَدٍ حُبٌّ أَعْظَمُ مِنْ هذَا: أَنْ يَضَعَ أَحَدٌ نَفْسَهُ لأَجْلِ أَحِبَّائِهِ.",
+        "textBangla": "এই হলো আমার উপদেশ: তোমরা পরস্পরকে তেমন ভালোবাসো যেমন আমি তোমাদের ভালোবেসেছি। বন্ধুদের কল্যাণের জন্য নিজের প্রাণ উৎসর্গ করার চেয়ে মহৎ ভালোবাসা আর কিছুই হতে পারে না।",
+        "textEnglish": "My command is this: Love each other as I have loved you. Greater love has no one than this: to lay down one’s life for one’s friends."
+      },
+      {
+        "verseNumber": 9,
+        "reference": "যোহন ১৬:৩৩",
+        "textPrimary": "قَدْ كَلَّمْتُكُمْ بِهذَا لِيَكُونَ لَكُمْ فِيَّ سَلاَمٌ. فِي الْعَالَمِ سَيَكُونُ لَكُمْ ضِيقٌ، وَلكِنْ ثِقُوا: أَنَا قَدْ غَلَبْتُ الْعَالَمَ.",
+        "textBangla": "আমি তোমাদের এই কথাগুলো বললাম যেন তোমরা আমার মধ্যে পরম প্রশান্তি লাভ কর। এই পৃথিবীতে তোমাদের নানাবিধ ক্লেশ ও পরীক্ষা আসবে; কিন্তু সাহস রাখো, সত্য এই বিশ্বজগৎকে জয় করেছে।",
+        "textEnglish": "In this world you will have trouble. But take heart! I have overcome the world."
+      },
+      {
+        "verseNumber": 10,
+        "reference": "যোহন ১৭:৩",
+        "textPrimary": "وَهذِهِ هِيَ الْحَيَاةُ الأَبَدِيَّةُ: أَنْ يَعْرِفُوكَ أَنْتَ الإِلهَ الْحَقِيقِيَّ وَحْدَكَ.",
+        "textBangla": "আর অনন্ত জীবন এই: তারা যেন আপনাকে, একমাত্র সত্য উপাস্যকে প্রত্যক্ষ উপলব্ধি করতে পারে।",
+        "textEnglish": "Now this is eternal life: that they know you, the only true God."
+      },
+      {
+        "verseNumber": 11,
+        "reference": "যোহন ১:১-৫ (কালজয়ী বাক্য)",
+        "textPrimary": "Ἐν ἀρχῇ ἦν ὁ λόγος, καὶ ὁ λόγος ἦν πρὸς τὸν θεόν, καὶ θεὸς ἦν ὁ λόγος... καὶ τὸ φῶς ἐν τῇ σκοτίᾳ φαίνει",
+        "textBangla": "আদিতে বাক্য ছিলেন, এবং বাক্য ঈশ্বরের সঙ্গে ছিলেন, এবং বাক্য ঈশ্বর ছিলেন। তাঁর মধ্যে জীবন ছিল, এবং সেই জীবন ছিল মানুষের আলো। আলো অন্ধকারে দীপ্তি দিচ্ছে।",
+        "textEnglish": "In the beginning was the Word, and the Word was with God, and the Word was God... In him was life, and that life was the light of all mankind."
+      },
+      {
+        "verseNumber": 12,
+        "reference": "যোহন ৩:১৬ (ঈশ্বরের প্রেম)",
+        "textPrimary": "Οὕτως γὰρ ἠγάπησεν ὁ θεὸς τὸν κόσμον, ὥστε τὸν υἱὸν τὸν μονογενῆ ἔδωκεν",
+        "textBangla": "কারণ ঈশ্বর জগতকে এমন প্রেম করলেন যে তাঁর একমাত্র পুত্রকে দান করলেন, যেন যে কেউ তাঁতে বিশ্বাস করে সে বিনষ্ট না হয়ে অনন্ত জীবন পায়।",
+        "textEnglish": "For God so loved the world that he gave his one and only Son, that whoever believes in him shall not perish but have eternal life."
+      },
+      {
+        "verseNumber": 13,
+        "reference": "যোহন ১৪:৬ (পথ, সত্য ও জীবন)",
+        "textPrimary": "Ἐγώ εἰμι ἡ ὁδὸς καὶ ἡ ἀλήθεια καὶ ἡ ζωή·",
+        "textBangla": "ঈসা তাকে বললেন: আমিই পথ, সত্য ও জীবন; পিতার কাছে যাওয়ার একমাত্র পথ।",
+        "textEnglish": "Jesus answered, 'I am the way and the truth and the life. No one comes to the Father except through me.'"
+      },
+      {
+        "verseNumber": 14,
+        "reference": "যোহন ১৫:১২-১৩ (পরম প্রেম)",
+        "textPrimary": "αὕτη ἐστὶν ἡ ἐντολὴ ἡ ἐμή, ἵνα ἀγαπᾶτε ἀλλήλους καθὼς ἠγάπησα ὑμᾶς.",
+        "textBangla": "আমার আজ্ঞা এই: তোমরা একে অপরকে প্রেম কর, যেমন আমি তোমাদের প্রেম করেছি। বন্ধুর জন্য নিজের প্রাণ দান করার চেয়ে বড় প্রেম আর নেই।",
+        "textEnglish": "My command is this: Love each other as I have loved you. Greater love has no one than this: to lay down one's life for one's friends."
+      }
+    ]
+  },
+  {
+    "id": "injeel_5",
+    "chapterNumber": 5,
+    "nameBn": "প্রেরিতদের কার্যবিবরণ (আমালুর রুসুল)",
+    "nameOriginal": "Πράξεις Ἀποστόλων / أعمال الرسل",
+    "nameEn": "Acts of the Apostles",
+    "classificationBn": "পবিত্র ইঞ্জিল • প্রেরিতদের পবিত্র ইতিহাস ও আত্মিক জাগরণ",
+    "verseCount": 10,
+    "summaryBn": "পবিত্র আত্মার আগমন, আদি বিশ্বাসের মণ্ডলি গঠন, সত্যের সাক্ষ্য এবং বিশ্বব্যাপী সুসমাচার প্রচারের ঐতিহাসিক বিবরণ।",
+    "bismillahRequired": false,
+    "verses": [
+      {
+        "verseNumber": 1,
+        "reference": "প্রেরিত ১:৮",
+        "textPrimary": "ἀλλὰ λήμψεσθε δύναμιν ἐπελθόντος τοῦ ἁγίου πνεύματος ἐφ' ὑμᾶς, καὶ ἔσεσθέ μου μάρτυρες",
+        "textPhonetic": "আল্লা লেমসেস্থে দিনামিন...",
+        "textBangla": "কিন্তু পবিত্র আত্মা তোমাদের ওপর আসলে তোমরা শক্তি পাবে; এবং তোমরা জেরুসালেমে ও সমস্ত যিহূদিয়ায় এবং পৃথিবীর প্রান্ত পর্যন্ত আমার সাক্ষী হবে।",
+        "textEnglish": "But you will receive power when the Holy Spirit comes on you; and you will be my witnesses in Jerusalem, and in all Judea and Samaria, and to the ends of the earth."
+      },
+      {
+        "verseNumber": 2,
+        "reference": "প্রেরিত ২:১-৪",
+        "textPrimary": "Καὶ ἐν τῷ συμπληροῦσθαι τὴν ἡμέραν τῆς πεντηκοστῆς ἦσαν πάντες ὁμοῦ ἐπὶ τὸ αὐτό.",
+        "textPhonetic": "কাই এন তো সিমপ্লিরূস্থাই...",
+        "textBangla": "যখন পঞ্চাশত্তমীর দিন এলো, তখন তারা সকলে একমনে একস্থানে সমবেত ছিলেন। হঠাৎ স্বর্গ থেকে এক প্রবল বাতাসের শব্দের মতো ধ্বনি হলো এবং তারা পবিত্র আত্মায় পূর্ণ হলেন।",
+        "textEnglish": "When the day of Pentecost came, they were all together in one place. Suddenly a sound like the blowing of a violent wind came from heaven and they were all filled with the Holy Spirit."
+      },
+      {
+        "verseNumber": 3,
+        "reference": "প্রেরিত ২:৪৪-৪৭",
+        "textPrimary": "πάντες δὲ οἱ πιστεύοντες ἦσαν ἐπὶ τὸ αὐτὸ καὶ εἶχον ἅπαντα κοινά",
+        "textPhonetic": "পান্তেস দে হোই পিস্তেওনতেস...",
+        "textBangla": "বিশ্বাসীরা সকলে একত্রিত থাকতেন এবং তাদের সব কিছুতেই পারস্পরিক অংশীদারিত্ব ছিল। তারা আনন্দ ও সরল হৃদয়ে আহার করতেন এবং পরমেশ্বরের প্রশংসা করতেন।",
+        "textEnglish": "All the believers were together and had everything in common. They broke bread in their homes and ate together with glad and sincere hearts, praising God."
+      },
+      {
+        "verseNumber": 4,
+        "reference": "প্রেরিত ৪:৩২",
+        "textPrimary": "Τοῦ δὲ πλήθους τῶν πιστευσάντων ἦν καρδία καὶ ψυχὴ μία",
+        "textPhonetic": "তূ দে প্লেথূস তোন পিস্তেওসানতোন...",
+        "textBangla": "বিশ্বাসীদের দলের হৃদয় ও প্রাণ এক ছিল; তাদের কেউ নিজের সম্পত্তি নিজের বলে দাবি করত না, বরং তাদের সব কিছুতেই সমভাগ ছিল।",
+        "textEnglish": "All the believers were one in heart and mind. No one claimed that any of their possessions was their own, but they shared everything they had."
+      },
+      {
+        "verseNumber": 5,
+        "reference": "প্রেরিত ৯:৩-৬",
+        "textPrimary": "ἐν δὲ τῷ πορεύεσθαι ἐγένετο αὐτὸν ἐγγίζειν τῇ Δαμασκῷ, ἐξαίφνης τε αὐτὸν περιήστραψεν φῶς ἐκ τοῦ οὐρανοῦ",
+        "textPhonetic": "এন দে তো পরেওয়েস্থাই...",
+        "textBangla": "তিনি যখন দামেস্কের কাছাকাছি পৌঁছালেন, হঠাৎ আকাশ থেকে এক অলৌকিক জ্যোতি তাঁর চারদিকে দীপ্তিমান হলো। তিনি মাটিতে পড়ে গেলেন এবং এক বাণী শুনলেন: শৌল, শৌল, কেন তুমি আমাকে তাড়না করছ?",
+        "textEnglish": "As he neared Damascus on his journey, suddenly a light from heaven flashed around him. He fell to the ground and heard a voice say to him, 'Saul, Saul, why do you persecute me?'"
+      },
+      {
+        "verseNumber": 6,
+        "reference": "প্রেরিত ১০:৩৪-৩৫",
+        "textPrimary": "Ἀνοίξας δὲ Πέτρος τὸ στόμα εἶπεν· Ἐπ' ἀληθείας καταλαμβάνομαι ὅτι οὐκ ἔστιν προσωπολήμπτης ὁ θεός",
+        "textPhonetic": "আনইক্সাস দে পেত্রোস...",
+        "textBangla": "তখন পিতর কথা বলতে লাগলেন: আমি প্রকৃতপক্ষে বুঝতে পারছি যে ঈশ্বর কোনো পক্ষপাতিত্ব করেন না; বরং প্রত্যেক জাতির মধ্যে যে কেউ তাঁকে ভয় করে ও সৎকর্ম করে, সে তাঁর গ্রহণযোগ্য।",
+        "textEnglish": "Then Peter began to speak: 'I now realize how true it is that God does not show favoritism but accepts from every nation the one who fears him and does what is right.'"
+      },
+      {
+        "verseNumber": 7,
+        "reference": "প্রেরিত ১৬:৩০-৩১",
+        "textPrimary": "Κύριοι, τί με δεῖ ποιεῖν ἵνα σωθῶ; οἱ δὲ εἶπαν· Πίστευσον ἐπὶ τὸν κύριον Ἰησοῦν, καὶ σωθήσῃ σὺ καὶ ὁ οἶκός σου.",
+        "textPhonetic": "কিরিওই, তি মে দেই পইইন...",
+        "textBangla": "কারাধ্যক্ষ জিজ্ঞেস করলেন: মহাশয়গণ, পরিত্রাণ পেতে হলে আমাকে কী করতে হবে? তাঁরা বললেন: প্রভু ঈসায় বিশ্বাস স্থাপন করো, তবে তুমি ও তোমার পরিবার পরিত্রাণ পাবে।",
+        "textEnglish": "He asked, 'Sirs, what must I do to be saved?' They replied, 'Believe in the Lord Jesus, and you will be saved—you and your household.'"
+      },
+      {
+        "verseNumber": 8,
+        "reference": "প্রেরিত ১৭:২৮",
+        "textPrimary": "ἐν αὐτῷ γὰρ ζῶμεν καὶ κινούμεθα καὶ ἐσμέν",
+        "textPhonetic": "এন আউতো গার জোমেন...",
+        "textBangla": "কারণ তাঁরই মধ্যে আমরা বেঁচে আছি, চলছি এবং আমাদের অস্তিত্ব বজায় রয়েছে; যেমন তোমাদের কোনো কোনো কবিও বলেছেন: আমরাও তো তাঁর সন্তান।",
+        "textEnglish": "'For in him we live and move and have our being.' As some of your own poets have said, 'We are his offspring.'"
+      },
+      {
+        "verseNumber": 9,
+        "reference": "প্রেরিত ২০:৩৫",
+        "textPrimary": "Μακάριόν ἐστιν μᾶλλον διδόναι ἢ λαμβάνειন.",
+        "textPhonetic": "মাকারিওন এস্তিন মাল্লোন...",
+        "textBangla": "প্রভু ঈসার পবিত্র বাণী স্মরণ রেখো, তিনি নিজেই বলেছিলেন: গ্রহণের চেয়ে দান করাই অধিক ধন্য ও সৌভাগ্যের বিষয়।",
+        "textEnglish": "Remembering the words the Lord Jesus himself said: 'It is more blessed to give than to receive.'"
+      },
+      {
+        "verseNumber": 10,
+        "reference": "প্রেরিত ২৬:১৮",
+        "textPrimary": "ἀνοῖξαι ὀφθαλμοὺς αὐτῶν, τοῦ ἐπιστρέψαι ἀπὸ σκότους εἰς φῶς",
+        "textPhonetic": "আনইক্সাই ওফথালমূস...",
+        "textBangla": "তাদের চোখ খুলে দেওয়ার জন্য, যেন তারা অন্ধকার থেকে আলোর দিকে এবং শয়তানের পরাক্রম থেকে ঈশ্বরের দিকে ফিরে আসে এবং পাপের ক্ষমা লাভ করে।",
+        "textEnglish": "To open their eyes and turn them from darkness to light, and from the power of Satan to God, so that they may receive forgiveness of sins."
+      }
+    ]
+  },
+  {
+    "id": "injeel_6",
+    "chapterNumber": 6,
+    "nameBn": "রোমীয়দের প্রতি পত্র",
+    "nameOriginal": "Πρὸς Ῥωμαίους / الرسالة إلى أهل رومية",
+    "nameEn": "Epistle to the Romans",
+    "classificationBn": "পবিত্র ইঞ্জিল • বিশ্বাস, ধার্মিকতা ও পরম ভালোবাসা",
+    "verseCount": 10,
+    "summaryBn": "ঈশ্বরের পরম ধার্মিকতা, বিশ্বাসের দ্বারা মুক্তি, আত্মার স্বাধীনতা, চিরন্তন নিরাপত্তা এবং প্রেমময় জীবনের মহান শিক্ষা।",
+    "bismillahRequired": false,
+    "verses": [
+      {
+        "verseNumber": 1,
+        "reference": "রোমীয় ১:১৬-১৭",
+        "textPrimary": "Οὐ γὰρ ἐπαισχύνομαι τὸ εὐαγγέλιον, δύναμις γὰρ θεοῦ ἐστιν εἰς σωτηρίαν παντὶ τῷ πιστεύοντι",
+        "textPhonetic": "উ গার এপায়স্খিনোমাই...",
+        "textBangla": "সুসমাচারে আমি লজ্জিত নই; কারণ যে কেউ বিশ্বাস করে তার পরিত্রাণের জন্য তা ঈশ্বরের মহা পরাক্রম। কারণ এতে ঈশ্বরের ধার্মিকতা বিশ্বাস থেকে বিশ্বাসে প্রকাশিত হয়, যেমন লেখা আছে: ধার্মিক ব্যক্তি বিশ্বাসের দ্বারাই বাঁচবে।",
+        "textEnglish": "For I am not ashamed of the gospel, because it is the power of God that brings salvation to everyone who believes... 'The righteous will live by faith.'"
+      },
+      {
+        "verseNumber": 2,
+        "reference": "রোমীয় ৫:১-৫",
+        "textPrimary": "Δικαιωθέντες οὖν ἐκ πίστεως εἰρήνην ἔχομεν πρὸς τὸν θεὸν διὰ τοῦ κυρίου ἡμῶν Ἰησοῦ Χριστοῦ",
+        "textPhonetic": "দিকাইয়োথেন্তেস উন এক পিস্তেওস...",
+        "textBangla": "অতএব বিশ্বাসের দ্বারা ধার্মিক গণ্য হওয়ায় ঈশ্বরের সঙ্গে আমাদের শান্তি স্থাপিত হয়েছে। কেবল তাই নয়, আমরা ক্লেশের মধ্যেও আনন্দ করি; কারণ ক্লেশ জন্মায় ধৈর্য, ধৈর্য চরিত্র, এবং চরিত্র জন্মায় অটল আশা।",
+        "textEnglish": "Therefore, since we have been justified through faith, we have peace with God... and hope does not put us to shame, because God’s love has been poured out into our hearts."
+      },
+      {
+        "verseNumber": 3,
+        "reference": "রোমীয় ৮:১-২",
+        "textPrimary": "Οὐδὲν ἄρα νῦν κατάκριμα τοῖς ἐν Χριστῷ Ἰησοῦ.",
+        "textPhonetic": "উদেন আরা নিন কাতাক্রিমা...",
+        "textBangla": "অতএব এখন যারা সত্যের অনুসারী তাদের কোনো শাস্তির রায় নেই। কারণ জীবনের আত্মার নিয়ম আমাকে পাপ ও মৃত্যুর নিয়ম থেকে মুক্ত করেছে।",
+        "textEnglish": "Therefore, there is now no condemnation for those who are in Christ Jesus, because through Christ Jesus the law of the Spirit who gives life has set you free."
+      },
+      {
+        "verseNumber": 4,
+        "reference": "রোমীয় ৮:২৮",
+        "textPrimary": "Οἴδαμεν δὲ ὅτι τοῖς ἀγαπῶσιν τὸν θεὸν πάντα συνεργεῖ εἰς ἀγαθόν",
+        "textPhonetic": "অয়দামেন দে হোতি...",
+        "textBangla": "আমরা জানি, যারা ঈশ্বরকে প্রেম করে, তাদের মঙ্গলের জন্যই সবকিছু একত্রে কাজ করে—তাদের জন্য, যাদের তিনি আপন সংকল্প অনুসারে আহ্বান করেছেন।",
+        "textEnglish": "And we know that in all things God works for the good of those who love him, who have been called according to his purpose."
+      },
+      {
+        "verseNumber": 5,
+        "reference": "রোমীয় ৮:৩১-৩৯",
+        "textPrimary": "Εἰ ὁ θεὸς ὑπὲρ ἡμῶν, τίς καθ' ἡμῶν; ... τίς ἡμᾶς χωρίσει ἀπὸ τῆς ἀγάπης τοῦ Χριστοῦ;",
+        "textPhonetic": "এই হো থেওস ইপের হিমন...",
+        "textBangla": "ঈশ্বর যদি আমাদের পক্ষে থাকেন, তবে আমাদের বিপক্ষে কে দাঁড়াতে পারে? কে আমাদের প্রেমের বন্ধন থেকে বিচ্ছিন্ন করতে পারবে? সংকট, ক্লেশ, তাড়না নাকি মৃত্যু? কোনো কিছুই আমাদের পরম প্রেম থেকে পৃথক করতে পারে না।",
+        "textEnglish": "If God is for us, who can be against us? Who shall separate us from the love of Christ? Shall trouble or hardship or persecution? No, in all these things we are more than conquerors."
+      },
+      {
+        "verseNumber": 6,
+        "reference": "রোমীয় ১২:১-২",
+        "textPrimary": "παρακαλῶ οὖν ὑμᾶς, ἀδελφοί... παραστῆσαι τὰ σώματα ὑμῶν θυσίαν ζῶσαν ἁγίαν τῷ θεῷ εὐάρεστον",
+        "textPhonetic": "পারাকালো উন হিমাস...",
+        "textBangla": "অতএব তোমাদের অনুরোধ করছি: ঈশ্বরের করুণার খাতিরে তোমাদের শরীরকে এক জীবন্ত, পবিত্র ও ঈশ্বরের কাছে গ্রহণযোগ্য উৎসর্গরূপে সমর্পণ করো। এই জগতের ছাঁচে নিজেদের ঢালবে না, বরং মনের নতুনত্ব দ্বারা রূপান্তরিত হও।",
+        "textEnglish": "Therefore, I urge you, brothers and sisters, in view of God’s mercy, to offer your bodies as a living sacrifice, holy and pleasing to God... Do not conform to the pattern of this world, but be transformed."
+      },
+      {
+        "verseNumber": 7,
+        "reference": "রোমীয় ১২:৯-১২",
+        "textPrimary": "Ἡ ἀγάπη ἀνυπόκριτος. ἀποστυγοῦντες τὸ πονηρόν, κολλώμενοι τῷ ἀγαθῷ",
+        "textPhonetic": "হে আগাপে আনিবার্ক্রিতোস...",
+        "textBangla": "ভালোবাসা হোক অকপট ও নিষ্কলুষ। মন্দকে ঘৃণা করো, যা ভালো তাতে দৃঢ়ভাবে আবদ্ধ থাকো। ভ্রাতৃপ্রেমে একে অপরকে স্নেহ করো; সম্মান প্রদর্শনে অন্যকে অগ্রগণ্য করো। আশায় আনন্দিত থাকো, ক্লেশে ধৈর্যশীল হও, প্রার্থনায় নিরন্তর নিযুক্ত থাকো।",
+        "textEnglish": "Love must be sincere. Hate what is evil; cling to what is good. Be devoted to one another in love. Honor one another above yourselves... Be joyful in hope, patient in affliction, faithful in prayer."
+      },
+      {
+        "verseNumber": 8,
+        "reference": "রোমীয় ১২:১৭-২১",
+        "textPrimary": "Μηδενὶ κακὸν ἀντὶ κακοῦ ἀποδιδόντες... Μὴ νικῶ ὑπὸ τοῦ κακοῦ, ἀλλὰ νίκα ἐν τῷ ἀγαθῷ τὸ κακόν.",
+        "textPhonetic": "মেদেনি কাকন আন্তি কাকূ...",
+        "textBangla": "মন্দের বদলে কারও প্রতি মন্দ করবে না। তোমার শত্রু যদি ক্ষুধার্ত হয় তাকে খেতে দাও; তৃষ্ণার্ত হলে জল পান করাও। মন্দের দ্বারা পরাজিত হয়ো না, বরং ভালো দিয়ে মন্দকে জয় করো।",
+        "textEnglish": "Do not repay anyone evil for evil. If your enemy is hungry, feed him; if he is thirsty, give him something to drink. Do not be overcome by evil, but overcome evil with good."
+      },
+      {
+        "verseNumber": 9,
+        "reference": "রোমীয় ১৩:৮-১০",
+        "textPrimary": "Μηδενὶ μηδὲν ὀφείλετε εἰ μὴ τὸ ἀλλήλους ἀγαπᾶν· ... πλήρωμα οὖν νόμου ἡ ἀγάπη.",
+        "textPhonetic": "মেদেনি মেদেন অফেইলেতে...",
+        "textBangla": "পরস্পরকে ভালোবাসা ছাড়া কারও কাছে ঋণী থেকো না; কারণ যে অন্যকে প্রেম করে, সে সমগ্র বিধান পূর্ণ করেছে। ভালোবাসা প্রতিবেশীর কোনো অনিষ্ট করে না; সুতরাং ভালোবাসাই বিধানের পূর্ণতা।",
+        "textEnglish": "Let no debt remain outstanding, except the continuing debt to love one another, for whoever loves others has fulfilled the law... Love is the fulfillment of the law."
+      },
+      {
+        "verseNumber": 10,
+        "reference": "রোমীয় ১৫:১৩",
+        "textPrimary": "Ὁ δὲ θεὸς τῆς ἐλπίδος πληρώσαι ὑμᾶς πάσης χαρᾶς καὶ εἰρήνης ἐν τῷ πιστεύειν",
+        "textPhonetic": "হো দে থেওস তেস এলপিদোস...",
+        "textBangla": "আশার ঈশ্বর তোমাদের সমস্ত আনন্দ ও শান্তিতে পূর্ণ করুন, যেন তোমরা বিশ্বাসে প্রতিষ্ঠিত হয়ে পবিত্র আত্মার শক্তিতে অফুরন্ত আশায় উপচে ওঠো।",
+        "textEnglish": "May the God of hope fill you with all joy and peace as you trust in him, so that you may overflow with hope by the power of the Holy Spirit."
+      }
+    ]
+  },
+  {
+    "id": "injeel_7",
+    "chapterNumber": 7,
+    "nameBn": "করিন্থীয়দের প্রতি প্রথম পত্র (প্রেমের মহাধ্যায়)",
+    "nameOriginal": "Πρὸς Κορινθίους Αʹ / الرسالة الأولى إلى أهل كورنثوس",
+    "nameEn": "1 Corinthians (Hymn of Love)",
+    "classificationBn": "পবিত্র ইঞ্জিল • প্রেমের অমর মহিমা ও পুনরুত্থান",
+    "verseCount": 7,
+    "summaryBn": "বিশ্ব সাহিত্যের শ্রেষ্ঠতম প্রেমের মহিমা (অধ্যায় ১৩), আত্মিক বরদান এবং পুনরুত্থানের পরম বিজয়ের ঘোষণা।",
+    "bismillahRequired": false,
+    "verses": [
+      {
+        "verseNumber": 1,
+        "reference": "১ করিন্থীয় ১৩:১-৩",
+        "textPrimary": "Ἐὰν ταῖς γλώσσαις τῶν ἀνθρώπων λαλῶ καὶ τῶν ἀγγέλων, ἀγάπην δὲ μὴ ἔχω, γέγονα χαλκὸς ἠχῶν ἢ κύμβαλον ἀλαλάζον.",
+        "textPhonetic": "এআন তাইস গ্লোসসাইস...",
+        "textBangla": "আমি যদি মানুষ ও স্বর্গদূতদের ভাষায় কথা বলি, কিন্তু আমার মধ্যে যদি প্রেম না থাকে, তবে আমি কেবল এক শব্দকারী কাঁসা বা ঝনঝনকারী করতাল ছাড়া আর কিছুই নই।",
+        "textEnglish": "If I speak in the tongues of men or of angels, but do not have love, I am only a resounding gong or a clanging cymbal."
+      },
+      {
+        "verseNumber": 2,
+        "reference": "১ করিন্থীয় ১৩:৪-৫",
+        "textPrimary": "Ἡ ἀγάπη μακροθυμεῖ, χρηστεύεται ἡ ἀγάπη, οὐ ζηλοῖ, ἡ ἀγάπη οὐ περπερεύεται, οὐ φυσιοῦται",
+        "textPhonetic": "হে আগাপে মাক্রোথিমে...",
+        "textBangla": "প্রেম চিরসহিষ্ণু ও পরম দয়ালু; প্রেম ঈর্ষা করে না, প্রেম অহংকার করে না, গর্বে স্ফীত হয় না, অসদাচরণ করে না, নিজের স্বার্থ খোঁজে না, সহজে ক্রুদ্ধ হয় না এবং কোনো ক্ষোভ মনে রাখে না।",
+        "textEnglish": "Love is patient, love is kind. It does not envy, it does not boast, it is not proud. It does not dishonor others, it is not self-seeking, it is not easily angered, it keeps no record of wrongs."
+      },
+      {
+        "verseNumber": 3,
+        "reference": "১ করিন্থীয় ১৩:৬-৭",
+        "textPrimary": "οὐ χαίρει ἐπὶ τῇ ἀδικίᾳ, συγχαίρει δὲ τῇ ἀληθείᾳ· πάντα στέγει, πάντα πιστεύει, πάντα ἐλπίζει, πάντα ὑπομένει.",
+        "textPhonetic": "উ খাইরেই এপি তে আদিকিয়া...",
+        "textBangla": "প্রেম অন্যায়ে আনন্দিত হয় না, বরং সত্যের বিজয়ে আনন্দ করে। প্রেম সবকিছু সহ্য করে, সবকিছুতে বিশ্বাস রাখে, সব পরিস্থিতিতে আশা রাখে এবং সর্বদা অটল থাকে।",
+        "textEnglish": "Love does not delight in evil but rejoices with the truth. It always protects, always trusts, always hopes, always perseveres."
+      },
+      {
+        "verseNumber": 4,
+        "reference": "১ করিন্থীয় ১৩:৮",
+        "textPrimary": "Ἡ ἀγάπη οὐδέποτε πίπτει. εἴτε δὲ προφητεῖαι, καταργηθήσονται·",
+        "textPhonetic": "হে আগাপে উদেপোতে পিপ্তেই...",
+        "textBangla": "প্রেম কখনো শেষ হয় না। কিন্তু ভাববাণী বিলুপ্ত হবে, বিভিন্ন ভাষা থেমে যাবে এবং পার্থিব জ্ঞান লুপ্ত হবে; কিন্তু প্রেম চিরন্তন।",
+        "textEnglish": "Love never fails. But where there are prophecies, they will cease; where there are tongues, they will be stilled; where there is knowledge, it will pass away."
+      },
+      {
+        "verseNumber": 5,
+        "reference": "১ করিন্থীয় ১৩:১৩",
+        "textPrimary": "Νυνὶ δὲ μένει πίστις, ἐλπίς, ἀγάπη, τὰ τρία ταῦτα· μείζων δὲ τούτων ἡ ἀγάπη.",
+        "textPhonetic": "নিনি দে মেইনেই পিস্তিস...",
+        "textBangla": "অতএব এখন এই তিনটি অবশিষ্ট আছে: বিশ্বাস, আশা ও প্রেম; কিন্তু এদের মধ্যে সর্বশ্রেষ্ঠ হলো প্রেম।",
+        "textEnglish": "And now these three remain: faith, hope and love. But the greatest of these is love."
+      },
+      {
+        "verseNumber": 6,
+        "reference": "১ করিন্থীয় ১৫:৫১-৫৫",
+        "textPrimary": "Ἰδοὺ μυστήριον ὑμῖν λέγω· ... Ποῦ σου, θάνατε, τὸ νῖκος; ποῦ σου, θάνατε, τὸ κέντρον;",
+        "textPhonetic": "ইদূহ মিস্তেরিওন হিমন লেগো...",
+        "textBangla": "দেখো, আমি তোমাদের এক গভীর রহস্য বলছি: আমরা সকলে ঘুমিয়ে পড়ব না, কিন্তু চোখের নিমেষে পরিবর্তিত হব। হে মৃত্যু, কোথায় তোমার জয়? হে মৃত্যু, কোথায় তোমার হুল?",
+        "textEnglish": "'Where, O death, is your victory? Where, O death, is your sting?' But thanks be to God! He gives us the victory through our Lord Jesus Christ."
+      },
+      {
+        "verseNumber": 7,
+        "reference": "১ করিন্থীয় ১৬:১৩-১৪",
+        "textPrimary": "Γρηγορεῖτε, στήκετε ἐν τῇ πίστει, ἀνδρίζεσθε, κραταιοῦσθε. πάντα ὑμῶν ἐν ἀγάπῃ γινέσθω.",
+        "textPhonetic": "গ্রেগোরিতে, স্তেকেতে এন তে পিস্তেই...",
+        "textBangla": "জাগ্রত থাকো, বিশ্বাসে দৃঢ় থাকো, সাহসী হও, বলবান হও। তোমাদের যা কিছু করণীয়, তা সবই প্রেমের সঙ্গে সম্পন্ন করো।",
+        "textEnglish": "Be on your guard; stand firm in the faith; be courageous; be strong. Do everything in love."
+      }
+    ]
+  },
+  {
+    "id": "injeel_8",
+    "chapterNumber": 8,
+    "nameBn": "গালাতীয়দের প্রতি পত্র (আত্মার ফল)",
+    "nameOriginal": "Πρὸς Γαλάτας / الرسالة إلى أهل غلاطية",
+    "nameEn": "Epistle to the Galatians",
+    "classificationBn": "পবিত্র ইঞ্জিল • আত্মিক মুক্তি ও প্রেমের চরিত্র",
+    "verseCount": 5,
+    "summaryBn": "বন্ধন থেকে মুক্তি, আত্মার ফল—প্রেম, আনন্দ, শান্তি, ধৈর্য, দয়া, এবং পরস্পরের ভার বহন করার শিক্ষা।",
+    "bismillahRequired": false,
+    "verses": [
+      {
+        "verseNumber": 1,
+        "reference": "গালাতীয় ৫:১",
+        "textPrimary": "Τῇ ἐλευθερίᾳ ἡμᾶς Χριστὸς ἠλευθέρωσεν· στήκετε οὖν καὶ μὴ πάλιν ζυγῷ δουλείας ἐνέχεσθε.",
+        "textPhonetic": "তে এলেউথেরিয়া হিমাস...",
+        "textBangla": "মুক্তির জন্যই তিনি আমাদের মুক্ত করেছেন; অতএব দৃঢ় থাকো এবং পুনরায় দাসত্বের জোয়ালে আবদ্ধ হয়ো না।",
+        "textEnglish": "It is for freedom that Christ has set us free. Stand firm, then, and do not let yourselves be burdened again by a yoke of slavery."
+      },
+      {
+        "verseNumber": 2,
+        "reference": "গালাতীয় ৫:১৩-১৪",
+        "textPrimary": "διὰ τῆς ἀγάπης δουλεύετε ἀλλήλοις. ὁ γὰρ πᾶς νόμος ἐν ἑνὶ λόγῳ πεπλήρωται, ἐν τῷ· Ἀγαπήσεις τὸν πλησίον σου ὡς σεαυτόν.",
+        "textPhonetic": "দিয়া তেস আগাপেস...",
+        "textBangla": "তোমরা প্রেমের মাধ্যমে একে অপরের সেবা করো। কারণ সমগ্র বিধান একটিমাত্র বাক্যে পূর্ণ হয়: 'তুমি তোমার প্রতিবেশীকে নিজের মতো ভালোবাসবে।'",
+        "textEnglish": "Serve one another humbly in love. For the entire law is fulfilled in keeping this one command: 'Love your neighbor as yourself.'"
+      },
+      {
+        "verseNumber": 3,
+        "reference": "গালাতীয় ৫:২২-২৩",
+        "textPrimary": "Ὁ δὲ καρπὸς τοῦ πνεύματός ἐστιν ἀγάπη, χαρά, εἰρήνη, μακροθυμία, χρηστότης, ἀγαθωσύνη, πίστις, πραΰτης, ἐγκράτεια",
+        "textPhonetic": "হো দে কার্পোস তূ প্নেউমাতোস...",
+        "textBangla": "কিন্তু পবিত্র আত্মার ফল হলো: প্রেম, আনন্দ, শান্তি, দীর্ঘসহিষ্ণুতা, দয়া, মঙ্গলভাব, বিশ্বস্ততা, মৃদুশীলতা ও আত্মনিয়ন্ত্রণ; এমন গুণের বিরুদ্ধে কোনো বিধান নেই।",
+        "textEnglish": "But the fruit of the Spirit is love, joy, peace, forbearance, kindness, goodness, faithfulness, gentleness and self-control. Against such things there is no law."
+      },
+      {
+        "verseNumber": 4,
+        "reference": "গালাতীয় ৬:২",
+        "textPrimary": "Ἀλλήλων τὰ βάρη βαστάζετε, καὶ οὕτως ἀναπληρώσετε τὸν νόμον τοῦ Χριστοῦ.",
+        "textPhonetic": "আল্লেলোন তা বারে বাস্তাজেতে...",
+        "textBangla": "তোমরা পরস্পরের ভার বহন করো, এবং এর মাধ্যমেই পরম বিধান পরিপূর্ণ করো।",
+        "textEnglish": "Carry each other’s burdens, and in this way you will fulfill the law of Christ."
+      },
+      {
+        "verseNumber": 5,
+        "reference": "গালাতীয় ৬:৯-১০",
+        "textPrimary": "Τὸ δὲ καλὸν ποιοῦντες μὴ ἐγκακῶμεν... ἐργαζώμεθα τὸ ἀγαθὸν πρὸς πάντας",
+        "textPhonetic": "তো দে কালোন পইঊনতেস...",
+        "textBangla": "সৎকর্ম করতে করতে যেন আমরা ক্লান্ত না হই; কারণ নিরুৎসাহিত না হলে উপযুক্ত সময়ে আমরা ফসল ঘরে তুলব। অতএব সুযোগ পেলেই যেন সকলের প্রতি মঙ্গল করি।",
+        "textEnglish": "Let us not become weary in doing good, for at the proper time we will reap a harvest if we do not give up. Therefore, as we have opportunity, let us do good to all people."
+      }
+    ]
+  },
+  {
+    "id": "injeel_9",
+    "chapterNumber": 9,
+    "nameBn": "ইফিষীয়দের প্রতি পত্র (ঈশ্বরের রণসজ্জা)",
+    "nameOriginal": "Πρὸς Ἐφεσίους / الرسالة إلى أهل أفسس",
+    "nameEn": "Epistle to the Ephesians",
+    "classificationBn": "পবিত্র ইঞ্জিল • আত্মিক সাজসজ্জা ও ঐক্য",
+    "verseCount": 4,
+    "summaryBn": "অনুগ্রহ দ্বারা মুক্তি, ক্ষমাশীল জীবন এবং সত্যের বর্ম ও বিশ্বাসের ঢাল নিয়ে মন্দকে প্রতিহত করার আত্মিক রণসজ্জা।",
+    "bismillahRequired": false,
+    "verses": [
+      {
+        "verseNumber": 1,
+        "reference": "ইফিষীয় ২:৮-১০",
+        "textPrimary": "Τῇ γὰρ χάριτί ἐστε σεσῳσμένοι διὰ πίστεως· καὶ τοῦτο οὐκ ἐξ ὑμῶν, θεοῦ τὸ δῶρον",
+        "textPhonetic": "তে গার খারিতি এস্তে...",
+        "textBangla": "কারণ অনুগ্রহের মাধ্যমেই বিশ্বাসের দ্বারা তোমরা পরিত্রাণ পেয়েছ; এটি তোমাদের নিজস্ব অর্জন নয়, এটি ঈশ্বরের পরম দান; যেন কেউ অহংকার করতে না পারে।",
+        "textEnglish": "For it is by grace you have been saved, through faith—and this is not from yourselves, it is the gift of God—not by works, so that no one can boast."
+      },
+      {
+        "verseNumber": 2,
+        "reference": "ইফিষীয় ৪:৩১-৩২",
+        "textPrimary": "πᾶσα πικρία καὶ θυμὸς καὶ ὀργὴ καὶ κραυγὴ καὶ βλασφημία ἀρθήτω ἀφ' ὑμῶν... γίνεσθε δὲ εἰς ἀλλήλους χρηστοί, εὔσπλαγχνοι, χαριζόμενοι ἑαυτοῖς",
+        "textPhonetic": "পাসা পিকরিয়া কাই থিমোস...",
+        "textBangla": "সমস্ত তিক্ততা, ক্রোধ, রাগ, কলহ ও পরনিন্দা তোমাদের মধ্য থেকে দূর হোক। তোমরা পরস্পরের প্রতি কোমলহৃদয় ও দয়ালু হও এবং পরস্পরকে ক্ষমা করো যেমন ঈশ্বর তোমাদের ক্ষমা করেছেন।",
+        "textEnglish": "Get rid of all bitterness, rage and anger, brawling and slander, along with every form of malice. Be kind and compassionate to one another, forgiving each other, just as in Christ God forgave you."
+      },
+      {
+        "verseNumber": 3,
+        "reference": "ইফিষীয় ৬:১০-১১",
+        "textPrimary": "Τοῦ λοιποῦ, ἐνδυναμοῦσθε ἐν κυρίῳ καὶ ἐν τῷ κράτει τῆς ἰσχύος αὐτοῦ. ἐνδύσασθε τὴν πανοπλίαν τοῦ θεοῦ",
+        "textPhonetic": "তূ লয়পূ এনদিনামূস্থে...",
+        "textBangla": "পরিশেষে বলি, প্রভুতে ও তাঁর মহাশক্তিতে বলবান হও। ঈশ্বরের সম্পূর্ণ রণসজ্জা পরিধান করো, যেন মন্দের সমস্ত চক্রান্তের বিরুদ্ধে দৃঢ় হয়ে দাঁড়াতে পারো।",
+        "textEnglish": "Finally, be strong in the Lord and in his mighty power. Put on the full armor of God, so that you can take your stand against the devil’s schemes."
+      },
+      {
+        "verseNumber": 4,
+        "reference": "ইফিষীয় ৬:১৪-১৭",
+        "textPrimary": "στῆτε οὖν περιζωσάμενοι τὴν ὀσφὺν ὑμῶν ἐν ἀληθείᾳ, καὶ ἐνδυσάμενοι τὸν θώρακα τῆς δικαιοσύνης",
+        "textPhonetic": "স্তেতে উন পেরিযোসাদেমোই...",
+        "textBangla": "অতএব সত্য দিয়ে কোমর বেঁধে দাঁড়াও, ধার্মিকতার বক্ষবর্ম পরিধান করো, শান্তির সুসমাচারের প্রস্তুতি পায়ে দাও, এবং সমস্ত পরিস্থিতির ঊর্ধ্বে বিশ্বাসের ঢাল গ্রহণ করো।",
+        "textEnglish": "Stand firm then, with the belt of truth buckled around your waist, with the breastplate of righteousness in place... take up the shield of faith, with which you can extinguish all the flaming arrows of the evil one."
+      }
+    ]
+  },
+  {
+    "id": "injeel_10",
+    "chapterNumber": 10,
+    "nameBn": "ফিলিপীয়দের প্রতি পত্র (চিরন্তন আনন্দ ও শান্তি)",
+    "nameOriginal": "Πρὸς Φιλιππησίους / الرسالة إلى أهل فيلبي",
+    "nameEn": "Epistle to the Philippians",
+    "classificationBn": "পবিত্র ইঞ্জিল • হৃদয়ের শান্তি ও আত্মিক শক্তি",
+    "verseCount": 4,
+    "summaryBn": "সর্বদা আনন্দে থাকা, দুশ্চিন্তা মুক্ত হয়ে প্রার্থনায় শান্তি লাভ এবং যিনি শক্তি দেন তাঁর মাধ্যমে সমস্ত কিছু জয় করার উদ্দীপনা।",
+    "bismillahRequired": false,
+    "verses": [
+      {
+        "verseNumber": 1,
+        "reference": "ফিলিপীয় ২:৩-৪",
+        "textPrimary": "μηδὲν κατ' ἐριθείαν μηδὲ κατὰ κενοδοξίαν, ἀλλὰ τῇ ταπεινοφροσύνῃ ἀλλήλους ἡγούμενοι ὑπερέχοντας ἑαυτῶν",
+        "textPhonetic": "মেদেন কাত এরিথেইয়ান...",
+        "textBangla": "স্বার্থপরতা বা শূন্য অহংকারে কিছুই করবে না; বরং নম্র চিত্তে অন্যকে নিজের চেয়ে শ্রেষ্ঠ জ্ঞান করো। কেবল নিজের দিকে নয়, অন্যের কল্যাণের দিকেও দৃষ্টি রাখো।",
+        "textEnglish": "Do nothing out of selfish ambition or vain conceit. Rather, in humility value others above yourselves, not looking to your own interests but each of you to the interests of the others."
+      },
+      {
+        "verseNumber": 2,
+        "reference": "ফিলিপীয় ৪:৪-৭",
+        "textPrimary": "Χαίρετε ἐν κυρίῳ πάντοτε· πάλιν ἐρῶ, χαίρετε. ... Μηδὲν μεριμνᾶτε, ἀλλ' ἐν παντὶ τῇ προσευχῇ καὶ τῇ δεήσει μετὰ εὐχαριστίας",
+        "textPhonetic": "খাইরেতে এন কিরিও পান্তোতেই...",
+        "textBangla": "সর্বদা আনন্দ করো; আমি আবার বলি, আনন্দ করো! কোনো বিষয়ে উদ্বিগ্ন হয়ো না; বরং সকল বিষয়ে ধন্যবাদসহ প্রার্থনার মাধ্যমে তোমাদের নিবেদন ঈশ্বরের কাছে পেশ করো। তাতে ঈশ্বরের পরম শান্তি, যা সমস্ত বোধের অগম্য, তোমাদের হৃদয় ও মনকে রক্ষা করবে।",
+        "textEnglish": "Rejoice in the Lord always. I will say it again: Rejoice! Do not be anxious about anything, but in every situation, by prayer and petition, with thanksgiving, present your requests to God. And the peace of God, which transcends all understanding, will guard your hearts and your minds."
+      },
+      {
+        "verseNumber": 3,
+        "reference": "ফিলিপীয় ৪:৮",
+        "textPrimary": "ὅσα ἐστὶν ἀληθῆ, ὅσα σεμνά, ὅσα δίκαια, ὅσα ἁγνά, ὅσα προσφιλῆ, ὅσα εὔφημα... ταῦτα λογίζεσθε.",
+        "textPhonetic": "হোসা এস্তিন আলেথে...",
+        "textBangla": "যা কিছু সত্য, যা কিছু শ্রদ্ধেয়, যা কিছু ন্যায়সঙ্গত, যা কিছু খাঁটি ও পবিত্র, যা কিছু প্রীতিজনক এবং যা কিছু প্রশংসনীয়—সেইসব বিষয়ের দিকে মন নিবিষ্ট করো।",
+        "textEnglish": "Finally, brothers and sisters, whatever is true, whatever is noble, whatever is right, whatever is pure, whatever is lovely, whatever is admirable—if anything is excellent or praiseworthy—think about such things."
+      },
+      {
+        "verseNumber": 4,
+        "reference": "ফিলিপীয় ৪:১৩",
+        "textPrimary": "πάντα ἰσχύω ἐν τῷ ἐνδυναμοῦντί με.",
+        "textPhonetic": "পান্তা ইস্খিও এন তো এনদিনামূন্তি মে...",
+        "textBangla": "যিনি আমাকে মহাশক্তি দান করেন, তাঁরই মাধ্যমে আমি সবকিছু করতে পারি।",
+        "textEnglish": "I can do all this through him who gives me strength."
+      }
+    ]
+  },
+  {
+    "id": "injeel_11",
+    "chapterNumber": 11,
+    "nameBn": "ইব্রীয়দের প্রতি পত্র (বিশ্বাসের মহাকাব্য)",
+    "nameOriginal": "Πρὸς Ἑβραίους / الرسالة إلى العبرانيين",
+    "nameEn": "Epistle to the Hebrews",
+    "classificationBn": "পবিত্র ইঞ্জিল • বিশ্বাসের অটল প্রমাণ ও আদি সত্য",
+    "verseCount": 4,
+    "summaryBn": "বিশ্বাসের অমর সংজ্ঞা (অধ্যায় ১১), যার মাধ্যমে যুগে যুগে ধার্মিকগণ বিজয়ী হয়েছেন এবং স্বর্গের পুরস্কার অর্জন করেছেন।",
+    "bismillahRequired": false,
+    "verses": [
+      {
+        "verseNumber": 1,
+        "reference": "ইব্রীয় ৪:১২",
+        "textPrimary": "Ζῶν γὰρ ὁ λόγος τοῦ θεοῦ καὶ ἐνεργὴς καὶ τομώτερος ὑπὲρ πᾶσαν μάχαιραν δίστομον",
+        "textPhonetic": "জোন গার হো লোগোস তূ থেও...",
+        "textBangla": "কারণ ঈশ্বরের পবিত্র বাক্য জীবন্ত ও কার্যকর, এবং যেকোনো দুইধারী তলোয়ারের চেয়েও তীক্ষ্ণ; তা মানবাত্মা ও অন্তরের গভীরতম চিন্তা ও অভিপ্রায়কে বিচার করে।",
+        "textEnglish": "For the word of God is alive and active. Sharper than any double-edged sword, it penetrates even to dividing soul and spirit, joints and marrow; it judges the thoughts and attitudes of the heart."
+      },
+      {
+        "verseNumber": 2,
+        "reference": "ইব্রীয় ১১:১-৩",
+        "textPrimary": "Ἔστιν δὲ πίστις ἐλπιζομένων ὑπόστασις, πραγμάτων ἔλεγχος οὐ βλεπομένων.",
+        "textPhonetic": "এস্তিন দে পিস্তিস এলপিজোমেনোন...",
+        "textBangla": "বিশ্বাস হলো যা আশা করা যায় তার নিশ্চিত প্রত্যয়, এবং যা অদৃশ্য তার বাস্তব প্রমাণ। বিশ্বাসের মাধ্যমেই আমরা বুঝতে পারি যে সমগ্র মহাবিশ্ব ঈশ্বরের নির্দেশে রূপায়িত হয়েছে।",
+        "textEnglish": "Now faith is confidence in what we hope for and assurance about what we do not see. By faith we understand that the universe was formed at God’s command."
+      },
+      {
+        "verseNumber": 3,
+        "reference": "ইব্রীয় ১১:৬",
+        "textPrimary": "χωρὶς δὲ πίστεως ἀδύνατον εὐαρεστῆσαι· πιστεῦσαι γὰρ δεῖ τὸν προσερχόμενον τῷ θεῷ ὅτι ἔστιν",
+        "textPhonetic": "খোরিস দে পিস্তেওস আদিনাতন...",
+        "textBangla": "বিশ্বাস ছাড়া ঈশ্বরকে সন্তুষ্ট করা অসম্ভব; কারণ যে তাঁর নিকটবর্তী হয় তাকে অবশ্যই বিশ্বাস করতে হবে যে তিনি আছেন এবং যারা একাগ্রচিত্তে তাঁর সন্ধান করে তিনি তাদের পুরস্কৃত করেন।",
+        "textEnglish": "And without faith it is impossible to please God, because anyone who comes to him must believe that he exists and that he rewards those who earnestly seek him."
+      },
+      {
+        "verseNumber": 4,
+        "reference": "ইব্রীয় ১২:১-২",
+        "textPrimary": "τοσοῦτον ἔχοντες περικείμενον ἡμῖν νέφος μαρτύρων... δι' ὑπομονῆς τρέχωμεν τὸν προκείμενον ἡμῖν ἀγῶνα",
+        "textPhonetic": "তোসূতন এখোনতেস পেরিকিমেনন...",
+        "textBangla": "অতএব এত বৃহৎ সংখ্যক সাক্ষীর মেঘমালা দ্বারা বেষ্টিত হয়ে আমরা সমস্ত পাপ ও বাধা ঝেড়ে ফেলে ধৈর্যের সঙ্গে আমাদের সম্মুখস্থ প্রতিযোগিতার দৌড়ে অবিচলভাবে ছুটে চলি।",
+        "textEnglish": "Therefore, since we are surrounded by such a great cloud of witnesses, let us throw off everything that hinders and the sin that so easily entangles. And let us run with perseverance the race marked out for us."
+      }
+    ]
+  },
+  {
+    "id": "injeel_12",
+    "chapterNumber": 12,
+    "nameBn": "যাকোবের পত্র (বিশ্বাস ও সৎকর্ম)",
+    "nameOriginal": "Ἰακώβου / رسالة يعقوب",
+    "nameEn": "Epistle of James",
+    "classificationBn": "পবিত্র ইঞ্জিল • বাস্তব ধর্ম ও কাজের মাধ্যমে বিশ্বাস",
+    "verseCount": 4,
+    "summaryBn": "প্রজ্ঞা অন্বেষণ, জিহ্বার সংযম, এতিম-বিধবাদের সেবা এবং কাজের মাধ্যমে বিশ্বাসকে জীবন্ত রাখার অমীয় বিধান।",
+    "bismillahRequired": false,
+    "verses": [
+      {
+        "verseNumber": 1,
+        "reference": "যাকোব ১:৫",
+        "textPrimary": "Εἰ δέ τις ὑμῶν λείπεται σοφίας, αἰτείτω παρὰ τοῦ διδόντος θεοῦ πᾶσιν ἁπλῶς",
+        "textPhonetic": "এই দে তিস হিমন লেইপেতাই সোফিয়াস...",
+        "textBangla": "তোমাদের কারও যদি প্রজ্ঞার অভাব থাকে, তবে সে ঈশ্বরের কাছে প্রার্থনা করুক, যিনি সকলকে উদারভাবে কোনো তিরস্কার ছাড়াই দান করেন; এবং তা তাকে দেওয়া হবে।",
+        "textEnglish": "If any of you lacks wisdom, you should ask God, who gives generously to all without finding fault, and it will be given to you."
+      },
+      {
+        "verseNumber": 2,
+        "reference": "যাকোব ১:১৯-২২",
+        "textPrimary": "ἔστω πᾶς ἄνθρωπος ταχὺς εἰς τὸ ἀκοῦσαι, βραδὺς εἰς τὸ λαλῆσαι, βραδὺς εἰς ὀργήν... Γίνεσθε δὲ ποιηταὶ λόγου καὶ μὴ μόνον ἀκροαταί",
+        "textPhonetic": "এস্তো পাস আন্থ্রোপোস তাখিস...",
+        "textBangla": "প্রত্যেক মানুষ শ্রবণে দ্রুত, কথনে ধীর এবং ক্রোধে শান্ত হোক। তোমরা বাক্যের পালনকারী হও, কেবল শ্রবণকারী হয়ে নিজেদের প্রতারিত কোরো না।",
+        "textEnglish": "Everyone should be quick to listen, slow to speak and slow to become angry... Do not merely listen to the word, and so deceive yourselves. Do what it says."
+      },
+      {
+        "verseNumber": 3,
+        "reference": "যাকোব ১:২৭",
+        "textPrimary": "θρησκεία καθαρὰ καὶ ἀμίαντος παρὰ τῷ θεῷ καὶ πατρί ἐστιν αὕτη, ἐπισκέπτεσθαι ὀρφανοὺς καὶ χήρας ἐν τῇ θλίψει αὐτῶν",
+        "textPhonetic": "থ্রেসকিয়া কাঠারা কাই আমিয়ানতোস...",
+        "textBangla": "ঈশ্বর পিতার দৃষ্টিতে বিশুদ্ধ ও নিষ্কলঙ্ক ধর্ম এই: সংকটের সময় এতিম ও বিধবাদের খোঁজখবর নেওয়া এবং নিজেকে সংসারের কলুষতা থেকে নিষ্কলঙ্ক রাখা।",
+        "textEnglish": "Religion that God our Father accepts as pure and faultless is this: to look after orphans and widows in their distress and to keep oneself from being polluted by the world."
+      },
+      {
+        "verseNumber": 4,
+        "reference": "যাকোব ২:২৬",
+        "textPrimary": "ὥσπερ γὰρ τὸ σῶμα χωρὶς πνεύματος νεκρόν ἐστιν, οὕτως καὶ ἡ πίστις χωρὶς ἔργων νεκρά ἐστιν.",
+        "textPhonetic": "হোস্পার গার তো সোমা খোরিস...",
+        "textBangla": "কারণ আত্মা ছাড়া শরীর যেমন মৃত, তেমনি কর্মবিহীন বিশ্বাসও মৃত।",
+        "textEnglish": "As the body without the spirit is dead, so faith without deeds is dead."
+      }
+    ]
+  },
+  {
+    "id": "injeel_13",
+    "chapterNumber": 13,
+    "nameBn": "যোহনের প্রথম পত্র (ঈশ্বরই প্রেম)",
+    "nameOriginal": "Ἰωάννου Αʹ / رسالة يوحنا الأولى",
+    "nameEn": "1 John (God is Love)",
+    "classificationBn": "পবিত্র ইঞ্জিল • আলো, সত্য ও পরম ঈশ্বরপ্রেম",
+    "verseCount": 4,
+    "summaryBn": "ঈশ্বরই জ্যোতি, যাঁর মধ্যে কোনো অন্ধকার নেই; এবং ঈশ্বরই প্রেম—যে মানুষ ভালোবাসে সে ঈশ্বরকে চিনেছে।",
+    "bismillahRequired": false,
+    "verses": [
+      {
+        "verseNumber": 1,
+        "reference": "১ যোহন ১:৫",
+        "textPrimary": "ὁ θεὸς φῶς ἐστιν καὶ σκοτία ἐν αὐτῷ οὐκ ἔστιν οὐδεμία.",
+        "textPhonetic": "হো থেওস ফোস এস্তিন...",
+        "textBangla": "এই হলো সেই বার্তা: ঈশ্বরই আলো, এবং তাঁর মধ্যে বিন্দুমাত্র অন্ধকার নেই।",
+        "textEnglish": "This is the message we have heard from him and declare to you: God is light; in him there is no darkness at all."
+      },
+      {
+        "verseNumber": 2,
+        "reference": "১ যোহন ৩:১৮",
+        "textPrimary": "Τεκνία, μὴ ἀγαπῶμεν λόγῳ μηδὲ τῇ γλώσσῃ ἀλλ' ἐν ἔργῳ καὶ ἀληθείᾳ.",
+        "textPhonetic": "তেকনিয়া, মে আগাপোমেন লোগো...",
+        "textBangla": "সন্তানেরা, এসো আমরা কেবল কথায় ও মুখে না ভালোবেসে কাজে ও সত্যে প্রেম করি।",
+        "textEnglish": "Dear children, let us not love with words or speech but with actions and in truth."
+      },
+      {
+        "verseNumber": 3,
+        "reference": "১ যোহন ৪:৭-৮",
+        "textPrimary": "Ἀγαπητοί, ἀγαπῶμεν ἀλλήλους, ὅτι ἡ ἀγάπη ἐκ τοῦ θεοῦ ἐστιν... ὁ μὴ ἀγαπῶν οὐκ ἔγνω τὸν θεόν, ὅτι ὁ θεὸς ἀγάπη ἐστίν.",
+        "textPhonetic": "আগাপেতোই, আগাপোমেন আল্লেলূস...",
+        "textBangla": "প্রিয়জনেরা, এসো আমরা পরস্পরকে প্রেম করি; কারণ প্রেম ঈশ্বর থেকে উদ্ভূত। যে প্রেম করে না সে ঈশ্বরকে জানে না, কারণ ঈশ্বরই প্রেম।",
+        "textEnglish": "Dear friends, let us love one another, for love comes from God. Everyone who loves has been born of God and knows God. Whoever does not love does not know God, because God is love."
+      },
+      {
+        "verseNumber": 4,
+        "reference": "১ যোহন ৪:১৮",
+        "textPrimary": "φόβος οὐκ ἔστιν ἐν τῇ ἀγάπῃ, ἀλλ' ἡ τελεία ἀγάπη ἔξω βάλλει τὸν φόβον",
+        "textPhonetic": "ফোবোস উক্ এস্তিন এন তে আগাপে...",
+        "textBangla": "প্রেমের মধ্যে কোনো ভয় নেই; বরং নিখুঁত ও পূর্ণ প্রেম সমস্ত ভয়কে দূর করে দেয়।",
+        "textEnglish": "There is no fear in love. But perfect love drives out fear, because fear has to do with punishment."
+      }
+    ]
+  },
+  {
+    "id": "injeel_14",
+    "chapterNumber": 14,
+    "nameBn": "প্রকাশিত বাক্য (নতুন স্বর্গ ও অনন্ত রাজ্য)",
+    "nameOriginal": "Ἀποκάλυψις / سفر الرؤيا",
+    "nameEn": "Book of Revelation",
+    "classificationBn": "পবিত্র ইঞ্জিল • অনন্ত ভবিষ্যৎ, আলোর জয় ও শান্তি",
+    "verseCount": 4,
+    "summaryBn": "আলফা ও ওমেগা, সমস্ত সৃষ্টির মহাবিজয়, অশ্রুমোচন, অনন্ত স্বর্গীয় জেরুসালেম এবং মৃত্যু ও বেদনাহীন চিরন্তন আলো।",
+    "bismillahRequired": false,
+    "verses": [
+      {
+        "verseNumber": 1,
+        "reference": "প্রকাশিত বাক্য ১:৮",
+        "textPrimary": "Ἐγώ εἰμι τὸ Ἄλφα καὶ τὸ Ὦ, λέγει κύριος ὁ θεός, ὁ ὢν καὶ ὁ ἦν καὶ ὁ ἐρχόμενος, ὁ παντοκράτωρ.",
+        "textPhonetic": "এগো এইমি তো আলফা কাই তো ওমেগা...",
+        "textBangla": "প্রভু ঈশ্বর বলছেন: আমিই আলফা এবং আমিই ওমেগা—আদি ও অন্ত; যিনি আছেন, যিনি ছিলেন এবং যিনি আসছেন—সর্বশক্তিমান।",
+        "textEnglish": "'I am the Alpha and the Omega,' says the Lord God, 'who is, and who was, and who is to come, the Almighty.'"
+      },
+      {
+        "verseNumber": 2,
+        "reference": "প্রকাশিত বাক্য ৩:২০",
+        "textPrimary": "Ἰδοὺ ἕστηκα ἐπὶ τὴν θύραν καὶ κρούω· ἐάν τις ἀκούσῃ τῆς φωνῆς μου καὶ ἀνοίξῃ τὴν θύραν, εἰσελεύσομαι πρὸς αὐτὸν",
+        "textPhonetic": "ইদূহ হেস্তেকা এপি তেন থিরান...",
+        "textBangla": "দেখো, আমি দরজায় দাঁড়িয়ে কড়া নাড়ছি; কেউ যদি আমার কণ্ঠস্বর শোনে এবং দরজা খুলে দেয়, আমি তার ঘরে প্রবেশ করব এবং তার সঙ্গে সহভাগিতা করব।",
+        "textEnglish": "Here I am! I stand at the door and knock. If anyone hears my voice and opens the door, I will come in and eat with that person, and they with me."
+      },
+      {
+        "verseNumber": 3,
+        "reference": "প্রকাশিত বাক্য ২১:১-৪",
+        "textPrimary": "Καὶ εἶδον οὐρανὸν καινὸν καὶ γῆν καινήν... καὶ ἐξαλείψει πᾶν δάκρυον ἐκ τῶν ὀφθαλμῶν αὐτῶν, καὶ ὁ θάνατος οὐκ ἔσται ἔτι",
+        "textPhonetic": "কাই এইদোন উরানন কাইনন...",
+        "textBangla": "অতঃপর আমি এক নতুন আকাশ ও এক নতুন পৃথিবী দেখলাম। তিনি তাদের চোখ থেকে সমস্ত অশ্রু মুছে দেবেন; এবং আর কখনো মৃত্যু থাকবে না, কোনো শোক বা আর্তনাদ বা বেদনা আর থাকবে না।",
+        "textEnglish": "Then I saw 'a new heaven and a new earth.' 'He will wipe every tear from their eyes. There will be no more death or mourning or crying or pain, for the old order of things has passed away.'"
+      },
+      {
+        "verseNumber": 4,
+        "reference": "প্রকাশিত বাক্য ২২:৩-৫",
+        "textPrimary": "καὶ νὺξ οὐκ ἔσται ἔτι, καὶ οὐχ ἕξουσιν χρείαν φωτὸς λύχνου καὶ φωτὸς ἡλίου, ὅτι κύριος ὁ θεὸς φωτίσει ἐπ' αὐτούς",
+        "textPhonetic": "কাই নিক্স উক্ এস্তাই এতি...",
+        "textBangla": "সেখানে আর কখনো রাত্রি হবে না; কোনো প্রদীপের বা সূর্যের আলোর প্রয়োজন হবে না, কারণ প্রভু ঈশ্বর নিজেই তাদের ওপর দীপ্তি দান করবেন এবং তারা অনন্তকাল রাজত্ব করবে।",
+        "textEnglish": "There will be no more night. They will not need the light of a lamp or the light of the sun, for the Lord God will give them light. And they will reign for ever and ever."
+      }
+    ]
+  }
+]

@@ -1,0 +1,688 @@
+[
+  {
+    "id": "zabur_1",
+    "chapterNumber": 1,
+    "nameBn": "গীতসংহিতা ১ (ধার্মিক ও পাপীর চিরন্তন পথ)",
+    "nameOriginal": "מִזְמוֹר א",
+    "nameEn": "Psalm 1 (The Way of the Righteous and the Wicked)",
+    "classificationBn": "পবিত্র জবুর শরীফ • উপদেশ ও সাধনা",
+    "verseCount": 8,
+    "summaryBn": "ধার্মিক ব্যক্তির সৌভাগ্য ও নির্মল জীবন, যে সদা স্রষ্টার বিধানে আনন্দ পায়। দুষ্টদের ক্ষণস্থায়ী অহংকার ও তুষের মতো বিনষ্ট হওয়ার শিক্ষণীয় বাণী।",
+    "bismillahRequired": false,
+    "verses": [
+      {
+        "verseNumber": 1,
+        "reference": "জবুর ১:১",
+        "textPrimary": "אַ֥שְֽׁרֵי־הָאִ֗ישׁ אֲשֶׁ֤ר ׀ לֹ֥א הָלַךְ֮ בַּעֲצַ֪ת רְשָׁ֫עִ֥ים וּבְדֶ֣רֶךְ חַ֭טָּאִים לֹ֥א עָמָ֑ד וּבְמוֹשַׁ֥ב לֵ֝צִ֗ים לֹ֣א יָשָֽׁב׃",
+        "textPhonetic": "আশরেই হা-ঈশ আশের লো হালাখ বা'আত রেশাঈম...",
+        "textBangla": "ধন্য সেই ব্যক্তি, যে দুষ্টদের মন্ত্রণায় চলে না, পাপীদের পথে দাঁড়ায় না এবং নিন্দুকদের মজলিসে বসে না।",
+        "textEnglish": "Blessed is the one who does not walk in step with the wicked or stand in the way that sinners take or sit in the company of mockers."
+      },
+      {
+        "verseNumber": 2,
+        "reference": "জবুর ১:২",
+        "textPrimary": "כִּ֤י אִ֥ם בְּתוֹרַ֥ת יְהוָ֗ה חֶ֫פְצ֥וֹ וּֽבְתוֹרָת֥וֹ יֶהְגֶּ֗ה יוֹמָ֥ם וָלָֽיְלָה׃",
+        "textBangla": "বরং সদাপ্রভুর বিধানেই তার পরম আনন্দ, এবং দিবারাত্র সে তাঁর বাণী নিয়ে গভীরভাবে ধ্যান করে।",
+        "textEnglish": "But whose delight is in the law of the Lord, and who meditates on his law day and night."
+      },
+      {
+        "verseNumber": 3,
+        "reference": "জবুর ১:৩",
+        "textPrimary": "וְֽהָיָ֗ה כְּעֵץ֮ שָׁת֪וּל עַֽל־פַּלְגֵ֫י מָ֥יִם אֲשֶׁ֤ר פִּרְי֨וֹ ׀ יִתֵּ֬ן בְּעִתּ֗וֹ וְעָלֵ֥הוּ לֹֽא־יִבּ֑וֹל וְכֹ֖ל אֲשֶׁר־יַעֲשֶׂ֣ה יַצְלִֽיחַ׃",
+        "textBangla": "সে জলস্রোতের তীরে রোপিত এমন এক বৃক্ষের মতো, যা যথাসময়ে ফল দেয় এবং যার পাতা কখনো শুকায় না; সে যা কিছু করে, তাতেই সফলকাম হয়।",
+        "textEnglish": "That person is like a tree planted by streams of water, which yields its fruit in season and whose leaf does not wither—whatever they do prospers."
+      },
+      {
+        "verseNumber": 4,
+        "reference": "জবুর ১:৪",
+        "textPrimary": "לֹא־כֵ֥ן הָרְשָׁעִ֑ים כִּ֥י אִם־כַּ֝מֹּ֗ץ אֲשֶׁר־תִּדְּפֶ֥נּוּ רֽוּחַ׃",
+        "textBangla": "কিন্তু দুষ্টরা এমন নয়; তারা বাতাসে উড়ে যাওয়া তুষের মতো, যার কোনো স্থায়িত্ব নেই।",
+        "textEnglish": "Not so the wicked! They are like chaff that the wind blows away."
+      },
+      {
+        "verseNumber": 5,
+        "reference": "জবুর ১:৫",
+        "textPrimary": "עַל־כֵּ֤ן ׀ לֹא־יָקֻ֣מוּ רְ֭שָׁעִים בַּמִּשְׁפָּ֑ט וְ֝חַטָּאִ֗ים בַּעֲדַ֥ת צַדִּיקִֽים׃",
+        "textBangla": "অতএব শেষ বিচারে দুষ্টরা টিকতে পারবে না, আর ধার্মিকদের সমাবেশে পাপীদের কোনো ঠাঁই হবে না।",
+        "textEnglish": "Therefore the wicked will not stand in the judgment, nor sinners in the assembly of the righteous."
+      },
+      {
+        "verseNumber": 6,
+        "reference": "জবুর ১:৬",
+        "textPrimary": "כִּֽי־יוֹדֵ֣עַ יְ֭הוָה דֶּ֣רֶךְ צַדִּיקִ֑ים וְדֶ֖רֶךְ רְשָׁעִ֣ים תֹּאבֵֽד׃",
+        "textBangla": "কারণ সদাপ্রভু ধার্মিকদের পথ জানেন ও রক্ষা করেন, কিন্তু দুষ্টদের পথ অনিবার্য ধ্বংসের মুখে বিলীন হয়ে যাবে।",
+        "textEnglish": "For the Lord watches over the way of the righteous, but the way of the wicked leads to destruction."
+      },
+      {
+        "verseNumber": 7,
+        "reference": "গীতসংহিতা ১:৩",
+        "textPrimary": "וְהָיָ֗ה כְּעֵץ֮ שָׁת֪וּל עַֽל־פַּלְגֵ֫י מָ֥יִם אֲשֶׁ֤ר פִּרְי֨וֹ ׀ יִתֵּ֬ן בְּעִתּ֗וֹ",
+        "textBangla": "তিনি জলের স্রোতের তীরে রোপিত বৃক্ষের সদৃশ হবেন, যা যথাসময়ে ফল দান করে এবং পাতা শুকায় না।",
+        "textEnglish": "That person is like a tree planted by streams of water, which yields its fruit in season."
+      },
+      {
+        "verseNumber": 8,
+        "reference": "গীতসংহিতা ১:৬",
+        "textPrimary": "כִּֽי־יוֹדֵ֣עַ יְ֭הוָה דֶּ֣רֶךְ צַדִּיקִ֑ים וְדֶ֖רֶךְ רְשָׁעִ֣ים תֹּאבֵֽד׃",
+        "textBangla": "কারণ সদাপ্রভু ধার্মিকদের পথ জানেন; কিন্তু দুষ্টদের পথ বিনষ্ট হবে।",
+        "textEnglish": "For the Lord watches over the way of the righteous, but the way of the wicked leads to destruction."
+      }
+    ]
+  },
+  {
+    "id": "zabur_23",
+    "chapterNumber": 23,
+    "nameBn": "গীতসংহিতা ২৩ (পরম মেষপালক ও অটল নির্ভরতা)",
+    "nameOriginal": "מִזְמוֹר כג",
+    "nameEn": "Psalm 23 (The Lord is My Shepherd)",
+    "classificationBn": "পবিত্র জবুর শরীফ • শান্তি ও সমর্পণ",
+    "verseCount": 6,
+    "summaryBn": "দাউদের আত্মিক সংগীত। ঈশ্বরই পরম তত্ত্বাবধায়ক ও মেষপালক; মৃত্যুচ্ছায়ার গভীর উপত্যকায়ও যিনি ভক্তকে সান্ত্বনা ও নির্ভীক নিরাপত্তা দান করেন।",
+    "bismillahRequired": false,
+    "verses": [
+      {
+        "verseNumber": 1,
+        "reference": "জবুর ২৩:১",
+        "textPrimary": "יְהוָ֥ה רֹ֝עִ֗י לֹ֣א אֶחְסָֽר׃",
+        "textPhonetic": "আদোনাই রো'ই লো এখসার...",
+        "textBangla": "সদাপ্রভু আমার মেষপালক; আমার কোনো অভাব হবে না।",
+        "textEnglish": "The Lord is my shepherd, I lack nothing."
+      },
+      {
+        "verseNumber": 2,
+        "reference": "জবুর ২৩:২",
+        "textPrimary": "בִּנְא֣וֹת דֶּ֭שֶׁא יַרְבִּיצֵ֑נִי עַל־מֵ֖י מְנֻח֣וֹת יְנַהֲלֵֽנִי׃",
+        "textBangla": "তিনি আমাকে শ্যামল চারণভূমিতে শুইয়ে রাখেন, তিনি আমাকে শান্ত ও স্নিগ্ধ জলের তীরে নিয়ে যান।",
+        "textEnglish": "He makes me lie down in green pastures, he leads me beside quiet waters."
+      },
+      {
+        "verseNumber": 3,
+        "reference": "জবুর ২৩:৩",
+        "textPrimary": "נַפְשִׁ֥י יְשׁוֹבֵ֑ב יַֽנְחֵ֥נִי בְמַעְגְּלֵי־צֶ֝֗דֶק לְמַ֣עַן שְׁמֽוֹ׃",
+        "textBangla": "তিনি আমার ক্লান্ত প্রাণকে নতুন শক্তিতে সজীব করেন; স্বীয় নামের মহিমার্থে আমাকে সততা ও ন্যায়ের পথে পরিচালিত করেন।",
+        "textEnglish": "He refreshes my soul. He guides me along the right paths for his name's sake."
+      },
+      {
+        "verseNumber": 4,
+        "reference": "জবুর ২৩:৪",
+        "textPrimary": "גַּ֤ם כִּֽי־אֵלֵ֨ךְ בְּגֵ֪יא צַלְמָ֡וֶת לֹא־אִ֘ירָ֤א רָ֗ע כִּי־אַתָּ֥ה עִמָּדִ֑י שִׁבְטְךָ֥ וּ֝מִשְׁעַנְתֶּ֗ךָ הֵ֣מָּה יְנַֽחֲמֻֽנִי׃",
+        "textBangla": "এমনকি আমি যদি অন্ধকারতম মৃত্যুচ্ছায়ার গভীর উপত্যকা দিয়েও হেঁটে যাই, তবুও কোনো অনিষ্টকে ভয় করব না; কারণ আপনি আমার সাথে আছেন। আপনার লাঠি ও যষ্টি আমাকে আশ্বস্ত ও সান্ত্বনা দেয়।",
+        "textEnglish": "Even though I walk through the darkest valley, I will fear no evil, for you are with me; your rod and your staff, they comfort me."
+      },
+      {
+        "verseNumber": 5,
+        "reference": "জবুর ২৩:৫",
+        "textPrimary": "תַּעֲרֹ֬ךְ לְפָנַ֨י ׀ שֻׁלְחָ֗ן נֶ֥גֶד צֹרְרָ֑י דִּשַּׁ֥נְתָּ בַשֶּׁ֥מֶן רֹ֝אשִׁ֗י כּוֹסִ֥י רְוָיָֽה׃",
+        "textBangla": "আপনি আমার শত্রুদের চোখের সামনে আমার জন্য সুরভিত ভোজের আয়োজন করেন; আপনি আমার মাথায় পবিত্র তেল মেখেছেন, আর আমার পেয়ালা উপচে পড়ছে।",
+        "textEnglish": "You prepare a table before me in the presence of my enemies. You anoint my head with oil; my cup overflows."
+      },
+      {
+        "verseNumber": 6,
+        "reference": "জবুর ২৩:৬",
+        "textPrimary": "אַ֤ךְ ׀ ט֤וֹב וָחֶ֣סֶד יִ֭רְדְּפוּנִי כָּל־יְמֵ֣י חַיָּ֑י וְשַׁבְתִּ֥י בְּבֵית־יְ֝הוָ֗ה לְאֹ֣רֶךְ יָמִֽים׃",
+        "textBangla": "নিশ্চয়ই আপনার অসীম কল্যাণ ও অটল অনুগ্রহ জীবনের প্রতিটি দিন আমার অনুগামী হবে, এবং আমি চিরকাল সদাপ্রভুর পবিত্র গৃহেই অবস্থান করব।",
+        "textEnglish": "Surely your goodness and love will follow me all the days of my life, and I will dwell in the house of the Lord forever."
+      }
+    ]
+  },
+  {
+    "id": "zabur_51",
+    "chapterNumber": 51,
+    "nameBn": "গীতসংহিতা ৫১ (অনুতাপ ও পরম ক্ষমার প্রার্থনা)",
+    "nameOriginal": "מִזְמוֹר נא",
+    "nameEn": "Psalm 51 (A Prayer for Cleansing and Pardon)",
+    "classificationBn": "পবিত্র জবুর শরীফ • তওবা ও আত্মশুদ্ধি",
+    "verseCount": 8,
+    "summaryBn": "ভুল স্বীকারের পর হযরত দাউদের চোখের জল ও তওবার আকুল প্রার্থনা। অপবিত্র হৃদয় ধুয়ে নির্মল করা এবং অহংকারহীন ভগ্ন হৃদয়ের শ্রেষ্ঠ উপাসনা।",
+    "bismillahRequired": false,
+    "verses": [
+      {
+        "verseNumber": 1,
+        "reference": "জবুর ৫১:১",
+        "textPrimary": "חָנֵּ֣נִי אֱלֹהִ֣ים כְּחַסְדֶּ֑ךָ כְּרֹ֥ב רַ֝חֲמֶ֗יךָ מְחֵ֣ה פְשָׁעָֽי׃",
+        "textBangla": "হে পরমেশ্বর, আপনার অসীম করুণা অনুসারে আমার প্রতি দয়া করুন; আপনার অপরিসীম স্নেহের কারণে আমার সমস্ত পাপ মুছে ফেলুন।",
+        "textEnglish": "Have mercy on me, O God, according to your unfailing love; according to your great compassion blot out my transgressions."
+      },
+      {
+        "verseNumber": 2,
+        "reference": "জবুর ৫১:২",
+        "textPrimary": "הֶ֭רֶב כַּבְּסֵ֣נִי מֵעֲוֺנִ֑י וּֽמֵחַטָּאתִ֥י טַהֲרֵֽנִי׃",
+        "textBangla": "আমার সমস্ত অন্যায় ও অপরাধ থেকে আমাকে পরিপূর্ণরূপে ধুয়ে পরিষ্কার করুন, এবং আমার পাপ থেকে আমাকে শুচি করুন।",
+        "textEnglish": "Wash away all my iniquity and cleanse me from my sin."
+      },
+      {
+        "verseNumber": 3,
+        "reference": "জবুর ৫১:৩",
+        "textPrimary": "כִּֽי־פְ֭שָׁעַי אֲנִ֣י אֵדָ֑ע וְחַטָּאתִ֖י נֶגְדִּ֣י תָמִֽיד׃",
+        "textBangla": "কারণ আমি আমার সীমালঙ্ঘন সুস্পষ্টভাবে স্বীকার করি, এবং আমার পাপ সর্বদা আমার চোখের সামনে ভেসে ওঠে।",
+        "textEnglish": "For I know my transgressions, and my sin is always before me."
+      },
+      {
+        "verseNumber": 4,
+        "reference": "জবুর ৫১:৭",
+        "textPrimary": "תְּחַטְּאֵ֣נִי בְאֵז֣וֹב וְאֶטְהָ֑ר תְּ֝כַבְּסֵ֗נִי וּמִשֶּׁ֥לֶג אַלְבִּֽין׃",
+        "textBangla": "পবিত্র সুবাসিত গুল্ম দ্বারা আমাকে শুচি করুন, তবেই আমি পবিত্র হব; আমাকে ধুয়ে দিন, যেন আমি তুষারের চেয়েও শুভ্র ও নির্মল হই।",
+        "textEnglish": "Cleanse me with hyssop, and I will be clean; wash me, and I will be whiter than snow."
+      },
+      {
+        "verseNumber": 5,
+        "reference": "জবুর ৫১:১০",
+        "textPrimary": "לֵ֣ב טָ֭הוֹר בְּרָא־לִ֣י אֱלֹהִ֑ים וְר֥וּחַ נָ֝כ֗וֹן חַדֵּ֥שׁ בְּקִרְבִּֽי׃",
+        "textBangla": "হে পরমেশ্বর, আমার মাঝে এক নিষ্কলঙ্ক ও পবিত্র হৃদয় সৃষ্টি করুন, এবং আমার অন্তরে এক সুদৃঢ় ও অবিচল আত্মা পুনরুজ্জীবিত করুন।",
+        "textEnglish": "Create in me a pure heart, O God, and renew a steadfast spirit within me."
+      },
+      {
+        "verseNumber": 6,
+        "reference": "জবুর ৫১:১১",
+        "textPrimary": "אַל־תַּשְׁלִיכֵ֥נִי מִלְּפָנֶ֑יךָ וְר֥וּחַ קָדְשְׁךָ֝ אַל־תִּקַּ֥ח מִמֶּֽנִּי׃",
+        "textBangla": "আপনার সান্নিধ্য থেকে আমাকে কখনো দূরে ছুড়ে ফেলবেন না, এবং আপনার পবিত্র রুহ বা আত্মা আমার কাছ থেকে কেড়ে নেবেন না।",
+        "textEnglish": "Do not cast me from your presence or take your Holy Spirit from me."
+      },
+      {
+        "verseNumber": 7,
+        "reference": "জবুর ৫১:১৫",
+        "textPrimary": "אֲדֹנָי שְׂפָתַ֣י תִּפְתָּ֑ח וּ֝פִ֗י יַגִּ֥יד תְּהִלָּתֶֽךָ׃",
+        "textBangla": "হে আমার প্রভু, আপনি আমার ওষ্ঠাধর উন্মুক্ত করে দিন, যেন আমার মুখমণ্ডল সদা আপনার মহিমান্বিত প্রশংসা ও গুণকীর্তন ঘোষণা করে।",
+        "textEnglish": "Open my lips, Lord, and my mouth will declare your praise."
+      },
+      {
+        "verseNumber": 8,
+        "reference": "জবুর ৫১:১৭",
+        "textPrimary": "זִֽבְחֵ֣י אֱלֹהִים֮ ר֪וּחַ נִשְׁבָּ֫רָ֥ה לֵב־נִשְׁבָּ֥ר וְנִדְכֶּ֑ה אֱ֝לֹהִ֗ים לֹ֣א תִבְזֶֽה׃",
+        "textBangla": "পরমেশ্বরের কাছে প্রকৃত ত্যাগ ও উৎসর্গ হলো বিনীত ও অনুতপ্ত আত্মা; হে ঈশ্বর, চূর্ণ ও ভগ্ন অন্তঃকরণকে আপনি কখনো তুচ্ছ করেন না।",
+        "textEnglish": "My sacrifice, O God, is a broken spirit; a broken and contrite heart you, God, will not despise."
+      }
+    ]
+  },
+  {
+    "id": "zabur_91",
+    "chapterNumber": 91,
+    "nameBn": "গীতসংহিতা ৯১ (সর্বোচ্চ আশ্রয়ের অজেয় দুর্গ)",
+    "nameOriginal": "מִזְמוֹר צא",
+    "nameEn": "Psalm 91 (Dwelling in the Secret Place of the Most High)",
+    "classificationBn": "পবিত্র জবুর শরীফ • ঐশ্বরিক সুরক্ষা",
+    "verseCount": 10,
+    "summaryBn": "সর্বশক্তিমানের ডানার নিচে আশ্রয়, মহামারীর মাঝেও অটুট সুরক্ষা এবং ফেরেশতাদের ঐশ্বরিক পাহারা। বিপদাপদের মুখে পরম নির্ভরতার মহাস্তব।",
+    "bismillahRequired": false,
+    "verses": [
+      {
+        "verseNumber": 1,
+        "reference": "জবুর ৯১:১-২",
+        "textPrimary": "יֹ֭שֵׁב בְּסֵ֣תֶר עֶלְי֑וֹן בְּצֵ֥ל שַׁ֝דַּ֗י יִתְלוֹנָֽן׃ אֹמַ֗ר לַֽ֭יהוָה מַחְסִ֣י וּמְצוּדָתִ֑י אֱ֝לֹהַ֗י אֶבְטַח־בּֽוֹ׃",
+        "textBangla": "যিনি পরমেশ্বরের গোপন আশ্রয়ে বাস করেন, তিনি সর্বশক্তিমানের ছায়াতলে বিশ্রাম লাভ করেন। আমি সদাপ্রভু সম্পর্কে বলব: তিনিই আমার সুদৃঢ় আশ্রয় ও নিরাপদ দুর্গ; তিনি আমার ঈশ্বর, যাঁর ওপর আমি পূর্ণ আস্থা রাখি।",
+        "textEnglish": "Whoever dwells in the shelter of the Most High will rest in the shadow of the Almighty. I will say of the Lord, He is my refuge and my fortress, my God, in whom I trust."
+      },
+      {
+        "verseNumber": 2,
+        "reference": "জবুর ৯১:৩-৪",
+        "textPrimary": "כִּ֤י ה֣וּא יַ֭צִּֽילְךָ מִפַּ֥ח יָק֗וּשׁ מִדֶּ֥בֶר הַוּֽוֹת׃ בְּאֶבְרָת֨וֹ ׀ יָ֣סֶךְ לָ֭ךְ וְתַֽחַת־כְּנָפָ֣יו תֶּחְסֶ֑ה צִנָּ֖ה וְֽסֹחֵרָ֣ה אֲמִתּֽוֹ׃",
+        "textBangla": "নিশ্চয়ই তিনি তোমাকে ব্যাধের গোপন ফাঁদ থেকে এবং মারাত্মক মহামারী থেকে উদ্ধার করবেন। তিনি তাঁর পালক দিয়ে তোমাকে ঢেকে রাখবেন, এবং তাঁর ডানার নিচে তুমি আশ্রয় পাবে; তাঁর বিশ্বস্ততাই তোমার ঢাল ও বর্ম।",
+        "textEnglish": "Surely he will save you from the fowler’s snare and from the deadly pestilence. He will cover you with his feathers, and under his wings you will find refuge."
+      },
+      {
+        "verseNumber": 3,
+        "reference": "জবুর ৯১:৫-৬",
+        "textPrimary": "לֹא־תִ֭ירָא מִפַּ֣חַד לָ֑יְלָה מֵ֝חֵ֗ץ יָע֥וּף יוֹמָֽם׃ מִ֭דֶּבֶר בָּאֹ֣פֶל יַהֲלֹ֑ךְ מִ֝קֶּ֗טֶב יָשׁ֥וּד צָהֳרָֽיִם׃",
+        "textBangla": "রাতের কোনো অতর্কিত আতঙ্ককে তুমি ভয় করবে না, না দিনের বেলায় উড়ে আসা কোনো তিরকে; না অন্ধকারের মাঝে ঘুরে বেড়ানো মহামারীকে, না দ্বিপ্রহরের বিধ্বংসী বিনাশকে।",
+        "textEnglish": "You will not fear the terror of night, nor the arrow that flies by day, nor the pestilence that stalks in the darkness, nor the plague that destroys at midday."
+      },
+      {
+        "verseNumber": 4,
+        "reference": "জবুর ৯১:৭",
+        "textPrimary": "יִפֹּ֤ל מִצִּדְּךָ֨ ׀ אֶ֗לֶף וּרְבָבָ֥ה מִימִינֶ֑ךָ אֵ֝לֶ֗יךָ לֹ֣א יִגָּֽשׁ׃",
+        "textBangla": "তোমার পাশে হয়তো সহস্র ব্যক্তি এবং তোমার ডানপাশে অযুত ব্যক্তি লুটিয়ে পড়বে, তবুও সেই বিপদ তোমার কাছে ঘেঁষতে পারবে না।",
+        "textEnglish": "A thousand may fall at your side, ten thousand at your right hand, but it will not come near you."
+      },
+      {
+        "verseNumber": 5,
+        "reference": "জবুর ৯১:৯-১০",
+        "textPrimary": "כִּֽי־אַתָּ֣ה יְהוָ֣ה מַחְסִ֑י עֶ֝לְי֗וֹן שַׂ֣מְתָּ מְעוֹנֶֽךָ׃ לֹֽא־תְאֻנֶּ֣ה אֵלֶ֣יךָ רָעָ֑ה וְ֝נֶ֗גַע לֹא־יִקְרַ֥ב בְּאָהֳלֶֽךָ׃",
+        "textBangla": "যেহেতু তুমি সদাপ্রভুকে তোমার আশ্রয়স্থল করেছ এবং পরাৎপর ঈশ্বরকে তোমার বাসস্থান বানিয়েছ, তাই কোনো অনিষ্ট তোমার ওপর ঘটবে না, কোনো দুর্যোগ তোমার তাঁবুর নিকটে আসবে না।",
+        "textEnglish": "If you say, The Lord is my refuge, and you make the Most High your dwelling, no harm will overtake you, no disaster will come near your tent."
+      },
+      {
+        "verseNumber": 6,
+        "reference": "জবুর ৯১:১১-১২",
+        "textPrimary": "כִּ֣י מַ֭לְאָכָיו יְצַוֶּה־לָּ֑ךְ לִ֝שְׁמָרְךָ֗ בְּכָל־דְּרָכֶֽיךָ׃ עַל־כַּפַּ֥יִם יִשָּׂא֑וּנְךָ פֶּן־תִּגֹּ֖ף בָּאֶ֣בֶן רַגְלֶֽךָ׃",
+        "textBangla": "কারণ তিনি তাঁর ফেরেশতাগণকে তোমার সুরক্ষার আদেশ দেবেন, যেন তোমার সকল পথে তারা তোমাকে পাহারা দেয়। তারা তোমাকে নিজেদের হাতে তুলে নেবে, যাতে পাথরের সাথে তোমার চরণে সামান্য আঘাতও না লাগে।",
+        "textEnglish": "For he will command his angels concerning you to guard you in all your ways; they will lift you up in their hands, so that you will not strike your foot against a stone."
+      },
+      {
+        "verseNumber": 7,
+        "reference": "জবুর ৯১:১৪",
+        "textPrimary": "כִּ֤י בִ֣י חָ֭שַׁק וַאֲפַלְּטֵ֑הוּ אֲ֝שַׂגְּבֵ֗הוּ כִּֽי־יָדַ֥ע שְׁמִֽי׃",
+        "textBangla": "স্রষ্টা বলেন: যেহেতু সে আমাকে পরম ভালোবাসায় জড়িয়ে ধরেছে, তাই আমি তাকে উদ্ধার করব; আমি তাকে নিরাপদ আশ্রয়ে রক্ষা করব, কারণ সে আমার পবিত্র নাম জানে।",
+        "textEnglish": "Because he loves me, says the Lord, I will rescue him; I will protect him, for he acknowledges my name."
+      },
+      {
+        "verseNumber": 8,
+        "reference": "জবুর ৯১:১৫-১৬",
+        "textPrimary": "יִקְרָאֵ֨נִי ׀ וְֽאֶעֱנֵ֗הוּ עִמּֽוֹ־אָנֹכִ֥י בְצָרָ֑ה אֲ֝חַלְּצֵ֗הוּ וַֽאֲכַבְּדֵֽהוּ׃ אֹ֣רֶךְ יָ֭מִים אַשְׂבִּיעֵ֑הוּ וְ֝אַרְאֵ֗הוּ בִּֽישׁוּעָתִֽי׃",
+        "textBangla": "সে যখন আমাকে ডাকবে, আমি তাকে প্রত্যুত্তর দেব; সংকটের মুহূর্তে আমি তার সাথে থাকব, তাকে সংকটমুক্ত করব এবং মর্যাদাময় করব। আমি তাকে দীর্ঘায়ু দিয়ে তৃপ্ত করব এবং আমার পরিত্রাণ তাকে দর্শন করাব।",
+        "textEnglish": "He will call on me, and I will answer him; I will be with him in trouble, I will deliver him and honor him. With long life I will satisfy him and show him my salvation."
+      },
+      {
+        "verseNumber": 9,
+        "reference": "গীতসংহিতা ২৩:৪",
+        "textPrimary": "גַּ֤ם כִּֽי־אֵלֵ֨ךְ בְּגֵ֪יא צַלְמָ֡וֶת לֹא־אִ֘ירָ֤א רָ֗ע כִּי־אַתָּ֥ה עִמָּדִ֑י",
+        "textBangla": "এমনকি যদিও আমি মৃত্যুছায়ার গভীর উপত্যকা দিয়ে হেঁটে যাই, তবুও আমি কোনো অমঙ্গলকে ভয় করব না; কারণ আপনি আমার সঙ্গে আছেন।",
+        "textEnglish": "Even though I walk through the darkest valley, I will fear no evil, for you are with me."
+      },
+      {
+        "verseNumber": 10,
+        "reference": "গীতসংহিতা ২৩:৫-৬",
+        "textPrimary": "תַּעֲרֹ֬ךְ לְפָנַ֨י ׀ שֻׁלְחָ֗ן נֶ֥גֶד צֹרְרָ֑י דִּשַּׁ֥נְתָּ בַשֶּׁ֥מֶן רֹ֝אשִׁ֗י כּוֹסִ֥י רְוָיָֽה׃ אַ֤ךְ ׀ ט֤וֹב וָחֶ֣סֶד יִ֭רְדְּפוּנִי כָּל־יְמֵ֣י חַיָּ֑י",
+        "textBangla": "আপনি আমার শত্রুদের সম্মুখে আমার জন্য ভোজের মেজ প্রস্তুত করেন; আপনি সুগন্ধি তেলে আমার মস্তক অভিষিক্ত করেছেন; আমার পাত্র উপচে পড়ছে। নিশ্চয়ই মঙ্গল ও অটল প্রেম আমার জীবনের সমস্ত দিন আমার অনুগমন করবে।",
+        "textEnglish": "You prepare a table before me in the presence of my enemies. You anoint my head with oil; my cup overflows. Surely goodness and love will follow me all my life."
+      }
+    ]
+  },
+  {
+    "id": "zabur_103",
+    "chapterNumber": 103,
+    "nameBn": "গীতসংহিতা ১০৩ (স্রষ্টার অসীম করুণা ও পিতার মতো মমতা)",
+    "nameOriginal": "מִזְמוֹר קג",
+    "nameEn": "Psalm 103 (Praise for the Lord’s Mercies)",
+    "classificationBn": "পবিত্র জবুর শরীফ • কৃতজ্ঞতা ও স্তব",
+    "verseCount": 8,
+    "summaryBn": "জীবনের প্রতিটি নেয়ামত ও অনুকম্পার স্মরণ। পিতা যেমন সন্তানের প্রতি স্নেহশীল, তেমনই পরমেশ্বর তাঁর ভক্তদের দুর্বলতা জানেন এবং অপরাধ ক্ষমা করেন।",
+    "bismillahRequired": false,
+    "verses": [
+      {
+        "verseNumber": 1,
+        "reference": "জবুর ১০৩:১-২",
+        "textPrimary": "בָּרֲכִ֣י נַ֭פְשִׁי אֶת־יְהוָ֑ה וְכָל־קְ֝רָבַ֗י אֶת־שֵׁ֥ם קָדְשֽׁוֹ׃ בָּרֲכִ֣י נַ֭פְשִׁי אֶת־יְהוָ֑ה וְאַל־תִּ֝שְׁכְּחִ֗י כָּל־גְּמוּלָֽיו׃",
+        "textBangla": "হে আমার প্রাণ, সদাপ্রভুর প্রশংসা কর, এবং আমার অন্তরস্থ সবকিছু তাঁর পবিত্র নামের বন্দনা করুক! হে আমার প্রাণ, সদাপ্রভুর প্রশংসা কর, এবং তাঁর সমস্ত অনুগ্রহ কখনো বিস্মৃত হয়ো না!",
+        "textEnglish": "Praise the Lord, my soul; all my inmost being, praise his holy name. Praise the Lord, my soul, and forget not all his benefits."
+      },
+      {
+        "verseNumber": 2,
+        "reference": "জবুর ১০৩:৩-৪",
+        "textPrimary": "הַסֹּלֵ֥חַ לְכָל־עֲוֺנֵ֑כִי הָ֝רֹפֵ֗א לְכָל־תַּחֲלוּאָֽיְכִי׃ הַגּוֹאֵ֣ל מִשַּׁ֣חַת חַיָּ֑יְכִי הַֽ֝מְעַטְּרֵ֗כִי חֶ֣סֶד וְרַחֲמִֽים׃",
+        "textBangla": "তিনিই তোমার সমস্ত অপরাধ ক্ষমা করেন এবং তোমার সমস্ত ব্যাধি নিরাময় করেন; তিনিই তোমার জীবনকে ধ্বংসের গহ্বর থেকে উদ্ধার করেন এবং করুণা ও ভালোবাসার মুকুট পরিয়ে দেন।",
+        "textEnglish": "Who forgives all your sins and heals all your diseases, who redeems your life from the pit and crowns you with love and compassion."
+      },
+      {
+        "verseNumber": 3,
+        "reference": "জবুর ১০৩:৮",
+        "textPrimary": "רַח֖וּם וְחַנּ֥וּן יְהוָ֑ה אֶ֥רֶךְ אַ֝פַּ֗יִם וְרַב־חָֽסֶד׃",
+        "textBangla": "সদাপ্রভু পরম দয়ালু ও স্নেহশীল, তিনি সহজে ক্রুদ্ধ হন না এবং প্রেমে ও ক্ষমায় পরিপূর্ণ।",
+        "textEnglish": "The Lord is compassionate and gracious, slow to anger, abounding in love."
+      },
+      {
+        "verseNumber": 4,
+        "reference": "জবুর ১০৩:১০",
+        "textPrimary": "לֹ֣א כַ֭חֲטָאֵינוּ עָ֣שָׂה לָ֑נוּ וְלֹ֥א כַ֝עֲוֺנֹתֵ֗ינוּ גָּמַ֥ל עָלֵֽינוּ׃",
+        "textBangla": "আমাদের পাপ অনুসারে তিনি আমাদের সাথে আচরণ করেন না, এবং আমাদের অন্যায়ের প্রতিদানে তিনি আমাদের কঠিন শাস্তি দেন না।",
+        "textEnglish": "He does not treat us as our sins deserve or repay us according to our iniquities."
+      },
+      {
+        "verseNumber": 5,
+        "reference": "জবুর ১০৩:১১-১২",
+        "textPrimary": "כִּ֤י כִגְבֹ֣הַּ שָׁ֭מַיִם עַל־הָאָ֑רֶץ גָּבַ֥ר חַ֝סְדּ֗וֹ עַל־יְרֵאָֽיו׃ כִּרְחֹ֣ק מִ֭זְרָח מִֽמַּעֲרָ֑ב הִֽרְחִ֥יק מִ֝מֶּ֗נּוּ אֶת־פְּשָׁעֵֽינוּ׃",
+        "textBangla": "কারণ পৃথিবীর ওপর আকাশমণ্ডল যেমন সুউচ্চ, তেমনই তাঁর ভক্তদের ওপর তাঁর করুণা অপরিসীম। পূর্ব দিক যেমন পশ্চিম দিক থেকে বহু দূরে, তেমনই তিনি আমাদের অপরাধসমূহকে আমাদের কাছ থেকে সুদূরে সরিয়ে দিয়েছেন।",
+        "textEnglish": "For as high as the heavens are above the earth, so great is his love for those who fear him; as far as the east is from the west, so far has he removed our transgressions from us."
+      },
+      {
+        "verseNumber": 6,
+        "reference": "জবুর ১০৩:১৩-১৪",
+        "textPrimary": "כְּרַחֵ֣ם אָ֭ב עַל־בָּנִ֑ים רִחַ֥ם יְ֝הוָ֗ה עַל־יְרֵאָֽיו׃ כִּי־ה֭וּא יָדַ֣ע יִצְרֵ֑נוּ זָ֝כ֗וּר כִּי־עָפָ֥ר אֲנָֽחְנוּ׃",
+        "textBangla": "পিতা যেমন তাঁর সন্তানদের প্রতি অন্তরের গভীর মমতা অনুভব করেন, তেমনই সদাপ্রভু তাঁর প্রতি অনুগতদের প্রতি পরম করুণাশীল। কারণ তিনি জানেন আমাদের গঠন কী দিয়ে; তিনি মনে রাখেন যে আমরা ধূলিময়।",
+        "textEnglish": "As a father has compassion on his children, so the Lord has compassion on those who fear him; for he knows how we are formed, he remembers that we are dust."
+      },
+      {
+        "verseNumber": 7,
+        "reference": "জবুর ১০৩:১৭",
+        "textPrimary": "וְחֶ֤סֶד יְהוָ֨ה ׀ מֵעוֹלָ֣ם וְעַד־עוֹלָם֮ עַל־יְרֵאָ֥יו וְ֝צִדְקָת֗וֹ לִבְנֵ֥י בָנִֽים׃",
+        "textBangla": "কিন্তু সদাপ্রভুর প্রেম চিরকাল থেকে চিরকাল পর্যন্ত তাঁর বিশ্বস্ত ভক্তদের ওপর অবস্থান করে, এবং তাঁর ন্যায়পরায়ণতা তাদের পরবর্তী বংশধরদের পর্যন্ত অব্যাহত থাকে।",
+        "textEnglish": "But from everlasting to everlasting the Lord’s love is with those who fear him, and his righteousness with their children’s children."
+      },
+      {
+        "verseNumber": 8,
+        "reference": "জবুর ১০৩:২২",
+        "textPrimary": "בָּרֲכ֤וּ יְהוָ֨ה ׀ כָּֽל־מַעֲשָׂ֗יו בְּכָל־מְקֹמ֥וֹת מֶמְשַׁלְתּ֑וֹ בָּרֲכִ֥י נַ֝פְשִׁ֗י אֶת־יְהוָֽה׃",
+        "textBangla": "তাঁর রাজত্বের সর্বত্র তাঁর সমস্ত সৃষ্টি সদাপ্রভুর প্রশংসা করুক! হে আমার প্রাণ, সদাপ্রভুর প্রশংসা কর!",
+        "textEnglish": "Praise the Lord, all his works everywhere in his dominion. Praise the Lord, my soul."
+      }
+    ]
+  },
+  {
+    "id": "zabur_121",
+    "chapterNumber": 121,
+    "nameBn": "গীতসংহিতা ১২১ (চিরন্তন সাহায্য ও সদা জাগ্রত অভিভাবক)",
+    "nameOriginal": "מִזְמוֹר קכא",
+    "nameEn": "Psalm 121 (The Guardian Who Neither Slumbers Nor Sleeps)",
+    "classificationBn": "পবিত্র জবুর শরীফ • আরোহণের গীতি",
+    "verseCount": 8,
+    "summaryBn": "পর্বতের চূড়ার দিকে চোখ তোলা ও আকাশ-পৃথিবীর সৃষ্টিকর্তার নিকট সাহায্য প্রার্থনা। বিনিদ্র অভিভাবক যিনি নিদ্রা যান না এবং দিন-রাত ছায়া হয়ে পাহারা দেন।",
+    "bismillahRequired": false,
+    "verses": [
+      {
+        "verseNumber": 1,
+        "reference": "জবুর ১২১:১",
+        "textPrimary": "אֶשָּׂ֣א עֵ֭ינַי אֶל־הֶהָרִ֑ים מֵ֝אַ֗יִן יָבֹ֥א עֶזְרִֽי׃",
+        "textPhonetic": "এসসা এইনাই এল-হেহারিম, মে'আইন ইয়াভো এজরিম...",
+        "textBangla": "আমি পর্বতমালার দিকে চোখ তুলি; কোথা থেকে আসবে আমার সাহায্য?",
+        "textEnglish": "I lift up my eyes to the mountains—where does my help come from?"
+      },
+      {
+        "verseNumber": 2,
+        "reference": "জবুর ১২১:২",
+        "textPrimary": "עֶ֭זְרִי מֵעִ֣ם יְהוָ֑ה עֹ֝שֵׂ֗ה שָׁמַ֥יִם וָאָֽרֶץ׃",
+        "textBangla": "আমার সাহায্য আসে একমাত্র সদাপ্রভুর কাছ থেকে, যিনি আকাশমণ্ডল ও এই পৃথিবীর নির্মাতা।",
+        "textEnglish": "My help comes from the Lord, the Maker of heaven and earth."
+      },
+      {
+        "verseNumber": 3,
+        "reference": "জবুর ১২১:৩",
+        "textPrimary": "אַל־יִתֵּ֣ן לַמּ֣וֹט רַגְלֶ֑ךָ אַל־יָ֝נ֗וּם שֹׁמְרֶֽךָ׃",
+        "textBangla": "তিনি তোমার পা পিছলে যেতে দেবেন না; যিনি তোমাকে পাহারা দেন তিনি কখনো তন্দ্রাচ্ছন্ন হবেন না।",
+        "textEnglish": "He will not let your foot slip—he who watches over you will not slumber."
+      },
+      {
+        "verseNumber": 4,
+        "reference": "জবুর ১২১:৪",
+        "textPrimary": "הִנֵּ֣ה לֹֽא־יָ֭נוּם וְלֹ֣א יִישָׁ֑ן שׁ֝וֹמֵ֗ר יִשְׂרָאֵֽל׃",
+        "textBangla": "দেখো, যিনি বিশ্বজাহান ও তাঁর বান্দাদের হেফাজত করেন, তিনি কখনো ঝিমান না এবং নিদ্রা যান না।",
+        "textEnglish": "Indeed, he who watches over Israel will neither slumber nor sleep."
+      },
+      {
+        "verseNumber": 5,
+        "reference": "জবুর ১২১:৫",
+        "textPrimary": "יְהוָ֥ה שֹׁמְרֶ֑ךָ יְהוָ֥ה צִ֝לְּךָ֗ עַל־יַ֥ד יְמִינֶֽךָ׃",
+        "textBangla": "সদাপ্রভুই তোমার রক্ষক; সদাপ্রভুই তোমার ডানহাতে তোমার সুশীতল ছায়া।",
+        "textEnglish": "The Lord watches over you—the Lord is your shade at your right hand."
+      },
+      {
+        "verseNumber": 6,
+        "reference": "জবুর ১২১:৬",
+        "textPrimary": "יוֹמָ֗ם הַשֶּׁ֥מֶשׁ לֹֽא־יַכֶּ֗כָּה וְיָרֵ֥חַ בַּלָּֽיְלָה׃",
+        "textBangla": "দিবালোকে সূর্যের প্রখর উত্তাপ তোমাকে আঘাত করবে না, না রাতের অন্ধকারে চাঁদের ক্ষতিকর প্রভাব।",
+        "textEnglish": "The sun will not harm you by day, nor the moon by night."
+      },
+      {
+        "verseNumber": 7,
+        "reference": "জবুর ১২১:৭",
+        "textPrimary": "יְהוָ֗ה יִשְׁמָרְךָ֥ מִכָּל־רָ֑ע יִ֝שְׁמֹ֗ר אֶת־נַפְשֶֽׁךָ׃",
+        "textBangla": "সদাপ্রভু সমস্ত অমঙ্গল ও অনিষ্ট থেকে তোমাকে রক্ষা করবেন; তিনি তোমার জীবনকে পরিপূর্ণ নিরাপদে রাখবেন।",
+        "textEnglish": "The Lord will keep you from all harm—he will watch over your life."
+      },
+      {
+        "verseNumber": 8,
+        "reference": "জবুর ১২১:৮",
+        "textPrimary": "יְֽהוָ֗ה יִשְׁמָר־צֵאתְךָ֥ וּבוֹאֶ֑ךָ מֵֽ֝עַתָּ֗ה וְעַד־עוֹלָֽם׃",
+        "textBangla": "তোমার ঘরের বাইরে যাওয়া এবং ঘরে ফিরে আসা—এখন থেকে শুরু করে অনন্তকাল পর্যন্ত সদাপ্রভুই তোমার ওপর নজর রাখবেন।",
+        "textEnglish": "The Lord will watch over your coming and going both now and forevermore."
+      }
+    ]
+  },
+  {
+    "id": "zabur_150",
+    "chapterNumber": 150,
+    "nameBn": "গীতসংহিতা ১৫০ (নিখিল সৃষ্টির মহিমান্বিত সমাপনী জয়ধ্বনি)",
+    "nameOriginal": "מִזְמוֹר קנ",
+    "nameEn": "Psalm 150 (Let Everything That Breathes Praise the Lord)",
+    "classificationBn": "পবিত্র জবুর শরীফ • সমাপনী স্তবগান",
+    "verseCount": 6,
+    "summaryBn": "সমস্ত বাদ্যযন্ত্র, সুর ও সৃষ্টিজগতের কণ্ঠে পরমেশ্বরের সর্বজনীন প্রশংসা ও জয়ধ্বনি। যার নিঃশ্বাস আছে, সে প্রত্যেকে স্রষ্টার পবিত্র নামের জয়গান করুক।",
+    "bismillahRequired": false,
+    "verses": [
+      {
+        "verseNumber": 1,
+        "reference": "জবুর ১৫০:১",
+        "textPrimary": "הַ֥לְלוּ־יָ֨הּ ׀ הַֽלְלוּ־אֵ֥ל בְּקָדְשׁ֑וֹ הַֽ֝לְל֗וּהוּ בִּרְקִ֥יעַ עֻזּֽוֹ׃",
+        "textBangla": "হাল্লেলূইয়া! তাঁর পবিত্র স্থানে পরমেশ্বরের প্রশংসা কর; তাঁর পরাক্রমের নীল নভোমণ্ডলে তাঁর বন্দনা কর!",
+        "textEnglish": "Praise the Lord. Praise God in his sanctuary; praise him in his mighty heavens."
+      },
+      {
+        "verseNumber": 2,
+        "reference": "জবুর ১৫০:২",
+        "textPrimary": "הַֽלְלוּ֥הוּ בִגְבֽוּרֹתָ֑יו הַֽ֝לְל֗וּהוּ כְּרֹ֣ב גֻּדְלֽוֹ׃",
+        "textBangla": "তাঁর পরাক্রমশালী কার্যকলাপের কারণে তাঁর প্রশংসা কর; তাঁর অতুলনীয় মহত্ত্বের উপযুক্ত স্তুতি কর!",
+        "textEnglish": "Praise him for his acts of power; praise him for his surpassing greatness."
+      },
+      {
+        "verseNumber": 3,
+        "reference": "জবুর ১৫০:৩",
+        "textPrimary": "הַֽ֭לְלוּהוּ בְּתֵ֣קַע שׁוֹפָ֑ר הַֽ֝לְל֗וּהוּ בְּנֵ֣בֶל וְכִנּֽוֹר׃",
+        "textBangla": "শঙ্খ ও শিঙার গম্ভীর সুরে তাঁর প্রশংসা কর; বীণা ও তম্বুরার মধুর ঝংকারে তাঁর বন্দনা কর!",
+        "textEnglish": "Praise him with the sounding of the trumpet, praise him with the harp and lyre."
+      },
+      {
+        "verseNumber": 4,
+        "reference": "জবুর ১৫০:৪",
+        "textPrimary": "הַֽלְל֥וּהוּ בְתֹ֣ף וּמָח֑וֹל הַֽ֝לְל֗וּהוּ בְּמִנִּ֥ים וְעוּגָֽב׃",
+        "textBangla": "তবলা ও নৃত্য সহযোগে তাঁর প্রশংসা কর; তারযুক্ত যন্ত্র ও বাঁশির সুরে তাঁর নাম গান কর!",
+        "textEnglish": "Praise him with timbrel and dancing, praise him with the strings and pipe."
+      },
+      {
+        "verseNumber": 5,
+        "reference": "জবুর ১৫০:৫",
+        "textPrimary": "הַֽלְל֥וּהוּ בְצִלְצְלֵי־שָׁ֑מַע הַֽ֝לְל֗וּהוּ בְּֽצִלְצְלֵ֥י תְרוּעָֽה׃",
+        "textBangla": "ঝনঝনকারী ঝাঁঝরের সুরে তাঁর প্রশংসা কর; উচ্চনিনাদী করতাল বাজিয়ে তাঁর বন্দনা কর!",
+        "textEnglish": "Praise him with the clash of cymbals, praise him with resounding cymbals."
+      },
+      {
+        "verseNumber": 6,
+        "reference": "জবুর ১৫০:৬",
+        "textPrimary": "כֹּ֣ל הַ֭נְּשָׁמָה תְּהַלֵּ֥ל יָ֗הּ הַֽלְלוּ־יָֽהּ׃",
+        "textBangla": "যার নিঃশ্বাস আছে, সে প্রত্যেকে সদাপ্রভুর জয়ধ্বনি করুক! হাল্লেলূইয়া!",
+        "textEnglish": "Let everything that has breath praise the Lord. Praise the Lord."
+      }
+    ]
+  },
+  {
+    "id": "zabur_psalm_46",
+    "chapterNumber": 46,
+    "nameBn": "গীতসংহিতা ৪৬ (ঈশ্বর আমাদের আশ্রয় ও বল)",
+    "nameOriginal": "תְּהִלִּים מו",
+    "nameEn": "Psalm 46 (God is Our Refuge)",
+    "classificationBn": "দাউদের আত্মিক গীতসংহিতা",
+    "verseCount": 3,
+    "summaryBn": "বিপদে ঈশ্বরই আমাদের নিরাপদ আশ্রয় ও অটুট শক্তি। বিশ্বচরাচর কেঁপে উঠলেও তাঁর শান্তিবাহিনী পবিত্র নগরীকে রক্ষা করবে।",
+    "bismillahRequired": false,
+    "verses": [
+      {
+        "verseNumber": 1,
+        "reference": "গীতসংহিতা ৪৬:১",
+        "textPrimary": "אֱלֹהִ֣ים לָ֭נוּ מַחֲסֶ֣ה וָעֹ֑ז עֶזְרָ֥ה בְ֝צָר֗וֹת נִמְצָ֥א מְאֹֽד׃",
+        "textBangla": "ঈশ্বর আমাদের আশ্রয় ও শক্তি, সংকটের সময় তিনি চির-উপস্থিত সহায়।",
+        "textEnglish": "God is our refuge and strength, an ever-present help in trouble."
+      },
+      {
+        "verseNumber": 2,
+        "reference": "গীতসংহিতা ৪৬:১০",
+        "textPrimary": "הַרְפּ֣וּ וּ֭דְעוּ כִּֽי־אָנֹכִ֣י אֱלֹהִ֑ים אָר֥וּם בַּ֝גּוֹיִ֗ם אָר֥וּם בָּאָֽרֶץ׃",
+        "textBangla": "তোমরা ক্ষান্ত হও এবং জান যে আমিই ঈশ্বর; আমি পৃথিবীতে মহিমান্বিত হব।",
+        "textEnglish": "Be still, and know that I am God; I will be exalted in the earth."
+      },
+      {
+        "verseNumber": 3,
+        "reference": "গীতসংহিতা ৪৬:১১",
+        "textPrimary": "יְהוָ֣ה צְבָא֣וֹת עִמָּ֑נוּ מִשְׂגָּֽב־לָ֝נוּ אֱלֹהֵ֖י יַעֲקֹ֣ב סֶֽלָה׃",
+        "textBangla": "বাহিনীগণের সদাপ্রভু আমাদের সঙ্গে আছেন; যাকোবের ঈশ্বরই আমাদের সুউচ্চ দুর্গ।",
+        "textEnglish": "The Lord Almighty is with us; the God of Jacob is our fortress."
+      }
+    ]
+  },
+  {
+    "id": "zabur_8",
+    "chapterNumber": 8,
+    "nameBn": "গীতসংহিতা ৮ (সৃষ্টির মহিমা ও মানুষ)",
+    "nameOriginal": "מִזְמוֹר לְדָוִד ח׳ / مزمور ٨",
+    "nameEn": "Psalm 8 (The Glory of Creation & Man)",
+    "classificationBn": "পবিত্র জবুর শরিফ • সৃষ্টির অপার বিস্ময় ও মানবমর্যাদা",
+    "verseCount": 4,
+    "summaryBn": "হযরত দাউদ (আ.)-এর মহিমান্বিত মজমূর—রাতের আকাশ, চন্দ্র ও তারকারাজির দিকে তাকিয়ে স্রষ্টার অনন্ত মহিমা ও মানুষকে সৃষ্টির শ্রেষ্ঠ মুকুট পরানোর গভীর উপলব্ধি।",
+    "bismillahRequired": false,
+    "verses": [
+      {
+        "verseNumber": 1,
+        "reference": "গীতসংহিতা ৮:১",
+        "textPrimary": "יְהוָה אֲדֹנֵינוּ מָה־אַדִּיר שִׁמְךָ בְּכָל־הָאָרֶץ אֲשֶׁר תְּנָה הוֹדְךָ עַל־הַשָּׁמָיִם׃",
+        "textPhonetic": "আদোনাই আদোনেনু মাহ আদির শিমখা বখল হাআরেত্স...",
+        "textBangla": "হে সদাপ্রভু, আমাদের প্রভু! সমগ্র পৃথিবীতে তোমার নাম কেমন মহিমান্বিত! তুমি স্বর্গের ঊর্ধ্বে তোমার মহিমা স্থাপন করেছ।",
+        "textEnglish": "Lord, our Lord, how majestic is your name in all the earth! You have set your glory in the heavens."
+      },
+      {
+        "verseNumber": 2,
+        "reference": "গীতসংহিতা ৮:৩-৪",
+        "textPrimary": "כִּי־אֶרְאֶה שָׁמֶיךָ מַעֲשֵׂה אֶצְבְּעֹתֶיךָ יָרֵחַ וְכוֹכָבִים אֲשֶׁר כּוֹנָנְתָּה׃ מָה־אֱנוֹשׁ כִּי־תִזְכְּרֶנּוּ וּבֶן־אָדָם כִּי תִפְקְדֶנּוּ׃",
+        "textPhonetic": "কি এরএহ শামেখা মাআসে এত্সবেওতেখা...",
+        "textBangla": "যখন আমি তোমার আকাশমণ্ডলের দিকে দৃষ্টি করি—তোমার অঙ্গুলির শিল্পকর্ম, সেই চন্দ্র ও তারকারাজি যা তুমি স্থাপন করেছ; তখন ভাবি: মানুষ কে যে তুমি তার কথা স্মরণ করো? আদম-সন্তান কে যে তুমি তার তত্ত্বাবধান করো?",
+        "textEnglish": "When I consider your heavens, the work of your fingers, the moon and the stars, which you have set in place, what is mankind that you are mindful of them, human beings that you care for them?"
+      },
+      {
+        "verseNumber": 3,
+        "reference": "গীতসংহিতা ৮:৫-৬",
+        "textPrimary": "וַתְּחַסְּרֵהוּ מְּעַט מֵאֱלֹהִים וְכָבוֹד וְהָדָר תְּעַטְּרֵהוּ׃ תַּמְשִׁילֵהוּ בְּמַעֲשֵׂי יָדֶיךָ כֹּל שַׁתָּה תַחַת־רַגְלָיו׃",
+        "textPhonetic": "ভাতখাসরেহু মেআত মেলোহিম...",
+        "textBangla": "তুমি তাকে স্বর্গীয় দূতদের চেয়ে সামান্য নীচে সৃষ্টি করেছ, এবং গৌরব ও সম্মানের মুকুট পরিয়েছ। তোমার হস্তের সকল সৃষ্টির ওপর তুমি তাকে কর্তৃত্ব দান করেছ।",
+        "textEnglish": "You have made them a little lower than the angels and crowned them with glory and honor. You made them rulers over the works of your hands; you put everything under their feet."
+      },
+      {
+        "verseNumber": 4,
+        "reference": "গীতসংহিতা ৮:৯",
+        "textPrimary": "יְהוָה אֲדֹנֵינוּ מָה־אַדִּיר שִׁמְךָ בְּכָל־הָאָרֶץ׃",
+        "textPhonetic": "আদোনাই আদোনেনু মাহ আদির শিমখা...",
+        "textBangla": "হে সদাপ্রভু, আমাদের প্রতিপালক! নিখিল ধরণীতে তোমার পবিত্র নাম কেমন অনুপম ও মহিমান্বিত!",
+        "textEnglish": "Lord, our Lord, how majestic is your name in all the earth!"
+      }
+    ]
+  },
+  {
+    "id": "zabur_19",
+    "chapterNumber": 19,
+    "nameBn": "গীতসংহিতা ১৯ (আকাশমণ্ডল ও সত্যের দীপ্তি)",
+    "nameOriginal": "מִזְמוֹר לְדָוִד י״ט / مزمور ١٩",
+    "nameEn": "Psalm 19 (The Heavens Declare the Glory of God)",
+    "classificationBn": "পবিত্র জবুর শরিফ • প্রকৃতির সাক্ষ্য ও পবিত্র বিধানের মাধুর্য",
+    "verseCount": 4,
+    "summaryBn": "নীল আকাশ দিবস-রজনী স্রষ্টার মহিমা প্রচার করছে; এবং ঈশ্বরের বিধান খাঁটি, যা আত্মাকে সতেজ করে এবং অজ্ঞকে প্রজ্ঞাবান করে।",
+    "bismillahRequired": false,
+    "verses": [
+      {
+        "verseNumber": 1,
+        "reference": "গীতসংহিতা ১৯:১-২",
+        "textPrimary": "הַשָּׁמַיִם מְסַפְּרִים כְּבוֹד־אֵל וּמַעֲשֵׂה יָדָיו מַגִּיד הָרָקִיעַ׃ יוֹם לְיוֹם יַבִּיעַ אֹמֶר וְלַיְלָה לְּלַיְלָה יְחַוֶּה־דָּעַת׃",
+        "textPhonetic": "হাশামায়িম মেসাফরিম কেভোদ এল...",
+        "textBangla": "আকাশমণ্ডল ঈশ্বরের গৌরব বর্ণনা করে; এবং নীলাকাশ তাঁর হস্তের শিল্পকর্ম প্রকাশ করে। দিন দিনের কাছে বাণী ব্যক্ত করে, এবং রাত্রি রাত্রির কাছে জ্ঞান জানায়।",
+        "textEnglish": "The heavens declare the glory of God; the skies proclaim the work of his hands. Day after day they pour forth speech; night after night they reveal knowledge."
+      },
+      {
+        "verseNumber": 2,
+        "reference": "গীতসংহিতা ১৯:৭-৮",
+        "textPrimary": "תּוֹרַת יְהוָה תְּמִימָה מְשִׁיבַת נָפֶשׁ עֵדוּת יְהוָה נֶאֱמָנָה מַחְכִּימַת פֶּתִי׃",
+        "textPhonetic": "তোরাত আদোনাই তেমিমাহ মেশিভাত নাফেশ...",
+        "textBangla": "সদাপ্রভুর বিধান নিখুঁত, তা আত্মাকে সতেজ ও পুনরুজ্জীবিত করে। সদাপ্রভুর সাক্ষ্য বিশ্বস্ত, তা অজ্ঞকে বিজ্ঞ ও প্রজ্ঞাবান করে তোলে।",
+        "textEnglish": "The law of the Lord is perfect, refreshing the soul. The statutes of the Lord are trustworthy, making wise the simple."
+      },
+      {
+        "verseNumber": 3,
+        "reference": "গীতসংহিতা ১৯:৯-১০",
+        "textPrimary": "יִרְאַת יְהוָה טְהוֹרָה עוֹמֶדֶת לָעַד מִשְׁפְּטֵי־יְהוָה אֱמֶת צָדְקוּ יַחְדָּו׃ הַנֶּחֱמָדִים מִזָּהָב וּמִפַּז רָב וּמְתוּקִים מִדְּבַשׁ וְנֹפֶת צוּפִים׃",
+        "textPhonetic": "ইরাত আদোনাই তেহোরাহ ওমেদেত লাআদ...",
+        "textBangla": "সদাপ্রভুর বিচার সত্য ও সম্পূর্ণ ন্যায়সঙ্গত। তা স্বর্ণ ও প্রচুর খাঁটি সোনার চেয়েও বাঞ্ছনীয়; এবং মধু ও মৌচাকের ঝরা মধুর চেয়েও সুমিষ্ট।",
+        "textEnglish": "The fear of the Lord is pure, enduring forever. They are more precious than gold, than much pure gold; they are sweeter than honey, than honey from the honeycomb."
+      },
+      {
+        "verseNumber": 4,
+        "reference": "গীতসংহিতা ১৯:১৪",
+        "textPrimary": "יִהְיוּ לְרָצוֹן אִמְרֵי־פִי וְהֶגְיוֹן לִבִּי לְפָנֶיךָ יְהוָה צוּרִי וְגֹאֲלִי׃",
+        "textPhonetic": "ইহিয়ু লেরাত্সোন ইমরে ফি...",
+        "textBangla": "হে সদাপ্রভু, আমার শৈল ও আমার মুক্তিদাতা! আমার মুখের কথা ও হৃদয়ের ধ্যান যেন তোমার দৃষ্টিতে গ্রহণযোগ্য ও প্রীতিজনক হয়।",
+        "textEnglish": "May these words of my mouth and this meditation of my heart be pleasing in your sight, Lord, my Rock and my Redeemer."
+      }
+    ]
+  },
+  {
+    "id": "zabur_27",
+    "chapterNumber": 27,
+    "nameBn": "গীতসংহিতা ২৭ (প্রভু আমার আলোক ও পরিত্রাণ)",
+    "nameOriginal": "מִזְמוֹר לְדָוִד כ״ז / مزمور ٢٧",
+    "nameEn": "Psalm 27 (The Lord is My Light and Salvation)",
+    "classificationBn": "পবিত্র জবুর শরিফ • নির্ভীক বিশ্বাস ও ঐশ্বরিক সৌন্দর্য দর্শন",
+    "verseCount": 4,
+    "summaryBn": "জীবনের সংকটে পরম নির্ভীকতা, শত্রুর মুখেও স্থির থাকা এবং একমাত্র ইচ্ছা—সারা জীবন প্রভুর গৃহে বাস করে তাঁর অনুপম সৌন্দর্য দর্শন করা।",
+    "bismillahRequired": false,
+    "verses": [
+      {
+        "verseNumber": 1,
+        "reference": "গীতসংহিতা ২৭:১",
+        "textPrimary": "יְהוָה אוֹרִי וְיִשְׁעִי מִמִּי אִירָא יְהוָה מָעוֹז־חַיַּי מִמִּי אֶפְחָד׃",
+        "textPhonetic": "আদোনাই ওরি ভে-ইশঈ মিমি ইরা...",
+        "textBangla": "সদাপ্রভু আমার আলো ও আমার পরিত্রাণ, আমি কাকে ভয় করব? সদাপ্রভু আমার জীবনের দুর্ভেদ্য দুর্গ, আমি কার কাছে শঙ্কিত হব?",
+        "textEnglish": "The Lord is my light and my salvation—whom shall I fear? The Lord is the stronghold of my life—of whom shall I be afraid?"
+      },
+      {
+        "verseNumber": 2,
+        "reference": "গীতসংহিতা ২৭:৪",
+        "textPrimary": "אַחַת שָׁאַלְתִּי מֵאֵת־יְהוָה אוֹתָהּ אֲבַקֵּשׁ שִׁבְתִּי בְּבֵית־יְהוָה כָּל־יְמֵי חַיַּי לַחֲזוֹת בְּנֹעַם־יְהוָה וּלְבַקֵּר בְּהֵיכָלוֹ׃",
+        "textPhonetic": "আখাত শাআলতি মেএত আদোনাই...",
+        "textBangla": "সদাপ্রভুর কাছে আমি একটিমাত্র বিষয় প্রার্থনা করেছি, তারই অন্বেষণ করব: যেন সারা জীবন সদাপ্রভুর গৃহে বাস করতে পারি, তাঁর পরম সৌন্দর্য অবলোকন করতে এবং তাঁর পবিত্র মন্দিরে ধ্যান করতে পারি।",
+        "textEnglish": "One thing I ask from the Lord, this only do I seek: that I may dwell in the house of the Lord all the days of my life, to gaze on the beauty of the Lord and to seek him in his temple."
+      },
+      {
+        "verseNumber": 3,
+        "reference": "গীতসংহিতা ২৭:১০",
+        "textPrimary": "כִּי־אָבִי וְאִמִּי עֲזָבוּנִי וַיהוָה יַאַסְפֵנִי׃",
+        "textPhonetic": "কি আভি ভে-ইমি আযাভুনি...",
+        "textBangla": "আমার পিতা ও মাতা যদি আমাকে ত্যাগও করেন, তবুও সদাপ্রভু পরম মমতায় আমাকে নিজের কোলে তুলে নেবেন।",
+        "textEnglish": "Though my father and mother forsake me, the Lord will receive me."
+      },
+      {
+        "verseNumber": 4,
+        "reference": "গীতসংহিতা ২৭:১৪",
+        "textPrimary": "קַוֵּה אֶל־יְהוָה חֲזַק וְיַאֲמֵץ לִבֶּךָ וְקַוֵּה אֶל־יְהוָה׃",
+        "textPhonetic": "কাভেহ এল আদোনাই খাযাক...",
+        "textBangla": "সদাপ্রভুর প্রতি আশা রাখো; শক্তিশালী হও এবং তোমার হৃদয় সাহসী হোক; হ্যাঁ, সদাপ্রভুর ওপরই নির্ভর করে অপেক্ষা করো!",
+        "textEnglish": "Wait for the Lord; be strong and take heart and wait for the Lord."
+      }
+    ]
+  },
+  {
+    "id": "zabur_139",
+    "chapterNumber": 139,
+    "nameBn": "গীতসংহিতা ১৩৯ (স্রষ্টার সর্বজ্ঞতা ও অন্তরের গভীর জ্ঞান)",
+    "nameOriginal": "מִזְמוֹר לְדָוִד קל״ט / مزمور ١٣٩",
+    "nameEn": "Psalm 139 (The All-Knowing Creator)",
+    "classificationBn": "পবিত্র জবুর শরিফ • অন্তরের অন্তস্তল দর্শন ও সৃষ্টির অলৌকিকত্ব",
+    "verseCount": 4,
+    "summaryBn": "স্রষ্টা মানুষের বসা, ওঠা ও প্রতিটি গোপন চিন্তা জানেন। তাঁর সান্নিধ্য থেকে কোথাও লুকানো যায় না। মাতৃগর্ভে তিনি মানুষকে পরম নিপুণতায় বুনেছেন।",
+    "bismillahRequired": false,
+    "verses": [
+      {
+        "verseNumber": 1,
+        "reference": "গীতসংহিতা ১৩৯:১-৩",
+        "textPrimary": "יְהוָה חֲקַרְתַּנִי וַתֵּדָע׃ אַתָּה יָדַעְתָּ שִׁבְתִּי וְקוּמִי בַּנְתָּה לְרֵעִי מֵרָחוֹק׃ אָרְחִי וְרִבְעִי זֵרִיתָ וְכָל־דְּרָכַי הִסְכַּנְתָּה׃",
+        "textPhonetic": "আদোনাই খাখারতানি ভাতেদা...",
+        "textBangla": "হে সদাপ্রভু, তুমি আমাকে গভীরভাবে অনুসন্ধান করেছ এবং আমাকে পরিপূর্ণ জেনেছ। তুমি আমার বসা ও ওঠা জানো; দূর থেকেই তুমি আমার অন্তরের চিন্তা বুঝতে পারো। আমার সমস্ত পথ তোমার চেনা।",
+        "textEnglish": "You have searched me, Lord, and you know me. You know when I sit and when I rise; you perceive my thoughts from afar. You discern my going out and my lying down; you are familiar with all my ways."
+      },
+      {
+        "verseNumber": 2,
+        "reference": "গীতসংহিতা ১৩৯:৭-১০",
+        "textPrimary": "אָנָה אֵלֵךְ מֵרוּחֶךָ וְאָנָה מִפָּנֶיךָ אֶבְרָח׃ אִם־אֶסַּק שָׁמַיִם שָׁם אָתָּה וְאַצִּיעָה שְּׁאוֹל הִנֶּךָּ׃",
+        "textPhonetic": "আনা এলেখ মেরূখেখা...",
+        "textBangla": "তোমার আত্মা থেকে দূরে আমি কোথায় যাব? তোমার সান্নিধ্য থেকে কোথায় পালিয়ে বাঁচব? আমি যদি স্বর্গে আরোহণ করি, তুমি সেখানে আছ; অতল পাতালে শয্যা পাতলেও দেখো, তুমি সেখানেও বিদ্যমান!",
+        "textEnglish": "Where can I go from your Spirit? Where can I flee from your presence? If I go up to the heavens, you are there; if I make my bed in the depths, you are there."
+      },
+      {
+        "verseNumber": 3,
+        "reference": "গীতসংহিতা ১৩৯:১৩-১৪",
+        "textPrimary": "כִּי־אַתָּה קָנִיתָ כִלְיֹתָי תְּסֻכֵּנִי בְּבֶטֶן אִמִּי׃ אוֹדְךָ עַל כִּי נוֹרָאוֹת נִפְלֵיתִי נִפְלָאִים מַעֲשֶׂיךָ וְנַפְשִׁי יֹדַעַת מְאֹד׃",
+        "textPhonetic": "কি আতা কানিতা খিলয়োতাই...",
+        "textBangla": "কারণ তুমিই আমার অন্তরাত্মা গঠন করেছ; মাতৃগর্ভে তুমি আমাকে পরম যত্নে বুনেছ। আমি তোমার প্রশংসা করি, কারণ আমি ভীতিপ্রদ ও অলৌকিক উপায়ে গঠিত হয়েছি; তোমার সমস্ত সৃষ্টি অপূর্ব বিস্ময়ে ভরা!",
+        "textEnglish": "For you created my inmost being; you knit me together in my mother’s womb. I praise you because I am fearfully and wonderfully made; your works are wonderful, I know that full well."
+      },
+      {
+        "verseNumber": 4,
+        "reference": "গীতসংহিতা ১৩৯:২৩-২৪",
+        "textPrimary": "חָקְרֵנִי אֵל וְדַע לְבָבִי בְּחָנֵנִי וְדַע שַׂרְעַפָּי׃ וּרְאֵה אִם־דֶּרֶךְ־עֹצֶב בִּי וּנְחֵנִי בְּדֶרֶךְ עוֹלָם׃",
+        "textPhonetic": "খাক্রেনি এল ভেদা লেভাভি...",
+        "textBangla": "হে পরমেশ্বর, আমাকে নিরীক্ষণ করো এবং আমার হৃদয় জানো; আমাকে পরীক্ষা করো এবং আমার ব্যাকুল ভাবনাগুলো অবগত হও। দেখো আমার মধ্যে কোনো অন্যায় পথ আছে কি না; এবং আমাকে চিরন্তন সত্যের পথে পরিচালিত করো।",
+        "textEnglish": "Search me, God, and know my heart; test me and know my anxious thoughts. See if there is any offensive way in me, and lead me in the way everlasting."
+      }
+    ]
+  }
+]

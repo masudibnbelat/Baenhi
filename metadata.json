@@ -1,6 +1,6 @@
 {
-  "name": "Bangla Calendar",
-  "description": "Bangla, Hijri and Gregorian unified calendar with date details, events, holidays, home widget, and utility calculators.",
+  "name": "Baenhi",
+  "description": "Baenhi - Unified Bangla, Hijri and Gregorian calendar with prayer times, date details, religious scriptures, holidays, widgets, and utility suite.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

@@ -1,0 +1,358 @@
+[
+  {
+    "id": "tripitaka_1",
+    "chapterNumber": 1,
+    "nameBn": "সূত্র পিটক (ধম্মপদ ও বুদ্ধবাণী)",
+    "nameOriginal": "সুত্ত পিটক • ধম্মপদ",
+    "nameEn": "Sutta Pitaka: Dhammapada",
+    "classificationBn": "ত্রিপিটক • প্রজ্ঞা, অহিংসা ও শান্তি",
+    "verseCount": 17,
+    "summaryBn": "ভগবান বুদ্ধের পবিত্র অমিয় বাণী। ধম্মপদের যমকবগ্গ, অপ্রমাদবগ্গ, চিত্তবগ্গ এবং বৈরহীন মৈত্রীর শাশ্বত শিক্ষা।",
+    "bismillahRequired": false,
+    "verses": [
+      {
+        "verseNumber": 1,
+        "reference": "ধম্মপদ ১ (যমকবগ্গ - মনই সর্বপ্রধান)",
+        "textPrimary": "মনোপুব্বঙ্গমা ধম্মা মনাসেট্ঠা মনোময়া । মনসা চে পদুট্ঠেন ভাসতি বা করোতি বা । ততো নং দুক্খমন্বেতি চক্কং ব বহতো পদং ॥",
+        "textPhonetic": "মনোপুব্বঙ্গমা ধম্মা মনাসেট্ঠা মনোময়া, মনসা চে পদুট্ঠেন ভাসতি বা করোতি বা...",
+        "textBangla": "সমস্ত ধর্মে মনই সর্বপ্রধান, মনই শ্রেষ্ঠ এবং মন দ্বারাই সমস্ত কিছু গঠিত। কেউ যদি দূষিত ও কলুষিত মনে কথা বলে বা কাজ করে, তবে দুঃখ তার অনুগমন করে, যেমন গাড়ির চাকা বলদের পায়ের দাগ অনুসরণ করে।",
+        "textEnglish": "Mind precedes all mental states. Mind is their chief; they are all mind-wrought. If with an impure mind a person speaks or acts, suffering follows him like the wheel that follows the foot of the ox."
+      },
+      {
+        "verseNumber": 2,
+        "reference": "ধম্মপদ ২ (পবিত্র মনের সুখ)",
+        "textPrimary": "মনোপুব্বঙ্গমা ধম্মা মনাসেট্ঠা মনোময়া । মনসা চে পসন্ネン ভাসতি বা করোতি বা । ততো নং সুখমন্বেতি ছায়াব অনপায়িনী ॥",
+        "textPhonetic": "মনোপুব্বঙ্গমা ধম্মা মনাসেট্ঠা মনোময়া, মনসা চে পসন্ネン ভাসতি বা করোতি বা...",
+        "textBangla": "সমস্ত ধর্মে মনই সর্বপ্রধান, মনই শ্রেষ্ঠ। কেউ যদি নির্মল ও প্রসন্ন মনে কথা বলে বা কাজ করে, তবে সুখ তার চিরসঙ্গী ছায়ার মতো কখনো তাকে ত্যাগ করে না।",
+        "textEnglish": "If with a pure mind a person speaks or acts, happiness follows him like his never-departing shadow."
+      },
+      {
+        "verseNumber": 3,
+        "reference": "ধম্মপদ ৫ (অক্রোধে ক্রোধ জয় - শাশ্বত সনাতন ধর্ম)",
+        "textPrimary": "ন হি বেরেন বেরানি সম্মন্তীধ কুদাচনং । অবেরেন চ সম্মন্তি এস ধম্মো সনন্তনো ॥",
+        "textPhonetic": "ন হি বেরেন বেরানি সম্মন্তীধ কুদাচনং, অবেরেন চ সম্মন্তি এস ধম্মো সনন্তনো...",
+        "textBangla": "শত্রুতা দিয়ে কখনো শত্রুতা নিবারণ করা যায় না; কেবল মৈত্রী ও অহিংসা দ্বারাই শত্রুতার উপশম হয়—এটাই চিরন্তন শাশ্বত সনাতন ধর্ম।",
+        "textEnglish": "Hatred is never appeased by hatred in this world. By non-hatred alone is hatred appeased. This is an eternal law."
+      },
+      {
+        "verseNumber": 4,
+        "reference": "ধম্মপদ ২১ (অপ্রমাদবগ্গ - সচেতনতাই অমৃতপথ)",
+        "textPrimary": "অপ্পমাদো অমতপদং পমাদো মচ্চুনো পদং । অপ্পমত্তা ন মীয়ন্তি যে পমত্তা যথা মতা ॥",
+        "textBangla": "সচেতনতা ও সাবধানতাই অমৃতের পথ, অসাবধানতাই মৃত্যুর পথ। যারা সদা সতর্ক ও আত্মসংযমী তারা কখনো বিনষ্ট হয় না; কিন্তু যারা অসতর্ক তারা জীবিত থেকেও মৃততুল্য।",
+        "textEnglish": "Heedfulness is the path to the Deathless. Heedlessness is the path to death. The heedful die not; the heedless are like unto the dead."
+      },
+      {
+        "verseNumber": 5,
+        "reference": "ধম্মপদ ৫০ (অন্যের নয়, নিজের দোষ দেখা)",
+        "textPrimary": "ন পরেসং বিলোমানি ন পরেসং কতাকতং । অত্তনো ব অবেক্খেয্য কতানি অকতানি চ ॥",
+        "textBangla": "অন্যের ভুলত্রুটি বা দোষ অন্বেষণ করো না; অন্যেরা কী করেছে বা কী করেনি তা দেখার প্রয়োজন নেই; বরং নিজের কৃত ও অকৃত কর্মের দিকে গভীরভাবে দৃষ্টিপাত কর।",
+        "textEnglish": "Do not observe the faults of others, or what is done and undone by others. Consider only what by oneself is done or left undone."
+      },
+      {
+        "verseNumber": 6,
+        "reference": "ধম্মপদ ১০৩ (আত্মজয়ই সর্বশ্রেষ্ঠ বিজয়)",
+        "textPrimary": "যো সহস্সং সহস্সেন সঙ্গামে মানুসে জিনে । একঞ্চ জেয্যমত্তানং স বে সঙ্গামজুত্তমো ॥",
+        "textBangla": "সংগ্রামের ময়দানে কেউ যদি সহস্র মানুষকে সহস্রবার পরাজিত করে, আর অন্যজন যদি কেবল নিজের এক মনকে জয় করতে পারে, তবে সেই আত্মজয়ী ব্যক্তিই সর্বশ্রেষ্ঠ বীর যোদ্ধা।",
+        "textEnglish": "Though one should conquer a thousand times a thousand men in battle, yet he indeed is the noblest victor who conquers himself alone."
+      },
+      {
+        "verseNumber": 7,
+        "reference": "ধম্মপদ ১২৯ (সকল প্রাণী জীবনের প্রতি অনুরক্ত)",
+        "textPrimary": "সব্বে তসন্তি দণ্ডস্স সব্বে ভায়ন্তি মচ্চুনো । অত্তানং উপমং কত্বা ন হনেয্য ন ঘাতয়ে ॥",
+        "textBangla": "সকল প্রাণীই শাস্তিকে ভয় পায়, সকলেই মৃত্যুকে ভয় করে। নিজের জীবন দিয়ে অন্যের অনুভূতি উপলব্ধি কর; কাউকে আঘাত করো না, কাউকে হত্যা করো না।",
+        "textEnglish": "All tremble at violence; all fear death. Putting oneself in the place of another, one should not kill nor cause another to kill."
+      },
+      {
+        "verseNumber": 8,
+        "reference": "ধম্মপদ ২২৩ (ক্রোধকে ভালোবাসায় জয় কর)",
+        "textPrimary": "অক্কোধেন জিনে কোধং অসাধুং সাধুনা জিনে । জিনে কদরিয়ং দানেন সচ্চেনালিকবাদিনং ॥",
+        "textBangla": "অক্রোধ ও মৈত্রী দ্বারা ক্রোধকে জয় কর; সাধুতা ও ভদ্রতা দিয়ে অসাধুকে জয় কর; বদান্যতা ও দান দিয়ে কৃপণকে জয় কর এবং সত্যবাদিতা দিয়ে মিথ্যাবাদীকে জয় কর।",
+        "textEnglish": "Conquer anger with kindness; conquer evil with good; conquer greed with generosity, and conquer falsehood with truth."
+      },
+      {
+        "verseNumber": 9,
+        "reference": "ধম্মপদ ২৭৬ (নিজেকেই সাধনা করতে হবে)",
+        "textPrimary": "তুম্হেহি কিচ্চং আতপ্পং অক্খাতারো তথাগতা । পটিপন্না পমোক্খন্তি ঝায়িনো মারবন্ধনং ॥",
+        "textBangla": "তোমাদের আত্মপ্রচেষ্টা ও সাধনা তোমাদেরই করতে হবে; মহাপুরুষগণ কেবল পথের সন্ধান দেন। ধ্যানী ও কর্মনিষ্ঠ ব্যক্তিরাই আধ্যাত্মিক বন্ধন থেকে মুক্তি লাভ করেন।",
+        "textEnglish": "You yourselves must strive; the enlightened teachers only show the way."
+      },
+      {
+        "verseNumber": 10,
+        "reference": "ধম্মপদ ২৭৭ (অনিচ্চা বত সঙ্খারা - অনিত্যতা)",
+        "textPrimary": "সব্বে সঙ্খারা অনিচ্চাতি যদা পঞ্ঞায় পস্সতি । অথ নিব্বিন্দতি দুক্খে এস মগ্গো বিসুদ্ধিয়া ॥",
+        "textBangla": "যখন প্রজ্ঞাবান মানুষ প্রত্যক্ষ উপলব্ধি করেন যে এই বিশ্বের সমস্ত সংস্কার ও রূপ ক্ষণস্থায়ী ও অনিত্য, তখন তিনি দুঃখের মোহ থেকে নিস্তার পান; এটাই আত্মশুদ্ধির পথ।",
+        "textEnglish": "All conditioned things are impermanent. When one perceives this with wisdom, one turns away from suffering. This is the path to purification."
+      },
+      {
+        "verseNumber": 11,
+        "reference": "করণীয় মেত্ত সুত্ত (মৈত্রী ভাবনা - বিশ্বপ্রেম)",
+        "textPrimary": "মাতা যথা নিয়ং পুত্তং আয়ুসা একপুত্তমমুরক্খে । এবম্পি সব্বভূতেসু মানসং ভাবয়ে অপরিমাণং ॥",
+        "textBangla": "মা যেমন নিজের একমাত্র সন্তানকে নিজের প্রাণ দিয়ে রক্ষা করেন, তেমনই সমগ্র বিশ্বের সকল জীবিত প্রাণের প্রতি সীমাহীন ও অপার মৈত্রী ভাবনা জাগ্রত করবে।",
+        "textEnglish": "Even as a mother protects with her life her child, her only child, so with a boundless heart should one cherish all living beings."
+      },
+      {
+        "verseNumber": 12,
+        "reference": "মহাসতিপট্ঠান সুত্ত (সচেতন সমাধি)",
+        "textPrimary": "একায়নোহয়ং ভিক্খবে মগ্গো সত্তানং বিসুদ্ধিয়া... যদিদং চত্তারো সতিপট্ঠানা ।",
+        "textBangla": "হে সাধকগণ, সকল সত্তার চিত্তশুদ্ধি, শোক ও দুঃখের মূলোৎপাটন এবং নির্বাণ উপলব্ধির জন্য এই মননশীল আত্মসচেতনতাই একমাত্র অমোঘ পথ।",
+        "textEnglish": "This is the direct path for the purification of beings, for the overcoming of sorrow and lamentation: namely, the four foundations of mindfulness."
+      },
+      {
+        "verseNumber": 13,
+        "reference": "ধম্মপদ ১:১ (যমকবগ্গ - মনের প্রাধান্য)",
+        "textPrimary": "मनोपुब्बङ्गमा धम्मा मनोसेट्ठा मनोमया । मनसा चे पदुट्ठेन भासति वा करोति वा । ततो नं दुक्खमन्वेति चक्कं व वहतो पदं ॥",
+        "textBangla": "সকল বিষয়ে মনই পূর্বগামী, মনই প্রধান। কলুষিত চিত্তে কেউ কথা বললে বা কাজ করলে দুঃখ তার অনুসরণ করে, যেমন গাড়ির চাকা বলদের পদচিহ্ন অনুসরণ করে।",
+        "textEnglish": "Mind precedes all mental states. If with an impure mind a person speaks or acts, suffering follows him."
+      },
+      {
+        "verseNumber": 14,
+        "reference": "ধম্মপদ ১:২ (শুদ্ধ চিত্তের সুখ)",
+        "textPrimary": "मनोपुब्बङ्गमा धम्मा मनोसेट्ठा मनोमया । मनसा चे पसन्नेन भासति वा करोति वा । ततो नं सुखमन्वेति छाया व अनपायिनी ॥",
+        "textBangla": "সকল বিষয়ে মনই প্রধান। প্রশান্ত ও শুদ্ধ চিত্তে কেউ বাক্য উচ্চারণ বা কর্ম সম্পাদন করলে সুখ তার অনুগামী হয়, যেমন কখনো ত্যাগ না করা ছায়া।",
+        "textEnglish": "If with a pure mind a person speaks or acts, happiness follows him like a never-departing shadow."
+      },
+      {
+        "verseNumber": 15,
+        "reference": "ধম্মপদ ১:৫ (বৈরিতা দূরীকরণ)",
+        "textPrimary": "न हि वेरेन वेरानि सम्मन्तीध कुदाचनं । अवेरेन च सम्मन्ति एस धम्मो सनन्तनो ॥",
+        "textBangla": "জগতে শত্রুতা দিয়ে কখনো শত্রুতা শান্ত হয় না; কেবল মৈত্রী ও অহিংসা দ্বারাই শত্রুতা উপশমিত হয়। ইহাই চিরন্তন সনাতন ধর্ম।",
+        "textEnglish": "Hatred does not cease by hatred at any time; hatred ceases only by love. This is an eternal law."
+      },
+      {
+        "verseNumber": 16,
+        "reference": "ধম্মপদ ২:১ (অপ্পমাদবগ্গ - অপ্রমাদ)",
+        "textPrimary": "अप्पमादो अमतपदं पमादो मच्चुनो पदं । अप्पमत्ता न मीयन्ति ये पमत्ता यथा मता ॥",
+        "textBangla": "সচেতনতা ও অপ্রমাদ অমৃতের পথ, অসচেতনতা ও প্রমাদ মৃত্যুর পথ। যারা সদা সতর্ক ও অপ্রমত্ত তারা কখনো মরে না।",
+        "textEnglish": "Mindfulness is the path to the Deathless, heedlessness is the path to death."
+      },
+      {
+        "verseNumber": 17,
+        "reference": "ধম্মপদ ৮:৩ (আত্মজয়)",
+        "textPrimary": "यो सहस्सं सहस्सेन सङ्गामे मानुसे जिने । एकञ्च जेय्यमत्तानं स वे सङ्गामजुत्तमो ॥",
+        "textBangla": "যিনি যুদ্ধে সহস্র জনের বিরুদ্ধে জয়লাভ করেন, তার চেয়ে যিনি নিজের আত্মাকে জয় করেন, তিনিই সর্বশ্রেষ্ঠ বিজেতা।",
+        "textEnglish": "Greater in battle than the man who conquers a thousand men, is he who conquers himself."
+      }
+    ]
+  },
+  {
+    "id": "tripitaka_2",
+    "chapterNumber": 2,
+    "nameBn": "বিনয় পিটক (মহাশীল ও আত্মসংযম)",
+    "nameOriginal": "বিনয পিটক",
+    "nameEn": "Vinaya Pitaka: Precepts & Discipline",
+    "classificationBn": "ত্রিপিটক • নৈতিক শীল ও পঞ্চশীল",
+    "verseCount": 8,
+    "summaryBn": "জীবনের পবিত্রতা রক্ষায় পঞ্চশীল (Five Precepts), হিংসাবর্জন, অহিংসা, সত্যবাদিতা এবং সংযমী পবিত্র জীবনাচার।",
+    "bismillahRequired": false,
+    "verses": [
+      {
+        "verseNumber": 1,
+        "reference": "পঞ্চশীল ১ (প্রাণীহত্যা থেকে বিরত থাকা)",
+        "textPrimary": "পাণাতিপাতা বেরমণী সিক্খাপদং সমাদিয়ামি ।",
+        "textBangla": "আমি সকল জীবের প্রতি অহিংসার ভাব নিয়ে কোনো প্রাণীকে হত্যা বা আঘাত করা থেকে বিরত থাকার ব্রত গ্রহণ করছি।",
+        "textEnglish": "I undertake the precept to refrain from destroying living creatures."
+      },
+      {
+        "verseNumber": 2,
+        "reference": "পঞ্চশীল ২ (চৌর্যবৃত্তি বর্জন)",
+        "textPrimary": "অদিন্নাদানা বেরমণী সিক্খাপদং সমাদিয়ামি ।",
+        "textBangla": "যা আমাকে দেওয়া হয়নি তা অন্যায়ভাবে গ্রহণ করা থেকে এবং চৌর্যবৃত্তি থেকে বিরত থাকার ব্রত গ্রহণ করছি।",
+        "textEnglish": "I undertake the precept to refrain from taking that which is not given."
+      },
+      {
+        "verseNumber": 3,
+        "reference": "পঞ্চশীল ৩ (ব্যভিচার ও অসদাচরণ বর্জন)",
+        "textPrimary": "কামেসু মিচ্ছাচারা বেরমণী সিক্খাপদং সমাদিয়ামি ।",
+        "textBangla": "কামজ অসদাচরণ, ব্যভিচার ও অনৈতিক প্রলোভন থেকে নিজের চরিত্রকে পবিত্র রাখার ব্রত গ্রহণ করছি।",
+        "textEnglish": "I undertake the precept to refrain from sexual misconduct."
+      },
+      {
+        "verseNumber": 4,
+        "reference": "পঞ্চশীল ৪ (মিথ্যা ও কটূবাক্য বর্জন)",
+        "textPrimary": "মুসাবাদা বেরমণী সিক্খাপদং সমাদিয়ামি ।",
+        "textBangla": "মিথ্যা ভাষণ, পরনিন্দা, প্রতারণা ও রূঢ় কর্কশ বাক্য বলা থেকে বিরত থাকার ব্রত গ্রহণ করছি।",
+        "textEnglish": "I undertake the precept to refrain from incorrect and deceitful speech."
+      },
+      {
+        "verseNumber": 5,
+        "reference": "পঞ্চশীল ৫ (মাদক ও নেশা বর্জন)",
+        "textPrimary": "সুরা-মেরয়-মজ্জপমাদট্ঠানা বেরমণী সিক্খাপদং সমাদিয়ামি ।",
+        "textBangla": "মদ, মাদকদ্রব্য এবং যা চেতনাকে বিভ্রান্ত ও কলুষিত করে তা পরিহার করার সংকল্প গ্রহণ করছি।",
+        "textEnglish": "I undertake the precept to refrain from intoxicating drinks and drugs which lead to heedlessness."
+      },
+      {
+        "verseNumber": 6,
+        "reference": "বিনয় মহাবগ্গ (সঙ্ঘের ঐক্য)",
+        "textPrimary": "সমগ্গানং তপোসুক্খো সমগ্গা পরিপদেথ চ ।",
+        "textBangla": "মানবের ঐক্যই পরম শান্তির আকর; তোমরা সকলে মিলেমিশে সৌহার্দ্যের সাথে সমাজে শান্তি রক্ষা করে জীবন অতিবাহিত কর।",
+        "textEnglish": "Blissful is harmony in the assembly, and fruitful is the practice of those who live in peace."
+      },
+      {
+        "verseNumber": 7,
+        "reference": "বিনয় চুল্লবগ্গ (ক্ষমা ও বিনয়)",
+        "textPrimary": "খন্তি পরমং তপো তিতিক্খা নিব্বানং পরমং বদন্তি বুদ্ধা ।",
+        "textBangla": "ধৈর্য ও সহনশীলতাই সর্বশ্রেষ্ঠ তপস্যা; প্রাজ্ঞ ব্যক্তিগণ আত্মিক মুক্তি ও নির্বাণকেই পরম শান্তি বলে ঘোষণা করেন।",
+        "textEnglish": "Patience is the supreme austerity. The Awakened Ones declare that peace of liberation is supreme."
+      },
+      {
+        "verseNumber": 8,
+        "reference": "উপাসক শীল (পরের কল্যাণ সাধন)",
+        "textPrimary": "বহুজনহিতায় বহুজনসুখায় লোকানুকম্পায় অত্থায় হিতায় সুখায় দেবমনুস্সানং ।",
+        "textBangla": "বহুজনের কল্যাণে, বহুজনের সুখের নিমিত্তে, সমগ্র জগতের প্রতি অপার সহানুভূতিতে সত্যের বাণী সর্বত্র অনুশীলন কর।",
+        "textEnglish": "For the welfare of the many, for the happiness of the many, out of compassion for the world, live a righteous life."
+      }
+    ]
+  },
+  {
+    "id": "tripitaka_3",
+    "chapterNumber": 3,
+    "nameBn": "অভিধর্ম পিটক (পরমার্থ সত্য ও চতুরার্য সত্য)",
+    "nameOriginal": "অভিধম্ম পিটক",
+    "nameEn": "Abhidhamma Pitaka: Ultimate Truths",
+    "classificationBn": "ত্রিপিটক • চার আর্য সত্য ও অষ্টাঙ্গিক মার্গ",
+    "verseCount": 10,
+    "summaryBn": "মনোবিজ্ঞান ও আধ্যাত্মিক সত্যের গভীর বিশ্লেষণ। চতুরার্য সত্য (Four Noble Truths), অষ্টাঙ্গিক মার্গ এবং নির্বাণের শাশ্বত আলো।",
+    "bismillahRequired": false,
+    "verses": [
+      {
+        "verseNumber": 1,
+        "reference": "ধর্মচক্রপ্রবর্তন ১ (প্রথম আর্য সত্য - দুঃখ সত্য)",
+        "textPrimary": "ইদং খো পন ভিক্খবে দুক্খং অরিযসচ্চং: জাতিপি দুক্খা জরাপি দুক্খা মরণম্পি দুক্খং ।",
+        "textBangla": "হে সাধকগণ, প্রথম মহৎ আর্য সত্য হলো দুঃখ: জন্ম দুঃখময়, বার্ধক্য দুঃখময়, ব্যাধি দুঃখময় এবং মৃত্যুও দুঃখময়; অপ্রিয়ের মিলন ও প্রিয়ের বিয়োগ দুঃখের কারণ।",
+        "textEnglish": "Now this is the noble truth of suffering: birth is suffering, aging is suffering, illness is suffering, death is suffering; union with what is displeasing is suffering, separation from what is pleasing is suffering."
+      },
+      {
+        "verseNumber": 2,
+        "reference": "ধর্মচক্রপ্রবর্তন ২ (দ্বিতীয় আর্য সত্য - দুঃখের কারণ তৃষ্ণা)",
+        "textPrimary": "ইদং খো পন ভিক্খবে দুক্খসমুদয়ং অরিযসচ্চং: যাযং তণ্হা পোনোভবিকা নন্দিরাগসহগতা ।",
+        "textBangla": "দ্বিতীয় মহৎ আর্য সত্য হলো দুঃখের কারণ: যা হলো অন্ধ তৃষ্ণা ও আসক্তি, যা পুনরাবৃত্ত কামনাকে জাগ্রত করে এবং অন্তরে অশান্তি সৃষ্টি করে।",
+        "textEnglish": "Now this is the noble truth of the origin of suffering: it is this craving which leads to renewed existence, accompanied by delight and lust."
+      },
+      {
+        "verseNumber": 3,
+        "reference": "ধর্মচক্রপ্রবর্তন ৩ (তৃতীয় আর্য সত্য - দুঃখ নিরোধ ও নির্বাণ)",
+        "textPrimary": "ইদং খো পন ভিক্খবে দুক্খনিরোধং অরিযসচ্চং: যো তস্সাযেব তণ্হায অসেসবিরানিরাধো চাগো পটিনিস্সগ্গো মুত্তি অনালয়ো ।",
+        "textBangla": "তৃতীয় মহৎ আর্য সত্য হলো দুঃখের নিরোধ: সেই অহংবোধ ও অন্ধ তৃষ্ণার নিঃশেষ অবসান, মোহমুক্তি এবং পরম প্রশান্তির উপলব্ধি—যা হলো নির্বাণ।",
+        "textEnglish": "Now this is the noble truth of the cessation of suffering: it is the remainderless fading away and cessation of that same craving, the giving up and relinquishing of it."
+      },
+      {
+        "verseNumber": 4,
+        "reference": "ধর্মচক্রপ্রবর্তন ৪ (চতুর্থ আর্য সত্য - আর্য অষ্টাঙ্গিক মার্গ)",
+        "textPrimary": "ইদং খো পন ভিক্খবে দুক্খনিরোধগামিনী পটিপদা অরিযসচ্চং: অয়মেব অরিযো অট্ঠঙ্গিকমগ্গো ।",
+        "textBangla": "চতুর্থ মহৎ আর্য সত্য হলো দুঃখ নিরোধের কার্যকর পথ—যা হলো আর্য অষ্টাঙ্গিক মার্গ (আটটি পবিত্র অনুশাসন)।",
+        "textEnglish": "Now this is the noble truth of the way leading to the cessation of suffering: it is this Noble Eightfold Path."
+      },
+      {
+        "verseNumber": 5,
+        "reference": "অষ্টাঙ্গিক মার্গ ১ ও ২ (প্রজ্ঞা স্কন্ধ)",
+        "textPrimary": "সম্মাদিট্ঠি সম্মাসঙ্কপ্পো চ ।",
+        "textBangla": "সম্যক দৃষ্টি (সঠিক উপলব্ধিবোধ) এবং সম্যক সংকল্প (শুভ ও মহৎ চিন্তা)।",
+        "textEnglish": "Right View (understanding truth) and Right Resolve (aspiring to goodwill and non-harm)."
+      },
+      {
+        "verseNumber": 6,
+        "reference": "অষ্টাঙ্গিক মার্গ ৩, ৪ ও ৫ (শীল স্কন্ধ)",
+        "textPrimary": "সম্মাবাচ্চা সম্মাকম্মন্তো সম্মাআজীবো চ ।",
+        "textBangla": "সম্যক বাক্য (মিথ্যা ও কটুহীন সত্যবচন), সম্যক কর্ম (অহিংস সৎকাজ) এবং সম্যক জীবিকা (সৎ উপায়ে উপার্জিত অন্ন)।",
+        "textEnglish": "Right Speech (honest, gentle words), Right Action (non-harmful conduct), and Right Livelihood (an honest trade)."
+      },
+      {
+        "verseNumber": 7,
+        "reference": "অষ্টাঙ্গিক মার্গ ৬, ৭ ও ৮ (সমাধি স্কন্ধ)",
+        "textPrimary": "সম্মাবায়ামো সম্মাসতি সম্মাসমাধি চ ।",
+        "textBangla": "সম্যক প্রচেষ্টা (আত্মোন্নতির উদ্যম), সম্যক স্মৃতি (সচেতন পর্যবেক্ষণ) এবং সম্যক সমাধি (চিত্তের গভীর একাগ্রতা)।",
+        "textEnglish": "Right Effort, Right Mindfulness, and Right Concentration."
+      },
+      {
+        "verseNumber": 8,
+        "reference": "অভিধর্ম পরমার্থ সত্য (শান্তি ও বিমুক্তি)",
+        "textPrimary": "সন্তি পরমং নিব্বানং আসবক্খয়ো ।",
+        "textBangla": "সমস্ত কামনা ও কলুষতার অবসানে অন্তরের যে পরম জ্যোতি উদ্ভাসিত হয়, তাই শাশ্বত পরম নির্বাণ।",
+        "textEnglish": "The ultimate cessation of all mental defilements is supreme peace and liberation."
+      },
+      {
+        "verseNumber": 9,
+        "reference": "মঙ্গলোত্তম সূত্র (মহা মঙ্গল সুত্ত)",
+        "textPrimary": "असेवना च बालानं पण्डितानञ्च सेवना । पूजा च पूजनेय्यानं एतं मङ्गलमुत्तमं ॥",
+        "textBangla": "অজ্ঞ ও অসৎ ব্যক্তিদের সঙ্গ ত্যাগ করা, পণ্ডিত ও সাধুগণের সেবা করা এবং শ্রদ্ধেয় ব্যক্তিদের পূজা করা—ইহাই সর্বোত্তম পরম মঙ্গল।",
+        "textEnglish": "Not to associate with fools, to associate with the wise, and to honor those worthy of honor—this is the highest blessing."
+      },
+      {
+        "verseNumber": 10,
+        "reference": "মেত্ত সুত্ত (মৈত্রী ভাবনা সূত্র)",
+        "textPrimary": "सुखिनो वा खेमिनो होन्तु सब्बे सत्ता भवन्तु सुखितत्ता ॥",
+        "textBangla": "জগতের দৃশ্য-অদৃশ্য, ক্ষুদ্র-বৃহৎ সকল প্রাণী সুখী হোক, নিরাপদ হোক, শান্তিময় হোক।",
+        "textEnglish": "May all beings be happy and secure, may their hearts be wholesome."
+      }
+    ]
+  },
+  {
+    "id": "tripitaka_4",
+    "chapterNumber": 4,
+    "nameBn": "জাতক ও পারমী (ত্যাগ, দয়া ও সেবা)",
+    "nameOriginal": "জাতক ও পারমী সংহিতা",
+    "nameEn": "Jataka Tales: The Perfections (Paramis)",
+    "classificationBn": "ত্রিপিটক • বোধিসত্ত্বের আত্মত্যাগ ও সেবা",
+    "verseCount": 8,
+    "summaryBn": "বোধিসত্ত্বের দশ পারমী—দান পারমী, শীল পারমী, ক্ষান্তি (ধৈর্য) পারমী, বীর্য পারমী এবং জীবের কল্যাণে পরম আত্মত্যাগের মহাকথা।",
+    "bismillahRequired": false,
+    "verses": [
+      {
+        "verseNumber": 1,
+        "reference": "দান পারমী (নিঃস্বার্থ দানের মহিমা)",
+        "textPrimary": "দানং দেথ সীলং রক্খথ ভাবনাং ভাবেথ ।",
+        "textBangla": "নিঃস্বার্থভাবে অভাবগ্রস্তকে দান কর, চরিত্র ও শীল রক্ষা কর এবং অন্তরে প্রেম ও ক্ষমার ভাবনা জাগ্রত কর।",
+        "textEnglish": "Practice boundless generosity, guard your ethical character, and cultivate wisdom and compassion."
+      },
+      {
+        "verseNumber": 2,
+        "reference": "শীল পারমী (পবিত্র চরিত্রের সৌরভ)",
+        "textPrimary": "ন পুপ্ফগন্ধো পটিবাতমেতি চন্দনং তগরং মল্লিকা বা । সতঞ্চ গন্ধো পটিবাতমেতি সব্বাদি সা সপ্পুরিসো পবায়তি ॥",
+        "textBangla": "চন্দন বা মল্লিকা ফুলের সুবাস বাতাসের উল্টো দিকে যায় না, কিন্তু সচ্চরিত্র ও সৎ মানুষের পুণ্য সৌরভ সকল দিকে অবাধে ছড়িয়ে পড়ে।",
+        "textEnglish": "The fragrance of flowers cannot travel against the wind, but the sweet scent of a truly virtuous soul spreads throughout all directions."
+      },
+      {
+        "verseNumber": 3,
+        "reference": "ক্ষান্তি পারমী (পরম ধৈর্য ও ক্ষমা)",
+        "textPrimary": "খন্তী বলং বলানীকা ।",
+        "textBangla": "ধৈর্য ও ক্ষমাই সাধকের সর্বশ্রেষ্ঠ অস্ত্র ও অপরাজেয় শক্তি।",
+        "textEnglish": "Patience and forbearance are the greatest armor and ultimate strength of the noble seeker."
+      },
+      {
+        "verseNumber": 4,
+        "reference": "বীর্য পারমী (অক্লান্ত সৎ উদ্যম)",
+        "textPrimary": "উত্থানবতো সতিমতো সুচিকম্মস্স নিসম্মকারিনো । সঞ্ঞতস্স চ ধম্মজীবিনো অপ্পমত্তস্স যসোভি বড্ঢতি ॥",
+        "textBangla": "যে ব্যক্তি উদ্যমী, সজাগ, সৎকর্মে রত, সুচিন্তিত সিদ্ধান্ত গ্রহণকারী, আত্মসংযমী এবং ধর্মের পথ অনুসরণকারী—তার যশ ও কল্যাণ সর্বদা বৃদ্ধি পায়।",
+        "textEnglish": "Energetic, mindful, pure in deed, considerate, self-restrained, living in truth and heedful—the glory of such a one increases."
+      },
+      {
+        "verseNumber": 5,
+        "reference": "সত্য পারমী (সত্যের অটল শক্তি)",
+        "textPrimary": "সচ্চং হবে সাধুতরং রসানং সচ্চেন সদ্ধিং সমো ন পুঞ্ঞো ।",
+        "textBangla": "জগতে সত্যের চেয়ে মধুর রস আর নেই; সত্যের চেয়ে শ্রেষ্ঠ কোনো ধর্মীয় পুণ্য হতে পারে না।",
+        "textEnglish": "Truth is indeed the sweetest of all savors; there is no merit higher than walking in truth."
+      },
+      {
+        "verseNumber": 6,
+        "reference": "মৈত্রী পারমী (জগতের সকল প্রাণী সুখী হোক)",
+        "textPrimary": "সব্বে সত্তা সুখিতা হোন্তু সব্বে সত্তা অবেরা হোন্তু সব্বে সত্তা অব্যাপজ্ঝা হোন্তু সুখী অত্তানং পরিহরন্তু ।",
+        "textBangla": "জগতের সমস্ত প্রাণী সুখী হোক! সমস্ত প্রাণী সংঘাত ও শত্রুতা থেকে মুক্ত হোক! সমস্ত প্রাণী রোগ ও ভয় থেকে মুক্ত থাকুক, সকলে পরম শান্তিতে দিনাতিপাত করুক!",
+        "textEnglish": "May all living beings be happy! May all beings be free from animosity! May all beings be free from afflictions and live happily!"
+      },
+      {
+        "verseNumber": 7,
+        "reference": "করুণা ভাবনা (আর্তের দুঃখ মোচন)",
+        "textPrimary": "দুক্খিতা সত্তা দুক্খা পমুঞ্চন্তু ।",
+        "textBangla": "কষ্টে ও বিপদে পতিত সকল অসহায় মানুষ ও প্রাণী যেন তাদের দুঃখ ও বেদনা থেকে দ্রুত পরিত্রাণ লাভ করে।",
+        "textEnglish": "May all suffering beings be released from their sorrows and distress."
+      },
+      {
+        "verseNumber": 8,
+        "reference": "উপেক্ষা পারমী (সুখে-দুঃখে প্রশান্ত সমদর্শিতা)",
+        "textPrimary": "লাভালাভো যসোযসো নিন্দাপশংসা সুখং চ দুক্খং । এতে ধম্মা অনিচ্চা চ তেহি ন কম্পতি পণ্ডিতো ॥",
+        "textBangla": "লাভ ও ক্ষতি, যশ ও অপযশ, প্রশংসা ও নিন্দা, সুখ এবং দুঃখ—জগতের এই আটটি দোলায় প্রাজ্ঞ ব্যক্তি কখনো বিচলিত হন না, পর্বত যেমন ঝড়ে অটল থাকে।",
+        "textEnglish": "Gain and loss, honor and dishonor, praise and blame, pleasure and pain: amidst these worldly changes the wise person remains tranquil, steady as a rock in the wind."
+      }
+    ]
+  }
+]

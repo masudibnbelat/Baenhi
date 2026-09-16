@@ -15,6 +15,8 @@ import androidx.compose.ui.Modifier
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.compose.rememberNavController
+import androidx.compose.runtime.CompositionLocalProvider
+import com.example.data.datastore.LocalUserSettings
 import com.example.data.datastore.UserSettings
 import com.example.data.repository.AppRepository
 import com.example.presentation.AppViewModelFactory
@@ -55,34 +57,36 @@ class MainActivity : ComponentActivity() {
         setContent {
             val userSettings by repository.userSettings.collectAsStateWithLifecycle(initialValue = UserSettings())
 
-            BDUtilityTheme(
-                themeMode = userSettings.themeMode,
-                fontChoice = userSettings.appFont
-            ) {
-                Surface(modifier = Modifier.fillMaxSize()) {
-                    val navController = rememberNavController()
+            CompositionLocalProvider(LocalUserSettings provides userSettings) {
+                BDUtilityTheme(
+                    themeMode = userSettings.themeMode,
+                    fontChoice = userSettings.appFont
+                ) {
+                    Surface(modifier = Modifier.fillMaxSize()) {
+                        val navController = rememberNavController()
 
-                    LaunchedEffect(pendingDateDetail) {
-                        pendingDateDetail?.let { dateStr ->
-                            try {
-                                val parsed = LocalDate.parse(dateStr)
-                                navController.navigate(NavRoutes.dateDetailRoute(parsed))
-                            } catch (_: Exception) {
-                                navController.navigate(NavRoutes.dateDetailRoute(LocalDate.now()))
+                        LaunchedEffect(pendingDateDetail) {
+                            pendingDateDetail?.let { dateStr ->
+                                try {
+                                    val parsed = LocalDate.parse(dateStr)
+                                    navController.navigate(NavRoutes.dateDetailRoute(parsed))
+                                } catch (_: Exception) {
+                                    navController.navigate(NavRoutes.dateDetailRoute(LocalDate.now()))
+                                }
+                                pendingDateDetail = null
                             }
-                            pendingDateDetail = null
                         }
-                    }
 
-                    AppNavigation(
-                        navController = navController,
-                        homeViewModel = homeViewModel,
-                        calendarViewModel = calendarViewModel,
-                        calculatorViewModel = calculatorViewModel,
-                        caltapeViewModel = caltapeViewModel,
-                        ageCalculatorViewModel = ageCalculatorViewModel,
-                        settingsViewModel = settingsViewModel
-                    )
+                        AppNavigation(
+                            navController = navController,
+                            homeViewModel = homeViewModel,
+                            calendarViewModel = calendarViewModel,
+                            calculatorViewModel = calculatorViewModel,
+                            caltapeViewModel = caltapeViewModel,
+                            ageCalculatorViewModel = ageCalculatorViewModel,
+                            settingsViewModel = settingsViewModel
+                        )
+                    }
                 }
             }
         }

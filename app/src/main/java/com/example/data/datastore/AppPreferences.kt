@@ -31,7 +31,8 @@ data class UserSettings(
     val widgetShowSeconds: Boolean = true,
     val district: String = "সিরাজগঞ্জ",
     val appLanguage: String = "bn", // "bn" (Bangla), "en" (English)
-    val appFont: String = "default" // "default", "serif", "sans", "monospace"
+    val appFont: String = "default", // "default", "serif", "sans", "monospace"
+    val selectedReligion: String = "islam" // "islam", "hinduism", "buddhism", "christianity", "judaism"
 )
 
 class AppPreferences(private val context: Context) {
@@ -55,6 +56,7 @@ class AppPreferences(private val context: Context) {
         val DISTRICT = stringPreferencesKey("district")
         val APP_LANGUAGE = stringPreferencesKey("app_language")
         val APP_FONT = stringPreferencesKey("app_font")
+        val SELECTED_RELIGION = stringPreferencesKey("selected_religion")
     }
 
     val userSettingsFlow: Flow<UserSettings> = context.dataStore.data.map { preferences ->
@@ -76,8 +78,13 @@ class AppPreferences(private val context: Context) {
             widgetShowSeconds = preferences[PreferencesKeys.WIDGET_SHOW_SECONDS] ?: true,
             district = preferences[PreferencesKeys.DISTRICT] ?: "সিরাজগঞ্জ",
             appLanguage = preferences[PreferencesKeys.APP_LANGUAGE] ?: "bn",
-            appFont = preferences[PreferencesKeys.APP_FONT] ?: "default"
+            appFont = preferences[PreferencesKeys.APP_FONT] ?: "default",
+            selectedReligion = preferences[PreferencesKeys.SELECTED_RELIGION] ?: "islam"
         )
+    }
+
+    suspend fun setSelectedReligion(religion: String) {
+        context.dataStore.edit { it[PreferencesKeys.SELECTED_RELIGION] = religion }
     }
 
     suspend fun setDistrict(district: String) {

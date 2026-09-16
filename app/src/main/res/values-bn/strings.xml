@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">বাংলা ক্যালেন্ডার</string>
+    <string name="app_name">Baenhi</string>
 
     <!-- General -->
     <string name="ok">ঠিক আছে</string>
@@ -185,7 +185,7 @@
     <string name="settings_about">অ্যাপ পরিচিতি ও গোপনীয়তা</string>
     <string name="settings_general">সাধারণ ও বিবরণ</string>
     <string name="app_language">অ্যাপের ভাষা</string>
-    <string name="about_app">বাংলা ক্যালেন্ডার সম্পর্কে</string>
+    <string name="about_app">Baenhi সম্পর্কে</string>
     <string name="about_desc">বাংলাদেশি ব্যবহারকারীদের জন্য বিশেষভাবে নির্মিত দ্রুত, আধুনিক ও হালকা ইউটিলিটি অ্যাপ। ১০০% অফলাইন ও ব্যক্তিগত।</string>
     <string name="app_version">সংস্করণ ১.০.০</string>
     <string name="privacy_title">গোপনীয়তা ও নিরাপত্তা</string>

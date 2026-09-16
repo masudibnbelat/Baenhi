@@ -20,23 +20,42 @@ data class PrayerTimeItem(
 )
 
 data class ForbiddenPrayerTime(
-    val titleBn: String,         // e.g. "সূর্যোদয়কালীন", "দ্বিপ্রহর (সূর্য মধ্যাকাশে)", "সূর্যাস্তকালীন"
-    val timeRangeBn: String      // e.g. "০৫:৪৬ – ০৬:০৯"
+    val titleBn: String,         // e.g. "১. সূর্যোদয়কালীন", "২. ঠিক দ্বিপ্রহর (সূর্য মাথার উপরে)", "৩. সূর্যাস্তকালীন"
+    val titleEn: String = "",
+    val timeRangeBn: String,     // e.g. "০৫:৪৭ – ০৬:০৭"
+    val timeRangeEn: String = "",
+    val subtitleBn: String = "", // e.g. "সূর্যোদয়ের সময় থেকে ২০ মিনিট পর্যন্ত সালাত আদায় নিষিদ্ধ"
+    val subtitleEn: String = ""
 )
 
 data class PrayerTimesResult(
     val districtNameBn: String,
+    val districtNameEn: String = "Sirajganj",
     val dateBn: String,          // "বুধ, ২৬ রবিউল আউয়াল / ০৯ সেপ্টেম্বর, ২৫ ভাদ্র"
-    val currentWaktNameBn: String, // e.g. "ইশা" or "তাহাজ্জুদ"
+    val currentWaktNameBn: String, // e.g. "আসর" or "তাহাজ্জুদ"
+    val currentWaktNameEn: String = "Asr",
     val nextWaktNameBn: String,
-    val remainingTimeFormatted: String, // e.g. "০৮:৩৭:১৮"
-    val remainingProgress: Float, // 0.0f to 1.0f for circular/curved arc gauge
+    val nextWaktNameEn: String = "Maghrib",
+    val remainingTimeFormatted: String, // e.g. "০০:১৬:৩৬"
+    val remainingTimeFormattedEn: String = "00:16:36",
+    val remainingProgress: Float, // 0.0f to 1.0f for prayer waqt progress
+    val isDaylight: Boolean = true, // Daytime vs Nighttime
+    val celestialProgress: Float = 0.5f, // 0.0f (rise/horizon left) -> 0.5f (zenith top) -> 1.0f (set/horizon right)
+    val waktStatusLabelBn: String = "ওয়াক্ত শেষ হতে বাকি",
+    val waktStatusLabelEn: String = "Time Remaining",
+    val isFardWaktActive: Boolean = true,
     val sunriseTimeBn: String,
+    val sunriseTimeEn: String = "",
     val sunsetTimeBn: String,
+    val sunsetTimeEn: String = "",
     val sehriTimeBn: String,     // শেষ সময় (Fajr start - 5 min)
+    val sehriTimeEn: String = "",
     val iftarTimeBn: String,     // Sunset / Maghrib start
+    val iftarTimeEn: String = "",
     val tahajjudTimeBn: String,  // তাহাজ্জুদ সময়সীমা (রাত ১২:০০ - ফজর পূর্ব)
+    val tahajjudTimeEn: String = "",
     val chashtTimeBn: String,    // চাশত/ইশরাক সময়সীমা (সূর্যোদয়ের ২০ মি. পর - দ্বিপ্রহরের পূর্ব)
+    val chashtTimeEn: String = "",
     val forbiddenTimes: List<ForbiddenPrayerTime>, // সালাতের নিষিদ্ধ সময়সমূহ
     val prayerList: List<PrayerTimeItem>
 )
@@ -126,9 +145,24 @@ object PrayerTimesCalculator {
             return LocalDateTime.of(d, time)
         }
 
-        // Format to Bengali "HH:MM"
+        // Format to 12-hour format with natural Bengali time of day: ভোর, সকাল, দুপুর, বিকাল, সন্ধ্যা, রাত
         fun formatBn(time: LocalTime): String {
-            return "%02d:%02d".format(time.hour, time.minute).toBnDigits()
+            val h12 = if (time.hour % 12 == 0) 12 else time.hour % 12
+            val period = when (time.hour) {
+                in 4..5 -> "ভোর"
+                in 6..11 -> "সকাল"
+                in 12..14 -> "দুপুর"
+                in 15..17 -> "বিকাল"
+                in 18..19 -> "সন্ধ্যা"
+                else -> "রাত"
+            }
+            return "$period %02d:%02d".format(h12, time.minute).toBnDigits()
+        }
+
+        fun formatEn(time: LocalTime): String {
+            val h12 = if (time.hour % 12 == 0) 12 else time.hour % 12
+            val amPm = if (time.hour < 12) "AM" else "PM"
+            return "%02d:%02d %s".format(h12, time.minute, amPm)
         }
 
         val fajrItem = PrayerTimeItem(
@@ -188,31 +222,182 @@ object PrayerTimesCalculator {
 
         val items = listOf(fajrItem, dhuhrItem, asrItem, maghribItem, ishaItem)
 
-        // Find current prayer or tahajjud / sunrise interval
-        var currentWakt = "ইশা"
-        var nextWakt = "ফজর"
-        var endOfCurrent = toDateTime(fajrStart, isTomorrow = true)
-        var startOfCurrent = toDateTime(ishaStart)
-
         val nowTime = now.toLocalTime()
-        val mappedItems = items.map { item ->
-            val matches = if (item.nameBn == "ইশা") {
-                nowTime.isAfter(ishaStart) || nowTime.isBefore(fajrStart)
-            } else {
-                (nowTime.isAfter(item.startDateTime.toLocalTime()) || nowTime == item.startDateTime.toLocalTime()) &&
-                        nowTime.isBefore(item.endDateTime.toLocalTime())
-            }
-            if (matches) {
-                currentWakt = item.nameBn
-                endOfCurrent = item.endDateTime
-                startOfCurrent = item.startDateTime
-            }
-            item.copy(isCurrent = matches)
-        }
+        val sunrise20 = sunriseTime.plusMinutes(20)
+        val dhuhrMinus12 = dhuhrStart.minusMinutes(12)
 
-        // Check if after midnight until Fajr -> Tahajjud
-        val isTahajjudTime = (nowTime.isAfter(LocalTime.of(0, 0)) || nowTime == LocalTime.of(0, 0)) && nowTime.isBefore(fajrStart)
-        val displayCurrentWakt = if (isTahajjudTime) "তাহাজ্জুদ" else currentWakt
+        // Determine if any of the 5 daily obligatory prayers is actively ongoing
+        val isFajrActive = (nowTime >= fajrStart) && nowTime.isBefore(fajrEnd)
+        val isDhuhrActive = (nowTime >= dhuhrStart) && nowTime.isBefore(dhuhrEnd)
+        val isAsrActive = (nowTime >= asrStart) && nowTime.isBefore(asrEnd)
+        val isMaghribActive = (nowTime >= maghribStart) && nowTime.isBefore(maghribEnd)
+        val isIshaActive = (nowTime >= ishaStart) // From Isha start until midnight
+
+        val mappedItems = listOf(
+            fajrItem.copy(isCurrent = isFajrActive),
+            dhuhrItem.copy(isCurrent = isDhuhrActive),
+            asrItem.copy(isCurrent = isAsrActive),
+            maghribItem.copy(isCurrent = isMaghribActive),
+            ishaItem.copy(isCurrent = isIshaActive)
+        )
+
+        // Comprehensive 24-hour timeline analysis
+        val displayCurrentWakt: String
+        val currentWaktEn: String
+        val nextWakt: String
+        val nextWaktEn: String
+        val statusLabelBn: String
+        val statusLabelEn: String
+        val startOfCurrent: LocalDateTime
+        val endOfCurrent: LocalDateTime
+        val isFardActive: Boolean
+
+        when {
+            // 1. Midnight (00:00) to Fajr Start -> Tahajjud
+            nowTime.isBefore(fajrStart) -> {
+                displayCurrentWakt = "তাহাজ্জুদ"
+                currentWaktEn = "Tahajjud"
+                nextWakt = "ফজর"
+                nextWaktEn = "Fajr"
+                statusLabelBn = "ফজর শুরু হতে বাকি"
+                statusLabelEn = "Until Fajr"
+                startOfCurrent = toDateTime(LocalTime.MIDNIGHT)
+                endOfCurrent = toDateTime(fajrStart)
+                isFardActive = false
+            }
+            // 2. Fajr Waqt (fajrStart to fajrEnd)
+            isFajrActive -> {
+                displayCurrentWakt = "ফজর"
+                currentWaktEn = "Fajr"
+                nextWakt = "যুহর"
+                nextWaktEn = "Dhuhr"
+                statusLabelBn = "ওয়াক্ত শেষ হতে বাকি"
+                statusLabelEn = "Time Remaining"
+                startOfCurrent = toDateTime(fajrStart)
+                endOfCurrent = toDateTime(fajrEnd)
+                isFardActive = true
+            }
+            // 3. Sunrise forbidden period (fajrEnd to sunrise + 20 min)
+            nowTime.isBefore(sunrise20) -> {
+                displayCurrentWakt = "সূর্যোদয় (সালাত নিষিদ্ধ)"
+                currentWaktEn = "Sunrise (Forbidden)"
+                nextWakt = "ইশরাক ও চাশত"
+                nextWaktEn = "Ishraq / Chasht"
+                statusLabelBn = "ইশরাক শুরু হতে বাকি"
+                statusLabelEn = "Until Ishraq"
+                startOfCurrent = toDateTime(fajrEnd)
+                endOfCurrent = toDateTime(sunrise20)
+                isFardActive = false
+            }
+            // 4. Ishraq & Chasht (morning till solar noon, e.g. 11:00 AM)
+            nowTime.isBefore(dhuhrMinus12) -> {
+                displayCurrentWakt = "ইশরাক ও চাশত"
+                currentWaktEn = "Ishraq / Chasht"
+                nextWakt = "যুহর"
+                nextWaktEn = "Dhuhr"
+                statusLabelBn = "যুহর শুরু হতে বাকি"
+                statusLabelEn = "Until Dhuhr"
+                startOfCurrent = toDateTime(sunrise20)
+                endOfCurrent = toDateTime(dhuhrStart)
+                isFardActive = false
+            }
+            // 5. Solar Noon / Zawaal (10-12 mins before Dhuhr -> forbidden)
+            nowTime.isBefore(dhuhrStart) -> {
+                displayCurrentWakt = "দ্বিপ্রহর (সালাত নিষিদ্ধ)"
+                currentWaktEn = "Solar Noon (Forbidden)"
+                nextWakt = "যুহর"
+                nextWaktEn = "Dhuhr"
+                statusLabelBn = "যুহর শুরু হতে বাকি"
+                statusLabelEn = "Until Dhuhr"
+                startOfCurrent = toDateTime(dhuhrMinus12)
+                endOfCurrent = toDateTime(dhuhrStart)
+                isFardActive = false
+            }
+            // 6. Dhuhr Waqt (dhuhrStart to dhuhrEnd)
+            isDhuhrActive -> {
+                displayCurrentWakt = "যুহর"
+                currentWaktEn = "Dhuhr"
+                nextWakt = "আসর"
+                nextWaktEn = "Asr"
+                statusLabelBn = "ওয়াক্ত শেষ হতে বাকি"
+                statusLabelEn = "Time Remaining"
+                startOfCurrent = toDateTime(dhuhrStart)
+                endOfCurrent = toDateTime(dhuhrEnd)
+                isFardActive = true
+            }
+            // 7. Transition between Dhuhr end and Asr start (if any)
+            nowTime.isBefore(asrStart) -> {
+                displayCurrentWakt = "যুহর সমাপ্তি"
+                currentWaktEn = "Dhuhr Ending"
+                nextWakt = "আসর"
+                nextWaktEn = "Asr"
+                statusLabelBn = "আসর শুরু হতে বাকি"
+                statusLabelEn = "Until Asr"
+                startOfCurrent = toDateTime(dhuhrEnd)
+                endOfCurrent = toDateTime(asrStart)
+                isFardActive = false
+            }
+            // 8. Asr Waqt (asrStart to asrEnd)
+            isAsrActive -> {
+                displayCurrentWakt = "আসর"
+                currentWaktEn = "Asr"
+                nextWakt = "মাগরিব"
+                nextWaktEn = "Maghrib"
+                statusLabelBn = "ওয়াক্ত শেষ হতে বাকি"
+                statusLabelEn = "Time Remaining"
+                startOfCurrent = toDateTime(asrStart)
+                endOfCurrent = toDateTime(asrEnd)
+                isFardActive = true
+            }
+            // 9. Sunset forbidden period (asrEnd to maghribStart)
+            nowTime.isBefore(maghribStart) -> {
+                displayCurrentWakt = "সূর্যাস্ত (সালাত নিষিদ্ধ)"
+                currentWaktEn = "Sunset (Forbidden)"
+                nextWakt = "মাগরিব"
+                nextWaktEn = "Maghrib"
+                statusLabelBn = "মাগরিব ও ইফতার বাকি"
+                statusLabelEn = "Until Maghrib"
+                startOfCurrent = toDateTime(asrEnd)
+                endOfCurrent = toDateTime(maghribStart)
+                isFardActive = false
+            }
+            // 10. Maghrib Waqt (maghribStart to maghribEnd)
+            isMaghribActive -> {
+                displayCurrentWakt = "মাগরিব"
+                currentWaktEn = "Maghrib"
+                nextWakt = "ইশা"
+                nextWaktEn = "Isha"
+                statusLabelBn = "ওয়াক্ত শেষ হতে বাকি"
+                statusLabelEn = "Time Remaining"
+                startOfCurrent = toDateTime(maghribStart)
+                endOfCurrent = toDateTime(maghribEnd)
+                isFardActive = true
+            }
+            // 11. Transition between Maghrib end and Isha start (if any)
+            nowTime.isBefore(ishaStart) -> {
+                displayCurrentWakt = "মাগরিব সমাপ্তি"
+                currentWaktEn = "Maghrib Ending"
+                nextWakt = "ইশা"
+                nextWaktEn = "Isha"
+                statusLabelBn = "ইশা শুরু হতে বাকি"
+                statusLabelEn = "Until Isha"
+                startOfCurrent = toDateTime(maghribEnd)
+                endOfCurrent = toDateTime(ishaStart)
+                isFardActive = false
+            }
+            // 12. Isha Waqt (ishaStart until midnight)
+            else -> {
+                displayCurrentWakt = "ইশা"
+                currentWaktEn = "Isha"
+                nextWakt = "তাহাজ্জুদ"
+                nextWaktEn = "Tahajjud"
+                statusLabelBn = "ওয়াক্ত শেষ হতে বাকি"
+                statusLabelEn = "Time Remaining"
+                startOfCurrent = toDateTime(ishaStart)
+                endOfCurrent = toDateTime(fajrStart, isTomorrow = true)
+                isFardActive = true
+            }
+        }
 
         // Remaining time calculation
         val remainingSeconds = max(0L, ChronoUnit.SECONDS.between(now, endOfCurrent))
@@ -220,25 +405,51 @@ object PrayerTimesCalculator {
         val remMins = ((remainingSeconds % 3600) / 60)
         val remSecs = (remainingSeconds % 60)
         val remainingTimeBn = "%02d:%02d:%02d".format(remHours, remMins, remSecs).toBnDigits()
+        val remainingTimeEn = "%02d:%02d:%02d".format(remHours, remMins, remSecs)
 
         val totalDurationSeconds = max(1L, ChronoUnit.SECONDS.between(startOfCurrent, endOfCurrent))
         val elapsedSeconds = max(0L, ChronoUnit.SECONDS.between(startOfCurrent, now))
         val progress = (elapsedSeconds.toFloat() / totalDurationSeconds.toFloat()).coerceIn(0.05f, 1.0f)
 
+        // Sunrise & Sunset DateTime
+        val sunriseDT = LocalDateTime.of(today, sunriseTime)
+        val sunsetDT = LocalDateTime.of(today, sunsetTime)
+
+        val isDaylight = !now.isBefore(sunriseDT) && now.isBefore(sunsetDT)
+
+        val celestialProgress: Float = if (isDaylight) {
+            val totalSecs = max(1L, ChronoUnit.SECONDS.between(sunriseDT, sunsetDT))
+            val elapsedSecs = max(0L, ChronoUnit.SECONDS.between(sunriseDT, now))
+            (elapsedSecs.toFloat() / totalSecs.toFloat()).coerceIn(0f, 1f)
+        } else {
+            val (nightStartDT, nightEndDT) = if (now.isBefore(sunriseDT)) {
+                Pair(sunsetDT.minusDays(1), sunriseDT)
+            } else {
+                Pair(sunsetDT, sunriseDT.plusDays(1))
+            }
+            val totalNightSecs = max(1L, ChronoUnit.SECONDS.between(nightStartDT, nightEndDT))
+            val elapsedNightSecs = max(0L, ChronoUnit.SECONDS.between(nightStartDT, now))
+            (elapsedNightSecs.toFloat() / totalNightSecs.toFloat()).coerceIn(0f, 1f)
+        }
+
         // Sehri & Iftar times
         val sehriTime = fajrStart.minusMinutes(5)
         val sehriBn = formatBn(sehriTime)
+        val sehriEn = formatEn(sehriTime)
         val iftarBn = formatBn(maghribStart)
+        val iftarEn = formatEn(maghribStart)
 
         // Tahajjud: midnight (12:00 AM) to fajr start
         val tahajjudStart = LocalTime.of(0, 0)
         val tahajjudEnd = fajrStart.minusMinutes(10)
         val tahajjudTimeBn = "${formatBn(tahajjudStart)} – ${formatBn(tahajjudEnd)}"
+        val tahajjudTimeEn = "${formatEn(tahajjudStart)} – ${formatEn(tahajjudEnd)}"
 
         // Charch / Chasht (Ishraq & Chasht): approx 20 mins after sunrise to 15 mins before Dhuhr
         val chashtStart = sunriseTime.plusMinutes(20)
         val chashtEnd = dhuhrStart.minusMinutes(15)
         val chashtTimeBn = "${formatBn(chashtStart)} – ${formatBn(chashtEnd)}"
+        val chashtTimeEn = "${formatEn(chashtStart)} – ${formatEn(chashtEnd)}"
 
         // Salater Nisiddho Shomoy (Forbidden Prayer Times):
         // 1. সূর্যোদয়কালীন: সূর্যোদয় থেকে ২০ মিনিট পর্যন্ত
@@ -246,32 +457,62 @@ object PrayerTimesCalculator {
         // 3. সূর্যাস্তকালীন: সূর্যাস্তের পূর্ববর্তী প্রায় ১৫ মিনিট থেকে সূর্যাস্ত পর্যন্ত (আসর সালাত ব্যতীত অন্য সালাত নিষিদ্ধ)
         val forbiddenTimes = listOf(
             ForbiddenPrayerTime(
-                titleBn = "সূর্যোদয়কালীন",
-                timeRangeBn = "${formatBn(sunriseTime)} – ${formatBn(sunriseTime.plusMinutes(20))}"
+                titleBn = "১. সূর্যোদয়কালীন",
+                titleEn = "1. At Sunrise",
+                timeRangeBn = "${formatBn(sunriseTime)} – ${formatBn(sunriseTime.plusMinutes(20))}",
+                timeRangeEn = "${formatEn(sunriseTime)} – ${formatEn(sunriseTime.plusMinutes(20))}",
+                subtitleBn = "সূর্যোদয়ের সময় থেকে ২০ মিনিট পর্যন্ত সালাত আদায় নিষিদ্ধ",
+                subtitleEn = "Prohibited from sunrise until 20 minutes after"
             ),
             ForbiddenPrayerTime(
-                titleBn = "দ্বিপ্রহর (সূর্য মধ্যাকাশে)",
-                timeRangeBn = "${formatBn(dhuhrStart.minusMinutes(12))} – ${formatBn(dhuhrStart)}"
+                titleBn = "২. ঠিক দ্বিপ্রহর (সূর্য মাথার উপরে)",
+                titleEn = "2. Solar Noon (Sun at Zenith)",
+                timeRangeBn = "${formatBn(dhuhrStart.minusMinutes(12))} – ${formatBn(dhuhrStart)}",
+                timeRangeEn = "${formatEn(dhuhrStart.minusMinutes(12))} – ${formatEn(dhuhrStart)}",
+                subtitleBn = "যুহরের ওয়াক্ত শুরুর পূর্ববর্তী ১০-১২ মিনিট",
+                subtitleEn = "10-12 minutes prior to the start of Dhuhr"
             ),
             ForbiddenPrayerTime(
-                titleBn = "সূর্যাস্তকালীন",
-                timeRangeBn = "${formatBn(sunsetTime.minusMinutes(15))} – ${formatBn(sunsetTime)}"
+                titleBn = "৩. সূর্যাস্তকালীন",
+                titleEn = "3. At Sunset",
+                timeRangeBn = "${formatBn(sunsetTime.minusMinutes(15))} – ${formatBn(sunsetTime)}",
+                timeRangeEn = "${formatEn(sunsetTime.minusMinutes(15))} – ${formatEn(sunsetTime)}",
+                subtitleBn = "সূর্যাস্তের পূর্ববর্তী ১৫ মিনিট (আসর ব্যতীত অন্য সালাত নিষিদ্ধ)",
+                subtitleEn = "15 minutes before sunset (Only ongoing Asr permitted)"
             )
         )
 
+        val districtCoordinates = BangladeshSunTithiCalculator.DISTRICTS.find { it.nameBn == districtNameBn }
+        val districtNameEn = districtCoordinates?.nameEn ?: districtNameBn
+
         return PrayerTimesResult(
             districtNameBn = districtNameBn,
+            districtNameEn = districtNameEn,
             dateBn = "",
             currentWaktNameBn = displayCurrentWakt,
+            currentWaktNameEn = currentWaktEn,
             nextWaktNameBn = nextWakt,
+            nextWaktNameEn = nextWaktEn,
             remainingTimeFormatted = remainingTimeBn,
+            remainingTimeFormattedEn = remainingTimeEn,
             remainingProgress = progress,
+            isDaylight = isDaylight,
+            celestialProgress = celestialProgress,
+            waktStatusLabelBn = statusLabelBn,
+            waktStatusLabelEn = statusLabelEn,
+            isFardWaktActive = isFardActive,
             sunriseTimeBn = formatBn(sunriseTime),
+            sunriseTimeEn = formatEn(sunriseTime),
             sunsetTimeBn = formatBn(sunsetTime),
+            sunsetTimeEn = formatEn(sunsetTime),
             sehriTimeBn = sehriBn,
+            sehriTimeEn = sehriEn,
             iftarTimeBn = iftarBn,
+            iftarTimeEn = iftarEn,
             tahajjudTimeBn = tahajjudTimeBn,
+            tahajjudTimeEn = tahajjudTimeEn,
             chashtTimeBn = chashtTimeBn,
+            chashtTimeEn = chashtTimeEn,
             forbiddenTimes = forbiddenTimes,
             prayerList = mappedItems
         )
