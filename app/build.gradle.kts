@@ -35,7 +35,7 @@ android {
     minSdk = 24
     targetSdk = 36
     versionCode = 16
-    versionName = "2.5.2"
+    versionName = "2.5.3"
 
     testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
@@ -83,6 +83,23 @@ android {
     includeInApk = false
     includeInBundle = true
   }
+}
+
+// A release APK without the signing key is unsigned and Android rejects it
+// with "package appears to be invalid" — that shipped once (v2.5.2) because
+// signing.properties/baenhi-release.jks were missing from the project folder
+// and the build silently fell back to no signature. Fail loudly instead.
+gradle.taskGraph.whenReady {
+    val releasePackaging = allTasks.any {
+        it.name in setOf("assembleRelease", "bundleRelease", "packageRelease")
+    }
+    if (releasePackaging && baenhiStoreFile == null) {
+        throw GradleException(
+            "Release signing key missing: put signing.properties + baenhi-release.jks " +
+                "in the project root (or run ./scripts/setup-signing.sh) before building a release. " +
+                "An unsigned release APK cannot be installed."
+        )
+    }
 }
 
 dependencies {
