@@ -27,15 +27,15 @@ val baenhiStoreFile: File? =
         ?.takeIf { it.exists() }
 
 android {
-  namespace = "com.example.app"
+  namespace = "com.example.baenhi"
   compileSdk { version = release(36) { minorApiLevel = 1 } }
 
   defaultConfig {
-    applicationId = "com.example.app"
+    applicationId = "com.example.baenhi"
     minSdk = 24
     targetSdk = 36
     versionCode = 16
-    versionName = "2.5.3"
+    versionName = "2.5.4"
 
     testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 

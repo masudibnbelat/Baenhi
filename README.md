@@ -7,8 +7,10 @@
 Kotlin + Jetpack Compose + Material 3 (explicit `androidx.compose.animation`
 dependency added; version 2.5 / code 15).
 
-### Package rename: `com.example.app`
-- `namespace` and `applicationId` are now both **`com.example.app`**
+### Package rename: `com.example.baenhi`
+- `namespace` and `applicationId` are now both **`com.example.baenhi`**
+  (not `com.example.app` — that is Tabut's package, and two apps with the
+  same package cannot co-exist on one phone; install failed as "invalid")
   every source file moved to `com/example/app/...` and all package/import
   lines updated.
 - Old generated traces removed: `.env.example`, `metadata.json`,
@@ -16,7 +18,7 @@ dependency added; version 2.5 / code 15).
   `BaenhiTheme`, `baenhi_database`, `baenhi_settings`).
   App label was already "Baenhi".
 - **⚠️ A package change means a fresh install.** Android treats
-  `com.example.app` as a different app, so v2.5 will NOT install over the
+  `com.example.baenhi` as a different app, so v2.5 will NOT install over the
   old Baenhi and settings/events/Caltape do not carry across by themselves.
   Migration: in the OLD app use Settings → Backup, install v2.5, Restore the
   backup in the new app, re-add home-screen widgets, then uninstall the old
@@ -234,7 +236,7 @@ The app now updates itself from GitHub Releases, with no Play Store involved.
    Dismissing the modal stores the release tag, so the same version is not prompted again.
 
 ### Manifest additions
-`REQUEST_INSTALL_PACKAGES`, `UpdateAlarmReceiver` (BOOT_COMPLETED + `com.example.app.ACTION_CHECK_UPDATE`),
+`REQUEST_INSTALL_PACKAGES`, `UpdateAlarmReceiver` (BOOT_COMPLETED + `com.example.baenhi.ACTION_CHECK_UPDATE`),
 and a `FileProvider` restricted to the cached update directory.
 
 ---
@@ -274,7 +276,7 @@ The Android Gradle plugin generates `~/.android/debug.keystore` *per machine*, s
 on machine A can never be installed over an app installed from machine B — the install fails with:
 
 ```
-INSTALL_FAILED_UPDATE_INCOMPATIBLE: Package com.example.app signatures do not match
+INSTALL_FAILED_UPDATE_INCOMPATIBLE: Package com.example.baenhi signatures do not match
 ```
 
 This is not a code bug: it means the phone already has a Baenhi signed with a different key
@@ -293,7 +295,7 @@ This is not a code bug: it means the phone already has a Baenhi signed with a di
 If a phone already has an app signed with a *different* key, uninstall it once:
 
 ```bash
-adb uninstall com.example.app
+adb uninstall com.example.baenhi
 ```
 
 ⚠️ **Back up `baenhi-release.jks` + `signing.properties`.** Every future update APK (including one
