@@ -1,62 +1,76 @@
-import com.google.gms.googleservices.GoogleServicesPlugin.MissingGoogleServicesStrategy
+import java.util.Properties
 
 plugins {
   alias(libs.plugins.android.application)
   alias(libs.plugins.kotlin.compose)
   alias(libs.plugins.google.devtools.ksp)
   alias(libs.plugins.roborazzi)
-  alias(libs.plugins.secrets)
-  alias(libs.plugins.google.services)
 }
 
+// ---------------------------------------------------------------------------
+// Signing
+// ---------------------------------------------------------------------------
+// Debug AND release builds are signed with the same key, so an APK built here can
+// be installed over one built on another machine without uninstalling the app.
+// Without this, Android rejects the update with
+//   INSTALL_FAILED_UPDATE_INCOMPATIBLE: signatures do not match
+// because every machine generates its own ~/.android/debug.keystore.
+//
+// Key location: signing.properties (git-ignored), or env vars for CI.
+// If no key is configured the build silently falls back to the default debug key.
+val baenhiSigningProps: Properties = Properties()
+rootProject.file("signing.properties").takeIf { it.exists() }?.inputStream()?.use { baenhiSigningProps.load(it) }
+
+val baenhiStoreFile: File? =
+    (baenhiSigningProps.getProperty("storeFile") ?: System.getenv("BAENHI_STORE_FILE"))
+        ?.let { rootProject.file(it) }
+        ?.takeIf { it.exists() }
+
 android {
-  namespace = "com.example"
+  namespace = "com.example.app"
   compileSdk { version = release(36) { minorApiLevel = 1 } }
 
   defaultConfig {
-    applicationId = "com.aistudio.bdutility.qkzp"
+    applicationId = "com.example.app"
     minSdk = 24
     targetSdk = 36
-    versionCode = 11
-    versionName = "2.0"
+    versionCode = 15
+    versionName = "2.5"
 
     testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+
+    // Ship only the languages the app actually has strings for.
+    resourceConfigurations += listOf("en", "bn")
   }
 
   signingConfigs {
-    create("release") {
-      val releaseKeystore = file("${rootDir}/release.keystore")
-      if (releaseKeystore.exists()) {
-        storeFile = releaseKeystore
-        storePassword = "android123"
-        keyAlias = "releasekey"
-        keyPassword = "android123"
-      } else {
-        val keystorePath = System.getenv("KEYSTORE_PATH") ?: "${rootDir}/my-upload-key.jks"
-        storeFile = file(keystorePath)
-        storePassword = System.getenv("STORE_PASSWORD")
-        keyAlias = "upload"
-        keyPassword = System.getenv("KEY_PASSWORD")
+    if (baenhiStoreFile != null) {
+      create("baenhi") {
+        storeFile = baenhiStoreFile
+        storePassword = baenhiSigningProps.getProperty("storePassword") ?: System.getenv("BAENHI_STORE_PASSWORD")
+        keyAlias = baenhiSigningProps.getProperty("keyAlias") ?: System.getenv("BAENHI_KEY_ALIAS") ?: "baenhi"
+        keyPassword = baenhiSigningProps.getProperty("keyPassword") ?: System.getenv("BAENHI_KEY_PASSWORD")
       }
-    }
-    create("debugConfig") {
-      storeFile = file("${rootDir}/debug.keystore")
-      storePassword = "android"
-      keyAlias = "androiddebugkey"
-      keyPassword = "android"
     }
   }
 
   buildTypes {
-    release {
-      isCrunchPngs = false
-      isMinifyEnabled = false
-      proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
-      signingConfig = signingConfigs.getByName("release")
+    debug {
+      // Re-installing over a previous Baenhi build must never fail with a signature clash.
+      if (baenhiStoreFile != null) signingConfig = signingConfigs.getByName("baenhi")
     }
-    debug { signingConfig = signingConfigs.getByName("debugConfig") }
+    release {
+      // 1x PNGs only: the app ships vector icons, so the four extra raster
+      // densities only add size. Crunch shrinks the few remaining PNGs.
+      isCrunchPngs = true
+      isMinifyEnabled = true
+      isShrinkResources = true
+      proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+      if (baenhiStoreFile != null) signingConfig = signingConfigs.getByName("baenhi")
+    }
   }
   compileOptions {
+    isCoreLibraryDesugaringEnabled = true
     sourceCompatibility = JavaVersion.VERSION_11
     targetCompatibility = JavaVersion.VERSION_11
   }
@@ -71,30 +85,14 @@ android {
   }
 }
 
-// Configure the Secrets Gradle Plugin to use .env and .env.example files
-// to match the convention used in Web projects.
-secrets {
-  propertiesFileName = ".env"
-  defaultPropertiesFileName = ".env.example"
-  ignoreList.add("FIREBASE_APPCHECK_DEBUG_TOKEN")
-}
-
-googleServices { missingGoogleServicesStrategy = MissingGoogleServicesStrategy.WARN }
-
-// Some unused dependencies are commented out below instead of being removed.
-// This makes it easy to add them back in the future if needed.
 dependencies {
+  coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.5")
   implementation(platform(libs.androidx.compose.bom))
-  // implementation(platform(libs.firebase.bom))
-  // implementation(libs.accompanist.permissions)
   implementation(libs.androidx.activity.compose)
-  // implementation(libs.androidx.camera.camera2)
-  // implementation(libs.androidx.camera.core)
-  // implementation(libs.androidx.camera.lifecycle)
-  // implementation(libs.androidx.camera.view)
   implementation(libs.androidx.compose.material.icons.core)
   implementation(libs.androidx.compose.material.icons.extended)
   implementation(libs.androidx.compose.material3)
+  implementation(libs.androidx.compose.animation)
   implementation(libs.androidx.compose.ui)
   implementation(libs.androidx.compose.ui.graphics)
   implementation(libs.androidx.compose.ui.tooling.preview)
@@ -106,27 +104,9 @@ dependencies {
   implementation(libs.androidx.navigation.compose)
   implementation(libs.androidx.room.ktx)
   implementation(libs.androidx.room.runtime)
-  // implementation(libs.coil.compose)
-  // implementation(libs.converter.moshi)
-  // implementation(libs.firebase.ai)
-  // Uncomment to use Firestore:
-  // implementation(libs.firebase.firestore)
 
-  // Uncomment ALL FOUR of the following dependencies together to use Firebase Auth and Google
-  // Sign-In via Credential Manager:
-  // implementation(libs.firebase.auth)
-  // implementation(libs.androidx.credentials)
-  // implementation(libs.androidx.credentials.play.services)
-  // implementation(libs.googleid)
-  // implementation(libs.firebase.appcheck.recaptcha)
-  // implementation(libs.firebase.appcheck.debug)
   implementation(libs.kotlinx.coroutines.android)
   implementation(libs.kotlinx.coroutines.core)
-  // implementation(libs.logging.interceptor)
-  // implementation(libs.moshi.kotlin)
-  // implementation(libs.okhttp)
-  // implementation(libs.play.services.location)
-  // implementation(libs.retrofit)
   testImplementation(libs.androidx.compose.ui.test.junit4)
   testImplementation(libs.androidx.core)
   testImplementation(libs.androidx.junit)
@@ -144,5 +124,4 @@ dependencies {
   debugImplementation(libs.androidx.compose.ui.test.manifest)
   debugImplementation(libs.androidx.compose.ui.tooling)
   "ksp"(libs.androidx.room.compiler)
-  // "ksp"(libs.moshi.kotlin.codegen)
 }

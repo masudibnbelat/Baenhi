@@ -16,3 +16,13 @@
 local.properties
 .env
 debug.keystore
+
+signing.properties
+baenhi-release.jks
+*.jks
+baenhi-release.keystore
+
+build/
+app/build/
+*.apk
+__pycache__/

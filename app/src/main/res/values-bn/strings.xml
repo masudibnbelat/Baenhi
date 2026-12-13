@@ -205,4 +205,5 @@
     <string name="pin_widget_btn">উইজেট পিন করুন</string>
     <string name="pin_widget_success">উইজেট সফলভাবে হোম স্ক্রিনে যোগ করা হয়েছে!</string>
     <string name="pin_widget_manual">ম্যানুয়ালি উইজেট যোগ করতে: ফোনের হোম স্ক্রিনের ফাঁকা জায়গায় চেপে ধরুন, \'Widgets\' চাপুন, \'বাংলা ক্যালেন্ডার\' খুঁজে নিয়ে ক্যালেন্ডার উইজেটটি স্ক্রিনে টেনে আনুন।</string>
+    <string name="widget_next_prayer_desc">পরবর্তী নামাজের সময়, বাংলা ও হিজরি তারিখ এক নজরে</string>
 </resources>

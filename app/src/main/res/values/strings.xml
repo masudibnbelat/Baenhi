@@ -208,4 +208,5 @@
     <string name="pin_widget_btn">Add Widget</string>
     <string name="pin_widget_success">Widget added to your home screen!</string>
     <string name="pin_widget_manual">To add widget manually: Long-press any empty space on your phone\'s home screen, tap \'Widgets\', find \'Bangla Calendar\', and drag the calendar widget to your desired position.</string>
+    <string name="widget_next_prayer_desc">Next prayer countdown, Bangla and Hijri date for today</string>
 </resources>

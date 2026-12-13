@@ -1,0 +1,237 @@
+package com.example.app.data.update
+
+import android.content.Context
+import android.content.pm.PackageManager
+import android.os.Build
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+import org.json.JSONObject
+import java.io.File
+import java.io.FileOutputStream
+import java.net.HttpURLConnection
+import java.net.URL
+
+/**
+ * Configuration of the GitHub repository that publishes Baenhi releases.
+ * Change [OWNER] / [REPO] here if the project moves.
+ */
+object UpdateConfig {
+    const val OWNER = "masudibnbelat"
+    const val REPO = "Baenhi"
+    const val API_URL = "https://api.github.com/repos/$OWNER/$REPO/releases/latest"
+    const val RELEASES_PAGE = "https://github.com/$OWNER/$REPO/releases/latest"
+
+    /** Releases whose title/tag mentions any of these are never offered to users. */
+    private val PRERELEASE_MARKERS = listOf("alpha", "beta", "rc", "draft", "pre")
+
+    fun isPrerelease(tag: String, name: String): Boolean {
+        val haystack = "$tag $name".lowercase()
+        return PRERELEASE_MARKERS.any { haystack.contains("-$it") || haystack.contains(" $it") }
+    }
+}
+
+/** One published release from the GitHub API. */
+data class UpdateRelease(
+    val tag: String,
+    val name: String,
+    val notes: String,
+    val publishedAt: String,
+    val downloadUrl: String,
+    val downloadSize: Long,
+    val fileName: String,
+    val versionName: String
+) {
+    val versionLabel: String get() = if (versionName.isNotBlank()) versionName else tag.removePrefix("v")
+}
+
+/** Parses a semantic version such as "2.10.1" or "v2.3" into comparable parts. */
+fun compareVersions(a: String, b: String): Int {
+    fun parts(v: String) = v.trim().removePrefix("v").removePrefix("V")
+        .substringBefore('-').substringBefore('+')
+        .split('.').map { it.toIntOrNull() ?: 0 }
+    val pa = parts(a)
+    val pb = parts(b)
+    for (i in 0 until maxOf(pa.size, pb.size, 3)) {
+        val x = pa.getOrElse(i) { 0 }
+        val y = pb.getOrElse(i) { 0 }
+        if (x != y) return x.compareTo(y)
+    }
+    return 0
+}
+
+/**
+ * Talks to the GitHub Releases API, downloads the APK asset and reports progress.
+ * All network work happens on [Dispatchers.IO]; nothing here touches the UI.
+ */
+class UpdateRepository(private val context: Context) {
+
+    private fun installedVersionName(): String =
+        try {
+            context.packageManager.getPackageInfo(context.packageName, 0).versionName ?: "0"
+        } catch (_: PackageManager.NameNotFoundException) {
+            "0"
+        }
+
+    private fun installedVersionCode(): Int =
+        try {
+            val info = context.packageManager.getPackageInfo(context.packageName, 0)
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) info.longVersionCode.toInt() else @Suppress("DEPRECATION") info.versionCode
+        } catch (_: Exception) {
+            0
+        }
+
+    /** Fetches the newest release and returns it only when it is newer than the installed build. */
+    suspend fun checkForUpdate(): UpdateCheckResult = withContext(Dispatchers.IO) {
+        val connection = (URL(UpdateConfig.API_URL).openConnection() as HttpURLConnection).apply {
+            connectTimeout = 15_000
+            readTimeout = 15_000
+            setRequestProperty("Accept", "application/vnd.github+json")
+            setRequestProperty("User-Agent", "Baenhi-Android-Update")
+        }
+        try {
+            val code = connection.responseCode
+            if (code == 404) return@withContext UpdateCheckResult.NoRelease
+            if (code !in 200..299) return@withContext UpdateCheckResult.Error("GitHub returned HTTP $code")
+            val json = JSONObject(connection.inputStream.bufferedReader().use { it.readText() })
+            if (json.optBoolean("draft", false)) return@withContext UpdateCheckResult.NoUpdate
+            val tag = json.optString("tag_name", "")
+            val name = json.optString("name", tag)
+            if (UpdateConfig.isPrerelease(tag, name)) return@withContext UpdateCheckResult.NoUpdate
+
+            val asset = json.optJSONArray("assets")?.let { assets ->
+                (0 until assets.length())
+                    .map { assets.getJSONObject(it) }
+                    .firstOrNull { it.optString("name").endsWith(".apk", ignoreCase = true) }
+            } ?: return@withContext UpdateCheckResult.NoRelease
+            val downloadUrl = asset.optString("browser_download_url", "")
+            if (downloadUrl.isBlank()) return@withContext UpdateCheckResult.NoRelease
+
+            val release = UpdateRelease(
+                    tag = tag,
+                    name = name.ifBlank { tag },
+                    notes = json.optString("body", ""),
+                    publishedAt = json.optString("published_at", ""),
+                    downloadUrl = downloadUrl,
+                    downloadSize = asset.optLong("size", 0L),
+                    fileName = asset.optString("name", "baenhi-update.apk"),
+                    versionName = tag.removePrefix("v").removePrefix("V")
+                )
+
+            if (compareVersions(release.versionName, installedVersionName()) <= 0) {
+                UpdateCheckResult.NoUpdate
+            } else {
+                UpdateCheckResult.Available(release)
+            }
+        } catch (e: Exception) {
+            UpdateCheckResult.Error(e.message ?: "Network error")
+        } finally {
+            connection.disconnect()
+        }
+    }
+
+    /**
+     * Downloads the APK into app-private storage (no storage permission needed).
+     * Returns the [File] on success. [onProgress] receives 0..100.
+     */
+    suspend fun downloadApk(
+        release: UpdateRelease,
+        onProgress: (Int) -> Unit
+    ): Result<File> = withContext(Dispatchers.IO) {
+        try {
+            val targetDir = File(context.filesDir, "updates").apply { mkdirs() }
+            // Download to a temp file first: clearing updates/ up front destroyed
+            // the previously downloaded, installable APK if this download failed.
+            val target = File(targetDir, "Baenhi-${release.versionName}.apk")
+            val temp = File(targetDir, "Baenhi-${release.versionName}.apk.part")
+            temp.delete()
+
+            val connection = (URL(release.downloadUrl).openConnection() as HttpURLConnection).apply {
+                connectTimeout = 20_000
+                readTimeout = 30_000
+                instanceFollowRedirects = true
+                setRequestProperty("User-Agent", "Baenhi-Android-Update")
+            }
+            try {
+                if (connection.responseCode !in 200..299) {
+                    return@withContext Result.failure(IllegalStateException("Download failed (HTTP ${connection.responseCode})"))
+                }
+                val total = release.downloadSize.takeIf { it > 0 } ?: connection.contentLengthLong
+                var copied = 0L
+                var lastPercent = -1
+                connection.inputStream.use { input ->
+                    FileOutputStream(temp).use { output ->
+                        val buffer = ByteArray(64 * 1024)
+                        while (true) {
+                            val read = input.read(buffer)
+                            if (read <= 0) break
+                            output.write(buffer, 0, read)
+                            copied += read
+                            if (total > 0) {
+                                val percent = ((copied * 100) / total).toInt().coerceIn(0, 100)
+                                if (percent != lastPercent) {
+                                    lastPercent = percent
+                                    onProgress(percent)
+                                }
+                            }
+                        }
+                    }
+                }
+                // A dropped connection ends the read loop early; a truncated file
+                // must never count as a successful download.
+                if (total > 0 && copied != total) {
+                    temp.delete()
+                    return@withContext Result.failure(
+                        IllegalStateException("Download incomplete ($copied of $total bytes)")
+                    )
+                }
+                if (!isDownloadedApkNewer(temp)) {
+                    temp.delete()
+                    return@withContext Result.failure(
+                        IllegalStateException("Downloaded file is not a valid newer APK")
+                    )
+                }
+                // Verified: only now replace the old APK and clean up stale files.
+                targetDir.listFiles()?.forEach { if (it != temp) it.delete() }
+                if (!temp.renameTo(target)) {
+                    temp.copyTo(target, overwrite = true)
+                    temp.delete()
+                }
+                onProgress(100)
+                Result.success(target)
+            } finally {
+                connection.disconnect()
+            }
+        } catch (e: Exception) {
+            runCatching { File(File(context.filesDir, "updates"), "Baenhi-${release.versionName}.apk.part").delete() }
+            Result.failure(e)
+        }
+    }
+
+    /** True when the downloaded file really is a newer APK than what is installed. */
+    fun isDownloadedApkNewer(file: File): Boolean {
+        val packageInfo = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            context.packageManager.getPackageArchiveInfo(
+                file.absolutePath,
+                PackageManager.PackageInfoFlags.of(0)
+            )
+        } else {
+            @Suppress("DEPRECATION")
+            context.packageManager.getPackageArchiveInfo(file.absolutePath, 0)
+        } ?: return false
+        val apkVersionCode = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+            packageInfo.longVersionCode.toInt()
+        } else {
+            @Suppress("DEPRECATION") packageInfo.versionCode
+        }
+        return apkVersionCode > installedVersionCode()
+    }
+
+    fun installedVersion(): String = installedVersionName()
+}
+
+sealed class UpdateCheckResult {
+    data class Available(val release: UpdateRelease) : UpdateCheckResult()
+    data object NoUpdate : UpdateCheckResult()
+    data object NoRelease : UpdateCheckResult()
+    data class Error(val message: String) : UpdateCheckResult()
+}

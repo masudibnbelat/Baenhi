@@ -1,0 +1,483 @@
+package com.example.app.presentation.calendar
+
+import android.content.ClipData
+import android.content.ClipboardManager
+import android.content.Context
+import android.widget.Toast
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.ui.draw.clip
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.*
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.example.app.domain.calendar.BangladeshHolidays
+import com.example.app.domain.calendar.Holiday
+import com.example.app.domain.calendar.HolidayType
+import com.example.app.presentation.common.AppDialog
+import com.example.app.presentation.common.AppDialogStyle
+import com.example.app.presentation.common.AppFilterChips
+import com.example.app.presentation.common.DialogActions
+import com.example.app.presentation.common.visibleClock
+import com.example.app.ui.theme.rememberAppColors
+import com.example.app.utils.NumberUtils
+import java.time.LocalDate
+import java.time.temporal.ChronoUnit
+import kotlinx.coroutines.launch
+import com.example.app.ui.theme.Palette
+
+enum class HolidayFilterMode {
+    ALL,
+    UPCOMING, // Green
+    PAST,     // Red
+    GOVT_ONLY
+}
+
+@Composable
+fun FullScreenHolidaysDialog(
+    initialYear: Int = LocalDate.now().year,
+    onDismiss: () -> Unit
+) {
+    val context = LocalContext.current
+    val colors = rememberAppColors()
+    val isDark = colors.isDark
+    val scope = rememberCoroutineScope()
+    val listState = rememberLazyListState()
+
+    var selectedYear by remember { mutableIntStateOf(initialYear) }
+    var filterMode by remember { mutableStateOf(HolidayFilterMode.ALL) }
+    var searchQuery by remember { mutableStateOf("") }
+
+    val now by visibleClock()
+    val today = now.toLocalDate()
+
+    val adjustment = com.example.app.data.datastore.LocalUserSettings.current.hijriAdjustment
+    val allHolidays by produceState<List<Pair<LocalDate, Holiday>>>(emptyList(), selectedYear, adjustment) {
+        val year = selectedYear
+        value = emptyList()
+        value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) {
+            BangladeshHolidays.getAllHolidaysForYear(year, adjustment)
+        }
+    }
+
+    val pastHolidays = remember(allHolidays, today) { allHolidays.filter { it.first.isBefore(today) } }
+    val upcomingHolidays = remember(allHolidays, today) { allHolidays.filter { !it.first.isBefore(today) } }
+    val nextHoliday = upcomingHolidays.firstOrNull()
+    val lastPastHoliday = pastHolidays.lastOrNull()
+
+    val displayedHolidays = remember(allHolidays, filterMode, searchQuery, today) {
+        allHolidays.filter { (date, holiday) ->
+            val matchesFilter = when (filterMode) {
+                HolidayFilterMode.ALL -> true
+                HolidayFilterMode.UPCOMING -> !date.isBefore(today)
+                HolidayFilterMode.PAST -> date.isBefore(today)
+                HolidayFilterMode.GOVT_ONLY -> holiday.isPublicHoliday
+            }
+            val matchesSearch = if (searchQuery.isBlank()) true else {
+                holiday.nameBn.contains(searchQuery, ignoreCase = true) ||
+                        holiday.nameEn.contains(searchQuery, ignoreCase = true)
+            }
+            matchesFilter && matchesSearch
+        }
+    }
+
+    val bengaliMonths = listOf(
+        "জানুয়ারি", "ফেব্রুয়ারি", "মার্চ", "এপ্রিল", "মে", "জুন",
+        "জুলাই", "আগস্ট", "সেপ্টেম্বর", "অক্টোবর", "নভেম্বর", "ডিসেম্বর"
+    )
+    val bengaliWeekdays = listOf(
+        "সোমবার", "মঙ্গলবার", "বুধবার", "বৃহস্পতিবার", "শুক্রবার", "শনিবার", "রবিবার"
+    )
+
+    AppDialog(
+        visible = true,
+        onDismissRequest = onDismiss,
+        title = "ছুটি ও দিবস ক্যালেন্ডার",
+        subtitle = "${NumberUtils.formatNumber(selectedYear, true)} সালের ছুটি",
+        badge = "🇧🇩 ক্যালেন্ডার",
+        style = AppDialogStyle.FullScreenPage,
+        leadingBack = true,
+        scrollable = false,
+        testTag = "full_screen_holidays_dialog",
+        footer = {
+            DialogActions(closeText = "বন্ধ করুন", onClose = onDismiss)
+        }
+    ) {
+        Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            OutlinedTextField(
+                value = searchQuery,
+                onValueChange = { searchQuery = it },
+                placeholder = { Text("ছুটির নাম দিয়ে খুঁজুন...", fontSize = 13.5.sp) },
+                leadingIcon = { Icon(Icons.Default.Search, contentDescription = null, tint = colors.textSecondary) },
+                trailingIcon = {
+                    if (searchQuery.isNotEmpty()) {
+                        IconButton(onClick = { searchQuery = "" }) {
+                            Icon(Icons.Default.Clear, contentDescription = "Clear", modifier = Modifier.size(18.dp))
+                        }
+                    }
+                },
+                singleLine = true,
+                shape = RoundedCornerShape(12.dp),
+                colors = OutlinedTextFieldDefaults.colors(
+                    focusedBorderColor = colors.green,
+                    unfocusedBorderColor = colors.divider,
+                    focusedContainerColor = colors.cardBg,
+                    unfocusedContainerColor = colors.cardBg
+                ),
+                modifier = Modifier.fillMaxWidth()
+            )
+            Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                listOf(2025, 2026, 2027).forEach { yr ->
+                    val isYrSelected = selectedYear == yr
+                    Surface(
+                        shape = RoundedCornerShape(10.dp),
+                        color = if (isYrSelected) colors.green else colors.cardBg,
+                        modifier = Modifier.clickable { selectedYear = yr }
+                    ) {
+                        Text(
+                            text = NumberUtils.formatNumber(yr, true),
+                            fontSize = 12.sp,
+                            fontWeight = if (isYrSelected) FontWeight.Bold else FontWeight.Normal,
+                            color = if (isYrSelected) colors.onHeaderPrimary else colors.textPrimary,
+                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp)
+                        )
+                    }
+                }
+            }
+        }
+        AppFilterChips(
+            options = listOf(
+                HolidayFilterMode.ALL to "সকল (${allHolidays.size})",
+                HolidayFilterMode.UPCOMING to "আসন্ন (${upcomingHolidays.size})",
+                HolidayFilterMode.PAST to "অতিক্রান্ত (${pastHolidays.size})",
+                HolidayFilterMode.GOVT_ONLY to "সরকারি ছুটি"
+            ),
+            selected = filterMode,
+            onSelect = { filterMode = it }
+        )
+
+        LazyColumn(
+            state = listState,
+            modifier = Modifier
+                .fillMaxWidth()
+                .weight(1f)
+                .padding(horizontal = 16.dp),
+            contentPadding = PaddingValues(top = 4.dp, bottom = 16.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp)
+        ) {
+            // Smart Status Cards: Next Holiday & Last Holiday
+            if (searchQuery.isBlank() && filterMode == HolidayFilterMode.ALL) {
+                item {
+                    Column(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        // Next Upcoming Holiday Banner (GREEN)
+                        if (nextHoliday != null) {
+                            val daysRemaining = ChronoUnit.DAYS.between(today, nextHoliday.first)
+                            val daysText = if (daysRemaining == 0L) {
+                                "আজকের ছুটি!"
+                            } else {
+                                "আর ${NumberUtils.formatNumber(daysRemaining.toInt(), true)} দিন বাকি"
+                            }
+
+                            Surface(
+                                shape = RoundedCornerShape(14.dp),
+                                color = if (isDark) Color(0xFF06331C) else Palette.Emerald50,
+                                modifier = Modifier.fillMaxWidth()
+                            ) {
+                                Row(
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .padding(14.dp),
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.SpaceBetween
+                                ) {
+                                    Row(
+                                        verticalAlignment = Alignment.CenterVertically,
+                                        modifier = Modifier.weight(1f)
+                                    ) {
+                                        Box(
+                                            modifier = Modifier
+                                                .size(38.dp)
+                                                .clip(CircleShape)
+                                                .background(Palette.Emerald500),
+                                            contentAlignment = Alignment.Center
+                                        ) {
+                                            Icon(
+                                                imageVector = Icons.Default.EventAvailable,
+                                                contentDescription = null,
+                                                tint = Color.White,
+                                                modifier = Modifier.size(22.dp)
+                                            )
+                                        }
+                                        Spacer(modifier = Modifier.width(12.dp))
+                                        Column {
+                                            Text(
+                                                text = "পরবর্তী ছুটি: ${nextHoliday.second.nameBn}",
+                                                fontSize = 15.sp,
+                                                fontWeight = FontWeight.Bold,
+                                                color = Palette.Emerald500
+                                            )
+                                            val mName = bengaliMonths[nextHoliday.first.monthValue - 1]
+                                            val dNum = NumberUtils.formatNumber(nextHoliday.first.dayOfMonth, true)
+                                            val wDay = bengaliWeekdays[nextHoliday.first.dayOfWeek.value - 1]
+                                            Text(
+                                                text = "$dNum $mName, $wDay ($daysText)",
+                                                fontSize = 12.5.sp,
+                                                color = colors.textSecondary
+                                            )
+                                        }
+                                    }
+
+                                    // Quick Scroll to Next Button
+                                    IconButton(
+                                        onClick = {
+                                            scope.launch {
+                                                val targetIdx = displayedHolidays.indexOfFirst { it.first == nextHoliday.first }
+                                                if (targetIdx >= 0) {
+                                                    listState.animateScrollToItem(targetIdx + 1)
+                                                }
+                                            }
+                                        }
+                                    ) {
+                                        Icon(
+                                            imageVector = Icons.Default.ArrowDownward,
+                                            contentDescription = "Jump to Next Holiday",
+                                            tint = Palette.Emerald500
+                                        )
+                                    }
+                                }
+                            }
+                        }
+
+                        // Last Past Holiday Banner (RED)
+                        if (lastPastHoliday != null) {
+                            val daysPassed = ChronoUnit.DAYS.between(lastPastHoliday.first, today)
+                            Surface(
+                                shape = RoundedCornerShape(14.dp),
+                                color = if (isDark) Color(0xFF331417) else Palette.CoralRedContainer,
+                                modifier = Modifier.fillMaxWidth()
+                            ) {
+                                Row(
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .padding(14.dp),
+                                    verticalAlignment = Alignment.CenterVertically
+                                ) {
+                                    Box(
+                                        modifier = Modifier
+                                            .size(38.dp)
+                                            .clip(CircleShape)
+                                            .background(Palette.CoralRed),
+                                        contentAlignment = Alignment.Center
+                                    ) {
+                                        Icon(
+                                            imageVector = Icons.Default.History,
+                                            contentDescription = null,
+                                            tint = Color.White,
+                                            modifier = Modifier.size(22.dp)
+                                        )
+                                    }
+                                    Spacer(modifier = Modifier.width(12.dp))
+                                    Column {
+                                        Text(
+                                            text = "সর্বশেষ ছুটি: ${lastPastHoliday.second.nameBn}",
+                                            fontSize = 14.5.sp,
+                                            fontWeight = FontWeight.Bold,
+                                            color = Palette.CoralRed
+                                        )
+                                        val mName = bengaliMonths[lastPastHoliday.first.monthValue - 1]
+                                        val dNum = NumberUtils.formatNumber(lastPastHoliday.first.dayOfMonth, true)
+                                        Text(
+                                            text = "$dNum $mName (${NumberUtils.formatNumber(daysPassed.toInt(), true)} দিন আগে শেষ)",
+                                            fontSize = 12.sp,
+                                            color = colors.textSecondary
+                                        )
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
+            // List of Holidays
+            itemsIndexed(displayedHolidays) { _, (date, holiday) ->
+                val isPast = date.isBefore(today)
+                val isCurrentDay = date == today
+                val daysRemaining = ChronoUnit.DAYS.between(today, date)
+
+                // Strict User Requirement:
+                // "jegulo suti gece segulo red color hobe baki gula green color bg"
+                val cardBg = if (isPast) {
+                    if (isDark) Color(0xFF2D1416) else Palette.CoralRedContainer
+                } else {
+                    if (isDark) Color(0xFF0F2B1C) else Palette.Emerald50
+                }
+
+                val accentColor = if (isPast) Palette.CoralRed else Palette.Emerald500
+
+                Surface(
+                    shape = RoundedCornerShape(14.dp),
+                    color = cardBg,
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(14.dp)
+                    ) {
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            // Status Badge (Upcoming GREEN vs Past RED)
+                            Surface(
+                                shape = RoundedCornerShape(6.dp),
+                                color = accentColor
+                            ) {
+                                Text(
+                                    text = when {
+                                        isCurrentDay -> "🎉 আজকের ছুটি!"
+                                        isPast -> "ছুটি শেষ (অতিক্রান্ত)"
+                                        else -> "আসন্ন (আর ${NumberUtils.formatNumber(daysRemaining.toInt(), true)} দিন)"
+                                    },
+                                    fontSize = 11.5.sp,
+                                    fontWeight = FontWeight.Bold,
+                                    color = Color.White,
+                                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
+                                )
+                            }
+
+                            // Copy Info Button
+                            IconButton(
+                                onClick = {
+                                    val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
+                                    val clip = ClipData.newPlainText(
+                                        "Holiday Info",
+                                        "${holiday.nameBn} - ${date.dayOfMonth}/${date.monthValue}/${date.year} (${if (holiday.isPublicHoliday) "সরকারি ছুটি" else "ঐচ্ছিক ছুটি"})"
+                                    )
+                                    clipboard.setPrimaryClip(clip)
+                                    Toast.makeText(context, "${holiday.nameBn} কপি করা হয়েছে", Toast.LENGTH_SHORT).show()
+                                },
+                                modifier = Modifier.size(30.dp)
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Default.ContentCopy,
+                                    contentDescription = "Copy",
+                                    tint = accentColor,
+                                    modifier = Modifier.size(17.dp)
+                                )
+                            }
+                        }
+
+                        Spacer(modifier = Modifier.height(8.dp))
+
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.Top
+                        ) {
+                            Column(
+                                modifier = Modifier
+                                    .weight(1f)
+                                    .padding(end = 10.dp)
+                            ) {
+                                Text(
+                                    text = holiday.nameBn,
+                                    fontSize = 16.5.sp,
+                                    fontWeight = FontWeight.Bold,
+                                    color = accentColor,
+                                    lineHeight = 22.sp,
+                                    softWrap = true
+                                )
+                                if (holiday.nameEn.isNotBlank()) {
+                                    Spacer(modifier = Modifier.height(2.dp))
+                                    Text(
+                                        text = holiday.nameEn,
+                                        fontSize = 12.5.sp,
+                                        color = colors.textSecondary,
+                                        lineHeight = 17.sp,
+                                        softWrap = true
+                                    )
+                                }
+                            }
+
+                            // Big Date Display Box
+                            Surface(
+                                shape = RoundedCornerShape(10.dp),
+                                color = accentColor.copy(alpha = if (isDark) 0.25f else 0.12f),
+                                modifier = Modifier.padding(start = 4.dp)
+                            ) {
+                                Column(
+                                    horizontalAlignment = Alignment.CenterHorizontally,
+                                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp)
+                                ) {
+                                    Text(
+                                        text = NumberUtils.formatNumber(date.dayOfMonth, true),
+                                        fontSize = 18.sp,
+                                        fontWeight = FontWeight.Bold,
+                                        color = accentColor
+                                    )
+                                    Text(
+                                        text = bengaliMonths[date.monthValue - 1],
+                                        fontSize = 11.5.sp,
+                                        fontWeight = FontWeight.Medium,
+                                        color = accentColor
+                                    )
+                                }
+                            }
+                        }
+
+                        Spacer(modifier = Modifier.height(8.dp))
+
+                        @OptIn(ExperimentalLayoutApi::class)
+                        FlowRow(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalArrangement = Arrangement.spacedBy(4.dp)
+                        ) {
+                            val wDay = bengaliWeekdays[date.dayOfWeek.value - 1]
+                            Text(
+                                text = "$wDay • ${if (holiday.isPublicHoliday) "সরকারি ছুটি" else "ঐচ্ছিক ছুটি"}",
+                                fontSize = 12.sp,
+                                fontWeight = FontWeight.Medium,
+                                color = colors.textSecondary,
+                                softWrap = true
+                            )
+                            Text(
+                                text = when (holiday.type) {
+                                    HolidayType.NATIONAL -> "জাতীয় দিবস"
+                                    HolidayType.RELIGIOUS -> "ধর্মীয় উৎসব"
+                                    HolidayType.OBSERVANCE -> "বিশেষ পালনীয়"
+                                },
+                                fontSize = 12.sp,
+                                fontWeight = FontWeight.SemiBold,
+                                color = accentColor,
+                                softWrap = true
+                            )
+                        }
+                    }
+                }
+            }
+        }
+
+
+    }
+}

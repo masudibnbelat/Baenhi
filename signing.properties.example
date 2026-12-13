@@ -1,0 +1,6 @@
+# Copy to signing.properties (git-ignored) or run ./scripts/setup-signing.sh
+# Relative paths are resolved against the project root.
+storeFile=baenhi-release.jks
+storePassword=CHANGE_ME
+keyAlias=baenhi
+keyPassword=CHANGE_ME
