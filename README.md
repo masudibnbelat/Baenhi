@@ -24,6 +24,23 @@ dependency added; version 2.5 / code 15).
   adds the new app alongside; that is expected, finish the backup/restore
   steps above. From v2.5 onward updates install over each other normally.
 
+### Logo + brand theme (white+red / black+red)
+- New logo (user-supplied red mark, cleaned: background/shadow removed,
+  transparent PNG) is the launcher icon (adaptive + all legacy densities +
+  round), in-app logo asset, and notification diamond silhouette.
+- Default theme is now **red**: light = clean white surfaces + logo red
+  (#E60012), dark = true black surfaces + red accent. Other theme families
+  remain available in Settings; red is listed first.
+
+### Auto-update (GitHub Releases)
+- Checks `github.com/masudibnbelat/Baenhi` releases on app open and every minute while open (ETag conditional requests),
+  every 6 hours in the background (alarm + boot receiver, goAsync so the
+  download finishes even with the app closed), and from Settings → Check for
+  updates. A newer release APK downloads automatically in the background
+  (universal asset preferred, else device ABI), then a notification + the
+  in-app install modal appear. Settings has an auto-download toggle
+  (default on) and last-checked time.
+
 ### Design
 - **Floating pill bottom bar**: rounded, shadowed, width-capped and centred on
   tablets; the selected tab gets an animated indicator pill, a spring icon pop

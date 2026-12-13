@@ -91,8 +91,24 @@ class MainActivity : ComponentActivity() {
         val settingsViewModel = provider[SettingsViewModel::class.java]
         val updateViewModel = provider[UpdateViewModel::class.java]
 
-        // Update system: schedule periodic GitHub release checks and check now (12h throttle).
+        // Update system: schedule periodic GitHub release checks and check now.
         updateViewModel.onAppOpened()
+        // While the app is open, re-check every minute so a fresh GitHub
+        // release is noticed (and auto-downloaded) almost immediately.
+        // ETag conditional requests keep this inside GitHub's rate limit.
+        lifecycleScope.launch {
+            while (true) {
+                kotlinx.coroutines.delay(60_000)
+                if (com.example.app.data.update.UpdateManager.isAutoUpdateEnabled(applicationContext)) {
+                    val phase = com.example.app.data.update.UpdateManager.state.value.phase
+                    if (phase != com.example.app.data.update.UpdateManager.Phase.Downloading &&
+                        phase != com.example.app.data.update.UpdateManager.Phase.Ready
+                    ) {
+                        com.example.app.data.update.UpdateManager.checkForUpdates(applicationContext, force = true)
+                    }
+                }
+            }
+        }
 
         // Holiday alerts: schedule the daily 7:30 check here too — before, it was
         // only scheduled on BOOT_COMPLETED, so a fresh install never got alerts

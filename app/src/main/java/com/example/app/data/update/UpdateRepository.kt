@@ -30,6 +30,23 @@ object UpdateConfig {
     }
 }
 
+/**
+ * Picks the right APK when a release carries several (per-ABI splits):
+ * universal first, then the device's preferred ABI, then any APK.
+ */
+fun pickApkAsset(names: List<String>, deviceAbis: List<String>): String? {
+    val apks = names.filter { it.endsWith(".apk", ignoreCase = true) }
+    if (apks.isEmpty()) return null
+    apks.firstOrNull { it.contains("universal", ignoreCase = true) }?.let { return it }
+    for (abi in deviceAbis) {
+        apks.firstOrNull { it.contains(abi, ignoreCase = true) }?.let { return it }
+    }
+    // No ABI in any name = single universal build.
+    return apks.firstOrNull { name ->
+        listOf("arm64", "armeabi", "x86").none { name.contains(it, ignoreCase = true) }
+    } ?: apks.first()
+}
+
 /** One published release from the GitHub API. */
 data class UpdateRelease(
     val tag: String,
@@ -65,6 +82,13 @@ fun compareVersions(a: String, b: String): Int {
  */
 class UpdateRepository(private val context: Context) {
 
+    private fun etagPrefs() =
+        context.getSharedPreferences("baenhi_updates", Context.MODE_PRIVATE)
+
+    private companion object {
+        const val ETAG_KEY = "github_release_etag"
+    }
+
     private fun installedVersionName(): String =
         try {
             context.packageManager.getPackageInfo(context.packageName, 0).versionName ?: "0"
@@ -87,11 +111,19 @@ class UpdateRepository(private val context: Context) {
             readTimeout = 15_000
             setRequestProperty("Accept", "application/vnd.github+json")
             setRequestProperty("User-Agent", "Baenhi-Android-Update")
+            // Conditional request: a 304 answer does not count against
+            // GitHub's 60/hour unauthenticated rate limit, which is what
+            // makes checking every minute while the app is open safe.
+            etagPrefs().getString(ETAG_KEY, null)?.let { setRequestProperty("If-None-Match", it) }
         }
         try {
             val code = connection.responseCode
+            if (code == 304) return@withContext UpdateCheckResult.Unchanged
             if (code == 404) return@withContext UpdateCheckResult.NoRelease
             if (code !in 200..299) return@withContext UpdateCheckResult.Error("GitHub returned HTTP $code")
+            connection.getHeaderField("ETag")?.let {
+                etagPrefs().edit().putString(ETAG_KEY, it).apply()
+            }
             val json = JSONObject(connection.inputStream.bufferedReader().use { it.readText() })
             if (json.optBoolean("draft", false)) return@withContext UpdateCheckResult.NoUpdate
             val tag = json.optString("tag_name", "")
@@ -99,9 +131,11 @@ class UpdateRepository(private val context: Context) {
             if (UpdateConfig.isPrerelease(tag, name)) return@withContext UpdateCheckResult.NoUpdate
 
             val asset = json.optJSONArray("assets")?.let { assets ->
-                (0 until assets.length())
+                val apks = (0 until assets.length())
                     .map { assets.getJSONObject(it) }
-                    .firstOrNull { it.optString("name").endsWith(".apk", ignoreCase = true) }
+                    .filter { it.optString("name").endsWith(".apk", ignoreCase = true) }
+                val picked = pickApkAsset(apks.map { it.optString("name") }, Build.SUPPORTED_ABIS.toList())
+                apks.firstOrNull { it.optString("name") == picked }
             } ?: return@withContext UpdateCheckResult.NoRelease
             val downloadUrl = asset.optString("browser_download_url", "")
             if (downloadUrl.isBlank()) return@withContext UpdateCheckResult.NoRelease
@@ -233,5 +267,7 @@ sealed class UpdateCheckResult {
     data class Available(val release: UpdateRelease) : UpdateCheckResult()
     data object NoUpdate : UpdateCheckResult()
     data object NoRelease : UpdateCheckResult()
+    /** ETag match: latest release unchanged since the last full check. */
+    data object Unchanged : UpdateCheckResult()
     data class Error(val message: String) : UpdateCheckResult()
 }

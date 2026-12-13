@@ -16,7 +16,7 @@ val Context.dataStore: DataStore<Preferences> by preferencesDataStore(name = "ba
 data class UserSettings(
     // Theme key: "<family>:<mode>" where family ∈ green|violet|black|white|red|blue|amber
     // and mode ∈ light|dark|system. Legacy values (system/light/dark) are still understood.
-    val themeMode: String = "green:system",
+    val themeMode: String = "red:system",
     val bengaliNumerals: Boolean = true,
     val firstDayOfWeek: String = "sunday", // "sunday", "saturday", "monday"
     val hijriAdjustment: Int = 0, // -2 to +2
@@ -68,7 +68,7 @@ class AppPreferences(private val context: Context) {
 
     val userSettingsFlow: Flow<UserSettings> = context.dataStore.data.map { preferences ->
         UserSettings(
-            themeMode = preferences[PreferencesKeys.THEME_MODE] ?: "green:system",
+            themeMode = preferences[PreferencesKeys.THEME_MODE] ?: "red:system",
             bengaliNumerals = preferences[PreferencesKeys.BENGALI_NUMERALS] ?: true,
             firstDayOfWeek = preferences[PreferencesKeys.FIRST_DAY_OF_WEEK] ?: "sunday",
             hijriAdjustment = (preferences[PreferencesKeys.HIJRI_ADJUSTMENT] ?: 0).coerceIn(-2, 2),

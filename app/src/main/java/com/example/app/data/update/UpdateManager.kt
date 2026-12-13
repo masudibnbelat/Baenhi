@@ -33,7 +33,7 @@ import java.util.concurrent.TimeUnit
  * Process-wide update engine.
  *
  * Responsibilities:
- *  - checks GitHub Releases in the background (on app start, on a 12-hour alarm and on boot),
+ *  - checks GitHub Releases in the background (on app start, on a 6-hour alarm and on boot),
  *  - downloads the newest APK automatically into app-private storage,
  *  - remembers the last known release so the install modal can be shown instantly when the app opens,
  *  - fires a system notification when a release is ready to install,
@@ -49,14 +49,17 @@ object UpdateManager {
     /**
      * Background check interval in minutes.
      *
-     * 12 hours: a 1-minute repeating alarm (the old test-mode value) woke the
+     * 6 hours: a 1-minute repeating alarm (the old test-mode value) woke the
      * device constantly, drained battery and was killed by Xiaomi/Oppo/Vivo
      * battery optimisers, so background checks silently stopped working.
      */
-    const val CHECK_INTERVAL_MINUTES = 720L
+    const val CHECK_INTERVAL_MINUTES = 360L
     private const val LAST_CHECK_KEY = "last_check_ms"
     private const val DISMISSED_TAG_KEY = "dismissed_tag"
     private const val CACHED_RELEASE_KEY = "cached_release"
+    private const val AUTO_UPDATE_KEY = "auto_update_enabled"
+    /** App-open checks are throttled separately so a fresh release is noticed soon. */
+    private const val APP_OPEN_THROTTLE_MINUTES = 60L
 
     /** Full UI/domain state of the update flow. */
     data class UpdateState(
@@ -92,7 +95,21 @@ object UpdateManager {
 
     private fun prefs(context: Context) = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
 
-    /** Entry point called from Application/MainActivity; respects the 12h interval unless [force]. */
+    /** Auto check + background download toggle (Settings). Default ON. */
+    fun isAutoUpdateEnabled(context: Context): Boolean =
+        prefs(context).getBoolean(AUTO_UPDATE_KEY, true)
+
+    fun setAutoUpdateEnabled(context: Context, enabled: Boolean) {
+        prefs(context).edit().putBoolean(AUTO_UPDATE_KEY, enabled).apply()
+        if (enabled) {
+            scheduleBackgroundChecks(context)
+            checkForUpdates(context, force = true)
+        }
+    }
+
+    fun lastCheckMs(context: Context): Long = prefs(context).getLong(LAST_CHECK_KEY, 0L)
+
+    /** Entry point called from Application/MainActivity; throttled unless [force]. */
     fun checkForUpdates(context: Context, force: Boolean = false) {
         if (!running.compareAndSet(false, true)) return
         val app = context.applicationContext
@@ -102,8 +119,8 @@ object UpdateManager {
                 _state.update { it.copy(phase = Phase.Checking, installedVersion = repository.installedVersion()) }
 
                 val last = prefs(app).getLong(LAST_CHECK_KEY, 0L)
-                val recent = System.currentTimeMillis() - last < TimeUnit.MINUTES.toMillis(CHECK_INTERVAL_MINUTES)
-                if (!force && recent) {
+                val recent = System.currentTimeMillis() - last < TimeUnit.MINUTES.toMillis(APP_OPEN_THROTTLE_MINUTES)
+                if (!force && (!isAutoUpdateEnabled(app) || recent)) {
                     // Still hydrate from cache so a previously downloaded update survives restarts.
                     hydrateFromCache(app, repository)
                     // Never leave the UI stuck on "checking" after a throttled run.
@@ -137,6 +154,14 @@ object UpdateManager {
                         clearCachedRelease(app)
                         _state.update { it.copy(phase = Phase.UpToDate, release = null, error = null) }
                     }
+                    is UpdateCheckResult.Unchanged -> {
+                        // Release unchanged: keep any cached/downloaded update.
+                        prefs(app).edit().putLong(LAST_CHECK_KEY, System.currentTimeMillis()).apply()
+                        hydrateFromCache(app, repository)
+                        if (_state.value.phase == Phase.Checking) {
+                            _state.update { it.copy(phase = if (it.release != null) Phase.Ready else Phase.UpToDate) }
+                        }
+                    }
                     is UpdateCheckResult.Error -> {
                         hydrateFromCache(app, repository)
                         if (_state.value.release == null) {
@@ -151,6 +176,17 @@ object UpdateManager {
                 running.set(false)
             }
         }
+    }
+
+    /**
+     * Same check, but suspends until check + download finish. The alarm
+     * receiver uses this with goAsync() so Android does not kill the process
+     * mid-download when the app is closed.
+     */
+    suspend fun checkForUpdatesAndWait(context: Context) {
+        checkForUpdates(context, force = true)
+        // checkForUpdates runs on [scope]; wait until it releases the guard.
+        while (running.get()) kotlinx.coroutines.delay(250)
     }
 
     private suspend fun hydrateFromCache(context: Context, repository: UpdateRepository) {
@@ -170,18 +206,16 @@ object UpdateManager {
         }
         result.onSuccess { file ->
             if (repository.isDownloadedApkNewer(file)) {
-                if (isAutoInstallAllowed(context)) {
-                    _state.update { it.copy(phase = Phase.Ready, apkFile = file, progress = 100) }
-                    notifyReady(context, release)
-                } else {
-                    // Package-installer permission not granted yet: keep the APK and prompt for permission.
-                    _state.update { it.copy(phase = Phase.Ready, apkFile = file, progress = 100) }
-                }
+                _state.update { it.copy(phase = Phase.Ready, apkFile = file, progress = 100) }
+                // Always notify: tapping opens the install modal, which asks
+                // for the install permission first if it is still missing.
+                notifyReady(context, release)
             } else {
                 file.delete()
                 _state.update { it.copy(phase = Phase.UpToDate, release = null, apkFile = null) }
             }
         }.onFailure { error ->
+            prefs(context).edit().remove("github_release_etag").apply()
             _state.update { it.copy(phase = Phase.Error, error = error.message ?: "Download failed") }
         }
     }

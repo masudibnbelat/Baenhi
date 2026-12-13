@@ -276,10 +276,10 @@ fun HomeScreen(
                     Text("$banglaDayDisplay $banglaMonthDisplay", Modifier.padding(end = 74.dp),
                         style = MaterialTheme.typography.headlineLarge, fontWeight = FontWeight.Bold, color = colors.onHeaderPrimary)
                     Text(if (isBn) "$banglaYearDisplay বঙ্গাব্দ" else "$banglaYearDisplay BS",
-                        style = MaterialTheme.typography.titleMedium, color = AccentColors.mint)
+                        style = MaterialTheme.typography.titleMedium, color = colors.onHeaderSecondary)
                     Spacer(Modifier.height(14.dp))
                     Text(gregorianDisplay, color = colors.onHeaderPrimary, style = MaterialTheme.typography.titleMedium)
-                    Text(hijriDisplay, color = AccentColors.onGradientMuted, style = MaterialTheme.typography.bodyMedium)
+                    Text(hijriDisplay, color = colors.onHeaderSecondary, style = MaterialTheme.typography.bodyMedium)
                     HorizontalDivider(Modifier.padding(vertical = 14.dp), color = AccentColors.onGradient.copy(alpha = .22f))
                     Row(Modifier.fillMaxWidth()) {
                         HeroMetric(if (isBn) "সূর্যোদয়" else "Sunrise", if (isBn) sunTimes.sunriseTime else sunTimes.sunriseEn) { RealisticSunriseIcon(size = 18.dp) }

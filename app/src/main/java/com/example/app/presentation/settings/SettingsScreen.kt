@@ -115,6 +115,112 @@ fun SettingsScreen(
                 modifier = Modifier.testTag("settings_title")
             )
 
+            // --- App update card (first card in Settings, tap to check) ---
+            val updateState by updateVm.state.collectAsStateWithLifecycle()
+            var autoUpdate by remember { mutableStateOf(updateVm.isAutoUpdateEnabled()) }
+            Surface(
+                modifier = Modifier.fillMaxWidth().testTag("update_card"),
+                shape = AppShape.card,
+                color = colors.cardBg,
+                border = BorderStroke(1.5.dp, colors.green.copy(alpha = 0.45f)),
+                shadowElevation = if (colors.isDark) 0.dp else 2.dp
+            ) {
+                Column(
+                    modifier = Modifier.padding(16.dp),
+                    verticalArrangement = Arrangement.spacedBy(12.dp)
+                ) {
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(12.dp)
+                    ) {
+                        androidx.compose.foundation.Image(
+                            painter = androidx.compose.ui.res.painterResource(
+                                id = com.example.app.R.drawable.ic_app_logo
+                            ),
+                            contentDescription = null,
+                            modifier = Modifier.size(46.dp)
+                        )
+                        Column(Modifier.weight(1f)) {
+                            Text(
+                                if (isBn) "অ্যাপ আপডেট" else "App update",
+                                color = colors.textPrimary,
+                                style = MaterialTheme.typography.titleMedium,
+                                fontWeight = FontWeight.Bold
+                            )
+                            Text(
+                                if (isBn) "ইনস্টলড ভার্সন v$installedVersion" else "Installed version v$installedVersion",
+                                color = colors.textSecondary, fontSize = 13.sp
+                            )
+                        }
+                        UpdateStatusBadge(updateState)
+                    }
+                    Button(
+                        onClick = {
+                            if (updateState.phase == com.example.app.data.update.UpdateManager.Phase.Ready) {
+                                updateVm.openPrompt()
+                            } else {
+                                updateVm.checkNow()
+                            }
+                        },
+                        modifier = Modifier.fillMaxWidth().testTag("update_check_button"),
+                        shape = AppShape.pill,
+                        colors = ButtonDefaults.buttonColors(containerColor = colors.green)
+                    ) {
+                        Icon(
+                            imageVector = Icons.Filled.SystemUpdateAlt,
+                            contentDescription = null,
+                            modifier = Modifier.size(19.dp)
+                        )
+                        Spacer(Modifier.width(8.dp))
+                        Text(
+                            when {
+                                updateState.phase == com.example.app.data.update.UpdateManager.Phase.Ready ->
+                                    if (isBn) "আপডেট ইনস্টল করুন" else "Install update"
+                                updateState.phase == com.example.app.data.update.UpdateManager.Phase.Checking ->
+                                    if (isBn) "চেক হচ্ছে…" else "Checking…"
+                                updateState.phase == com.example.app.data.update.UpdateManager.Phase.Downloading ->
+                                    if (isBn) "ডাউনলোড হচ্ছে ${updateState.progress}%" else "Downloading ${updateState.progress}%"
+                                else -> if (isBn) "এখনই আপডেট চেক করুন" else "Check for updates now"
+                            },
+                            fontWeight = FontWeight.Bold
+                        )
+                    }
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Column(Modifier.weight(1f)) {
+                            Text(
+                                if (isBn) "অটো আপডেট ডাউনলোড" else "Auto-download updates",
+                                color = colors.textPrimary, fontWeight = FontWeight.SemiBold
+                            )
+                            Text(
+                                if (isBn) "অ্যাপ খোলা থাকলে প্রতি ১ মিনিটে চেক হবে; নতুন রিলিজ এলে ব্যাকগ্রাউন্ডে ডাউনলোড হয়ে ইনস্টল ডায়ালগ আসবে"
+                                else "Checks every minute while the app is open; new releases download in the background, then an install dialog appears",
+                                color = colors.textSecondary, fontSize = 12.sp
+                            )
+                        }
+                        Switch(
+                            checked = autoUpdate,
+                            onCheckedChange = { autoUpdate = it; updateVm.setAutoUpdateEnabled(it) },
+                            colors = switchColors,
+                            modifier = Modifier.testTag("auto_update_switch")
+                        )
+                    }
+                    val lastCheck = updateVm.lastCheckMs()
+                    if (lastCheck > 0L) {
+                        Text(
+                            (if (isBn) "শেষ চেক: " else "Last checked: ") +
+                                java.text.SimpleDateFormat("d MMM, h:mm:ss a", java.util.Locale.ENGLISH)
+                                    .format(java.util.Date(lastCheck)),
+                            color = colors.textSecondary, fontSize = 12.sp
+                        )
+                    }
+                }
+            }
+            Spacer(Modifier.height(16.dp))
+
             Text(if (isBn) "থিম ও রঙ" else "Theme & colour", color = greenColor, style = MaterialTheme.typography.titleMedium)
             Spacer(Modifier.height(10.dp))
             ThemePicker(
@@ -123,52 +229,6 @@ fun SettingsScreen(
                 onThemeChange = { viewModel.setThemeMode(it) }
             )
             Spacer(Modifier.height(12.dp))
-
-            // --- App update (moved to the top so it is easy to find) ---
-            val updateState by updateVm.state.collectAsStateWithLifecycle()
-            Text(
-                if (isBn) "আপডেট" else "App update",
-                color = greenColor, style = MaterialTheme.typography.titleMedium
-            )
-            Surface(
-                onClick = { updateVm.checkNow() },
-                modifier = Modifier.fillMaxWidth().testTag("update_check_row"),
-                shape = AppShape.card,
-                color = colors.cardBg,
-                border = BorderStroke(1.dp, colors.border)
-            ) {
-                Row(
-                    modifier = Modifier.padding(14.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(12.dp)
-                ) {
-                    Surface(shape = CircleShape, color = colors.greenPillBg) {
-                        Icon(
-                            imageVector = Icons.Filled.SystemUpdateAlt,
-                            contentDescription = null,
-                            tint = greenColor,
-                            modifier = Modifier.padding(9.dp).size(22.dp)
-                        )
-                    }
-                    Column(Modifier.weight(1f)) {
-                        Text(
-                            if (isBn) "আপডেট চেক করুন" else "Check for updates",
-                            color = colors.textPrimary, fontWeight = FontWeight.Bold
-                        )
-                        Text(
-                            if (isBn) "ইনস্টলড ভার্সন v$installedVersion" else "Installed version v$installedVersion",
-                            color = colors.textSecondary, fontSize = 13.sp
-                        )
-                    }
-                    UpdateStatusBadge(updateState)
-                }
-            }
-            Text(
-                if (isBn) "নতুন GitHub রিলিজ এলে অ্যাপ নিজে থেকেই ব্যাকগ্রাউন্ডে ডাউনলোড করে নেয় এবং অ্যাপ খোলার সময় ইনস্টল ডায়ালগ দেখায়।"
-                else "New GitHub releases download in the background and an install dialog appears when you open the app.",
-                color = colors.textSecondary, fontSize = 12.sp, modifier = Modifier.padding(start = 2.dp)
-            )
-            Spacer(Modifier.height(8.dp))
 
             HorizontalDivider(color = dividerColor)
 

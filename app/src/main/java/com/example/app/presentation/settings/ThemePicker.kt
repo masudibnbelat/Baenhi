@@ -48,11 +48,11 @@ data class ThemeOption(
 
 /** All theme families offered in Settings, in display order. */
 val themeOptions = listOf(
+    ThemeOption("red", "লাল", "Red", listOf(Color(0xFFE60012), Color(0xFF111114))),
     ThemeOption("green", "সবুজ", "Green", listOf(Color(0xFF006B60), Color(0xFF14B8A6))),
     ThemeOption("violet", "ভায়োলেট", "Violet", listOf(Color(0xFF6D28D9), Color(0xFFC4B5FD))),
     ThemeOption("black", "কালো", "Black", listOf(Color(0xFF000000), Color(0xFF4ADE80))),
     ThemeOption("white", "সাদা", "White", listOf(Color(0xFFFFFFFF), Color(0xFF059669))),
-    ThemeOption("red", "লাল", "Red", listOf(Color(0xFFB91C1C), Color(0xFFFEE2E2))),
     ThemeOption("blue", "নীল", "Blue", listOf(Color(0xFF1D4ED8), Color(0xFFBFDBFE))),
     ThemeOption("amber", "অ্যাম্বার", "Amber", listOf(Color(0xFFB45309), Color(0xFFFDE68A)))
 )
@@ -71,7 +71,7 @@ fun ThemePicker(
     onThemeChange: (String) -> Unit
 ) {
     val colors = rememberAppColors()
-    val family = themeMode.substringBefore(':').let { if (ThemeFamily.fromKey(it) == null) "green" else it }
+    val family = themeMode.substringBefore(':').let { if (ThemeFamily.fromKey(it) == null) "red" else it }
     val mode = themeMode.substringAfter(':', "").ifEmpty { "light" }.let { if (it == "system") "light" else it }
 
     Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(10.dp)) {

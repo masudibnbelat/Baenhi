@@ -24,6 +24,15 @@ class UpdateViewModel(application: Application) : AndroidViewModel(application) 
 
     fun checkNow() = UpdateManager.checkForUpdates(context, force = true)
 
+    fun isAutoUpdateEnabled(): Boolean = UpdateManager.isAutoUpdateEnabled(context)
+
+    fun setAutoUpdateEnabled(enabled: Boolean) = UpdateManager.setAutoUpdateEnabled(context, enabled)
+
+    fun lastCheckMs(): Long = UpdateManager.lastCheckMs(context)
+
+    /** Settings row tap when an update is already downloaded: open the modal. */
+    fun openPrompt() = UpdateManager.requestPrompt(context)
+
     fun dismiss() {
         // Only mark as dismissed when the user actually saw a ready release.
         if (UpdateManager.state.value.release != null) {

@@ -56,7 +56,7 @@ data class PaletteSpec(
 
 /** Builds the full [AppThemeColors] for a theme key + resolved dark flag. */
 fun appColorsFor(key: String, isDark: Boolean): AppThemeColors {
-    val family = ThemeFamily.fromKey(key) ?: ThemeFamily.GREEN
+    val family = ThemeFamily.fromKey(key) ?: ThemeFamily.RED
     return when (family) {
         ThemeFamily.GREEN -> if (isDark) DarkAppColors else LightAppColors
         ThemeFamily.BLACK -> amoledAppColors()
@@ -165,48 +165,48 @@ fun violetAppColors(isDark: Boolean): AppThemeColors = if (isDark) {
     )
 }
 
-/** Crimson red: warm rose surfaces with a strong red accent. */
+/** Brand red: clean white + red in light, true black + red in dark. */
 fun redAppColors(isDark: Boolean): AppThemeColors = if (isDark) {
     AppThemeColors(
         isDark = true,
-        screenBg = Color(0xFF170B0D),
-        cardBg = Color(0xFF241012),
-        headerBg = Color(0xFF2E1418),
-        textPrimary = Color(0xFFFFF5F5),
-        textSecondary = Color(0xFFD9A8AC),
-        border = Color(0xFF43202A),
-        divider = Color(0xFF301519),
-        green = Color(0xFFFCA5A5),
-        greenPillBg = Color(0xFF7F1D1D).copy(alpha = 0.55f),
-        todayPeachBg = Color(0xFF991B1B).copy(alpha = 0.45f),
-        bnNumeralColor = Color(0xFFFECACA),
-        fridayColor = Color(0xFFFCA5A5),
-        overflowDayColor = Color(0xFF8A5A62),
-        bottomBarBg = Color(0xFF1E0D10),
-        headerGradientColors = listOf(Color(0xFF7F1D1D), Color(0xFF991B1B), Color(0xFFB91C1C)),
+        screenBg = Color(0xFF000000),
+        cardBg = Color(0xFF111111),
+        headerBg = Color(0xFF161616),
+        textPrimary = Color(0xFFFFFFFF),
+        textSecondary = Color(0xFFA8A8AD),
+        border = Color(0xFF26262A),
+        divider = Color(0xFF1C1C1F),
+        green = Color(0xFFFF3B30),
+        greenPillBg = Color(0xFF4A0D10),
+        todayPeachBg = Color(0xFF5C1014),
+        bnNumeralColor = Color(0xFFFF6B61),
+        fridayColor = Color(0xFFFF3B30),
+        overflowDayColor = Color(0xFF5A5A60),
+        bottomBarBg = Color(0xFF111111),
+        headerGradientColors = listOf(Color(0xFF8F000C), Color(0xFFC40010), Color(0xFFE60012)),
         onHeaderPrimary = Color.White,
-        onHeaderSecondary = Color(0xFFFECACA)
+        onHeaderSecondary = Color(0xFFFFD9DB)
     )
 } else {
     AppThemeColors(
         isDark = false,
-        screenBg = Color(0xFFFFF7F7),
+        screenBg = Color(0xFFFFFFFF),
         cardBg = Color(0xFFFFFFFF),
-        headerBg = Color(0xFFFFECEC),
-        textPrimary = Color(0xFF3B1214),
-        textSecondary = Color(0xFF8A5A60),
-        border = Color(0xFFF6DADA),
-        divider = Color(0xFFFCEBEB),
-        green = Color(0xFFDC2626),
-        greenPillBg = Color(0xFFFEE2E2),
-        todayPeachBg = Color(0xFFFFE4E4),
-        bnNumeralColor = Color(0xFFB91C1C),
-        fridayColor = Color(0xFF991B1B),
-        overflowDayColor = Color(0xFFD8ADA8),
+        headerBg = Color(0xFFFFFFFF),
+        textPrimary = Color(0xFF111114),
+        textSecondary = Color(0xFF6E6E76),
+        border = Color(0xFFECECF0),
+        divider = Color(0xFFF4F4F6),
+        green = Color(0xFFE60012),
+        greenPillBg = Color(0xFFFFE5E7),
+        todayPeachBg = Color(0xFFFFD9DB),
+        bnNumeralColor = Color(0xFFC40010),
+        fridayColor = Color(0xFFE60012),
+        overflowDayColor = Color(0xFFC6C6CC),
         bottomBarBg = Color(0xFFFFFFFF),
-        headerGradientColors = listOf(Color(0xFF7F1D1D), Color(0xFF991B1B), Color(0xFFDC2626)),
+        headerGradientColors = listOf(Color(0xFFB8000F), Color(0xFFE60012), Color(0xFFFF2E3E)),
         onHeaderPrimary = Color.White,
-        onHeaderSecondary = Color(0xFFFEE2E2)
+        onHeaderSecondary = Color(0xFFFFE5E7)
     )
 }
 

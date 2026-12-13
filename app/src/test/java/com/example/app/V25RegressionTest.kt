@@ -1,6 +1,7 @@
 package com.example.app
 
 import com.example.app.data.update.UpdateManager
+import com.example.app.data.update.pickApkAsset
 import com.example.app.domain.age.AgeCalculatorEngine
 import com.example.app.domain.calendar.HijriCalendarEngine
 import com.example.app.ui.theme.getAppTypography
@@ -47,7 +48,7 @@ class V25RegressionTest {
 
     @Test fun updateCheckIntervalIsProductionSafe() {
         // 1 minute was test mode and drained battery; production is 12 hours.
-        assertEquals(720L, UpdateManager.CHECK_INTERVAL_MINUTES)
+        assertEquals(360L, UpdateManager.CHECK_INTERVAL_MINUTES)
     }
 
     @Test fun formatDoubleIgnoresDeviceLocaleAndBadPrecision() {
@@ -73,5 +74,17 @@ class V25RegressionTest {
             type.bodySmall, type.labelMedium, type.labelSmall
         ).map { it.fontFamily }
         assertTrue(families.all { it == families.first() })
+    }
+
+    @org.junit.Test
+    fun apkAssetPickerPrefersUniversalThenDeviceAbi() {
+        val names = listOf("Baenhi-arm64-v8a.apk", "Baenhi-universal.apk", "notes.txt")
+        org.junit.Assert.assertEquals("Baenhi-universal.apk", pickApkAsset(names, listOf("arm64-v8a")))
+        org.junit.Assert.assertEquals(
+            "Baenhi-arm64-v8a.apk",
+            pickApkAsset(listOf("Baenhi-armeabi-v7a.apk", "Baenhi-arm64-v8a.apk"), listOf("arm64-v8a"))
+        )
+        org.junit.Assert.assertEquals("Baenhi.apk", pickApkAsset(listOf("Baenhi.apk"), listOf("arm64-v8a")))
+        org.junit.Assert.assertNull(pickApkAsset(listOf("notes.txt"), listOf("arm64-v8a")))
     }
 }

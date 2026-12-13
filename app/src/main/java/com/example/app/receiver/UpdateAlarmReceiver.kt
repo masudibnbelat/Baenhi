@@ -4,6 +4,9 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import com.example.app.data.update.UpdateManager
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 
 /**
  * Fires the periodic GitHub release check in the background.
@@ -16,15 +19,17 @@ class UpdateAlarmReceiver : BroadcastReceiver() {
     }
 
     override fun onReceive(context: Context, intent: Intent?) {
-        when (intent?.action) {
-            Intent.ACTION_BOOT_COMPLETED -> {
-                // Alarms are cleared on reboot: re-arm them and run one immediate check.
-                UpdateManager.scheduleBackgroundChecks(context)
-                UpdateManager.checkForUpdates(context, force = true)
-            }
-            ACTION_CHECK_UPDATE, null -> {
-                UpdateManager.scheduleBackgroundChecks(context)
-                UpdateManager.checkForUpdates(context, force = true)
+        // Alarms are cleared on reboot, so both paths re-arm + check now.
+        UpdateManager.scheduleBackgroundChecks(context)
+        if (!UpdateManager.isAutoUpdateEnabled(context)) return
+        // goAsync keeps the process alive until the check AND the background
+        // APK download finish; without it Android could kill us mid-download.
+        val pending = goAsync()
+        CoroutineScope(Dispatchers.IO).launch {
+            try {
+                UpdateManager.checkForUpdatesAndWait(context.applicationContext)
+            } finally {
+                pending.finish()
             }
         }
     }
