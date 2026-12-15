@@ -2,12 +2,14 @@ package com.example.baenhi.presentation.settings
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -15,140 +17,174 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.filled.DarkMode
+import androidx.compose.material.icons.filled.LightMode
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import com.example.baenhi.ui.theme.AppShape
-import com.example.baenhi.ui.theme.AppTextStyles
-import com.example.baenhi.ui.theme.ThemeFamily
+import com.example.baenhi.ui.theme.AppThemeColors
+import com.example.baenhi.ui.theme.DarkRedAppColors
+import com.example.baenhi.ui.theme.LightRedAppColors
+import com.example.baenhi.ui.theme.isDarkThemeMode
 import com.example.baenhi.ui.theme.rememberAppColors
-
-/** One selectable theme option: label plus a small color swatch. */
-data class ThemeOption(
-    val key: String,
-    val labelBn: String,
-    val labelEn: String,
-    val swatch: List<Color>
-)
-
-/** All theme families offered in Settings, in display order. */
-val themeOptions = listOf(
-    ThemeOption("red", "লাল", "Red", listOf(Color(0xFFE60012), Color(0xFF111114))),
-    ThemeOption("green", "সবুজ", "Green", listOf(Color(0xFF006B60), Color(0xFF14B8A6))),
-    ThemeOption("violet", "ভায়োলেট", "Violet", listOf(Color(0xFF6D28D9), Color(0xFFC4B5FD))),
-    ThemeOption("black", "কালো", "Black", listOf(Color(0xFF000000), Color(0xFF4ADE80))),
-    ThemeOption("white", "সাদা", "White", listOf(Color(0xFFFFFFFF), Color(0xFF059669))),
-    ThemeOption("blue", "নীল", "Blue", listOf(Color(0xFF1D4ED8), Color(0xFFBFDBFE))),
-    ThemeOption("amber", "অ্যাম্বার", "Amber", listOf(Color(0xFFB45309), Color(0xFFFDE68A)))
-)
+import com.example.baenhi.ui.theme.Palette
 
 /**
- * The single theme picker used by Settings.
- *
- * Row 1: color family swatches (green / violet / black / white / red / blue / amber).
- * Row 2: light / dark / system preference for the selected family, stored as `"family:mode"`.
+ * Appearance picker: Baenhi has exactly two looks — light red in light mode
+ * and dark red in dark mode. Each option is a small live preview of its
+ * palette, so what you tap is what the whole app becomes.
  */
 @Composable
-fun ThemePicker(
+fun AppearancePicker(
     themeMode: String,
     isBn: Boolean,
     modifier: Modifier = Modifier,
     onThemeChange: (String) -> Unit
 ) {
-    val colors = rememberAppColors()
-    val family = themeMode.substringBefore(':').let { if (ThemeFamily.fromKey(it) == null) "red" else it }
-    val mode = themeMode.substringAfter(':', "").ifEmpty { "light" }.let { if (it == "system") "light" else it }
+    val darkSelected = isDarkThemeMode(themeMode, isSystemInDarkTheme())
+    Row(
+        modifier = modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(12.dp)
+    ) {
+        AppearanceOption(
+            palette = LightRedAppColors,
+            icon = Icons.Filled.LightMode,
+            label = if (isBn) "হালকা লাল" else "Light red",
+            subLabel = if (isBn) "লাইট মোড" else "Light mode",
+            selected = !darkSelected,
+            testTag = "theme_mode_light",
+            modifier = Modifier.weight(1f),
+            onClick = { onThemeChange("light") }
+        )
+        AppearanceOption(
+            palette = DarkRedAppColors,
+            icon = Icons.Filled.DarkMode,
+            label = if (isBn) "গাঢ় লাল" else "Dark red",
+            subLabel = if (isBn) "ডার্ক মোড" else "Dark mode",
+            selected = darkSelected,
+            testTag = "theme_mode_dark",
+            modifier = Modifier.weight(1f),
+            onClick = { onThemeChange("dark") }
+        )
+    }
+}
 
-    Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(10.dp)
+@Composable
+private fun AppearanceOption(
+    palette: AppThemeColors,
+    icon: ImageVector,
+    label: String,
+    subLabel: String,
+    selected: Boolean,
+    testTag: String,
+    modifier: Modifier = Modifier,
+    onClick: () -> Unit
+) {
+    val colors = rememberAppColors()
+    Surface(
+        onClick = onClick,
+        modifier = modifier.testTag(testTag),
+        shape = RoundedCornerShape(20.dp),
+        color = colors.cardBg,
+        border = BorderStroke(
+            width = if (selected) 2.dp else 1.dp,
+            color = if (selected) colors.primary else colors.border
+        )
+    ) {
+        Column(
+            modifier = Modifier.padding(12.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp)
         ) {
-            themeOptions.forEach { option ->
-                val selected = family == option.key
-                Column(
-                    modifier = Modifier.weight(1f),
-                    horizontalAlignment = Alignment.CenterHorizontally
-                ) {
-                    Surface(
-                        shape = CircleShape,
-                        color = Color.Transparent,
-                        border = BorderStroke(if (selected) 2.5.dp else 1.dp, if (selected) colors.green else colors.border),
+            // Mini preview built from that mode's real palette tokens.
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(76.dp)
+                    .clip(RoundedCornerShape(14.dp))
+                    .background(palette.screenBg)
+                    .padding(10.dp)
+            ) {
+                Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Box(
                         modifier = Modifier
-                            .size(44.dp)
-                            .testTag("theme_swatch_${option.key}")
+                            .fillMaxWidth()
+                            .height(18.dp)
+                            .clip(RoundedCornerShape(8.dp))
+                            .background(Brush.horizontalGradient(palette.headerGradientColors))
+                    )
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(6.dp)
                     ) {
                         Box(
                             modifier = Modifier
-                                .padding(4.dp)
+                                .size(14.dp)
                                 .clip(CircleShape)
-                                .background(Brush.linearGradient(option.swatch)),
-                            contentAlignment = Alignment.Center
-                        ) {
-                            if (selected) {
-                                Icon(
-                                    Icons.Filled.Check,
-                                    contentDescription = null,
-                                    tint = if (option.key == "white") Color(0xFF059669) else Color.White,
-                                    modifier = Modifier.size(20.dp)
-                                )
-                            }
-                        }
+                                .background(palette.primary)
+                        )
+                        Box(
+                            modifier = Modifier
+                                .width(52.dp)
+                                .height(8.dp)
+                                .clip(RoundedCornerShape(4.dp))
+                                .background(palette.textPrimary.copy(alpha = 0.75f))
+                        )
                     }
-                    Spacer(Modifier.width(2.dp))
-                    Text(
-                        text = if (isBn) option.labelBn else option.labelEn,
-                        style = AppTextStyles.caption(),
-                        color = if (selected) colors.green else colors.textSecondary,
-                        fontWeight = if (selected) FontWeight.Bold else FontWeight.Normal
+                    Box(
+                        modifier = Modifier
+                            .width(72.dp)
+                            .height(8.dp)
+                            .clip(RoundedCornerShape(4.dp))
+                            .background(palette.primaryPillBg)
                     )
                 }
             }
-        }
-
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .clip(RoundedCornerShape(20.dp))
-                .background(if (colors.isDark) colors.cardBg else colors.divider)
-                .padding(3.dp),
-            horizontalArrangement = Arrangement.spacedBy(3.dp)
-        ) {
-            // Only Light / Dark — the "System" option was removed on request.
-            listOf("light", "dark").forEach { option ->
-                val selected = mode == option
-                val label = when (option) {
-                    "light" -> if (isBn) "হালকা" else "Light"
-                    else -> if (isBn) "গাঢ়" else "Dark"
-                }
-                Surface(
-                    onClick = { onThemeChange("$family:$option") },
-                    modifier = Modifier.weight(1f).testTag("theme_mode_$option"),
-                    shape = AppShape.pill,
-                    color = if (selected) colors.green else Color.Transparent
-                ) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Icon(
+                    imageVector = icon,
+                    contentDescription = null,
+                    tint = if (selected) colors.primary else colors.textSecondary,
+                    modifier = Modifier.size(20.dp)
+                )
+                Spacer(Modifier.width(8.dp))
+                Column(Modifier.weight(1f)) {
                     Text(
                         text = label,
-                        modifier = Modifier.padding(vertical = 9.dp),
-                        style = MaterialTheme.typography.labelLarge,
-                        color = if (selected) colors.onHeaderPrimary else colors.textSecondary,
-                        textAlign = androidx.compose.ui.text.style.TextAlign.Center
+                        style = MaterialTheme.typography.titleSmall,
+                        fontWeight = FontWeight.Bold,
+                        color = colors.textPrimary
                     )
+                    Text(
+                        text = subLabel,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = colors.textSecondary
+                    )
+                }
+                if (selected) {
+                    Surface(shape = CircleShape, color = colors.primary) {
+                        Icon(
+                            imageVector = Icons.Filled.Check,
+                            contentDescription = null,
+                            tint = Palette.OnPrimary,
+                            modifier = Modifier
+                                .padding(3.dp)
+                                .size(14.dp)
+                        )
+                    }
                 }
             }
         }

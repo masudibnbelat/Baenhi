@@ -54,6 +54,9 @@ import com.example.baenhi.domain.islamic.PrayerNiyatItem
 import com.example.baenhi.domain.islamic.PrayerNiyatsRepository
 import com.example.baenhi.ui.theme.rememberAppColors
 import com.example.baenhi.ui.theme.Palette
+import com.example.baenhi.presentation.common.ModalHeader
+import com.example.baenhi.presentation.common.ModalIconButton
+import com.example.baenhi.presentation.common.ModalBackHandler
 
 enum class IslamicSectionTab {
     DUAS,          // দোয়া ভাণ্ডার
@@ -67,7 +70,7 @@ fun IslamicDuasDialog(
     onDismissRequest: () -> Unit
 ) {
     val colors = rememberAppColors()
-    val greenColor = colors.green
+    val primaryColor = colors.primary
     val context = LocalContext.current
     val userSettings = LocalUserSettings.current
     val isBn = userSettings.appLanguage != "en"
@@ -89,6 +92,15 @@ fun IslamicDuasDialog(
         onDismissRequest = onDismissRequest,
         properties = DialogProperties(usePlatformDefaultWidth = false)
     ) {
+        ModalBackHandler {
+            if (currentTab == IslamicSectionTab.NIYATS && selectedNiyatId != null) {
+                selectedNiyatId = null
+            } else if (currentTab == IslamicSectionTab.DUAS && selectedDuaId != null) {
+                selectedDuaId = null
+            } else {
+                onDismissRequest()
+            }
+        }
         Surface(
             modifier = Modifier
                 .fillMaxSize()
@@ -101,72 +113,35 @@ fun IslamicDuasDialog(
                     .fillMaxSize()
                     .testTag("islamic_duas_dialog")
             ) {
-                // Top App Bar
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 16.dp, vertical = 10.dp),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    IconButton(
-                        onClick = {
-                            if (currentTab == IslamicSectionTab.NIYATS && selectedNiyatId != null) {
-                                selectedNiyatId = null
-                            } else if (currentTab == IslamicSectionTab.DUAS && selectedDuaId != null) {
-                                selectedDuaId = null
-                            } else {
-                                onDismissRequest()
-                            }
-                        },
-                        modifier = Modifier.testTag("btn_close_duas")
-                    ) {
-                        Icon(
-                            imageVector = if ((currentTab == IslamicSectionTab.NIYATS && selectedNiyatId != null) ||
-                                (currentTab == IslamicSectionTab.DUAS && selectedDuaId != null)
-                            ) {
-                                Icons.AutoMirrored.Filled.ArrowBack
-                            } else {
-                                Icons.Default.Close
-                            },
-                            contentDescription = "Back or Close",
-                            tint = colors.textPrimary
-                        )
-                    }
-
-                    Text(
-                        text = when {
-                            currentTab == IslamicSectionTab.NIYATS && selectedNiyatId != null -> if (isBn) "নামাজের নিয়ত ও বিবরণ" else "Prayer Intention & Details"
-                            currentTab == IslamicSectionTab.NIYATS -> if (isBn) "সকল নামাজের নিয়ত" else "All Prayer Intentions"
-                            currentTab == IslamicSectionTab.DUAS && selectedDuaId != null -> if (isBn) "দোয়ার বিস্তারিত বিবরণ" else "Dua Details"
-                            currentTab == IslamicSectionTab.DUAS -> if (isBn) "দোয়া ভাণ্ডার ও আমল" else "Dua Collection"
-                            else -> if (isBn) "আসমাউল হুসনা (৯৯ নাম)" else "Asmaul Husna (99 Names)"
-                        },
-                        fontSize = 18.sp,
-                        fontWeight = FontWeight.Bold,
-                        color = greenColor,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis
-                    )
-
-                    // Right action: Close button if currently in detail view, or balanced spacer
-                    if ((currentTab == IslamicSectionTab.NIYATS && selectedNiyatId != null) ||
-                        (currentTab == IslamicSectionTab.DUAS && selectedDuaId != null)
-                    ) {
-                        IconButton(onClick = onDismissRequest) {
-                            Icon(
-                                imageVector = Icons.Default.Close,
-                                contentDescription = "Close",
-                                tint = colors.textSecondary
+                ModalHeader(
+                    title = when {
+                        currentTab == IslamicSectionTab.NIYATS && selectedNiyatId != null -> if (isBn) "নামাজের নিয়ত ও বিবরণ" else "Prayer Intention & Details"
+                        currentTab == IslamicSectionTab.NIYATS -> if (isBn) "সকল নামাজের নিয়ত" else "All Prayer Intentions"
+                        currentTab == IslamicSectionTab.DUAS && selectedDuaId != null -> if (isBn) "দোয়ার বিস্তারিত বিবরণ" else "Dua Details"
+                        currentTab == IslamicSectionTab.DUAS -> if (isBn) "দোয়া ভাণ্ডার ও আমল" else "Dua Collection"
+                        else -> if (isBn) "আসমাউল হুসনা (৯৯ নাম)" else "Asmaul Husna (99 Names)"
+                    },
+                    onDismiss = {
+                        if (currentTab == IslamicSectionTab.NIYATS && selectedNiyatId != null) {
+                            selectedNiyatId = null
+                        } else if (currentTab == IslamicSectionTab.DUAS && selectedDuaId != null) {
+                            selectedDuaId = null
+                        } else {
+                            onDismissRequest()
+                        }
+                    },
+                    headerActions = {
+                        if ((currentTab == IslamicSectionTab.NIYATS && selectedNiyatId != null) ||
+                            (currentTab == IslamicSectionTab.DUAS && selectedDuaId != null)
+                        ) {
+                            ModalIconButton(
+                                icon = Icons.Default.Close,
+                                contentDescription = if (isBn) "বন্ধ করুন" else "Close",
+                                onClick = onDismissRequest
                             )
                         }
-                    } else {
-                        Spacer(modifier = Modifier.size(48.dp))
                     }
-                }
-
-                HorizontalDivider(color = colors.divider, thickness = 0.8.dp)
-                Spacer(modifier = Modifier.height(4.dp))
+                )
 
                 // Main Content
                 when (currentTab) {
@@ -234,7 +209,7 @@ fun IslamicDuasDialog(
                                         },
                                         singleLine = true,
                                         colors = OutlinedTextFieldDefaults.colors(
-                                            focusedBorderColor = greenColor,
+                                            focusedBorderColor = primaryColor,
                                             unfocusedBorderColor = colors.divider,
                                             focusedContainerColor = colors.cardBg,
                                             unfocusedContainerColor = colors.cardBg
@@ -263,10 +238,10 @@ fun IslamicDuasDialog(
                                             val isCatSelected = niyatCategoryFilter == catKey
                                             Surface(
                                                 shape = RoundedCornerShape(8.dp),
-                                                color = if (isCatSelected) greenColor.copy(alpha = 0.15f) else colors.cardBg,
+                                                color = if (isCatSelected) primaryColor.copy(alpha = 0.15f) else colors.cardBg,
                                                 border = BorderStroke(
                                                     1.dp,
-                                                    if (isCatSelected) greenColor else colors.divider
+                                                    if (isCatSelected) primaryColor else colors.divider
                                                 ),
                                                 modifier = Modifier
                                                     .weight(1f)
@@ -276,7 +251,7 @@ fun IslamicDuasDialog(
                                                     text = catLabel,
                                                     fontSize = 12.sp,
                                                     fontWeight = if (isCatSelected) FontWeight.Bold else FontWeight.Medium,
-                                                    color = if (isCatSelected) greenColor else colors.textPrimary,
+                                                    color = if (isCatSelected) primaryColor else colors.textPrimary,
                                                     textAlign = TextAlign.Center,
                                                     modifier = Modifier.padding(vertical = 6.dp)
                                                 )
@@ -406,7 +381,7 @@ fun IslamicDuasDialog(
                                         },
                                         singleLine = true,
                                         colors = OutlinedTextFieldDefaults.colors(
-                                            focusedBorderColor = greenColor,
+                                            focusedBorderColor = primaryColor,
                                             unfocusedBorderColor = colors.divider,
                                             focusedContainerColor = colors.cardBg,
                                             unfocusedContainerColor = colors.cardBg
@@ -518,7 +493,7 @@ fun IslamicDuasDialog(
                                     },
                                     singleLine = true,
                                     colors = OutlinedTextFieldDefaults.colors(
-                                        focusedBorderColor = greenColor,
+                                        focusedBorderColor = primaryColor,
                                         unfocusedBorderColor = colors.divider,
                                         focusedContainerColor = colors.cardBg,
                                         unfocusedContainerColor = colors.cardBg
@@ -566,7 +541,7 @@ private fun PrayerNameCardItem(
     onClick: () -> Unit
 ) {
     val colors = rememberAppColors()
-    val greenColor = colors.green
+    val primaryColor = colors.primary
     val userSettings = LocalUserSettings.current
     val isBn = userSettings.appLanguage != "en"
 
@@ -595,18 +570,18 @@ private fun PrayerNameCardItem(
             Surface(
                 shape = RoundedCornerShape(8.dp),
                 color = when (item.categoryBn) {
-                    "ফরজ" -> Palette.Emerald500.copy(alpha = 0.15f)
-                    "সুন্নত" -> Palette.SkySea.copy(alpha = 0.15f)
-                    "ওয়াজিব" -> Palette.SunPeach.copy(alpha = 0.15f)
-                    else -> Palette.SkySea.copy(alpha = 0.15f)
+                    "ফরজ" -> Palette.Red500.copy(alpha = 0.15f)
+                    "সুন্নত" -> Palette.RedAccent.copy(alpha = 0.15f)
+                    "ওয়াজিব" -> Palette.LightRedAccent.copy(alpha = 0.15f)
+                    else -> Palette.RedAccent.copy(alpha = 0.15f)
                 },
                 border = BorderStroke(
                     1.dp,
                     when (item.categoryBn) {
-                        "ফরজ" -> Palette.Emerald500.copy(alpha = 0.35f)
-                        "সুন্নত" -> Palette.SkySea.copy(alpha = 0.35f)
-                        "ওয়াজিব" -> Palette.SunPeach.copy(alpha = 0.35f)
-                        else -> Palette.SkySea.copy(alpha = 0.35f)
+                        "ফরজ" -> Palette.Red500.copy(alpha = 0.35f)
+                        "সুন্নত" -> Palette.RedAccent.copy(alpha = 0.35f)
+                        "ওয়াজিব" -> Palette.LightRedAccent.copy(alpha = 0.35f)
+                        else -> Palette.RedAccent.copy(alpha = 0.35f)
                     }
                 ),
                 modifier = Modifier.widthIn(min = 44.dp)
@@ -616,10 +591,10 @@ private fun PrayerNameCardItem(
                     fontSize = 11.sp,
                     fontWeight = FontWeight.Bold,
                     color = when (item.categoryBn) {
-                        "ফরজ" -> Palette.Emerald500
-                        "সুন্নত" -> Palette.SkySea
-                        "ওয়াজিব" -> Palette.SunPeach
-                        else -> Palette.SkySea
+                        "ফরজ" -> Palette.Red500
+                        "সুন্নত" -> Palette.RedAccent
+                        "ওয়াজিব" -> Palette.LightRedAccent
+                        else -> Palette.RedAccent
                     },
                     textAlign = TextAlign.Center,
                     modifier = Modifier.padding(horizontal = 6.dp, vertical = 4.dp)
@@ -653,7 +628,7 @@ private fun PrayerNameCardItem(
             Icon(
                 imageVector = Icons.Default.ChevronRight,
                 contentDescription = "View Details",
-                tint = greenColor,
+                tint = primaryColor,
                 modifier = Modifier.size(20.dp)
             )
         }
@@ -672,7 +647,7 @@ private fun PrayerNiyatDetailView(
     onCopy: () -> Unit
 ) {
     val colors = rememberAppColors()
-    val greenColor = colors.green
+    val primaryColor = colors.primary
     val userSettings = LocalUserSettings.current
     val isBn = userSettings.appLanguage != "en"
     val currentIndex = allNiyats.indexOfFirst { it.id == niyat.id }
@@ -693,8 +668,8 @@ private fun PrayerNiyatDetailView(
             ) {
                 Surface(
                     shape = RoundedCornerShape(10.dp),
-                    color = greenColor.copy(alpha = 0.12f),
-                    border = BorderStroke(1.dp, greenColor.copy(alpha = 0.3f)),
+                    color = primaryColor.copy(alpha = 0.12f),
+                    border = BorderStroke(1.dp, primaryColor.copy(alpha = 0.3f)),
                     modifier = Modifier.clickable(onClick = onBackToList)
                 ) {
                     Row(
@@ -705,14 +680,14 @@ private fun PrayerNiyatDetailView(
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.ArrowBack,
                             contentDescription = null,
-                            tint = greenColor,
+                            tint = primaryColor,
                             modifier = Modifier.size(16.dp)
                         )
                         Text(
                             text = if (isBn) "সকল নামাজের তালিকা" else "All Prayers",
                             fontSize = 13.sp,
                             fontWeight = FontWeight.Bold,
-                            color = greenColor
+                            color = primaryColor
                         )
                     }
                 }
@@ -721,8 +696,8 @@ private fun PrayerNiyatDetailView(
                     onClick = onCopy,
                     shape = RoundedCornerShape(10.dp),
                     colors = ButtonDefaults.filledTonalButtonColors(
-                        containerColor = greenColor.copy(alpha = 0.12f),
-                        contentColor = greenColor
+                        containerColor = primaryColor.copy(alpha = 0.12f),
+                        contentColor = primaryColor
                     ),
                     contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp)
                 ) {
@@ -761,14 +736,14 @@ private fun PrayerNiyatDetailView(
 
                         Surface(
                             shape = RoundedCornerShape(8.dp),
-                            color = greenColor.copy(alpha = 0.15f),
-                            border = BorderStroke(1.dp, greenColor.copy(alpha = 0.3f))
+                            color = primaryColor.copy(alpha = 0.15f),
+                            border = BorderStroke(1.dp, primaryColor.copy(alpha = 0.3f))
                         ) {
                             Text(
                                 text = if (isBn) niyat.rakatDescBn else niyat.categoryBn,
                                 fontSize = 12.sp,
                                 fontWeight = FontWeight.Bold,
-                                color = greenColor,
+                                color = primaryColor,
                                 modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
                             )
                         }
@@ -797,13 +772,13 @@ private fun PrayerNiyatDetailView(
                         text = if (isBn) "আরবি নিয়ত" else "Arabic Intention",
                         fontSize = 13.5.sp,
                         fontWeight = FontWeight.Bold,
-                        color = greenColor
+                        color = primaryColor
                     )
                     Spacer(modifier = Modifier.height(8.dp))
                     Surface(
                         modifier = Modifier.fillMaxWidth(),
                         shape = RoundedCornerShape(12.dp),
-                        color = if (colors.isDark) Palette.Midnight200 else Palette.Slate100
+                        color = if (colors.isDark) Palette.DarkSurface200 else Palette.Neutral100
                     ) {
                         Text(
                             text = niyat.arabic,
@@ -832,7 +807,7 @@ private fun PrayerNiyatDetailView(
                         text = if (isBn) "বাংলা উচ্চারণ" else "Pronunciation",
                         fontSize = 13.5.sp,
                         fontWeight = FontWeight.Bold,
-                        color = greenColor
+                        color = primaryColor
                     )
                     Spacer(modifier = Modifier.height(6.dp))
                     Text(
@@ -858,7 +833,7 @@ private fun PrayerNiyatDetailView(
                         text = if (isBn) "বাংলা অর্থ" else "Bangla Meaning",
                         fontSize = 13.5.sp,
                         fontWeight = FontWeight.Bold,
-                        color = greenColor
+                        color = primaryColor
                     )
                     Spacer(modifier = Modifier.height(6.dp))
                     Text(
@@ -903,8 +878,8 @@ private fun PrayerNiyatDetailView(
                 Surface(
                     modifier = Modifier.fillMaxWidth(),
                     shape = RoundedCornerShape(16.dp),
-                    color = greenColor.copy(alpha = 0.07f),
-                    border = BorderStroke(1.dp, greenColor.copy(alpha = 0.25f))
+                    color = primaryColor.copy(alpha = 0.07f),
+                    border = BorderStroke(1.dp, primaryColor.copy(alpha = 0.25f))
                 ) {
                     Column(modifier = Modifier.padding(16.dp)) {
                         Row(
@@ -916,7 +891,7 @@ private fun PrayerNiyatDetailView(
                                 text = if (isBn) "নামাজের নিয়ম ও ফজিলত" else "Prayer Rules & Virtues",
                                 fontSize = 14.sp,
                                 fontWeight = FontWeight.Bold,
-                                color = greenColor
+                                color = primaryColor
                             )
                         }
                         Spacer(modifier = Modifier.height(8.dp))
@@ -997,7 +972,7 @@ private fun DuaTitleCardItem(
     onClick: () -> Unit
 ) {
     val colors = rememberAppColors()
-    val greenColor = colors.green
+    val primaryColor = colors.primary
     val userSettings = LocalUserSettings.current
     val isBn = userSettings.appLanguage != "en"
 
@@ -1018,8 +993,8 @@ private fun DuaTitleCardItem(
             // Icon badge
             Surface(
                 shape = RoundedCornerShape(8.dp),
-                color = greenColor.copy(alpha = 0.12f),
-                border = BorderStroke(1.dp, greenColor.copy(alpha = 0.3f)),
+                color = primaryColor.copy(alpha = 0.12f),
+                border = BorderStroke(1.dp, primaryColor.copy(alpha = 0.3f)),
                 modifier = Modifier.size(38.dp)
             ) {
                 Box(contentAlignment = Alignment.Center) {
@@ -1030,7 +1005,7 @@ private fun DuaTitleCardItem(
                             else -> Icons.Default.MenuBook
                         },
                         contentDescription = null,
-                        tint = greenColor,
+                        tint = primaryColor,
                         modifier = Modifier.size(20.dp)
                     )
                 }
@@ -1063,7 +1038,7 @@ private fun DuaTitleCardItem(
             Icon(
                 imageVector = Icons.Default.ChevronRight,
                 contentDescription = "View Details",
-                tint = greenColor,
+                tint = primaryColor,
                 modifier = Modifier.size(20.dp)
             )
         }
@@ -1082,7 +1057,7 @@ private fun DuaDetailView(
     onCopy: () -> Unit
 ) {
     val colors = rememberAppColors()
-    val greenColor = colors.green
+    val primaryColor = colors.primary
     val userSettings = LocalUserSettings.current
     val isBn = userSettings.appLanguage != "en"
     val currentIndex = allDuas.indexOfFirst { it.id == dua.id }
@@ -1103,8 +1078,8 @@ private fun DuaDetailView(
             ) {
                 Surface(
                     shape = RoundedCornerShape(10.dp),
-                    color = greenColor.copy(alpha = 0.12f),
-                    border = BorderStroke(1.dp, greenColor.copy(alpha = 0.3f)),
+                    color = primaryColor.copy(alpha = 0.12f),
+                    border = BorderStroke(1.dp, primaryColor.copy(alpha = 0.3f)),
                     modifier = Modifier.clickable(onClick = onBackToList)
                 ) {
                     Row(
@@ -1115,14 +1090,14 @@ private fun DuaDetailView(
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.ArrowBack,
                             contentDescription = null,
-                            tint = greenColor,
+                            tint = primaryColor,
                             modifier = Modifier.size(16.dp)
                         )
                         Text(
                             text = if (isBn) "সকল দোয়ার তালিকা" else "All Duas",
                             fontSize = 13.sp,
                             fontWeight = FontWeight.Bold,
-                            color = greenColor
+                            color = primaryColor
                         )
                     }
                 }
@@ -1131,8 +1106,8 @@ private fun DuaDetailView(
                     onClick = onCopy,
                     shape = RoundedCornerShape(10.dp),
                     colors = ButtonDefaults.filledTonalButtonColors(
-                        containerColor = greenColor.copy(alpha = 0.12f),
-                        contentColor = greenColor
+                        containerColor = primaryColor.copy(alpha = 0.12f),
+                        contentColor = primaryColor
                     ),
                     contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp)
                 ) {
@@ -1171,14 +1146,14 @@ private fun DuaDetailView(
                     Spacer(modifier = Modifier.height(8.dp))
                     Surface(
                         shape = RoundedCornerShape(8.dp),
-                        color = greenColor.copy(alpha = 0.12f),
-                        border = BorderStroke(1.dp, greenColor.copy(alpha = 0.3f))
+                        color = primaryColor.copy(alpha = 0.12f),
+                        border = BorderStroke(1.dp, primaryColor.copy(alpha = 0.3f))
                     ) {
                         Text(
                             text = "${if (isBn) "সূত্র" else "Reference"}: ${dua.reference}",
                             fontSize = 12.sp,
                             fontWeight = FontWeight.Medium,
-                            color = greenColor,
+                            color = primaryColor,
                             modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp)
                         )
                     }
@@ -1199,13 +1174,13 @@ private fun DuaDetailView(
                         text = if (isBn) "আরবি দোয়া" else "Arabic Dua",
                         fontSize = 13.5.sp,
                         fontWeight = FontWeight.Bold,
-                        color = greenColor
+                        color = primaryColor
                     )
                     Spacer(modifier = Modifier.height(8.dp))
                     Surface(
                         modifier = Modifier.fillMaxWidth(),
                         shape = RoundedCornerShape(12.dp),
-                        color = if (colors.isDark) Palette.Midnight200 else Palette.Slate100
+                        color = if (colors.isDark) Palette.DarkSurface200 else Palette.Neutral100
                     ) {
                         Text(
                             text = dua.arabic,
@@ -1234,7 +1209,7 @@ private fun DuaDetailView(
                         text = if (isBn) "বাংলা উচ্চারণ" else "Pronunciation",
                         fontSize = 13.5.sp,
                         fontWeight = FontWeight.Bold,
-                        color = greenColor
+                        color = primaryColor
                     )
                     Spacer(modifier = Modifier.height(6.dp))
                     Text(
@@ -1260,7 +1235,7 @@ private fun DuaDetailView(
                         text = if (isBn) "বাংলা অর্থ" else "Bangla Meaning",
                         fontSize = 13.5.sp,
                         fontWeight = FontWeight.Bold,
-                        color = greenColor
+                        color = primaryColor
                     )
                     Spacer(modifier = Modifier.height(6.dp))
                     Text(
@@ -1365,7 +1340,7 @@ private fun AsmaulHusnaCardItem(
     onCopy: () -> Unit
 ) {
     val colors = rememberAppColors()
-    val greenColor = colors.green
+    val primaryColor = colors.primary
     val userSettings = LocalUserSettings.current
     val isBn = userSettings.appLanguage != "en"
 
@@ -1384,7 +1359,7 @@ private fun AsmaulHusnaCardItem(
             // Index Number
             Surface(
                 shape = RoundedCornerShape(8.dp),
-                color = greenColor.copy(alpha = 0.12f),
+                color = primaryColor.copy(alpha = 0.12f),
                 modifier = Modifier.size(36.dp)
             ) {
                 Box(contentAlignment = Alignment.Center) {
@@ -1392,7 +1367,7 @@ private fun AsmaulHusnaCardItem(
                         text = if (isBn) item.id.toString().toBnDigits() else item.id.toString(),
                         fontSize = 13.5.sp,
                         fontWeight = FontWeight.Bold,
-                        color = greenColor
+                        color = primaryColor
                     )
                 }
             }
@@ -1419,7 +1394,7 @@ private fun AsmaulHusnaCardItem(
                 Text(
                     text = if (isBn) item.meaningBn else item.meaningEn,
                     fontSize = 13.sp,
-                    color = greenColor
+                    color = primaryColor
                 )
                 Text(
                     text = if (isBn) item.meaningEn else item.meaningBn,

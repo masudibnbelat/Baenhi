@@ -96,7 +96,7 @@ fun OnlineTalmudView(
                         modifier = Modifier
                             .size(36.dp)
                             .clip(CircleShape)
-                            .background(colors.green.copy(alpha = 0.15f)),
+                            .background(colors.primary.copy(alpha = 0.15f)),
                         contentAlignment = Alignment.Center
                     ) {
                         Text("📜", fontSize = 18.sp)
@@ -114,7 +114,7 @@ fun OnlineTalmudView(
                         Text(
                             text = "${selectedTractate.nameBn} (${selectedTractate.nameHebrew})",
                             fontSize = 12.sp,
-                            color = colors.green,
+                            color = colors.primary,
                             fontWeight = FontWeight.SemiBold
                         )
                     }
@@ -148,7 +148,7 @@ fun OnlineTalmudView(
                         Icon(
                             imageVector = Icons.Default.ContentCopy,
                             contentDescription = "Copy",
-                            tint = colors.green,
+                            tint = colors.primary,
                             modifier = Modifier.size(18.dp)
                         )
                     }
@@ -173,7 +173,7 @@ fun OnlineTalmudView(
                         val isSel = selectedTractate.id == t.id
                         Surface(
                             shape = RoundedCornerShape(10.dp),
-                            color = if (isSel) colors.green else colors.cardBg,
+                            color = if (isSel) colors.primary else colors.cardBg,
                             modifier = Modifier.clickable {
                                 selectedTractate = t
                             }
@@ -182,7 +182,7 @@ fun OnlineTalmudView(
                                 text = "${t.nameBn.split(' ')[0]} (${t.nameHebrew})",
                                 fontSize = 12.5.sp,
                                 fontWeight = if (isSel) FontWeight.Bold else FontWeight.Normal,
-                                color = if (isSel) Color.White else colors.textPrimary,
+                                color = if (isSel) Palette.OnPrimary else colors.textPrimary,
                                 modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp)
                             )
                         }
@@ -199,7 +199,7 @@ fun OnlineTalmudView(
                     .padding(32.dp),
                 contentAlignment = Alignment.Center
             ) {
-                CircularProgressIndicator(color = colors.green)
+                CircularProgressIndicator(color = colors.primary)
             }
         } else {
             LazyColumn(
@@ -220,7 +220,7 @@ fun OnlineTalmudView(
                                 text = selectedTractate.nameBn,
                                 fontSize = 16.sp,
                                 fontWeight = FontWeight.Bold,
-                                color = colors.green
+                                color = colors.primary
                             )
                             Spacer(modifier = Modifier.height(3.dp))
                             Text(
@@ -258,13 +258,13 @@ fun OnlineTalmudView(
                             ) {
                                 Surface(
                                     shape = RoundedCornerShape(6.dp),
-                                    color = colors.green.copy(alpha = 0.15f)
+                                    color = colors.primary.copy(alpha = 0.15f)
                                 ) {
                                     Text(
                                         text = p.reference,
                                         fontSize = 12.sp,
                                         fontWeight = FontWeight.Bold,
-                                        color = colors.green,
+                                        color = colors.primary,
                                         modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
                                     )
                                 }
@@ -281,7 +281,7 @@ fun OnlineTalmudView(
                                     Icon(
                                         imageVector = Icons.Default.ContentCopy,
                                         contentDescription = "Copy",
-                                        tint = colors.green,
+                                        tint = colors.primary,
                                         modifier = Modifier.size(16.dp)
                                     )
                                 }
@@ -290,7 +290,7 @@ fun OnlineTalmudView(
                             // Aramaic/Hebrew text
                             Surface(
                                 shape = RoundedCornerShape(8.dp),
-                                color = if (isDark) Color(0xFF1E2822) else Palette.Slate50,
+                                color = if (isDark) Palette.DarkSurface200 else Palette.Neutral50,
                                 modifier = Modifier.fillMaxWidth()
                             ) {
                                 Column(modifier = Modifier.padding(10.dp)) {
@@ -298,7 +298,7 @@ fun OnlineTalmudView(
                                         text = "মূল আরামাইক ও হিব্রু পাঠ (Aramaic/Hebrew Original):",
                                         fontSize = 10.5.sp,
                                         fontWeight = FontWeight.Bold,
-                                        color = colors.green
+                                        color = colors.primary
                                     )
                                     Spacer(modifier = Modifier.height(3.dp))
                                     Text(
@@ -319,7 +319,7 @@ fun OnlineTalmudView(
                                     text = "বাংলা মর্মার্থ ও ব্যাখ্যা:",
                                     fontSize = 11.5.sp,
                                     fontWeight = FontWeight.Bold,
-                                    color = colors.green
+                                    color = colors.primary
                                 )
                                 Spacer(modifier = Modifier.height(2.dp))
                                 Text(

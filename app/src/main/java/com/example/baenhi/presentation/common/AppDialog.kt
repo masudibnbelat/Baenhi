@@ -2,8 +2,6 @@ package com.example.baenhi.presentation.common
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.MutableTransitionState
-import androidx.compose.animation.core.Spring
-import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -11,6 +9,9 @@ import androidx.compose.animation.scaleIn
 import androidx.compose.animation.scaleOut
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -18,6 +19,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -31,6 +33,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
@@ -39,58 +42,55 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import com.example.baenhi.ui.theme.AppShape
 import com.example.baenhi.ui.theme.AppTextStyles
+import com.example.baenhi.ui.theme.Palette
+import com.example.baenhi.ui.theme.percentHeight
+import com.example.baenhi.ui.theme.percentWidth
 import com.example.baenhi.ui.theme.rememberAppColors
 import com.example.baenhi.ui.theme.rememberAppDimens
 
 /** Visual variant of an [AppDialog]. */
 enum class AppDialogStyle {
-    /** Full-bleed sheet-style page with a header bar - used by info / tool modals. */
+    /** Full-bleed page with the shared modal header — info / tool modals. */
     FullScreenPage,
 
-    /** Large centered surface with rounded corners - used for pickers and about dialogs. */
+    /** Centered card, 92% of screen width — pickers and detail modals. */
     Centered,
 
-    /** Compact confirmation / alert with an icon, title, message and actions. */
+    /** Compact confirmation / alert card. */
     Alert
 }
 
 /**
- * The single modal shell for the entire app.
+ * The single reusable modal shell for the whole app.
  *
- * Every modal uses this composable, which guarantees:
- *  - the same rounded corners, colors, spacing and scrim on phone and tablet,
- *  - responsive width (fills the screen on phones, caps at a comfortable width on tablets),
- *  - smooth spring entry/exit animations,
- *  - a consistent header with title, subtitle, optional leading back/close and trailing action,
- *  - scrollable content and a pinned action bar with the standard "Close" + primary button pair.
- *
- * Use [AppDialogStyle.FullScreenPage] for content-heavy modals (holidays list, panjika, duas),
- * [AppDialogStyle.Centered] for pickers, and [AppDialogStyle.Alert] for confirmations.
+ * Design (v2.5.7): flat card surface from theme variables, a thin red
+ * gradient line on top, round close/back buttons, titles and subtitles that
+ * wrap instead of being cut, and percent-based sizing — width 92% of the
+ * screen (capped on tablets), height at most 88%, padding as a percent of
+ * the width — so it fits every device. Entry/exit is a short fade + rise,
+ * light enough for low-end phones.
  */
 @Composable
 fun AppDialog(
@@ -109,17 +109,17 @@ fun AppDialog(
     testTag: String? = null,
     content: @Composable ColumnScope.() -> Unit
 ) {
-    // Keep the dialog composed while its exit animation runs; returning as
-    // soon as `visible` flipped false (the old code) killed the exit motion.
+    // Keep the dialog composed while its exit animation runs.
     val transition = remember { MutableTransitionState(false) }
     transition.targetState = visible
     if (!transition.currentState && !transition.targetState) return
     val latestDismiss by rememberUpdatedState(onDismissRequest)
+    androidx.activity.compose.BackHandler(enabled = dismissible) { latestDismiss() }
 
     Dialog(
         onDismissRequest = { if (dismissible) latestDismiss() },
         properties = DialogProperties(
-            usePlatformDefaultWidth = style != AppDialogStyle.Centered,
+            usePlatformDefaultWidth = false,
             dismissOnBackPress = dismissible,
             dismissOnClickOutside = dismissible,
             decorFitsSystemWindows = style != AppDialogStyle.FullScreenPage
@@ -127,16 +127,15 @@ fun AppDialog(
     ) {
         AnimatedVisibility(
             visibleState = transition,
-            enter = fadeIn(tween(200)) +
-                slideInVertically(spring(dampingRatio = 0.86f, stiffness = Spring.StiffnessMediumLow)) { it / 14 } +
-                scaleIn(tween(220), initialScale = 0.97f),
-            exit = fadeOut(tween(150)) + slideOutVertically(tween(180)) { it / 18 } +
-                scaleOut(tween(160), targetScale = 0.98f)
+            enter = fadeIn(tween(180)) +
+                slideInVertically(tween(220)) { it / 16 } +
+                scaleIn(tween(200), initialScale = 0.98f),
+            exit = fadeOut(tween(140)) + slideOutVertically(tween(160)) { it / 20 } +
+                scaleOut(tween(140), targetScale = 0.99f)
         ) {
             when (style) {
                 AppDialogStyle.FullScreenPage -> AppDialogPage(
                     onDismiss = { latestDismiss() },
-                    isBn = isBanglaUi(),
                     title = title,
                     subtitle = subtitle,
                     badge = badge,
@@ -148,7 +147,8 @@ fun AppDialog(
                     modifier = modifier,
                     content = content
                 )
-                AppDialogStyle.Centered -> AppDialogCentered(
+                AppDialogStyle.Centered -> AppDialogCard(
+                    onDismiss = { latestDismiss() },
                     title = title,
                     subtitle = subtitle,
                     badge = badge,
@@ -157,15 +157,165 @@ fun AppDialog(
                     scrollable = scrollable,
                     testTag = testTag,
                     modifier = modifier,
+                    maxWidthFraction = 0.92f,
                     content = content
                 )
-                AppDialogStyle.Alert -> AppDialogAlert(
+                AppDialogStyle.Alert -> AppDialogCard(
+                    onDismiss = { latestDismiss() },
                     title = title,
                     subtitle = subtitle,
+                    badge = badge,
+                    headerActions = headerActions,
                     footer = footer,
+                    scrollable = scrollable,
                     testTag = testTag,
                     modifier = modifier,
+                    maxWidthFraction = 0.88f,
                     content = content
+                )
+            }
+        }
+    }
+}
+
+/** Hardware/gesture back for custom modal shells: always closes the modal. */
+@Composable
+fun ModalBackHandler(onDismiss: () -> Unit) {
+    val latest by rememberUpdatedState(onDismiss)
+    androidx.activity.compose.BackHandler(enabled = true) { latest() }
+}
+
+/** Thin red gradient line — the one accent every modal shares. */
+@Composable
+fun ThinGradientLine(modifier: Modifier = Modifier) {
+    val colors = rememberAppColors()
+    Box(
+        modifier
+            .fillMaxWidth()
+            .height(3.dp)
+            .background(Brush.horizontalGradient(colors.headerGradientColors))
+    )
+}
+
+/** Round icon button used for modal back/close. */
+@Composable
+fun ModalIconButton(
+    icon: ImageVector,
+    contentDescription: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val colors = rememberAppColors()
+    Surface(
+        shape = CircleShape,
+        color = colors.cardBg,
+        border = BorderStroke(1.dp, colors.border),
+        modifier = modifier.size(44.dp)
+    ) {
+        androidx.compose.material3.IconButton(onClick = onClick) {
+            Icon(
+                imageVector = icon,
+                contentDescription = contentDescription,
+                tint = colors.textPrimary,
+                modifier = Modifier.size(20.dp)
+            )
+        }
+    }
+}
+
+/**
+ * Shared modal header: back/close button, wrapping title + subtitle,
+ * optional badge pill and trailing actions, thin gradient line below.
+ * Custom full-screen dialogs use this instead of building their own header.
+ */
+@Composable
+fun ModalHeader(
+    title: String,
+    onDismiss: () -> Unit,
+    modifier: Modifier = Modifier,
+    subtitle: String? = null,
+    badge: String? = null,
+    leadingBack: Boolean = true,
+    headerActions: (@Composable () -> Unit)? = null
+) {
+    val colors = rememberAppColors()
+    val dimens = rememberAppDimens()
+    val isBn = isBanglaUi()
+    Column(modifier.fillMaxWidth().background(colors.screenBg)) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(
+                    horizontal = dimens.screenGutter,
+                    vertical = percentHeight(0.014f).coerceIn(10.dp, 16.dp)
+                ),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(percentWidth(0.025f).coerceIn(8.dp, 14.dp))
+        ) {
+            if (leadingBack) {
+                ModalIconButton(
+                    icon = Icons.AutoMirrored.Filled.ArrowBack,
+                    contentDescription = if (isBn) "ফিরে যান" else "Back",
+                    onClick = onDismiss
+                )
+            }
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                if (badge != null) AppPill(badge)
+                Text(
+                    title,
+                    style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
+                    color = colors.textPrimary
+                )
+                if (subtitle != null) {
+                    Text(subtitle, style = AppTextStyles.caption(), color = colors.textSecondary)
+                }
+            }
+            if (headerActions != null) {
+                headerActions()
+            } else {
+                ModalIconButton(
+                    icon = Icons.Filled.Close,
+                    contentDescription = if (isBn) "বন্ধ করুন" else "Close",
+                    onClick = onDismiss
+                )
+            }
+        }
+        ThinGradientLine()
+    }
+}
+
+/** Shared modal footer with one full-width close button. */
+@Composable
+fun ModalCloseFooter(
+    onDismiss: () -> Unit,
+    modifier: Modifier = Modifier,
+    closeText: String? = null
+) {
+    val colors = rememberAppColors()
+    val dimens = rememberAppDimens()
+    val isBn = isBanglaUi()
+    Column(modifier.fillMaxWidth().background(colors.screenBg)) {
+        HorizontalDivider(color = colors.divider)
+        Box(
+            Modifier
+                .fillMaxWidth()
+                .padding(
+                    horizontal = dimens.screenGutter,
+                    vertical = percentHeight(0.014f).coerceIn(10.dp, 16.dp)
+                )
+        ) {
+            Button(
+                onClick = onDismiss,
+                shape = RoundedCornerShape(14.dp),
+                colors = ButtonDefaults.buttonColors(containerColor = colors.primary),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .heightIn(min = 48.dp)
+            ) {
+                Text(
+                    closeText ?: if (isBn) "বন্ধ করুন" else "Close",
+                    color = Palette.OnPrimary,
+                    textAlign = TextAlign.Center
                 )
             }
         }
@@ -175,7 +325,6 @@ fun AppDialog(
 @Composable
 private fun AppDialogPage(
     onDismiss: () -> Unit,
-    isBn: Boolean,
     title: String,
     subtitle: String?,
     badge: String?,
@@ -202,26 +351,51 @@ private fun AppDialogPage(
                 .navigationBarsPadding()
                 .imePadding()
         ) {
-            DialogHeader(isBn, title, subtitle, badge, leadingBack, onDismiss, headerActions)
-            Column(
-                modifier = Modifier
-                    .weight(1f)
-                    .fillMaxWidth()
-                    .then(if (scrollable) Modifier.verticalScroll(rememberScrollState()) else Modifier)
-                    .padding(horizontal = dimens.screenGutter, vertical = dimens.sectionGap / 2),
-                verticalArrangement = Arrangement.spacedBy(dimens.cardGap),
-                content = content
+            ModalHeader(
+                title = title,
+                subtitle = subtitle,
+                badge = badge,
+                leadingBack = leadingBack,
+                onDismiss = onDismiss,
+                headerActions = headerActions
             )
+            Box(
+                Modifier.fillMaxWidth().weight(1f),
+                contentAlignment = Alignment.TopCenter
+            ) {
+                Column(
+                    modifier = Modifier
+                        .widthIn(max = dimens.contentMaxWidth)
+                        .fillMaxWidth()
+                        .fillMaxHeight()
+                        .then(if (scrollable) Modifier.verticalScroll(rememberScrollState()) else Modifier)
+                        .padding(
+                            horizontal = dimens.screenGutter,
+                            vertical = percentHeight(0.018f).coerceIn(12.dp, 20.dp)
+                        ),
+                    verticalArrangement = Arrangement.spacedBy(dimens.cardGap),
+                    content = content
+                )
+            }
             footer?.let {
                 HorizontalDivider(color = colors.divider)
-                Box(Modifier.fillMaxWidth().padding(horizontal = dimens.screenGutter, vertical = 12.dp)) { it() }
+                Box(
+                    Modifier
+                        .fillMaxWidth()
+                        .background(colors.screenBg)
+                        .padding(
+                            horizontal = dimens.screenGutter,
+                            vertical = percentHeight(0.014f).coerceIn(10.dp, 16.dp)
+                        )
+                ) { it() }
             }
         }
     }
 }
 
 @Composable
-private fun AppDialogCentered(
+private fun AppDialogCard(
+    onDismiss: () -> Unit,
     title: String,
     subtitle: String?,
     badge: String?,
@@ -230,147 +404,89 @@ private fun AppDialogCentered(
     scrollable: Boolean,
     testTag: String?,
     modifier: Modifier,
+    maxWidthFraction: Float,
     content: @Composable ColumnScope.() -> Unit
 ) {
     val colors = rememberAppColors()
-    val dimens = rememberAppDimens()
+    val isBn = isBanglaUi()
     BoxWithConstraints(
-        Modifier.fillMaxSize().imePadding().padding(horizontal = 12.dp),
+        Modifier.fillMaxSize().imePadding(),
         contentAlignment = Alignment.Center
     ) {
-        val maxDialogWidth: Dp = minOf(maxWidth * 0.92f, 520.dp)
+        // Percent sizing: width % of screen (capped), height at most 88%.
+        val dialogWidth = minOf(maxWidth * maxWidthFraction, 520.dp)
+        val sidePadding = (dialogWidth * 0.055f).coerceIn(16.dp, 26.dp)
         Surface(
             modifier = modifier
-                .widthIn(max = maxDialogWidth)
-                .fillMaxWidth()
+                .width(dialogWidth)
+                .heightIn(max = maxHeight * 0.88f)
                 .then(if (testTag != null) Modifier.testTag(testTag) else Modifier),
             shape = AppShape.dialog,
             color = colors.cardBg,
-            tonalElevation = 2.dp,
-            shadowElevation = 18.dp
+            border = BorderStroke(1.dp, colors.border),
+            shadowElevation = 8.dp
         ) {
-            Column {
-                Column(Modifier.padding(horizontal = dimens.cardPadding, vertical = dimens.cardPadding / 1.25f)) {
-                    if (badge != null) {
-                        AppPill(badge)
-                        Spacer(Modifier.height(8.dp))
+            Column(Modifier.clip(AppShape.dialog)) {
+                ThinGradientLine()
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(start = sidePadding, end = sidePadding * 0.7f, top = sidePadding * 0.85f),
+                    verticalAlignment = Alignment.Top,
+                    horizontalArrangement = Arrangement.spacedBy(10.dp)
+                ) {
+                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                        if (badge != null) AppPill(badge)
+                        Text(
+                            title,
+                            style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
+                            color = colors.textPrimary
+                        )
+                        if (subtitle != null) {
+                            Text(
+                                subtitle,
+                                style = AppTextStyles.cardBody(),
+                                color = colors.textSecondary
+                            )
+                        }
                     }
-                    Text(title, style = MaterialTheme.typography.titleLarge, color = colors.textPrimary)
-                    if (subtitle != null) {
-                        Spacer(Modifier.height(4.dp))
-                        Text(subtitle, style = AppTextStyles.cardBody(), color = colors.textSecondary)
+                    if (headerActions != null) {
+                        headerActions()
+                    } else {
+                        ModalIconButton(
+                            icon = Icons.Filled.Close,
+                            contentDescription = if (isBn) "বন্ধ করুন" else "Close",
+                            onClick = onDismiss
+                        )
                     }
                 }
-                HorizontalDivider(color = colors.divider)
                 Column(
                     modifier = Modifier
-                        .heightIn(max = this@BoxWithConstraints.maxHeight * 0.62f)
+                        .weight(1f, fill = false)
+                        .fillMaxWidth()
                         .then(if (scrollable) Modifier.verticalScroll(rememberScrollState()) else Modifier)
-                        .padding(horizontal = dimens.cardPadding, vertical = 12.dp),
-                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                        .padding(horizontal = sidePadding, vertical = sidePadding * 0.7f),
+                    verticalArrangement = Arrangement.spacedBy(10.dp),
                     content = content
                 )
-                if (footer != null || headerActions != null) {
+                if (footer != null) {
                     HorizontalDivider(color = colors.divider)
-                    Row(
-                        modifier = Modifier
+                    Box(
+                        Modifier
                             .fillMaxWidth()
-                            .padding(horizontal = dimens.cardPadding, vertical = 12.dp),
-                        horizontalArrangement = Arrangement.End,
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        footer?.invoke()
-                    }
+                            .padding(horizontal = sidePadding, vertical = sidePadding * 0.65f)
+                    ) { footer() }
+                } else {
+                    Spacer(Modifier.height(sidePadding * 0.4f))
                 }
-            }
-        }
-    }
-}
-
-@Composable
-private fun AppDialogAlert(
-    title: String,
-    subtitle: String?,
-    footer: (@Composable () -> Unit)?,
-    testTag: String?,
-    modifier: Modifier,
-    content: @Composable ColumnScope.() -> Unit
-) {
-    val colors = rememberAppColors()
-    val dimens = rememberAppDimens()
-    Box(Modifier.fillMaxSize().padding(horizontal = 20.dp), contentAlignment = Alignment.Center) {
-    Surface(
-        modifier = modifier
-            .widthIn(max = 420.dp)
-            .fillMaxWidth()
-            .then(if (testTag != null) Modifier.testTag(testTag) else Modifier),
-        shape = AppShape.dialog,
-        color = colors.cardBg,
-        shadowElevation = 16.dp
-    ) {
-        Column(Modifier.padding(dimens.cardPadding), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            Text(title, style = MaterialTheme.typography.titleLarge, color = colors.textPrimary)
-            if (subtitle != null) {
-                Text(subtitle, style = AppTextStyles.cardBody(), color = colors.textSecondary)
-            }
-            content()
-            if (footer != null) {
-                Spacer(Modifier.height(4.dp))
-                Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.CenterEnd) { footer() }
-            }
-        }
-    }
-    }
-}
-
-@Composable
-private fun DialogHeader(
-    isBn: Boolean,
-    title: String,
-    subtitle: String?,
-    badge: String?,
-    leadingBack: Boolean,
-    onDismiss: () -> Unit,
-    headerActions: (@Composable () -> Unit)?
-) {
-    val colors = rememberAppColors()
-    val dimens = rememberAppDimens()
-    Surface(color = colors.headerBg, shadowElevation = 2.dp, modifier = Modifier.fillMaxWidth()) {
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = dimens.screenGutter / 1.5f, vertical = 12.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(8.dp)
-        ) {
-            if (leadingBack) {
-                DialogBackButton(onClick = onDismiss, contentDescription = if (isBn) "ফিরে যান" else "Back")
-            } else {
-                Spacer(Modifier.width(8.dp))
-            }
-            Column(Modifier.weight(1f)) {
-                if (badge != null) AppPill(badge)
-                Text(
-                    title,
-                    style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
-                    color = colors.textPrimary,
-                    maxLines = 1,
-                    textAlign = TextAlign.Center
-                )
-                if (subtitle != null) {
-                    Text(subtitle, style = AppTextStyles.caption(), color = colors.textSecondary, maxLines = 1)
-                }
-            }
-            headerActions ?: IconButton(onClick = onDismiss) {
-                Icon(Icons.Filled.Close, contentDescription = if (isBn) "বন্ধ করুন" else "Close")
             }
         }
     }
 }
 
 /**
- * Standard footer buttons for any [AppDialog].
- * Close is always outlined; the primary action is filled and animates a subtle press ripple.
+ * Standard footer buttons for any modal. Close is outlined, the primary
+ * action is filled; labels wrap to two lines instead of being cut.
  */
 @Composable
 fun DialogActions(
@@ -384,47 +500,65 @@ fun DialogActions(
     val colors = rememberAppColors()
     Row(
         modifier = modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(10.dp),
+        horizontalArrangement = Arrangement.spacedBy(percentWidth(0.025f).coerceIn(8.dp, 14.dp)),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        OutlinedButton(onClick = onClose, modifier = Modifier.weight(1f)) { Text(closeText) }
+        OutlinedButton(
+            onClick = onClose,
+            shape = RoundedCornerShape(14.dp),
+            border = BorderStroke(1.dp, colors.border),
+            modifier = Modifier.weight(1f).heightIn(min = 48.dp)
+        ) {
+            Text(closeText, color = colors.textPrimary, textAlign = TextAlign.Center)
+        }
         if (primaryText != null && onPrimary != null) {
             Button(
                 onClick = onPrimary,
-                modifier = Modifier.weight(1.4f),
+                shape = RoundedCornerShape(14.dp),
+                modifier = Modifier.weight(1.4f).heightIn(min = 48.dp),
                 colors = ButtonDefaults.buttonColors(
-                    containerColor = if (destructive) colors.fridayColor else colors.green
+                    containerColor = if (destructive) colors.fridayColor else colors.primary
                 )
-            ) { Text(primaryText) }
+            ) {
+                Text(primaryText, color = Palette.OnPrimary, textAlign = TextAlign.Center)
+            }
         }
     }
 }
 
 /** Reads the current app language without needing a settings parameter. */
 @Composable
-private fun isBanglaUi(): Boolean = com.example.baenhi.data.datastore.LocalUserSettings.current.appLanguage != "en"
+private fun isBanglaUi(): Boolean =
+    com.example.baenhi.data.datastore.LocalUserSettings.current.appLanguage != "en"
 
 /** Simple close icon button used by full-screen page headers. */
 @Composable
 fun DialogBackButton(onClick: () -> Unit, contentDescription: String = "Back") {
-    IconButton(onClick = onClick) {
-        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = contentDescription)
-    }
+    ModalIconButton(
+        icon = Icons.AutoMirrored.Filled.ArrowBack,
+        contentDescription = contentDescription,
+        onClick = onClick
+    )
 }
 
-/** Compact row used inside dialogs for "label: value" detail rows. */
+/** Compact row used inside dialogs for "label: value" detail rows. Text wraps fully. */
 @Composable
 fun DialogDetailRow(label: String, value: String, modifier: Modifier = Modifier) {
     val colors = rememberAppColors()
     Surface(
-        shape = AppShape.small,
-        color = colors.cardBg,
-        border = androidx.compose.foundation.BorderStroke(1.dp, colors.divider),
+        shape = AppShape.medium,
+        color = colors.headerBg,
+        border = BorderStroke(1.dp, colors.border),
         modifier = modifier.fillMaxWidth()
     ) {
-        Column(Modifier.padding(horizontal = 14.dp, vertical = 10.dp)) {
-            Text(label, style = AppTextStyles.cardHeader(), color = colors.green)
-            Spacer(Modifier.height(3.dp))
+        Column(
+            Modifier.padding(
+                horizontal = percentWidth(0.04f).coerceIn(12.dp, 18.dp),
+                vertical = percentHeight(0.012f).coerceIn(9.dp, 14.dp)
+            ),
+            verticalArrangement = Arrangement.spacedBy(3.dp)
+        ) {
+            Text(label, style = AppTextStyles.cardHeader(), color = colors.primary)
             Text(value, style = MaterialTheme.typography.bodyMedium, color = colors.textPrimary)
         }
     }
@@ -432,7 +566,7 @@ fun DialogDetailRow(label: String, value: String, modifier: Modifier = Modifier)
 
 /** Round icon container used in alert headers. */
 @Composable
-fun DialogBadgeIcon(icon: androidx.compose.ui.graphics.vector.ImageVector, tint: Color = rememberAppColors().green) {
+fun DialogBadgeIcon(icon: ImageVector, tint: Color = rememberAppColors().primary) {
     Surface(shape = CircleShape, color = tint.copy(alpha = 0.12f)) {
         Icon(icon, contentDescription = null, tint = tint, modifier = Modifier.padding(12.dp).size(24.dp))
     }

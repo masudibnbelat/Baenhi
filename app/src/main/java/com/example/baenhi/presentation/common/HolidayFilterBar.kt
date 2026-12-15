@@ -32,7 +32,7 @@ fun <T> AppFilterChips(
                 onClick = { onSelect(value) },
                 label = { Text(label) },
                 colors = FilterChipDefaults.filterChipColors(
-                    selectedContainerColor = colors.green,
+                    selectedContainerColor = colors.primary,
                     selectedLabelColor = colors.onHeaderPrimary
                 )
             )

@@ -91,8 +91,8 @@ fun BanglaCalendarBottomBar(
     ) {
         Surface(
             color = colors.bottomBarBg,
-            shape = RoundedCornerShape(30.dp),
-            shadowElevation = 14.dp,
+            shape = RoundedCornerShape(18.dp),
+            shadowElevation = 6.dp,
             tonalElevation = 0.dp,
             border = BorderStroke(0.5.dp, colors.divider),
             modifier = Modifier
@@ -103,7 +103,7 @@ fun BanglaCalendarBottomBar(
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(68.dp)
+                    .height(62.dp)
                     .padding(horizontal = 6.dp, vertical = 6.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
@@ -123,15 +123,15 @@ fun BanglaCalendarBottomBar(
                     }
 
                     val tint by animateColorAsState(
-                        targetValue = if (isSelected) colors.green else colors.textSecondary,
+                        targetValue = if (isSelected) colors.primary else colors.textSecondary,
                         label = "tabTint"
                     )
                     val indicator by animateColorAsState(
-                        targetValue = if (isSelected) colors.greenPillBg else Color.Transparent,
+                        targetValue = if (isSelected) colors.primaryPillBg else Color.Transparent,
                         label = "tabIndicator"
                     )
                     val iconScale by animateFloatAsState(
-                        targetValue = if (isSelected) 1.14f else 1f,
+                        targetValue = if (isSelected) 1.08f else 1f,
                         animationSpec = AppMotion.bounce(),
                         label = "tabIconScale"
                     )
@@ -143,7 +143,7 @@ fun BanglaCalendarBottomBar(
                             .fillMaxHeight()
                             .testTag("nav_item_${tab.name.lowercase()}")
                             .semantics { selected = isSelected }
-                            .clip(RoundedCornerShape(24.dp))
+                            .clip(RoundedCornerShape(14.dp))
                             .clickable(
                                 interactionSource = interaction,
                                 indication = null,
@@ -159,12 +159,12 @@ fun BanglaCalendarBottomBar(
                         verticalArrangement = Arrangement.Center
                     ) {
                         Surface(
-                            shape = RoundedCornerShape(16.dp),
+                            shape = RoundedCornerShape(10.dp),
                             color = indicator,
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .padding(horizontal = 8.dp)
-                                .height(32.dp)
+                                .height(30.dp)
                         ) {
                             Box(contentAlignment = Alignment.Center) {
                                 Box(
@@ -182,7 +182,7 @@ fun BanglaCalendarBottomBar(
                             text = label,
                             color = tint,
                             fontSize = 11.sp,
-                            maxLines = 1,
+                            maxLines = 2,
                             overflow = TextOverflow.Ellipsis,
                             fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium
                         )

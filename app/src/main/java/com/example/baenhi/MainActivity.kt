@@ -44,8 +44,6 @@ import com.example.baenhi.data.datastore.UserSettings
 import com.example.baenhi.data.repository.AppRepository
 import com.example.baenhi.presentation.AppViewModelFactory
 import com.example.baenhi.presentation.age.AgeCalculatorViewModel
-import com.example.baenhi.presentation.calculator.CalculatorViewModel
-import com.example.baenhi.presentation.caltape.CaltapeViewModel
 import com.example.baenhi.presentation.calendar.CalendarViewModel
 import com.example.baenhi.presentation.home.HomeViewModel
 import com.example.baenhi.presentation.navigation.AppNavigation
@@ -85,8 +83,6 @@ class MainActivity : ComponentActivity() {
 
         val homeViewModel = provider[HomeViewModel::class.java]
         val calendarViewModel = provider[CalendarViewModel::class.java]
-        val calculatorViewModel = provider[CalculatorViewModel::class.java]
-        val caltapeViewModel = provider[CaltapeViewModel::class.java]
         val ageCalculatorViewModel = provider[AgeCalculatorViewModel::class.java]
         val settingsViewModel = provider[SettingsViewModel::class.java]
         val updateViewModel = provider[UpdateViewModel::class.java]
@@ -212,8 +208,6 @@ class MainActivity : ComponentActivity() {
                             navController = navController,
                             homeViewModel = homeViewModel,
                             calendarViewModel = calendarViewModel,
-                            calculatorViewModel = calculatorViewModel,
-                            caltapeViewModel = caltapeViewModel,
                             ageCalculatorViewModel = ageCalculatorViewModel,
                             settingsViewModel = settingsViewModel
                         )

@@ -27,7 +27,7 @@
         android:layout_marginTop="2dp"
         android:fontFamily="sans-serif-medium"
         android:text="০০:১৬:৩৬"
-        android:textColor="#7CF5D5"
+        android:textColor="#FFB3B8"
         android:textSize="30sp"
         android:textStyle="bold" />
 
@@ -37,7 +37,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="2dp"
         android:text="চলমান: আসর"
-        android:textColor="#D7E6E1"
+        android:textColor="#FFE5E7"
         android:textSize="13sp" />
 
     <TextView
@@ -47,6 +47,6 @@
         android:layout_marginTop="6dp"
         android:maxLines="2"
         android:text="২৬ অগ্রহায়ণ ১৪৩৩ বঙ্গাব্দ · ৬ জমাদিউল আউয়াল ১৪৪৮ হিজরি"
-        android:textColor="#A9C6BE"
+        android:textColor="#E8B7BA"
         android:textSize="11sp" />
 </LinearLayout>

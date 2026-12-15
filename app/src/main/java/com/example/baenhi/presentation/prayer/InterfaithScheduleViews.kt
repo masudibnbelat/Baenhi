@@ -83,7 +83,7 @@ fun InterfaithHeroCountdownArc(
                 .size(260.dp, 160.dp)
                 .align(Alignment.TopCenter)
         ) {
-            val strokeWidth = 14.dp.toPx()
+            val strokeWidth = 7.dp.toPx() // thin arc
             val arcRadiusPx = arcRadiusDp.toPx()
             val centerXPx = size.width / 2
             val centerYPx = 130.dp.toPx()
@@ -93,7 +93,7 @@ fun InterfaithHeroCountdownArc(
 
             // Track arc: True half circle (180 to 360 deg)
             drawArc(
-                color = if (colors.isDark) Color.White.copy(alpha = 0.12f) else primaryColor.copy(alpha = 0.15f),
+                color = if (colors.isDark) Palette.OnPrimary.copy(alpha = 0.08f) else primaryColor.copy(alpha = 0.10f),
                 startAngle = 180f,
                 sweepAngle = 180f,
                 useCenter = false,
@@ -375,7 +375,7 @@ fun InterfaithTimetableCard(
                         Surface(
                             shape = CircleShape,
                             color = if (isCurrent) primaryColor else Color.Transparent,
-                            border = BorderStroke(1.5.dp, if (isCurrent) primaryColor else colors.divider),
+                            border = BorderStroke(1.2.dp, if (isCurrent) primaryColor else colors.divider),
                             modifier = Modifier.size(19.dp)
                         ) {
                             if (isCurrent) {
@@ -383,7 +383,7 @@ fun InterfaithTimetableCard(
                                     Icon(
                                         imageVector = Icons.Default.Check,
                                         contentDescription = null,
-                                        tint = Color.White,
+                                        tint = Palette.OnPrimary,
                                         modifier = Modifier.size(12.dp)
                                     )
                                 }
@@ -485,12 +485,8 @@ fun HinduPujaTimesView(
     modifier: Modifier = Modifier
 ) {
     val colors = rememberAppColors()
-    val saffronColor = Palette.SunPeach
-    val saffronGradient = if (colors.isDark) {
-        listOf(Palette.SunPeach, Palette.SunPeach, Palette.SunPeach, Palette.SunPeach)
-    } else {
-        listOf(Palette.SunPeach, Palette.SunPeach, Palette.SunPeach, Palette.SunPeach)
-    }
+    val accentColor = Palette.LightRedAccent
+    val accentGradient = colors.headerGradientColors // thin red gradient
 
     Column(
         modifier = modifier.fillMaxWidth(),
@@ -499,8 +495,8 @@ fun HinduPujaTimesView(
         // 1. Top Spiritual Status Card
         Surface(
             shape = RoundedCornerShape(16.dp),
-            color = if (colors.isDark) Color(0xFF7C2D12).copy(alpha = 0.35f) else Palette.Slate50,
-            border = BorderStroke(1.2.dp, saffronColor.copy(alpha = 0.45f)),
+            color = colors.cardBg,
+            border = BorderStroke(1.dp, accentColor.copy(alpha = 0.35f)),
             modifier = Modifier.fillMaxWidth().testTag("hindu_status_card")
         ) {
             Column(
@@ -517,20 +513,20 @@ fun HinduPujaTimesView(
                         text = "সনাতন ধর্ম ও দৈনিক পূজার লগ্ন",
                         fontSize = 14.5.sp,
                         fontWeight = FontWeight.Bold,
-                        color = saffronColor
+                        color = accentColor
                     )
                 }
 
                 // Line 2: Tithi & Paksha Badge (on its own line so it never wraps awkwardly!)
                 Surface(
                     shape = RoundedCornerShape(8.dp),
-                    color = saffronColor.copy(alpha = 0.15f)
+                    color = accentColor.copy(alpha = 0.15f)
                 ) {
                     Text(
                         text = "তিথি: ${schedule.tithiNameBn} (${schedule.pakshaBn})",
                         fontSize = 12.sp,
                         fontWeight = FontWeight.Bold,
-                        color = saffronColor,
+                        color = accentColor,
                         modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
                         maxLines = 1,
                         softWrap = false
@@ -558,8 +554,8 @@ fun HinduPujaTimesView(
         // 2. LIVE GAUGE ARC & COUNTDOWN (Exact replica of Islamic arc)
         InterfaithHeroCountdownArc(
             countdown = schedule.countdown,
-            primaryColor = saffronColor,
-            gradientColors = saffronGradient
+            primaryColor = accentColor,
+            gradientColors = accentGradient
         )
 
         // 3. TWIN HIGHLIGHT CARDS (Like Sehri & Iftar)
@@ -569,17 +565,17 @@ fun HinduPujaTimesView(
             card1Icon = "🧘‍♂️",
             card1Title = "ব্রাহ্মমুহূর্ত",
             card1Time = brahmaItem?.timeRangeBn?.split("-")?.firstOrNull()?.trim() ?: "ভোর ০৪:৩০",
-            card1Color = if (colors.isDark) Color(0xFFFDBA74) else Palette.SunPeach,
+            card1Color = if (colors.isDark) Palette.ErrorDarkOnContainer else Palette.LightRedAccent,
             card2Icon = "🔔",
             card2Title = "সন্ধ্যা আরতি",
             card2Time = sandhyaItem?.timeRangeBn?.split("-")?.firstOrNull()?.trim() ?: "সন্ধ্যা ০৫:৪৫",
-            card2Color = if (colors.isDark) Palette.SunPeach else Palette.SunPeach
+            card2Color = if (colors.isDark) Palette.LightRedAccent else Palette.LightRedAccent
         )
 
         // 4. MAIN PUJA TIMETABLE (Unified single-card like 5-waqt list)
         InterfaithTimetableCard(
             scheduleItems = schedule.scheduleItems,
-            primaryColor = saffronColor
+            primaryColor = accentColor
         )
 
         // 5. AUXILIARY CARD (Shubh Muhurat & Ashubh Rahu Kaal)
@@ -618,7 +614,7 @@ fun HinduPujaTimesView(
                 Text(
                     text = "অশুভ সময় (বর্জনীয়): ${schedule.ashubhTimeBn}",
                     fontSize = 12.sp,
-                    color = Palette.CoralRed
+                    color = Palette.ErrorRed
                 )
             }
         }
@@ -636,12 +632,8 @@ fun BuddhistTimetableView(
     modifier: Modifier = Modifier
 ) {
     val colors = rememberAppColors()
-    val amberColor = Palette.SunPeach
-    val amberGradient = if (colors.isDark) {
-        listOf(Palette.SunPeach, Palette.SunPeach, Palette.SunPeach, Palette.WarmGold)
-    } else {
-        listOf(Palette.SunPeach, Palette.SunPeach, Palette.SunPeach, Palette.SunPeach)
-    }
+    val accentColor = Palette.LightRedAccent
+    val accentGradient = colors.headerGradientColors // thin red gradient
 
     Column(
         modifier = modifier.fillMaxWidth(),
@@ -650,8 +642,8 @@ fun BuddhistTimetableView(
         // 1. Top Spiritual Status Card
         Surface(
             shape = RoundedCornerShape(16.dp),
-            color = if (colors.isDark) Color(0xFF78350F).copy(alpha = 0.35f) else Palette.Slate50,
-            border = BorderStroke(1.2.dp, amberColor.copy(alpha = 0.45f)),
+            color = colors.cardBg,
+            border = BorderStroke(1.dp, accentColor.copy(alpha = 0.35f)),
             modifier = Modifier.fillMaxWidth().testTag("buddhist_status_card")
         ) {
             Column(
@@ -668,20 +660,20 @@ fun BuddhistTimetableView(
                         text = "বৌদ্ধ ধর্ম ও বন্দনার সময়সূচী",
                         fontSize = 14.5.sp,
                         fontWeight = FontWeight.Bold,
-                        color = amberColor
+                        color = accentColor
                     )
                 }
 
                 // Line 2: Uposatha status badge on its own line
                 Surface(
                     shape = RoundedCornerShape(8.dp),
-                    color = amberColor.copy(alpha = 0.15f)
+                    color = accentColor.copy(alpha = 0.15f)
                 ) {
                     Text(
                         text = if (schedule.isUposathaToday) "আজ উপোসথ ব্রত" else "নিত্য বন্দনা",
                         fontSize = 12.sp,
                         fontWeight = FontWeight.Bold,
-                        color = amberColor,
+                        color = accentColor,
                         modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
                         maxLines = 1,
                         softWrap = false
@@ -709,8 +701,8 @@ fun BuddhistTimetableView(
         // 2. LIVE GAUGE ARC & COUNTDOWN
         InterfaithHeroCountdownArc(
             countdown = schedule.countdown,
-            primaryColor = amberColor,
-            gradientColors = amberGradient
+            primaryColor = accentColor,
+            gradientColors = accentGradient
         )
 
         // 3. TWIN HIGHLIGHT CARDS
@@ -720,17 +712,17 @@ fun BuddhistTimetableView(
             card1Icon = "☸️",
             card1Title = "প্রাতঃ বন্দনা",
             card1Time = morningItem?.timeRangeBn?.split("-")?.firstOrNull()?.trim() ?: "সকাল ০৫:৩০",
-            card1Color = if (colors.isDark) Palette.WarmGold else Palette.SunPeach,
+            card1Color = if (colors.isDark) Palette.PaleRed else Palette.LightRedAccent,
             card2Icon = "🕯️",
             card2Title = "সায়ং বন্দনা",
             card2Time = eveningItem?.timeRangeBn?.split("-")?.firstOrNull()?.trim() ?: "সন্ধ্যা ০৬:১৫",
-            card2Color = if (colors.isDark) Palette.SunPeach else Palette.SunPeach
+            card2Color = if (colors.isDark) Palette.LightRedAccent else Palette.LightRedAccent
         )
 
         // 4. MAIN BUDDHIST TIMETABLE
         InterfaithTimetableCard(
             scheduleItems = schedule.scheduleItems,
-            primaryColor = amberColor
+            primaryColor = accentColor
         )
 
         // 5. AUXILIARY CARD (Precept advice & thoughts)
@@ -781,12 +773,8 @@ fun ChristianPrayerTimesView(
     modifier: Modifier = Modifier
 ) {
     val colors = rememberAppColors()
-    val blueColor = Palette.SkySea
-    val blueGradient = if (colors.isDark) {
-        listOf(Palette.SkySea, Palette.SkySea, Color(0xFF60A5FA), Palette.Emerald300)
-    } else {
-        listOf(Palette.SkySea, Palette.SkySea, Palette.SkySea, Palette.SkySea)
-    }
+    val accentColor = Palette.RedAccent
+    val accentGradient = colors.headerGradientColors // thin red gradient
 
     Column(
         modifier = modifier.fillMaxWidth(),
@@ -795,8 +783,8 @@ fun ChristianPrayerTimesView(
         // 1. Top Spiritual Status Card
         Surface(
             shape = RoundedCornerShape(16.dp),
-            color = if (colors.isDark) Color(0xFF1E3A8A).copy(alpha = 0.35f) else Palette.Slate50,
-            border = BorderStroke(1.2.dp, blueColor.copy(alpha = 0.45f)),
+            color = colors.cardBg,
+            border = BorderStroke(1.dp, accentColor.copy(alpha = 0.35f)),
             modifier = Modifier.fillMaxWidth().testTag("christian_status_card")
         ) {
             Column(
@@ -813,20 +801,20 @@ fun ChristianPrayerTimesView(
                         text = "খ্রিস্টধর্ম ও আরাধনার সময়সূচী",
                         fontSize = 14.5.sp,
                         fontWeight = FontWeight.Bold,
-                        color = blueColor
+                        color = accentColor
                     )
                 }
 
                 // Line 2: Liturgical Season badge on its own line
                 Surface(
                     shape = RoundedCornerShape(8.dp),
-                    color = blueColor.copy(alpha = 0.15f)
+                    color = accentColor.copy(alpha = 0.15f)
                 ) {
                     Text(
                         text = schedule.liturgicalSeasonBn,
                         fontSize = 12.sp,
                         fontWeight = FontWeight.Bold,
-                        color = blueColor,
+                        color = accentColor,
                         modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
                         maxLines = 1,
                         softWrap = false
@@ -854,8 +842,8 @@ fun ChristianPrayerTimesView(
         // 2. LIVE GAUGE ARC & COUNTDOWN
         InterfaithHeroCountdownArc(
             countdown = schedule.countdown,
-            primaryColor = blueColor,
-            gradientColors = blueGradient
+            primaryColor = accentColor,
+            gradientColors = accentGradient
         )
 
         // 3. TWIN HIGHLIGHT CARDS
@@ -865,17 +853,17 @@ fun ChristianPrayerTimesView(
             card1Icon = "☀️",
             card1Title = "প্রাতঃকালীন প্রার্থনা",
             card1Time = laudsItem?.timeRangeBn?.split("-")?.firstOrNull()?.trim() ?: "সকাল ০৬:০০",
-            card1Color = if (colors.isDark) Palette.Emerald300 else Palette.SkySea,
+            card1Color = if (colors.isDark) Palette.Red300 else Palette.RedAccent,
             card2Icon = "🕯️",
             card2Title = "সায়াহ্নিক উপাসনা",
             card2Time = vespersItem?.timeRangeBn?.split("-")?.firstOrNull()?.trim() ?: "সন্ধ্যা ০৬:০০",
-            card2Color = if (colors.isDark) Color(0xFF60A5FA) else Palette.SkySea
+            card2Color = if (colors.isDark) Palette.RedHighlight else Palette.RedAccent
         )
 
         // 4. MAIN CHRISTIAN TIMETABLE
         InterfaithTimetableCard(
             scheduleItems = schedule.scheduleItems,
-            primaryColor = blueColor
+            primaryColor = accentColor
         )
 
         // 5. AUXILIARY CARD (Scripture thought)
@@ -926,12 +914,8 @@ fun JewishPrayerTimesView(
     modifier: Modifier = Modifier
 ) {
     val colors = rememberAppColors()
-    val indigoColor = Palette.SkySea
-    val indigoGradient = if (colors.isDark) {
-        listOf(Palette.SkySea, Color(0xFF6366F1), Color(0xFF818CF8), Color(0xFFA5B4FC))
-    } else {
-        listOf(Color(0xFF3730A3), Palette.SkySea, Color(0xFF6366F1), Color(0xFF4338CA))
-    }
+    val accentColor = Palette.RedAccent
+    val accentGradient = colors.headerGradientColors // thin red gradient
 
     Column(
         modifier = modifier.fillMaxWidth(),
@@ -940,8 +924,8 @@ fun JewishPrayerTimesView(
         // 1. Top Spiritual Status Card
         Surface(
             shape = RoundedCornerShape(16.dp),
-            color = if (colors.isDark) Color(0xFF312E81).copy(alpha = 0.35f) else Palette.Slate50,
-            border = BorderStroke(1.2.dp, indigoColor.copy(alpha = 0.45f)),
+            color = if (colors.isDark) Palette.Red900.copy(alpha = 0.35f) else Palette.Neutral50,
+            border = BorderStroke(1.dp, accentColor.copy(alpha = 0.35f)),
             modifier = Modifier.fillMaxWidth().testTag("jewish_status_card")
         ) {
             Column(
@@ -958,20 +942,20 @@ fun JewishPrayerTimesView(
                         text = "ইহুদি ধর্ম ও তেফিলা সময়সূচী",
                         fontSize = 14.5.sp,
                         fontWeight = FontWeight.Bold,
-                        color = indigoColor
+                        color = accentColor
                     )
                 }
 
                 // Line 2: Shabbat / Tefillah badge on its own line
                 Surface(
                     shape = RoundedCornerShape(8.dp),
-                    color = indigoColor.copy(alpha = 0.15f)
+                    color = accentColor.copy(alpha = 0.15f)
                 ) {
                     Text(
                         text = if (schedule.isShabbatToday) "শাব্বাত শালোম" else "নিত্য তেফিলা",
                         fontSize = 12.sp,
                         fontWeight = FontWeight.Bold,
-                        color = indigoColor,
+                        color = accentColor,
                         modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
                         maxLines = 1,
                         softWrap = false
@@ -999,8 +983,8 @@ fun JewishPrayerTimesView(
         // 2. LIVE GAUGE ARC & COUNTDOWN
         InterfaithHeroCountdownArc(
             countdown = schedule.countdown,
-            primaryColor = indigoColor,
-            gradientColors = indigoGradient
+            primaryColor = accentColor,
+            gradientColors = accentGradient
         )
 
         // 3. TWIN HIGHLIGHT CARDS
@@ -1010,17 +994,17 @@ fun JewishPrayerTimesView(
             card1Icon = "✡️",
             card1Title = "শাখারিত (সকাল)",
             card1Time = shacharitItem?.timeRangeBn?.split("-")?.firstOrNull()?.trim() ?: "সকাল ০৬:০০",
-            card1Color = if (colors.isDark) Color(0xFFA5B4FC) else Color(0xFF3730A3),
+            card1Color = if (colors.isDark) Palette.RedHighlightSoft else Palette.Red800,
             card2Icon = "🕯️",
             card2Title = "মারিভ (রাত)",
             card2Time = maarivItem?.timeRangeBn?.split("-")?.firstOrNull()?.trim() ?: "সন্ধ্যা ০৬:৩০",
-            card2Color = if (colors.isDark) Color(0xFF818CF8) else Palette.SkySea
+            card2Color = if (colors.isDark) Palette.RedHighlight else Palette.RedAccent
         )
 
         // 4. MAIN JEWISH TIMETABLE
         InterfaithTimetableCard(
             scheduleItems = schedule.scheduleItems,
-            primaryColor = indigoColor
+            primaryColor = accentColor
         )
 
         // 5. AUXILIARY CARD (Torah reflection)
@@ -1071,12 +1055,8 @@ fun OtherSpiritualView(
     modifier: Modifier = Modifier
 ) {
     val colors = rememberAppColors()
-    val tealColor = Palette.SkySea
-    val tealGradient = if (colors.isDark) {
-        listOf(Palette.SkySea, Color(0xFF14B8A6), Palette.Emerald400, Palette.Emerald300)
-    } else {
-        listOf(Palette.Emerald600, Palette.SkySea, Color(0xFF14B8A6), Palette.Emerald500)
-    }
+    val accentColor = Palette.RedAccent
+    val accentGradient = colors.headerGradientColors // thin red gradient
 
     val todayDate = liveDateTime.toLocalDate()
     val schedule = remember(districtNameBn, todayDate, liveDateTime.second, liveDateTime.minute, liveDateTime.hour) {
@@ -1090,8 +1070,8 @@ fun OtherSpiritualView(
         // 1. Top Spiritual Status Card
         Surface(
             shape = RoundedCornerShape(16.dp),
-            color = if (colors.isDark) Color(0xFF134E4A).copy(alpha = 0.35f) else Palette.Slate50,
-            border = BorderStroke(1.2.dp, tealColor.copy(alpha = 0.45f)),
+            color = if (colors.isDark) Palette.Red900.copy(alpha = 0.35f) else Palette.Neutral50,
+            border = BorderStroke(1.dp, accentColor.copy(alpha = 0.35f)),
             modifier = Modifier.fillMaxWidth().testTag("other_spiritual_status_card")
         ) {
             Column(
@@ -1112,19 +1092,19 @@ fun OtherSpiritualView(
                             text = schedule.titleBn,
                             fontSize = 13.5.sp,
                             fontWeight = FontWeight.Bold,
-                            color = tealColor
+                            color = accentColor
                         )
                     }
 
                     Surface(
                         shape = RoundedCornerShape(8.dp),
-                        color = tealColor.copy(alpha = 0.15f)
+                        color = accentColor.copy(alpha = 0.15f)
                     ) {
                         Text(
                             text = "মননশীলতা ও শান্তি",
                             fontSize = 11.5.sp,
                             fontWeight = FontWeight.Bold,
-                            color = tealColor,
+                            color = accentColor,
                             modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
                         )
                     }
@@ -1143,8 +1123,8 @@ fun OtherSpiritualView(
         // 2. LIVE GAUGE ARC & COUNTDOWN
         InterfaithHeroCountdownArc(
             countdown = schedule.countdown,
-            primaryColor = tealColor,
-            gradientColors = tealGradient
+            primaryColor = accentColor,
+            gradientColors = accentGradient
         )
 
         // 3. TWIN HIGHLIGHT CARDS
@@ -1154,17 +1134,17 @@ fun OtherSpiritualView(
             card1Icon = "🧘",
             card1Title = "প্রভাতী ধ্যান",
             card1Time = morningItem?.timeRangeBn?.split("-")?.firstOrNull()?.trim() ?: "ভোর ০৫:৩০",
-            card1Color = if (colors.isDark) Palette.Emerald300 else Palette.Emerald600,
+            card1Color = if (colors.isDark) Palette.Red300 else Palette.Red600,
             card2Icon = "🌅",
             card2Title = "সায়াহ্ন প্রশান্তি",
             card2Time = eveningItem?.timeRangeBn?.split("-")?.firstOrNull()?.trim() ?: "বিকাল ০৫:১৫",
-            card2Color = if (colors.isDark) Palette.Emerald400 else Palette.SkySea
+            card2Color = if (colors.isDark) Palette.Red400 else Palette.RedAccent
         )
 
         // 4. MAIN TIMETABLE
         InterfaithTimetableCard(
             scheduleItems = schedule.scheduleItems,
-            primaryColor = tealColor
+            primaryColor = accentColor
         )
 
         // 5. AUXILIARY CARD (Daily peace thought)

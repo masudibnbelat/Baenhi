@@ -14,9 +14,10 @@ import kotlinx.coroutines.flow.map
 val Context.dataStore: DataStore<Preferences> by preferencesDataStore(name = "baenhi_settings")
 
 data class UserSettings(
-    // Theme key: "<family>:<mode>" where family ∈ green|violet|black|white|red|blue|amber
-    // and mode ∈ light|dark|system. Legacy values (system/light/dark) are still understood.
-    val themeMode: String = "red:system",
+    // Appearance: "light" (light red) or "dark" (dark red). "system" is the
+    // untouched default and follows the device until the user picks one in
+    // Settings; older multi-colour values still resolve by light/dark part.
+    val themeMode: String = "system",
     val bengaliNumerals: Boolean = true,
     val firstDayOfWeek: String = "sunday", // "sunday", "saturday", "monday"
     val hijriAdjustment: Int = 0, // -2 to +2
@@ -68,7 +69,7 @@ class AppPreferences(private val context: Context) {
 
     val userSettingsFlow: Flow<UserSettings> = context.dataStore.data.map { preferences ->
         UserSettings(
-            themeMode = preferences[PreferencesKeys.THEME_MODE] ?: "red:system",
+            themeMode = preferences[PreferencesKeys.THEME_MODE] ?: "system",
             bengaliNumerals = preferences[PreferencesKeys.BENGALI_NUMERALS] ?: true,
             firstDayOfWeek = preferences[PreferencesKeys.FIRST_DAY_OF_WEEK] ?: "sunday",
             hijriAdjustment = (preferences[PreferencesKeys.HIJRI_ADJUSTMENT] ?: 0).coerceIn(-2, 2),
@@ -87,7 +88,7 @@ class AppPreferences(private val context: Context) {
             appLanguage = preferences[PreferencesKeys.APP_LANGUAGE] ?: "bn",
             appFont = preferences[PreferencesKeys.APP_FONT] ?: "default",
             selectedReligion = preferences[PreferencesKeys.SELECTED_RELIGION] ?: "islam",
-            offlineMode = preferences[PreferencesKeys.OFFLINE_MODE] ?: true
+            offlineMode = false // offline-mode option removed; never block online features
         )
     }
 

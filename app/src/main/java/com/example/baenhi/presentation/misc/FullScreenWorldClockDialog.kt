@@ -43,7 +43,10 @@ import kotlin.math.sin
 import com.example.baenhi.presentation.common.AppDialog
 import com.example.baenhi.presentation.common.AppDialogStyle
 import com.example.baenhi.presentation.common.DialogActions
+import com.example.baenhi.presentation.common.ModalHeader
+import com.example.baenhi.presentation.common.ModalIconButton
 import com.example.baenhi.ui.theme.Palette
+import com.example.baenhi.presentation.common.ModalBackHandler
 
 data class WorldCityClock(
     val id: String,
@@ -125,6 +128,7 @@ fun FullScreenWorldClockDialog(
             decorFitsSystemWindows = false
         )
     ) {
+        ModalBackHandler(onDismiss)
         Surface(
             modifier = Modifier
                 .fillMaxSize()
@@ -137,57 +141,18 @@ fun FullScreenWorldClockDialog(
                     .statusBarsPadding()
                     .navigationBarsPadding()
             ) {
-                // Top App Bar
-                Surface(
-                    color = colors.headerBg,
-                    shadowElevation = 2.dp
-                ) {
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(horizontal = 8.dp, vertical = 8.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.SpaceBetween
-                    ) {
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            IconButton(onClick = onDismiss) {
-                                Icon(
-                                    imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                                    contentDescription = "Back",
-                                    tint = colors.green
-                                )
-                            }
-                            Spacer(modifier = Modifier.width(4.dp))
-                            Column {
-                                Text(
-                                    text = if (isBn) "লাইভ বিশ্ব ঘড়ি ও সময় মণ্ডল" else "Live World Clock & Time Zones",
-                                    fontSize = 18.sp,
-                                    fontWeight = FontWeight.Bold,
-                                    color = colors.textPrimary
-                                )
-                                Text(
-                                    text = if (isBn) "১২ ঘণ্টার ফরম্যাট • সেকেন্ডে সেকেন্ডে লাইভ পরিবর্তন" else "12-Hour Format • Real-time live seconds",
-                                    fontSize = 12.sp,
-                                    color = colors.textSecondary
-                                )
-                            }
-                        }
-
-                        // Add Clock Button
-                        IconButton(
-                            onClick = { showAddCitySheet = true },
-                            modifier = Modifier
-                                .clip(CircleShape)
-                                .background(colors.green.copy(alpha = 0.15f))
-                        ) {
-                            Icon(
-                                imageVector = Icons.Default.Add,
-                                contentDescription = "Add Clock",
-                                tint = colors.green
-                            )
-                        }
+                ModalHeader(
+                    title = if (isBn) "লাইভ বিশ্ব ঘড়ি ও সময় মণ্ডল" else "Live World Clock & Time Zones",
+                    subtitle = if (isBn) "১২ ঘণ্টার ফরম্যাট • সেকেন্ডে সেকেন্ডে লাইভ পরিবর্তন" else "12-Hour Format • Real-time live seconds",
+                    onDismiss = onDismiss,
+                    headerActions = {
+                        ModalIconButton(
+                            icon = Icons.Default.Add,
+                            contentDescription = if (isBn) "ঘড়ি যোগ করুন" else "Add Clock",
+                            onClick = { showAddCitySheet = true }
+                        )
                     }
-                }
+                )
 
                 // Reference Dhaka Banner
                 val dhakaTime = remember(currentInstant) {
@@ -201,7 +166,7 @@ fun FullScreenWorldClockDialog(
 
                 Surface(
                     shape = RoundedCornerShape(16.dp),
-                    color = if (isDark) Color(0xFF06331C) else Palette.Emerald50,
+                    color = if (isDark) Palette.DarkRedTint else Palette.Red50,
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(horizontal = 16.dp, vertical = 12.dp)
@@ -221,7 +186,7 @@ fun FullScreenWorldClockDialog(
                                     text = if (isBn) "বাংলাদেশ স্ট্যান্ডার্ড টাইম (রেফারেন্স)" else "Bangladesh Standard Time",
                                     fontSize = 14.5.sp,
                                     fontWeight = FontWeight.Bold,
-                                    color = colors.green
+                                    color = colors.primary
                                 )
                             }
                             Spacer(modifier = Modifier.height(3.dp))
@@ -234,13 +199,13 @@ fun FullScreenWorldClockDialog(
 
                         Surface(
                             shape = RoundedCornerShape(10.dp),
-                            color = colors.green
+                            color = colors.primary
                         ) {
                             Text(
                                 text = dhakaTimeFormatted,
                                 fontSize = 15.sp,
                                 fontWeight = FontWeight.Bold,
-                                color = Color.White,
+                                color = Palette.OnPrimary,
                                 modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp)
                             )
                         }
@@ -252,7 +217,7 @@ fun FullScreenWorldClockDialog(
                     modifier = Modifier
                         .fillMaxWidth()
                         .weight(1f)
-                        .padding(horizontal = 16.dp),
+                        .padding(horizontal = com.example.baenhi.ui.theme.percentWidth(0.045f).coerceIn(14.dp, 32.dp)),
                     verticalArrangement = Arrangement.spacedBy(10.dp),
                     contentPadding = PaddingValues(bottom = 20.dp)
                 ) {
@@ -278,9 +243,9 @@ fun FullScreenWorldClockDialog(
                                 .padding(vertical = 8.dp),
                             shape = RoundedCornerShape(12.dp)
                         ) {
-                            Icon(Icons.Default.AddLocationAlt, contentDescription = null, tint = colors.green)
+                            Icon(Icons.Default.AddLocationAlt, contentDescription = null, tint = colors.primary)
                             Spacer(modifier = Modifier.width(8.dp))
-                            Text(if (isBn) "+ আরো নতুন বিশ্ব ঘড়ি যোগ করুন" else "+ Add More World Clocks", color = colors.green)
+                            Text(if (isBn) "+ আরো নতুন বিশ্ব ঘড়ি যোগ করুন" else "+ Add More World Clocks", color = colors.primary)
                         }
                     }
                 }
@@ -344,8 +309,8 @@ fun FullScreenWorldClockDialog(
                         val isSelected = pinnedCityIds.contains(city.id)
                         Surface(
                             shape = RoundedCornerShape(10.dp),
-                            color = if (isSelected) colors.green.copy(alpha = 0.12f) else colors.cardBg,
-                            border = BorderStroke(1.dp, if (isSelected) colors.green else colors.divider),
+                            color = if (isSelected) colors.primary.copy(alpha = 0.12f) else colors.cardBg,
+                            border = BorderStroke(1.dp, if (isSelected) colors.primary else colors.divider),
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .clickable {
@@ -481,7 +446,7 @@ private fun LiveCityClockCard(
                 hour = hour12,
                 minute = minute,
                 second = second,
-                accentColor = colors.green,
+                accentColor = colors.primary,
                 isDark = isDark,
                 modifier = Modifier.size(54.dp)
             )
@@ -525,13 +490,13 @@ private fun LiveCityClockCard(
 
                 Surface(
                     shape = RoundedCornerShape(4.dp),
-                    color = if (offsetDiffSeconds == 0) colors.green.copy(alpha = 0.15f) else Palette.SkySea.copy(alpha = 0.12f)
+                    color = if (offsetDiffSeconds == 0) colors.primary.copy(alpha = 0.15f) else Palette.RedAccent.copy(alpha = 0.12f)
                 ) {
                     Text(
                         text = if (isBn) "ঢাকার চেয়ে $diffTextBn" else diffTextEn,
                         fontSize = 11.sp,
                         fontWeight = FontWeight.Medium,
-                        color = if (offsetDiffSeconds == 0) colors.green else Palette.SkySea,
+                        color = if (offsetDiffSeconds == 0) colors.primary else Palette.RedAccent,
                         modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
                     )
                 }
@@ -548,7 +513,7 @@ private fun LiveCityClockCard(
                         text = timeFormatted,
                         fontSize = 15.sp,
                         fontWeight = FontWeight.Bold,
-                        color = colors.green
+                        color = colors.primary
                     )
                 }
 
@@ -577,9 +542,9 @@ private fun MiniAnalogClockFace(
     isDark: Boolean,
     modifier: Modifier = Modifier
 ) {
-    val dialBg = if (isDark) Color(0xFF1E293B) else Palette.Slate100
-    val hourHandColor = if (isDark) Color.White else Color(0xFF1E293B)
-    val secondHandColor = Palette.CoralRed
+    val dialBg = if (isDark) Palette.DarkSurface300 else Palette.Neutral100
+    val hourHandColor = if (isDark) Palette.OnPrimary else Palette.DarkSurface300
+    val secondHandColor = Palette.ErrorRed
 
     Canvas(modifier = modifier) {
         val radius = size.minDimension / 2f

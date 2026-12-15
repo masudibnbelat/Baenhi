@@ -13,7 +13,7 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.scaleIn
 import androidx.compose.animation.scaleOut
 import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.border
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -34,7 +34,6 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -78,6 +77,7 @@ import com.example.baenhi.ui.theme.rememberAppColors
 import com.example.baenhi.ui.theme.rememberAppDimens
 import com.example.baenhi.utils.NumberUtils
 import com.example.baenhi.widget.CalendarAppWidgetProvider
+import com.example.baenhi.ui.theme.Palette
 import kotlinx.coroutines.delay
 import java.time.LocalDate
 import java.time.LocalTime
@@ -99,8 +99,6 @@ data class CardModalData(
 fun HomeScreen(
     viewModel: HomeViewModel,
     onNavigateToCalendar: (defaultTab: Int) -> Unit,
-    onNavigateToCalculator: (scientific: Boolean) -> Unit,
-    onNavigateToCaltape: () -> Unit,
     onNavigateToAgeCalculator: () -> Unit,
     onNavigateToSettings: (section: String) -> Unit,
     onNavigateToDateDetail: (LocalDate) -> Unit = {},
@@ -184,7 +182,7 @@ fun HomeScreen(
         Text(
             if (isBn) "ডেভেলপার: masudibnbelat@gmail.com" else "Developer: masudibnbelat@gmail.com",
             style = MaterialTheme.typography.bodyMedium,
-            color = colors.green
+            color = colors.primary
         )
         Text(
             if (isBn) "কিছু ধর্মগ্রন্থ ও অডিওর জন্য ইন্টারনেট প্রয়োজন।" else "Some scriptures and audio need internet.",
@@ -231,11 +229,6 @@ fun HomeScreen(
     val currentDistrict = BangladeshSunTithiCalculator.DISTRICTS.find { it.nameBn == districtName }
     val districtDisplay = if (isBn) districtName else (currentDistrict?.nameEn ?: districtName)
 
-    val dateLine = if (isBn) "$banglaDayDisplay $banglaMonthDisplay, $banglaYearDisplay বঙ্গাব্দ"
-        else "$banglaDayDisplay $banglaMonthDisplay, $banglaYearDisplay BS"
-    val summary = listOf(dateLine, gregorianDisplay, hijriDisplay,
-        if (isBn) "$districtDisplay • সূর্যোদয় ${sunTimes.sunriseTime} • সূর্যাস্ত ${sunTimes.sunsetTime}"
-        else "$districtDisplay • Sunrise ${sunTimes.sunriseEn} • Sunset ${sunTimes.sunsetEn}").joinToString("\n")
     val scrollState = rememberScrollState()
     Box(modifier = modifier.fillMaxSize().background(colors.screenBg)) {
         Column(
@@ -249,43 +242,109 @@ fun HomeScreen(
                 Modifier.fillMaxWidth(), contentAlignment = Alignment.TopCenter
             ) {
                 Column(Modifier.widthIn(max = rememberAppDimens().contentMaxWidth).fillMaxWidth()) {
-            Row(Modifier.fillMaxWidth().padding(horizontal = rememberAppDimens().screenGutter, vertical = 8.dp),
-                verticalAlignment = Alignment.CenterVertically) {
-                Text(if (isBn) "বাংলা ক্যালেন্ডার" else "Baenhi", Modifier.weight(1f).clickable { showAboutDialog = true },
-                    color = colors.textPrimary, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
-                TextButton(onClick = { showDistrictDialog = true }, modifier = Modifier.testTag("btn_select_district")) {
-                    Icon(Icons.Filled.LocationOn, null, Modifier.size(18.dp))
-                    Text(districtDisplay, Modifier.padding(horizontal = 4.dp))
-                    Icon(Icons.Filled.ExpandMore, null, Modifier.size(16.dp))
-                }
-                IconButton(onClick = {
-                    val send = android.content.Intent(android.content.Intent.ACTION_SEND).apply {
-                        type = "text/plain"
-                        putExtra(android.content.Intent.EXTRA_TEXT, summary)
+            // Header: logo tile + title/date, district pill on the right.
+            // (The old share button beside the location is gone.)
+            Row(
+                Modifier.fillMaxWidth().padding(horizontal = rememberAppDimens().screenGutter, vertical = 10.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Surface(
+                    shape = RoundedCornerShape(14.dp),
+                    color = Palette.LogoTileBg,
+                    modifier = Modifier.size(44.dp).clickable { showAboutDialog = true }
+                ) {
+                    Box(contentAlignment = Alignment.Center) {
+                        Image(
+                            painter = painterResource(R.drawable.ic_app_logo),
+                            contentDescription = null,
+                            modifier = Modifier.size(30.dp)
+                        )
                     }
-                    context.startActivity(android.content.Intent.createChooser(send, null))
-                }) { Icon(Icons.Filled.Share, if (isBn) "আজকের তথ্য শেয়ার করুন" else "Share today", tint = colors.green) }
+                }
+                Spacer(Modifier.width(10.dp))
+                Column(Modifier.weight(1f).clickable { showAboutDialog = true }) {
+                    Text(
+                        if (isBn) "বাংলা ক্যালেন্ডার" else "Baenhi",
+                        color = colors.textPrimary,
+                        style = MaterialTheme.typography.titleLarge,
+                        fontWeight = FontWeight.Bold,
+                        maxLines = 2
+                    )
+                    Text(
+                        gregorianDisplay,
+                        color = colors.textSecondary,
+                        style = MaterialTheme.typography.bodySmall,
+                        maxLines = 2
+                    )
+                }
+                Surface(
+                    shape = RoundedCornerShape(50),
+                    color = colors.primaryPillBg,
+                    modifier = Modifier
+                        .clickable { showDistrictDialog = true }
+                        .testTag("btn_select_district")
+                ) {
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp)
+                    ) {
+                        Icon(Icons.Filled.LocationOn, null, Modifier.size(15.dp), tint = colors.primary)
+                        Spacer(Modifier.width(4.dp))
+                        Text(
+                            districtDisplay,
+                            color = colors.primary,
+                            style = MaterialTheme.typography.labelLarge,
+                            fontWeight = FontWeight.Bold,
+                            maxLines = 1
+                        )
+                        Icon(Icons.Filled.ExpandMore, null, Modifier.size(15.dp), tint = colors.primary)
+                    }
+                }
             }
-            Box(Modifier.entrance(0).padding(horizontal = rememberAppDimens().screenGutter).fillMaxWidth().clip(AppShape.dialog)
-                .background(Brush.linearGradient(colors.headerGradientColors)).clickable { onNavigateToDateDetail(todayDate) }) {
-                RiverLight(Modifier.align(Alignment.TopEnd).size(134.dp, 114.dp))
+            // Hero: flat card, thin red gradient line on top, season pill,
+            // big Bangla date, then sunrise/sunset/day-length metrics.
+            Box(
+                Modifier.entrance(0).padding(horizontal = rememberAppDimens().screenGutter).fillMaxWidth()
+                    .clip(AppShape.dialog)
+                    .background(colors.cardBg)
+                    .border(1.dp, colors.border, AppShape.dialog)
+                    .clickable { onNavigateToDateDetail(todayDate) }
+            ) {
+                Box(
+                    Modifier.fillMaxWidth().height(3.dp)
+                        .background(Brush.horizontalGradient(colors.headerGradientColors))
+                )
                 Column(Modifier.fillMaxWidth().padding(18.dp)) {
-                    Text(seasonDisplay, Modifier.testTag("home_top_season"), color = AccentColors.gold,
-                        style = MaterialTheme.typography.labelLarge)
-                    Spacer(Modifier.height(6.dp))
-                    Text("$banglaDayDisplay $banglaMonthDisplay", Modifier.padding(end = 74.dp),
-                        style = MaterialTheme.typography.headlineLarge, fontWeight = FontWeight.Bold, color = colors.onHeaderPrimary)
-                    Text(if (isBn) "$banglaYearDisplay বঙ্গাব্দ" else "$banglaYearDisplay BS",
-                        style = MaterialTheme.typography.titleMedium, color = colors.onHeaderSecondary)
-                    Spacer(Modifier.height(14.dp))
-                    Text(gregorianDisplay, color = colors.onHeaderPrimary, style = MaterialTheme.typography.titleMedium)
-                    Text(hijriDisplay, color = colors.onHeaderSecondary, style = MaterialTheme.typography.bodyMedium)
-                    HorizontalDivider(Modifier.padding(vertical = 14.dp), color = AccentColors.onGradient.copy(alpha = .22f))
+                    Surface(shape = RoundedCornerShape(50), color = colors.primaryPillBg) {
+                        Text(
+                            seasonDisplay,
+                            Modifier.testTag("home_top_season").padding(horizontal = 10.dp, vertical = 4.dp),
+                            color = colors.primary,
+                            style = MaterialTheme.typography.labelMedium,
+                            fontWeight = FontWeight.Bold
+                        )
+                    }
+                    Spacer(Modifier.height(10.dp))
+                    Text(
+                        "$banglaDayDisplay $banglaMonthDisplay",
+                        style = MaterialTheme.typography.headlineLarge,
+                        fontWeight = FontWeight.Bold,
+                        color = colors.textPrimary
+                    )
+                    Text(
+                        if (isBn) "$banglaYearDisplay বঙ্গাব্দ" else "$banglaYearDisplay BS",
+                        style = MaterialTheme.typography.titleMedium,
+                        color = colors.textSecondary
+                    )
+                    Spacer(Modifier.height(12.dp))
+                    Text(gregorianDisplay, color = colors.textPrimary, style = MaterialTheme.typography.titleMedium)
+                    Text(hijriDisplay, color = colors.textSecondary, style = MaterialTheme.typography.bodyMedium)
+                    HorizontalDivider(Modifier.padding(vertical = 14.dp), color = colors.divider)
                     Row(Modifier.fillMaxWidth()) {
                         HeroMetric(if (isBn) "সূর্যোদয়" else "Sunrise", if (isBn) sunTimes.sunriseTime else sunTimes.sunriseEn) { RealisticSunriseIcon(size = 18.dp) }
                         HeroMetric(if (isBn) "সূর্যাস্ত" else "Sunset", if (isBn) sunTimes.sunsetTime else sunTimes.sunsetEn) { RealisticSunsetIcon(size = 18.dp) }
                         HeroMetric(if (isBn) "দিবাভাগ" else "Day length", if (isBn) sunTimes.dayDurationBn else sunTimes.dayDurationEn) {
-                            Icon(Icons.Outlined.Schedule, null, Modifier.size(16.dp), tint = AccentColors.gold)
+                            Icon(Icons.Outlined.Schedule, null, Modifier.size(16.dp), tint = colors.primary)
                         }
                     }
                 }
@@ -293,27 +352,27 @@ fun HomeScreen(
             Row(Modifier.entrance(1).fillMaxWidth().padding(horizontal = rememberAppDimens().screenGutter - 4.dp, vertical = 16.dp)) {
                 QuickAction(if (isBn) "বয়স গণনা" else "Age", Icons.Outlined.Cake, testTag = "btn_circle_age_calculator", onClick = onNavigateToAgeCalculator)
                 QuickAction(if (isBn) "আজ" else "Today", Icons.Outlined.Today, testTag = "btn_circle_today", onClick = { onNavigateToDateDetail(todayDate) })
-                QuickAction(if (isBn) "হিসাব" else "Calculate", Icons.Outlined.Calculate, testTag = "btn_quick_calc", onClick = { onNavigateToCalculator(false) })
+                QuickAction(if (isBn) "নামাজ" else "Prayer", Icons.Outlined.Schedule, testTag = "btn_quick_prayer", onClick = onNavigateToPrayer)
                 QuickAction(if (isBn) "বিবিধ" else "More", Icons.Outlined.Widgets, testTag = "btn_circle_misc", onClick = onNavigateToMisc)
             }
             if (uiState.todayEvents.isNotEmpty()) {
                 AppCard(
                     onClick = { onNavigateToDateDetail(todayDate) },
                     modifier = Modifier.fillMaxWidth().padding(horizontal = rememberAppDimens().screenGutter),
-                    containerColor = colors.greenPillBg,
+                    containerColor = colors.primaryPillBg,
                     bordered = false
                 ) {
                     val count = uiState.todayEvents.size.toString()
                     Text(
                         if (isBn) "আজকের ইভেন্ট · ${count.toBnDigits()}" else "Today’s events · $count",
-                        color = colors.green, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold
+                        color = colors.primary, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold
                     )
                     uiState.todayEvents.take(3).forEach { event ->
                         Text(
                             "${event.timeString}  ${event.title}".trim(),
                             color = colors.textPrimary,
                             style = MaterialTheme.typography.bodyMedium,
-                            maxLines = 1, overflow = TextOverflow.Ellipsis
+                            maxLines = 2
                         )
                     }
                 }
@@ -676,27 +735,6 @@ fun HomeScreen(
 }
 }
 
-@Composable
-private fun RiverLight(modifier: Modifier) {
-    Canvas(modifier) {
-        val u = size.width / 134f
-        fun pt(x: Int, y: Int) = Offset(x * u, y * u)
-        val gold = com.example.baenhi.ui.theme.Palette.WarmGold
-        val center = pt(86, 51)
-        drawCircle(gold.copy(alpha = .08f), 49*u, center)
-        drawCircle(gold.copy(alpha = .14f), 36*u, center)
-        drawCircle(gold, 24*u, center)
-        drawRect(com.example.baenhi.ui.theme.Palette.Emerald600, pt(50, 62), androidx.compose.ui.geometry.Size(80*u, 16*u))
-        listOf(42, 28, 34, 18, 10).forEachIndexed { i, w ->
-            drawLine(gold.copy(alpha = .68f - i*.11f), pt(86-w/2, 64+i*6), pt(86+w/2, 64+i*6), 2*u)
-        }
-        for ((x,y) in listOf(37 to 35, 52 to 26, 111 to 20)) {
-            drawLine(Color.White, pt(x-5,y-2), pt(x,y+1), u)
-            drawLine(Color.White, pt(x,y+1), pt(x+5,y-2), u)
-        }
-    }
-}
-
 /**
  * Card detail modal built on the shared [AppDialog] shell so every modal in the app
  * has identical headers, spacing and action buttons.
@@ -738,7 +776,7 @@ private fun CardDetailZoomModal(
             Text(
                 text = if (isBn) "বিস্তারিত বিবরণ" else "Details",
                 style = MaterialTheme.typography.titleSmall,
-                color = colors.green
+                color = colors.primary
             )
             data.fullDetails.forEach { (label, value) -> DialogDetailRow(label, value) }
         } else if (data.body.isNotBlank()) {

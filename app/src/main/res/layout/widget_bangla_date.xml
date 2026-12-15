@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_date_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/widget_dark_card_bg"
+    android:gravity="center"
+    android:orientation="vertical"
+    android:padding="12dp">
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="3dp"
+        android:layout_marginBottom="8dp"
+        android:background="@drawable/widget_thin_red_line" />
+
+    <TextView
+        android:id="@+id/widget_date_day"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:text="৩০"
+        android:textColor="#F5F5F5"
+        android:textSize="44sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/widget_date_month"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:text="অগ্রহায়ণ ১৪৩২"
+        android:textColor="#E5484D"
+        android:textSize="16sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/widget_date_sub"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:gravity="center"
+        android:text="সোমবার • ১৫ ডিসেম্বর ২০২৬"
+        android:textColor="#A8A8AA"
+        android:textSize="12sp" />
+
+    <TextView
+        android:id="@+id/widget_date_hijri"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:text="২৪ জমাদিউস সানি ১৪৪৭ হিজরি"
+        android:textColor="#A8A8AA"
+        android:textSize="12sp" />
+</LinearLayout>

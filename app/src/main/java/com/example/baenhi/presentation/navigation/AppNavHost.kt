@@ -27,10 +27,6 @@ import androidx.navigation.compose.*
 import androidx.navigation.navArgument
 import com.example.baenhi.presentation.age.AgeCalculatorScreen
 import com.example.baenhi.presentation.age.AgeCalculatorViewModel
-import com.example.baenhi.presentation.calculator.CalculatorScreen
-import com.example.baenhi.presentation.calculator.CalculatorViewModel
-import com.example.baenhi.presentation.caltape.CaltapeScreen
-import com.example.baenhi.presentation.caltape.CaltapeViewModel
 import com.example.baenhi.presentation.calendar.BanglaCalendarScreen
 import com.example.baenhi.presentation.calendar.CalendarViewModel
 import com.example.baenhi.presentation.calendar.DateDetailScreen
@@ -53,8 +49,6 @@ object NavRoutes {
     const val MISC = "misc"
     const val SETTINGS = "settings?section={section}"
     const val DATE_DETAIL = "date_detail?date={date}"
-    const val CALCULATOR = "calculator?scientific={scientific}"
-    const val CALTAPE = "caltape"
     const val AGE_CALCULATOR = "age_calculator"
     const val SCRIPTURE = "scripture?type={type}"
 
@@ -62,7 +56,6 @@ object NavRoutes {
     const val CALENDAR = "calendar?tab={tab}"
 
     fun calendarRoute(tab: Int = 0) = if (tab == 2) PRAYER else BANGLA
-    fun calculatorRoute(scientific: Boolean = false) = "calculator?scientific=$scientific"
     fun settingsRoute(section: String = "") = "settings?section=$section"
     fun dateDetailRoute(date: LocalDate = LocalDate.now()) = "date_detail?date=$date"
     fun scriptureRoute(type: String = "QURAN") = "scripture?type=$type"
@@ -73,8 +66,6 @@ fun AppNavigation(
     navController: NavHostController,
     homeViewModel: HomeViewModel,
     calendarViewModel: CalendarViewModel,
-    calculatorViewModel: CalculatorViewModel,
-    caltapeViewModel: CaltapeViewModel,
     ageCalculatorViewModel: AgeCalculatorViewModel,
     settingsViewModel: SettingsViewModel,
     modifier: Modifier = Modifier
@@ -89,9 +80,7 @@ fun AppNavigation(
         currentRoute == NavRoutes.ENGLISH -> BottomTabType.BANGLA
         currentRoute?.startsWith("calendar") == true -> BottomTabType.BANGLA
         currentRoute == NavRoutes.MISC ||
-                currentRoute?.startsWith("calculator") == true ||
                 currentRoute?.startsWith("scripture") == true ||
-                currentRoute == NavRoutes.CALTAPE ||
                 currentRoute == NavRoutes.AGE_CALCULATOR -> BottomTabType.MISC
         currentRoute?.startsWith("date_detail") == true -> BottomTabType.BANGLA
         currentRoute?.startsWith("settings") == true -> BottomTabType.SETTINGS
@@ -100,7 +89,7 @@ fun AppNavigation(
 
     var isHomeCardModalOpen by remember { mutableStateOf(false) }
 
-    // Bottom bar MUST stay fixed and stable everywhere as requested by user (never disappear in tools/misc/calculators/settings)
+    // Bottom bar stays fixed everywhere (tools/misc/settings included)
     val showBottomBar = !(isHomeCardModalOpen && currentRoute == NavRoutes.HOME) && (currentRoute?.startsWith("date_detail") != true)
 
     Scaffold(
@@ -174,12 +163,6 @@ fun AppNavigation(
                     onNavigateToCalendar = { tab ->
                         if (tab == 2) navController.navigate(NavRoutes.ENGLISH)
                         else navController.navigate(NavRoutes.BANGLA)
-                    },
-                    onNavigateToCalculator = { sci ->
-                        navController.navigate(NavRoutes.calculatorRoute(sci))
-                    },
-                    onNavigateToCaltape = {
-                        navController.navigate(NavRoutes.CALTAPE)
                     },
                     onNavigateToAgeCalculator = {
                         navController.navigate(NavRoutes.AGE_CALCULATOR)
@@ -267,12 +250,6 @@ fun AppNavigation(
                     onNavigateToAgeCalculator = {
                         navController.navigate(NavRoutes.AGE_CALCULATOR)
                     },
-                    onNavigateToCaltape = {
-                        navController.navigate(NavRoutes.CALTAPE)
-                    },
-                    onNavigateToCalculator = {
-                        navController.navigate(NavRoutes.calculatorRoute(true))
-                    },
                     onNavigateToSettings = { section ->
                         navController.navigate(NavRoutes.settingsRoute(section))
                     },
@@ -280,28 +257,6 @@ fun AppNavigation(
                         navController.navigate(NavRoutes.scriptureRoute(scriptureType.name))
                     }
                 )
-            }
-
-            // Calculator
-            composable(
-                route = NavRoutes.CALCULATOR,
-                arguments = listOf(
-                    navArgument("scientific") {
-                        type = NavType.BoolType
-                        defaultValue = false
-                    }
-                )
-            ) { backStackEntry ->
-                val isSci = backStackEntry.arguments?.getBoolean("scientific") ?: false
-                CalculatorScreen(
-                    viewModel = calculatorViewModel,
-                    initialScientific = isSci
-                )
-            }
-
-            // Caltape
-            composable(NavRoutes.CALTAPE) {
-                CaltapeScreen(viewModel = caltapeViewModel)
             }
 
             // Age Calculator

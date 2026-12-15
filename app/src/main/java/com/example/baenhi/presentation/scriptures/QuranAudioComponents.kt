@@ -50,7 +50,7 @@ fun QuranAudioBottomBar(
                 .padding(horizontal = 12.dp, vertical = 8.dp)
                 .testTag("quran_audio_bottom_bar"),
             shape = RoundedCornerShape(16.dp),
-            color = if (isDark) Color(0xFF1B2A1E) else Palette.Emerald50,
+            color = if (isDark) Palette.DarkSurface300 else Palette.Red50,
             shadowElevation = 8.dp,
             tonalElevation = 4.dp
         ) {
@@ -67,13 +67,13 @@ fun QuranAudioBottomBar(
                         modifier = Modifier
                             .size(36.dp)
                             .clip(CircleShape)
-                            .background(colors.green.copy(alpha = 0.2f)),
+                            .background(colors.primary.copy(alpha = 0.2f)),
                         contentAlignment = Alignment.Center
                     ) {
                         Icon(
                             imageVector = Icons.Default.VolumeUp,
                             contentDescription = "Audio Recitation",
-                            tint = colors.green,
+                            tint = colors.primary,
                             modifier = Modifier.size(20.dp)
                         )
                     }
@@ -107,7 +107,7 @@ fun QuranAudioBottomBar(
                             modifier = Modifier
                                 .size(32.dp)
                                 .padding(4.dp),
-                            color = colors.green,
+                            color = colors.primary,
                             strokeWidth = 2.5.dp
                         )
                     } else {
@@ -116,13 +116,13 @@ fun QuranAudioBottomBar(
                             modifier = Modifier
                                 .size(36.dp)
                                 .clip(CircleShape)
-                                .background(colors.green)
+                                .background(colors.primary)
                                 .testTag("btn_audio_play_pause")
                         ) {
                             Icon(
                                 imageVector = if (audioState.isPlaying) Icons.Default.Pause else Icons.Default.PlayArrow,
                                 contentDescription = if (audioState.isPlaying) "Pause" else "Play",
-                                tint = Color.White,
+                                tint = Palette.OnPrimary,
                                 modifier = Modifier.size(20.dp)
                             )
                         }
@@ -167,9 +167,9 @@ fun QuranAudioBottomBar(
                                 .height(22.dp)
                                 .padding(horizontal = 6.dp),
                             colors = SliderDefaults.colors(
-                                thumbColor = colors.green,
-                                activeTrackColor = colors.green,
-                                inactiveTrackColor = colors.green.copy(alpha = 0.25f)
+                                thumbColor = colors.primary,
+                                activeTrackColor = colors.primary,
+                                inactiveTrackColor = colors.primary.copy(alpha = 0.25f)
                             )
                         )
                         Text(
@@ -204,7 +204,7 @@ fun SurahAudioHeaderBanner(
             .padding(horizontal = 14.dp, vertical = 6.dp)
             .testTag("surah_audio_banner"),
         shape = RoundedCornerShape(12.dp),
-        color = if (isDark) Color(0xFF172B1A) else Palette.Emerald50,
+        color = if (isDark) Palette.DarkSurface200 else Palette.Red50,
         tonalElevation = 2.dp
     ) {
         Row(
@@ -217,13 +217,13 @@ fun SurahAudioHeaderBanner(
                 modifier = Modifier
                     .size(34.dp)
                     .clip(CircleShape)
-                    .background(colors.green.copy(alpha = 0.2f)),
+                    .background(colors.primary.copy(alpha = 0.2f)),
                 contentAlignment = Alignment.Center
             ) {
                 Icon(
                     imageVector = Icons.Default.VolumeUp,
                     contentDescription = null,
-                    tint = colors.green,
+                    tint = colors.primary,
                     modifier = Modifier.size(18.dp)
                 )
             }
@@ -235,7 +235,7 @@ fun SurahAudioHeaderBanner(
                     text = "অনলাইন অডিও তেলাওয়াত",
                     fontSize = 12.5.sp,
                     fontWeight = FontWeight.Bold,
-                    color = colors.green
+                    color = colors.primary
                 )
                 Text(
                     text = "ক্বারী মিশারী রশিদ আল-আফাসী",
@@ -246,7 +246,7 @@ fun SurahAudioHeaderBanner(
 
             Button(
                 onClick = onPlay,
-                colors = ButtonDefaults.buttonColors(containerColor = colors.green),
+                colors = ButtonDefaults.buttonColors(containerColor = colors.primary),
                 shape = RoundedCornerShape(8.dp),
                 contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp),
                 modifier = Modifier.height(32.dp)
@@ -254,7 +254,7 @@ fun SurahAudioHeaderBanner(
                 if (isLoadingThis) {
                     CircularProgressIndicator(
                         modifier = Modifier.size(14.dp),
-                        color = Color.White,
+                        color = Palette.OnPrimary,
                         strokeWidth = 2.dp
                     )
                     Spacer(modifier = Modifier.width(6.dp))

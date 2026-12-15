@@ -37,13 +37,16 @@ import com.example.baenhi.data.datastore.LocalUserSettings
 import com.example.baenhi.domain.calendar.BangladeshSunTithiCalculator.toBnDigits
 import com.example.baenhi.ui.theme.rememberAppColors
 import com.example.baenhi.ui.theme.Palette
+import com.example.baenhi.presentation.common.ModalHeader
+import com.example.baenhi.presentation.common.ModalIconButton
+import com.example.baenhi.presentation.common.ModalBackHandler
 
 @Composable
 fun DigitalTasbihDialog(
     onDismissRequest: () -> Unit
 ) {
     val colors = rememberAppColors()
-    val greenColor = colors.green
+    val primaryColor = colors.primary
     val context = LocalContext.current
     val userSettings = LocalUserSettings.current
     val isBn = userSettings.appLanguage != "en"
@@ -94,6 +97,7 @@ fun DigitalTasbihDialog(
         onDismissRequest = onDismissRequest,
         properties = DialogProperties(usePlatformDefaultWidth = false)
     ) {
+        ModalBackHandler(onDismissRequest)
         Surface(
             modifier = Modifier
                 .fillMaxSize()
@@ -109,45 +113,22 @@ fun DigitalTasbihDialog(
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.SpaceBetween
             ) {
-                // Top Action Bar
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    IconButton(
-                        onClick = onDismissRequest,
-                        modifier = Modifier.testTag("btn_close_tasbih")
-                    ) {
-                        Icon(
-                            imageVector = Icons.Default.Close,
-                            contentDescription = "Close",
-                            tint = colors.textPrimary
+                ModalHeader(
+                    title = if (isBn) "ডিজিটাল তাসবিহ" else "Digital Tasbih",
+                    onDismiss = onDismissRequest,
+                    headerActions = {
+                        ModalIconButton(
+                            icon = Icons.Default.Refresh,
+                            contentDescription = if (isBn) "সব রিসেট" else "Reset All",
+                            onClick = {
+                                currentCount = 0
+                                totalCount = 0
+                                lapCount = 0
+                            },
+                            modifier = Modifier.testTag("btn_reset_all_tasbih")
                         )
                     }
-
-                    Text(
-                        text = if (isBn) "ডিজিটাল তাসবিহ" else "Digital Tasbih",
-                        fontSize = 20.sp,
-                        fontWeight = FontWeight.Bold,
-                        color = greenColor
-                    )
-
-                    IconButton(
-                        onClick = {
-                            currentCount = 0
-                            totalCount = 0
-                            lapCount = 0
-                        },
-                        modifier = Modifier.testTag("btn_reset_all_tasbih")
-                    ) {
-                        Icon(
-                            imageVector = Icons.Default.Refresh,
-                            contentDescription = "Reset All",
-                            tint = colors.fridayColor
-                        )
-                    }
-                }
+                )
 
                 // Zikr Selector Pills
                 Column(
@@ -158,7 +139,7 @@ fun DigitalTasbihDialog(
                         text = currentPreset.first,
                         fontSize = 28.sp,
                         fontWeight = FontWeight.Bold,
-                        color = greenColor,
+                        color = primaryColor,
                         textAlign = TextAlign.Center,
                         modifier = Modifier.padding(bottom = 6.dp)
                     )
@@ -186,14 +167,14 @@ fun DigitalTasbihDialog(
                                         selectedPresetIndex = index
                                         currentCount = 0
                                     },
-                                color = if (isSelected) greenColor else if (colors.isDark) Color(0xFF2C2C2C) else Color(0xFFE8ECEF)
+                                color = if (isSelected) primaryColor else if (colors.isDark) Palette.DarkChip else Palette.LightChip
                             ) {
                                 val label = if (isBn) item.third.toString().toBnDigits() + " বার" else "${item.third}x"
                                 Text(
                                     text = label,
                                     fontSize = 13.sp,
                                     fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal,
-                                    color = if (isSelected) Color.White else colors.textPrimary,
+                                    color = if (isSelected) Palette.OnPrimary else colors.textPrimary,
                                     modifier = Modifier.padding(horizontal = 14.dp, vertical = 6.dp)
                                 )
                             }
@@ -208,7 +189,7 @@ fun DigitalTasbihDialog(
                         .padding(vertical = 10.dp),
                     shape = RoundedCornerShape(24.dp),
                     colors = CardDefaults.cardColors(
-                        containerColor = if (colors.isDark) Color(0xFF1E1E1E) else Palette.Slate100
+                        containerColor = if (colors.isDark) Palette.DarkCardAlt else Palette.Neutral100
                     )
                 ) {
                     Column(
@@ -229,7 +210,7 @@ fun DigitalTasbihDialog(
                             Column(horizontalAlignment = Alignment.CenterHorizontally) {
                                 Text(if (isBn) "লক্ষ্যমাত্রা" else "Target", fontSize = 12.sp, color = colors.textSecondary)
                                 val targetStr = if (isBn) target.toString().toBnDigits() else target.toString()
-                                Text(targetStr, fontSize = 18.sp, fontWeight = FontWeight.Bold, color = greenColor)
+                                Text(targetStr, fontSize = 18.sp, fontWeight = FontWeight.Bold, color = primaryColor)
                             }
                             Column(horizontalAlignment = Alignment.CenterHorizontally) {
                                 Text(if (isBn) "মোট গণনা" else "Total", fontSize = 12.sp, color = colors.textSecondary)
@@ -246,7 +227,7 @@ fun DigitalTasbihDialog(
                             text = currentStr,
                             fontSize = 68.sp,
                             fontWeight = FontWeight.ExtraBold,
-                            color = greenColor,
+                            color = primaryColor,
                             textAlign = TextAlign.Center
                         )
 
@@ -260,8 +241,8 @@ fun DigitalTasbihDialog(
                                 .fillMaxWidth()
                                 .height(8.dp)
                                 .clip(RoundedCornerShape(4.dp)),
-                            color = greenColor,
-                            trackColor = if (colors.isDark) Color(0xFF333333) else Color(0xFFDDE3EA)
+                            color = primaryColor,
+                            trackColor = if (colors.isDark) Palette.NeutralTrackDark else Palette.Neutral200
                         )
                     }
                 }
@@ -277,8 +258,8 @@ fun DigitalTasbihDialog(
                             .size(175.dp)
                             .scale(scale)
                             .clip(CircleShape)
-                            .background(greenColor)
-                            .border(6.dp, colors.greenPillBg, CircleShape)
+                            .background(primaryColor)
+                            .border(6.dp, colors.primaryPillBg, CircleShape)
                             .clickable(
                                 interactionSource = remember { MutableInteractionSource() },
                                 indication = null
@@ -299,14 +280,14 @@ fun DigitalTasbihDialog(
                                 text = if (isBn) "ট্যাপ করুন" else "TAP",
                                 fontSize = 22.sp,
                                 fontWeight = FontWeight.Bold,
-                                color = Color.White
+                                color = Palette.OnPrimary
                             )
                             Spacer(modifier = Modifier.height(2.dp))
                             Text(
                                 text = "COUNT",
                                 fontSize = 12.sp,
                                 fontWeight = FontWeight.Medium,
-                                color = Color.White.copy(alpha = 0.8f)
+                                color = Palette.OnPrimary.copy(alpha = 0.8f)
                             )
                         }
                     }

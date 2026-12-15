@@ -15,11 +15,11 @@ enum class Religion(
     val iconEmoji: String,
     val primaryColorHex: Long
 ) {
-    ISLAM("islam", "ইসলাম", "Islam", "☪️", 0xFF10B981),
-    HINDUISM("hinduism", "সনাতন ধর্ম", "Hinduism", "🕉️", 0xFFF97316),
-    BUDDHISM("buddhism", "বৌদ্ধ ধর্ম", "Buddhism", "☸️", 0xFFEAB308),
-    CHRISTIANITY("christianity", "খ্রিস্টধর্ম", "Christianity", "✝️", 0xFF3B82F6),
-    JUDAISM("judaism", "ইহুদি ধর্ম", "Judaism", "✡️", 0xFF8B5CF6);
+    ISLAM("islam", "ইসলাম", "Islam", "☪️", 0xFFCC2623),
+    HINDUISM("hinduism", "সনাতন ধর্ম", "Hinduism", "🕉️", 0xFFE8384F),
+    BUDDHISM("buddhism", "বৌদ্ধ ধর্ম", "Buddhism", "☸️", 0xFFD92B3A),
+    CHRISTIANITY("christianity", "খ্রিস্টধর্ম", "Christianity", "✝️", 0xFFA31616),
+    JUDAISM("judaism", "ইহুদি ধর্ম", "Judaism", "✡️", 0xFFFF5964);
 
     companion object {
         fun fromId(id: String): Religion {

@@ -411,7 +411,7 @@ fun CaltapeScreen(
                 modifier = Modifier
                     .weight(1f)
                     .fillMaxWidth()
-                    .background(Color(0xFF1E2124)) // Modern dark worksheet background matching Image 3
+                    .background(Palette.DarkSurface200) // Dark-red worksheet background
             ) {
                 if (uiState.tapeItems.isEmpty()) {
                     Column(
@@ -424,14 +424,14 @@ fun CaltapeScreen(
                         Icon(
                             imageVector = Icons.Default.ReceiptLong,
                             contentDescription = null,
-                            tint = Color.Gray.copy(alpha = 0.5f),
+                            tint = Palette.Neutral400.copy(alpha = 0.5f),
                             modifier = Modifier.size(56.dp)
                         )
                         Spacer(modifier = Modifier.height(10.dp))
                         Text(
                             text = "কোন হিসাব যুক্ত করা হয়নি\nনিচের কিপ্যাড দিয়ে সংখ্যা ও অপরেটর চাপুন",
                             style = MaterialTheme.typography.bodyMedium,
-                            color = Color.LightGray,
+                            color = Palette.PaleRedLight,
                             textAlign = TextAlign.Center
                         )
                     }
@@ -466,13 +466,13 @@ fun CaltapeScreen(
                                         Text(
                                             text = "#${NumberUtils.formatNumber(item.stepIndex, useBengali)}",
                                             style = MaterialTheme.typography.labelSmall,
-                                            color = Color.Gray,
+                                            color = Palette.Neutral400,
                                             fontFamily = FontFamily.Monospace
                                         )
                                         Text(
                                             text = item.operator,
                                             style = MaterialTheme.typography.titleLarge,
-                                            color = Color.LightGray,
+                                            color = Palette.PaleRedLight,
                                             fontWeight = FontWeight.Bold,
                                             fontFamily = FontFamily.Monospace,
                                             modifier = Modifier.width(30.dp)
@@ -484,7 +484,7 @@ fun CaltapeScreen(
                                         text = NumberUtils.formatDouble(item.operand, uiState.settings.decimalPrecision, useBengali),
                                         style = MaterialTheme.typography.headlineSmall,
                                         fontWeight = FontWeight.Bold,
-                                        color = Color.White,
+                                        color = Palette.OnPrimary,
                                         fontFamily = FontFamily.Monospace,
                                         textAlign = TextAlign.End,
                                         modifier = Modifier.weight(1f)
@@ -498,7 +498,7 @@ fun CaltapeScreen(
                                         Icon(
                                             imageVector = Icons.Default.MoreVert,
                                             contentDescription = "Options",
-                                            tint = Color.Gray,
+                                            tint = Palette.Neutral400,
                                             modifier = Modifier.size(18.dp)
                                         )
                                     }
@@ -515,7 +515,7 @@ fun CaltapeScreen(
                                         Text(
                                             text = "📝 ${item.note}",
                                             style = MaterialTheme.typography.bodySmall,
-                                            color = Palette.SunPeach
+                                            color = Palette.LightRedAccent
                                         )
                                     }
                                 }
@@ -523,7 +523,7 @@ fun CaltapeScreen(
                                 // Subtotal line divider
                                 Spacer(modifier = Modifier.height(4.dp))
                                 HorizontalDivider(
-                                    color = Color.Gray.copy(alpha = 0.4f),
+                                    color = Palette.Neutral400.copy(alpha = 0.4f),
                                     thickness = 1.dp
                                 )
 
@@ -537,13 +537,13 @@ fun CaltapeScreen(
                                     Text(
                                         text = "মোট (${NumberUtils.formatNumber(item.stepIndex, useBengali)})",
                                         style = MaterialTheme.typography.labelSmall,
-                                        color = Color.Gray
+                                        color = Palette.Neutral400
                                     )
                                     Text(
                                         text = NumberUtils.formatDouble(item.runningTotal, uiState.settings.decimalPrecision, useBengali),
                                         style = MaterialTheme.typography.bodyMedium,
                                         fontWeight = FontWeight.SemiBold,
-                                        color = Palette.Emerald300,
+                                        color = Palette.Red300,
                                         fontFamily = FontFamily.Monospace
                                     )
                                 }
@@ -555,7 +555,7 @@ fun CaltapeScreen(
 
             // Middle Action Ribbon (Matching Image 3)
             Surface(
-                color = Color(0xFF2C3036),
+                color = Palette.DarkSurface200,
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Row(
@@ -574,8 +574,8 @@ fun CaltapeScreen(
                         FilledTonalIconButton(
                             onClick = { showNoteDialog = true },
                             colors = IconButtonDefaults.filledTonalIconButtonColors(
-                                containerColor = if (uiState.currentNote.isNotEmpty()) MaterialTheme.colorScheme.primaryContainer else Color(0xFF3F444D),
-                                contentColor = Color.White
+                                containerColor = if (uiState.currentNote.isNotEmpty()) MaterialTheme.colorScheme.primaryContainer else Palette.DarkRedTintStrong,
+                                contentColor = Palette.OnPrimary
                             ),
                             modifier = Modifier.size(36.dp).testTag("btn_caltape_note")
                         ) {
@@ -595,7 +595,7 @@ fun CaltapeScreen(
                             Icon(
                                 imageVector = Icons.AutoMirrored.Filled.Undo,
                                 contentDescription = "Undo",
-                                tint = if (uiState.tapeItems.isNotEmpty()) Color.White else Color.Gray,
+                                tint = if (uiState.tapeItems.isNotEmpty()) Palette.OnPrimary else Palette.Neutral400,
                                 modifier = Modifier.size(20.dp)
                             )
                         }
@@ -631,7 +631,7 @@ fun CaltapeScreen(
                             text = displayValue,
                             style = MaterialTheme.typography.titleLarge,
                             fontWeight = FontWeight.Bold,
-                            color = Color.White,
+                            color = Palette.OnPrimary,
                             fontFamily = FontFamily.Monospace
                         )
 
@@ -645,7 +645,7 @@ fun CaltapeScreen(
                             Icon(
                                 imageVector = Icons.Default.ContentCopy,
                                 contentDescription = "হিসাব কপি করুন",
-                                tint = Palette.Emerald300,
+                                tint = Palette.Red300,
                                 modifier = Modifier.size(22.dp)
                             )
                         }
@@ -655,7 +655,7 @@ fun CaltapeScreen(
 
             // Bottom Full Tape Calculator Keypad (Directly from Image 3!)
             Surface(
-                color = Color(0xFF262A30),
+                color = Palette.DarkSurface0,
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Column(
@@ -671,29 +671,29 @@ fun CaltapeScreen(
                     ) {
                         KeypadButton(
                             text = "AC",
-                            backgroundColor = Palette.SunPeach, // Orange/Coral like Image 3
-                            textColor = Color.White,
+                            backgroundColor = Palette.LightRedAccent,
+                            textColor = Palette.OnPrimary,
                             modifier = Modifier.weight(1f),
                             onClick = { viewModel.clearInput() }
                         )
                         KeypadIconButton(
                             icon = Icons.AutoMirrored.Filled.Backspace,
-                            backgroundColor = Palette.Midnight400,
-                            iconColor = Color.White,
+                            backgroundColor = Palette.DarkSurface400,
+                            iconColor = Palette.OnPrimary,
                             modifier = Modifier.weight(1f),
                             onClick = { viewModel.backspace() }
                         )
                         KeypadButton(
                             text = "MR",
-                            backgroundColor = Palette.Midnight400,
-                            textColor = Color.White,
+                            backgroundColor = Palette.DarkSurface400,
+                            textColor = Palette.OnPrimary,
                             modifier = Modifier.weight(1f),
                             onClick = { viewModel.memoryRecall() }
                         )
                         KeypadButton(
                             text = "Note",
-                            backgroundColor = Palette.Midnight400,
-                            textColor = Color(0xFF90CAF9),
+                            backgroundColor = Palette.DarkSurface400,
+                            textColor = Palette.RedHighlightSoft,
                             modifier = Modifier.weight(1f),
                             onClick = { showNoteDialog = true }
                         )
@@ -706,29 +706,29 @@ fun CaltapeScreen(
                     ) {
                         KeypadButton(
                             text = "M+",
-                            backgroundColor = Palette.Midnight400,
-                            textColor = Color.White,
+                            backgroundColor = Palette.DarkSurface400,
+                            textColor = Palette.OnPrimary,
                             modifier = Modifier.weight(1f),
                             onClick = { viewModel.memoryPlus() }
                         )
                         KeypadButton(
                             text = "M-",
-                            backgroundColor = Palette.Midnight400,
-                            textColor = Color.White,
+                            backgroundColor = Palette.DarkSurface400,
+                            textColor = Palette.OnPrimary,
                             modifier = Modifier.weight(1f),
                             onClick = { viewModel.memoryMinus() }
                         )
                         KeypadButton(
                             text = "MC",
-                            backgroundColor = Palette.Midnight400,
-                            textColor = Color.White,
+                            backgroundColor = Palette.DarkSurface400,
+                            textColor = Palette.OnPrimary,
                             modifier = Modifier.weight(1f),
                             onClick = { viewModel.memoryClear() }
                         )
                         KeypadButton(
                             text = "÷",
-                            backgroundColor = Palette.Midnight400,
-                            textColor = Palette.Emerald300,
+                            backgroundColor = Palette.DarkSurface400,
+                            textColor = Palette.Red300,
                             modifier = Modifier.weight(1f),
                             onClick = { viewModel.handleOperatorKey("÷") }
                         )
@@ -747,8 +747,8 @@ fun CaltapeScreen(
                         KeypadButton(text = d9, modifier = Modifier.weight(1f), onClick = { viewModel.appendDigit("9") })
                         KeypadButton(
                             text = "×",
-                            backgroundColor = Palette.Midnight400,
-                            textColor = Palette.Emerald300,
+                            backgroundColor = Palette.DarkSurface400,
+                            textColor = Palette.Red300,
                             modifier = Modifier.weight(1f),
                             onClick = { viewModel.handleOperatorKey("×") }
                         )
@@ -767,8 +767,8 @@ fun CaltapeScreen(
                         KeypadButton(text = d6, modifier = Modifier.weight(1f), onClick = { viewModel.appendDigit("6") })
                         KeypadButton(
                             text = "-",
-                            backgroundColor = Palette.Midnight400,
-                            textColor = Palette.Emerald300,
+                            backgroundColor = Palette.DarkSurface400,
+                            textColor = Palette.Red300,
                             modifier = Modifier.weight(1f),
                             onClick = { viewModel.handleOperatorKey("-") }
                         )
@@ -787,8 +787,8 @@ fun CaltapeScreen(
                         KeypadButton(text = d3, modifier = Modifier.weight(1f), onClick = { viewModel.appendDigit("3") })
                         KeypadButton(
                             text = "+",
-                            backgroundColor = Palette.Midnight400,
-                            textColor = Palette.Emerald300,
+                            backgroundColor = Palette.DarkSurface400,
+                            textColor = Palette.Red300,
                             modifier = Modifier.weight(1f),
                             onClick = { viewModel.handleOperatorKey("+") }
                         )
@@ -804,15 +804,15 @@ fun CaltapeScreen(
                         KeypadButton(text = ".", modifier = Modifier.weight(1f), onClick = { viewModel.appendDigit(".") })
                         KeypadButton(
                             text = "%",
-                            backgroundColor = Palette.Midnight400,
-                            textColor = Palette.Emerald300,
+                            backgroundColor = Palette.DarkSurface400,
+                            textColor = Palette.Red300,
                             modifier = Modifier.weight(1f),
                             onClick = { viewModel.handleOperatorKey("%") }
                         )
                         KeypadButton(
                             text = "= / ↵",
                             backgroundColor = MaterialTheme.colorScheme.primary, // Modern primary enter key
-                            textColor = Color.White,
+                            textColor = Palette.OnPrimary,
                             modifier = Modifier.weight(1f),
                             onClick = { viewModel.handleEqualsKey() }
                         )
@@ -827,8 +827,8 @@ fun CaltapeScreen(
 private fun KeypadButton(
     text: String,
     modifier: Modifier = Modifier,
-    backgroundColor: Color = Palette.Midnight400,
-    textColor: Color = Color.White,
+    backgroundColor: Color = Palette.DarkSurface400,
+    textColor: Color = Palette.OnPrimary,
     onClick: () -> Unit
 ) {
     Surface(
@@ -854,8 +854,8 @@ private fun KeypadButton(
 private fun KeypadIconButton(
     icon: androidx.compose.ui.graphics.vector.ImageVector,
     modifier: Modifier = Modifier,
-    backgroundColor: Color = Palette.Midnight400,
-    iconColor: Color = Color.White,
+    backgroundColor: Color = Palette.DarkSurface400,
+    iconColor: Color = Palette.OnPrimary,
     contentDescription: String = "Backspace",
     onClick: () -> Unit
 ) {

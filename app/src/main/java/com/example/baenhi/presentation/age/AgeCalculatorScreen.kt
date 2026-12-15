@@ -155,7 +155,7 @@ fun AgeCalculatorScreen(
                 .fillMaxSize()
                 .padding(innerPadding)
                 .testTag("age_calc_scroll_view"),
-            contentPadding = PaddingValues(16.dp),
+            contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 96.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
             // Input Cards: DOB and Target Date
@@ -519,11 +519,11 @@ fun AgeCalculatorScreen(
 }
 
 @Composable
-private fun AgeStatPill(value: String, unit: String) {
+private fun androidx.compose.foundation.layout.RowScope.AgeStatPill(value: String, unit: String) {
     Surface(
         shape = RoundedCornerShape(16.dp),
         color = MaterialTheme.colorScheme.surface,
-        modifier = Modifier.width(92.dp)
+        modifier = Modifier.weight(1f)
     ) {
         Column(
             modifier = Modifier.padding(vertical = 12.dp, horizontal = 8.dp),
@@ -555,13 +555,16 @@ private fun StatRow(title: String, value: String) {
         Text(
             text = title,
             style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.weight(1f).padding(end = 12.dp),
+            softWrap = true
         )
         Text(
             text = value,
             style = MaterialTheme.typography.titleMedium,
             fontWeight = FontWeight.SemiBold,
-            color = MaterialTheme.colorScheme.onSurface
+            color = MaterialTheme.colorScheme.onSurface,
+            softWrap = true
         )
     }
 }

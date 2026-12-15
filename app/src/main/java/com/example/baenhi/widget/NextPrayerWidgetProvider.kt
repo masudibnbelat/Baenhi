@@ -3,8 +3,10 @@ package com.example.baenhi.widget
 import android.app.PendingIntent
 import android.appwidget.AppWidgetManager
 import android.appwidget.AppWidgetProvider
+import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
+import android.os.Build
 import android.widget.RemoteViews
 import com.example.baenhi.MainActivity
 import com.example.baenhi.R
@@ -103,6 +105,21 @@ class NextPrayerWidgetProvider : AppWidgetProvider() {
                 manager.updateAppWidget(widgetId, views)
             } catch (_: Exception) {
                 // A widget must never crash the app.
+            }
+        }
+
+        fun requestPinWidget(context: Context) {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                val appWidgetManager = context.getSystemService(AppWidgetManager::class.java)
+                val provider = ComponentName(context, NextPrayerWidgetProvider::class.java)
+                if (appWidgetManager != null && appWidgetManager.isRequestPinAppWidgetSupported) {
+                    val callback = PendingIntent.getBroadcast(
+                        context, 903,
+                        Intent(context, NextPrayerWidgetProvider::class.java),
+                        PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+                    )
+                    appWidgetManager.requestPinAppWidget(provider, null, callback)
+                }
             }
         }
     }

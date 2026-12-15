@@ -5,8 +5,6 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import com.example.baenhi.data.repository.AppRepository
 import com.example.baenhi.presentation.age.AgeCalculatorViewModel
-import com.example.baenhi.presentation.calculator.CalculatorViewModel
-import com.example.baenhi.presentation.caltape.CaltapeViewModel
 import com.example.baenhi.presentation.calendar.CalendarViewModel
 import com.example.baenhi.presentation.home.HomeViewModel
 import com.example.baenhi.presentation.settings.SettingsViewModel
@@ -25,12 +23,6 @@ class AppViewModelFactory(
             }
             modelClass.isAssignableFrom(CalendarViewModel::class.java) -> {
                 CalendarViewModel(repository) as T
-            }
-            modelClass.isAssignableFrom(CalculatorViewModel::class.java) -> {
-                CalculatorViewModel(application, repository) as T
-            }
-            modelClass.isAssignableFrom(CaltapeViewModel::class.java) -> {
-                CaltapeViewModel(application, repository) as T
             }
             modelClass.isAssignableFrom(AgeCalculatorViewModel::class.java) -> {
                 AgeCalculatorViewModel(repository) as T

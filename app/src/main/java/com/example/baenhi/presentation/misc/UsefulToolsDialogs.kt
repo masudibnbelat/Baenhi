@@ -1,7 +1,11 @@
 package com.example.baenhi.presentation.misc
 
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -139,8 +143,8 @@ fun FullScreenUnitConverterDialog(onDismiss: () -> Unit, isBn: Boolean = true) {
                 Surface(
                     onClick = { category = c; fromIndex = 0; toIndex = 1 },
                     shape = AppShape.pill,
-                    color = if (active) colors.green else colors.cardBg,
-                    border = BorderStroke(1.dp, if (active) colors.green else colors.border),
+                    color = if (active) colors.primary else colors.cardBg,
+                    border = BorderStroke(1.dp, if (active) colors.primary else colors.border),
                     modifier = Modifier.weight(1f)
                 ) {
                     Text(
@@ -174,13 +178,13 @@ fun FullScreenUnitConverterDialog(onDismiss: () -> Unit, isBn: Boolean = true) {
                     Surface(
                         onClick = { fromIndex = i },
                         shape = AppShape.pill,
-                        color = if (active) colors.greenPillBg else colors.cardBg,
-                        border = BorderStroke(1.dp, if (active) colors.green else colors.border)
+                        color = if (active) colors.primaryPillBg else colors.cardBg,
+                        border = BorderStroke(1.dp, if (active) colors.primary else colors.border)
                     ) {
                         Text(
                             text = if (isBn) u.bn else u.en,
                             fontSize = 11.sp,
-                            color = if (active) colors.green else colors.textSecondary,
+                            color = if (active) colors.primary else colors.textSecondary,
                             modifier = Modifier.padding(horizontal = 8.dp, vertical = 5.dp)
                         )
                     }
@@ -192,7 +196,7 @@ fun FullScreenUnitConverterDialog(onDismiss: () -> Unit, isBn: Boolean = true) {
             if (isBn) "ফলাফল" else "Results",
             style = MaterialTheme.typography.titleSmall,
             fontWeight = FontWeight.Bold,
-            color = colors.green
+            color = colors.primary
         )
         Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
             results.forEach { (label, res) ->
@@ -242,22 +246,38 @@ private fun String.parseNumber(): Double =
 @Composable
 fun FullScreenBmiDialog(onDismiss: () -> Unit, isBn: Boolean = true) {
     val colors = rememberAppColors()
+    var useFeetInch by remember { mutableStateOf(true) }
     var heightCm by remember { mutableStateOf("165") }
+    var heightFeet by remember { mutableStateOf("5") }
+    var heightInch by remember { mutableStateOf("5") }
     var weightKg by remember { mutableStateOf("60") }
 
-    val h = (heightCm.parseNumber().coerceIn(0.0, 300.0)) / 100.0
+    val totalCm = if (useFeetInch) {
+        val feet = heightFeet.parseNumber().coerceIn(0.0, 9.0)
+        val inch = heightInch.parseNumber().coerceIn(0.0, 11.99)
+        (feet * 12.0 + inch) * 2.54
+    } else {
+        heightCm.parseNumber().coerceIn(0.0, 300.0)
+    }
+    val h = totalCm / 100.0
     val w = weightKg.parseNumber().coerceIn(0.0, 1000.0)
     val bmi = if (h > 0.3) (w / (h * h)).takeIf { it.isFinite() } ?: 0.0 else 0.0
 
     val (labelBn, labelEn, tint) = when {
         bmi <= 0 -> Triple("তথ্য দিন", "Enter values", colors.textSecondary)
-        bmi < 18.5 -> Triple("কম ওজন", "Underweight", colors.green)
-        bmi < 25 -> Triple("স্বাভাবিক", "Normal", colors.green)
+        bmi < 18.5 -> Triple("কম ওজন", "Underweight", colors.primary)
+        bmi < 25 -> Triple("স্বাভাবিক", "Normal", colors.primary)
         bmi < 30 -> Triple("অতিরিক্ত ওজন", "Overweight", colors.fridayColor)
         else -> Triple("স্থূলতা", "Obese", colors.fridayColor)
     }
     val idealLow = 18.5 * h * h
     val idealHigh = 24.9 * h * h
+    val deltaKg = when {
+        bmi <= 0 -> 0.0
+        w < idealLow -> idealLow - w
+        w > idealHigh -> w - idealHigh
+        else -> 0.0
+    }
 
     AppDialog(
         visible = true,
@@ -268,33 +288,103 @@ fun FullScreenBmiDialog(onDismiss: () -> Unit, isBn: Boolean = true) {
         style = AppDialogStyle.Centered,
         footer = { DialogActions(closeText = if (isBn) "ঠিক আছে" else "OK", onClose = onDismiss) }
     ) {
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            OutlinedTextField(
-                value = heightCm,
-                onValueChange = { s -> heightCm = s.filter { it.isDigit() || it == '.' }.take(6) },
-                label = { Text(if (isBn) "উচ্চতা (সেমি)" else "Height (cm)") },
-                singleLine = true,
-                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-                modifier = Modifier.weight(1f)
-            )
-            OutlinedTextField(
-                value = weightKg,
-                onValueChange = { s -> weightKg = s.filter { it.isDigit() || it == '.' }.take(7) },
-                label = { Text(if (isBn) "ওজন (কেজি)" else "Weight (kg)") },
-                singleLine = true,
-                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-                modifier = Modifier.weight(1f)
+        // Height unit toggle: feet/inch (default) or centimetres
+        Row(
+            Modifier.fillMaxWidth()
+                .background(colors.headerBg, RoundedCornerShape(14.dp))
+                .padding(4.dp),
+            horizontalArrangement = Arrangement.spacedBy(4.dp)
+        ) {
+            listOf(true to (if (isBn) "ফুট / ইঞ্চি" else "Feet / inch"),
+                   false to (if (isBn) "সেন্টিমিটার" else "Centimetre")).forEach { (feetMode, label) ->
+                val selected = useFeetInch == feetMode
+                Surface(
+                    shape = RoundedCornerShape(10.dp),
+                    color = if (selected) colors.cardBg else androidx.compose.ui.graphics.Color.Transparent,
+                    border = if (selected) BorderStroke(1.dp, colors.border) else null,
+                    modifier = Modifier.weight(1f)
+                        .clickable { useFeetInch = feetMode }
+                ) {
+                    Text(
+                        label,
+                        modifier = Modifier.fillMaxWidth().padding(vertical = 9.dp),
+                        textAlign = TextAlign.Center,
+                        fontWeight = if (selected) FontWeight.Bold else FontWeight.Normal,
+                        color = if (selected) colors.primary else colors.textSecondary,
+                        softWrap = true
+                    )
+                }
+            }
+        }
+
+        if (useFeetInch) {
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                OutlinedTextField(
+                    value = heightFeet,
+                    onValueChange = { s -> heightFeet = s.filter { it.isDigit() }.take(1) },
+                    label = { Text(if (isBn) "উচ্চতা (ফুট)" else "Height (ft)") },
+                    singleLine = true,
+                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                    modifier = Modifier.weight(1f)
+                )
+                OutlinedTextField(
+                    value = heightInch,
+                    onValueChange = { s -> heightInch = s.filter { it.isDigit() || it == '.' }.take(5) },
+                    label = { Text(if (isBn) "ইঞ্চি" else "Inch") },
+                    singleLine = true,
+                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
+                    modifier = Modifier.weight(1f)
+                )
+                OutlinedTextField(
+                    value = weightKg,
+                    onValueChange = { s -> weightKg = s.filter { it.isDigit() || it == '.' }.take(7) },
+                    label = { Text(if (isBn) "ওজন (কেজি)" else "Weight (kg)") },
+                    singleLine = true,
+                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
+                    modifier = Modifier.weight(1.2f)
+                )
+            }
+        } else {
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                OutlinedTextField(
+                    value = heightCm,
+                    onValueChange = { s -> heightCm = s.filter { it.isDigit() || it == '.' }.take(6) },
+                    label = { Text(if (isBn) "উচ্চতা (সেমি)" else "Height (cm)") },
+                    singleLine = true,
+                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
+                    modifier = Modifier.weight(1f)
+                )
+                OutlinedTextField(
+                    value = weightKg,
+                    onValueChange = { s -> weightKg = s.filter { it.isDigit() || it == '.' }.take(7) },
+                    label = { Text(if (isBn) "ওজন (কেজি)" else "Weight (kg)") },
+                    singleLine = true,
+                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
+                    modifier = Modifier.weight(1f)
+                )
+            }
+        }
+        if (totalCm > 0) {
+            Text(
+                text = if (isBn)
+                    "উচ্চতা: ${String.format(Locale.US, "%.1f", totalCm)} সেমি • ওজন পাউন্ডে: ${String.format(Locale.US, "%.1f", w * 2.20462)} lb"
+                else
+                    "Height: ${String.format(Locale.US, "%.1f", totalCm)} cm • Weight: ${String.format(Locale.US, "%.1f", w * 2.20462)} lb",
+                style = AppTextStyles.caption(),
+                color = colors.textSecondary,
+                softWrap = true
             )
         }
 
         Surface(
             shape = AppShape.card,
-            color = colors.greenPillBg,
+            color = colors.primaryPillBg,
             modifier = Modifier.fillMaxWidth()
         ) {
             Column(
-                Modifier.fillMaxWidth().padding(vertical = 18.dp),
-                horizontalAlignment = Alignment.CenterHorizontally
+                Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 16.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(6.dp)
             ) {
                 Text(
                     if (bmi > 0) String.format(Locale.US, "%.1f", bmi) else "—",
@@ -302,7 +392,35 @@ fun FullScreenBmiDialog(onDismiss: () -> Unit, isBn: Boolean = true) {
                     fontWeight = FontWeight.ExtraBold,
                     color = tint
                 )
-                Text(if (isBn) labelBn else labelEn, color = tint, fontWeight = FontWeight.Bold)
+                Text(if (isBn) labelBn else labelEn, color = tint, fontWeight = FontWeight.Bold, softWrap = true)
+                // BMI gauge: marker position is a percent of the 14–40 scale
+                if (bmi > 0) {
+                    val fraction = ((bmi - 14.0) / 26.0).coerceIn(0.0, 1.0).toFloat()
+                    BoxWithConstraints(Modifier.fillMaxWidth()) {
+                        val trackWidth = maxWidth
+                        Box(
+                            Modifier.fillMaxWidth().height(8.dp)
+                                .background(colors.cardBg, RoundedCornerShape(50))
+                        )
+                        Box(
+                            Modifier.fillMaxWidth(fraction).height(8.dp)
+                                .background(colors.primary, RoundedCornerShape(50))
+                        )
+                        Text(
+                            "▼",
+                            color = colors.primary,
+                            fontSize = 12.sp,
+                            modifier = Modifier.padding(start = (trackWidth * fraction - 6.dp).coerceAtLeast(0.dp))
+                        )
+                    }
+                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                        Text("14", style = AppTextStyles.caption(), color = colors.textSecondary)
+                        Text("18.5", style = AppTextStyles.caption(), color = colors.textSecondary)
+                        Text("25", style = AppTextStyles.caption(), color = colors.textSecondary)
+                        Text("30", style = AppTextStyles.caption(), color = colors.textSecondary)
+                        Text("40", style = AppTextStyles.caption(), color = colors.textSecondary)
+                    }
+                }
             }
         }
 
@@ -313,13 +431,29 @@ fun FullScreenBmiDialog(onDismiss: () -> Unit, isBn: Boolean = true) {
                 else
                     "Healthy weight for your height: ${idealLow.safeRoundToInt()}–${idealHigh.safeRoundToInt()} kg",
                 style = AppTextStyles.cardBody(),
-                color = colors.textSecondary
+                color = colors.textSecondary,
+                softWrap = true
             )
+            if (deltaKg > 0.5) {
+                Text(
+                    text = if (isBn) {
+                        if (w < idealLow) "স্বাভাবিক সীমায় যেতে আরও প্রায় ${deltaKg.safeRoundToInt()} কেজি ওজন বাড়ানো দরকার।"
+                        else "স্বাভাবিক সীমায় যেতে প্রায় ${deltaKg.safeRoundToInt()} কেজি ওজন কমানো দরকার।"
+                    } else {
+                        if (w < idealLow) "Gain about ${deltaKg.safeRoundToInt()} kg to reach the healthy range."
+                        else "Lose about ${deltaKg.safeRoundToInt()} kg to reach the healthy range."
+                    },
+                    style = AppTextStyles.cardBody(),
+                    color = colors.primary,
+                    softWrap = true
+                )
+            }
             Text(
-                text = if (isBn) "বিএমআই শুধু একটি সূচক — ক্রীড়াবিদ ও শিশুদের ক্ষেত্রে ফল আলাদা হতে পারে।"
-                else "BMI is only an indicator — athletes and children can differ.",
+                text = if (isBn) "সীমা: ১৮.৫-এর নিচে কম ওজন • ১৮.৫–২৪.৯ স্বাভাবিক • ২৫–২৯.৯ অতিরিক্ত • ৩০+ স্থূলতা। বিএমআই শুধু একটি সূচক — ক্রীড়াবিদ ও শিশুদের ক্ষেত্রে ফল আলাদা হতে পারে।"
+                else "Ranges: under 18.5 underweight • 18.5–24.9 normal • 25–29.9 overweight • 30+ obese. BMI is only an indicator — athletes and children can differ.",
                 style = AppTextStyles.caption(),
-                color = colors.textSecondary
+                color = colors.textSecondary,
+                softWrap = true
             )
         }
     }
@@ -388,7 +522,7 @@ fun FullScreenLoanDialog(onDismiss: () -> Unit, isBn: Boolean = true) {
             )
         }
 
-        Surface(shape = AppShape.card, color = colors.greenPillBg, modifier = Modifier.fillMaxWidth()) {
+        Surface(shape = AppShape.card, color = colors.primaryPillBg, modifier = Modifier.fillMaxWidth()) {
             Column(Modifier.fillMaxWidth().padding(16.dp)) {
                 Text(
                     if (isBn) "মাসিক কিস্তি" else "Monthly EMI",
@@ -396,7 +530,7 @@ fun FullScreenLoanDialog(onDismiss: () -> Unit, isBn: Boolean = true) {
                 )
                 Text(
                     "৳ ${NumberUtils.formatNumber(emi.safeRoundToInt(), useBengali = isBn)}",
-                    fontSize = 30.sp, fontWeight = FontWeight.ExtraBold, color = colors.green
+                    fontSize = 30.sp, fontWeight = FontWeight.ExtraBold, color = colors.primary
                 )
             }
         }
@@ -418,10 +552,16 @@ private fun ResultRow(label: String, amount: Double, isBn: Boolean, tint: androi
         Modifier.fillMaxWidth().padding(vertical = 2.dp),
         horizontalArrangement = Arrangement.SpaceBetween
     ) {
-        Text(label, color = androidx.compose.material3.MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 13.sp)
+        Text(
+            label,
+            color = androidx.compose.material3.MaterialTheme.colorScheme.onSurfaceVariant,
+            fontSize = 13.sp,
+            modifier = Modifier.weight(1f).padding(end = 12.dp),
+            softWrap = true
+        )
         Text(
             "৳ ${NumberUtils.formatNumber(amount.safeRoundToInt(), useBengali = isBn)}",
-            color = tint, fontWeight = FontWeight.Bold
+            color = tint, fontWeight = FontWeight.Bold, softWrap = true
         )
     }
 }

@@ -93,7 +93,7 @@ fun UpdateInstallDialog(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .background(colors.greenPillBg, AppShape.card)
+                .background(colors.primaryPillBg, AppShape.card)
                 .padding(horizontal = 14.dp, vertical = 12.dp),
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically
@@ -102,10 +102,10 @@ fun UpdateInstallDialog(
                 Text(state.installedVersion, style = MaterialTheme.typography.titleMedium, color = colors.textSecondary)
                 Text(if (isBn) "বর্তমান" else "Installed", style = AppTextStyles.caption(), color = colors.textSecondary)
             }
-            IconArrow(color = colors.green)
+            IconArrow(color = colors.primary)
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                Text(release.versionLabel, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = colors.green)
-                Text(if (isBn) "নতুন" else "New", style = AppTextStyles.caption(), color = colors.green)
+                Text(release.versionLabel, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = colors.primary)
+                Text(if (isBn) "নতুন" else "New", style = AppTextStyles.caption(), color = colors.primary)
             }
         }
 
@@ -115,7 +115,7 @@ fun UpdateInstallDialog(
                     LinearProgressIndicator(
                         progress = { (state.progress / 100f).coerceIn(0f, 1f) },
                         modifier = Modifier.fillMaxWidth(),
-                        color = colors.green
+                        color = colors.primary
                     )
                     Text(
                         if (isBn) "ব্যাকগ্রাউন্ডে ডাউনলোড হচ্ছে… ${state.progress}%"
@@ -156,7 +156,7 @@ fun UpdateInstallDialog(
                 if (isBn) "নতুন কী আছে" else "What's new",
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.Bold,
-                color = colors.green
+                color = colors.primary
             )
             Column(
                 modifier = Modifier
@@ -173,7 +173,7 @@ fun UpdateInstallDialog(
         }
 
         if (!canInstall) {
-            Surface(color = colors.todayPeachBg, shape = AppShape.small) {
+            Surface(color = colors.todayBg, shape = AppShape.small) {
                 Text(
                     text = if (isBn) "ইনস্টল করতে একবার “Install unknown apps” অনুমতি দিতে হবে।"
                     else "Android needs one-time permission to install updates from Baenhi.",
@@ -185,7 +185,7 @@ fun UpdateInstallDialog(
         }
 
         TextButton(onClick = onOpenReleasePage) {
-            Text(if (isBn) "GitHub-এ রিলিজ দেখুন" else "View release on GitHub", color = colors.green)
+            Text(if (isBn) "GitHub-এ রিলিজ দেখুন" else "View release on GitHub", color = colors.primary)
         }
     }
 }
@@ -201,14 +201,14 @@ fun UpdateStatusBadge(state: UpdateState) {
     val colors = rememberAppColors()
     when (state.phase) {
         UpdateManager.Phase.Checking -> Row(verticalAlignment = Alignment.CenterVertically) {
-            CircularProgressIndicator(modifier = Modifier.size(14.dp), strokeWidth = 2.dp, color = colors.green)
+            CircularProgressIndicator(modifier = Modifier.size(14.dp), strokeWidth = 2.dp, color = colors.primary)
             Spacer(Modifier.size(6.dp))
             Text("চেক হচ্ছে…", style = AppTextStyles.caption(), color = colors.textSecondary)
         }
         UpdateManager.Phase.Downloading -> Text(
             "ডাউনলোড ${state.progress}%",
             style = AppTextStyles.caption(),
-            color = colors.green
+            color = colors.primary
         )
         UpdateManager.Phase.Ready -> AppPill("ইনস্টলের জন্য প্রস্তুত")
         UpdateManager.Phase.UpToDate -> Text("সর্বশেষ সংস্করণ", style = AppTextStyles.caption(), color = colors.textSecondary)

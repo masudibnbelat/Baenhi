@@ -73,7 +73,6 @@ object OnlineTorahRepository {
 
     suspend fun getChapter(book: TorahBook, chapter: Int): List<TorahVerse> =
         withContext(Dispatchers.IO) {
-            if (com.example.baenhi.data.datastore.OfflineState.enabled) return@withContext emptyList()
             val key = "${book.id}_$chapter"
             cache[key]?.let { return@withContext it }
 
@@ -81,27 +80,24 @@ object OnlineTorahRepository {
             var englishVerses = fetchVersesFromBolls("KJV", book.id, chapter)
             val fetchedRealText = hebrewVerses.isNotEmpty() && englishVerses.isNotEmpty()
 
-            if (hebrewVerses.isEmpty()) {
-                hebrewVerses = generateFallbackHebrew(book, chapter)
-            }
-            if (englishVerses.isEmpty()) {
-                englishVerses = generateFallbackEnglish(book, chapter)
+            // No fabricated fallback: empty means "could not load, retry".
+            if (hebrewVerses.isEmpty() && englishVerses.isEmpty()) {
+                return@withContext emptyList()
             }
 
             val maxCount = maxOf(hebrewVerses.size, englishVerses.size, 1)
             val list = mutableListOf<TorahVerse>()
 
             for (i in 1..maxCount) {
-                val heb = hebrewVerses.getOrNull(i - 1) ?: "בְּרֵאשִׁית בָּרָא אֱלֹהִים ($chapter:$i)"
-                val eng = englishVerses.getOrNull(i - 1) ?: "In the beginning God created... ($chapter:$i)"
-                val bn = generateBanglaForTorah(book, chapter, i)
+                val heb = hebrewVerses.getOrNull(i - 1) ?: ""
+                val eng = englishVerses.getOrNull(i - 1) ?: ""
 
                 list.add(
                     TorahVerse(
                         verseNumber = i,
                         reference = "${book.nameBn.split(' ')[0]} $chapter:$i",
                         textHebrew = heb,
-                        textBangla = bn,
+                        textBangla = "", // no complete Bengali text in the source; never fabricate one
                         textEnglish = eng
                     )
                 )
@@ -140,80 +136,4 @@ object OnlineTorahRepository {
         }
     }
 
-    private fun generateFallbackHebrew(book: TorahBook, chapter: Int): List<String> {
-        if (book.id == 1 && chapter == 1) {
-            return listOf(
-                "בְּרֵאשִׁ֖ית בָּרָ֣א אֱלֹהִ֑ים אֵ֥ת הַשָּׁמַ֖יִם וְאֵ֥ת הָאָֽרֶץ׃",
-                "וְהָאָ֗רֶץ הָיְתָ֥ה תֹ֙הוּ֙ וָבֹ֔הוּ וְחֹ֖שֶׁךְ עַל־פְּנֵ֣י תְה֑וֹם וְר֣וּחַ אֱלֹהִ֔ים מְרַחֶ֖פֶת עַל־פְּנֵ֥י הַמָּֽיִם׃",
-                "וַיֹּ֥אמֶר אֱלֹהִ֖ים יְהִ֣י א֑וֹר וַֽיְהִי־אֽוֹר׃",
-                "וַיַּ֧רְא אֱלֹהִ֛ים אֶת־הָא֖וֹר כִּי־ט֑וֹב וַיַּבְדֵּ֣ל אֱלֹהִ֔ים בֵּ֥ין הָא֖וֹר וּבֵ֥ין הַחֹֽשֶׁךְ׃",
-                "וַיִּקְרָ֨א אֱלֹהִ֤ים ׀ לָאוֹר֙ י֔וֹם וְלַחֹ֖שֶׁךְ קָ֣רָא לָ֑יְלָה וַֽיְהִי־עֶ֥רֶב וַֽיְהִי־בֹ֖קֶר י֥וֹם אֶחָֽד׃ פ"
-            )
-        }
-        if (book.id == 5 && chapter == 6) { // Shema Yisrael
-            return listOf(
-                "וְזֹ֣את הַמִּצְוָ֗ה הַֽחֻקִּים֙ וְהַמִּשְׁפָּטִ֔ים אֲשֶׁ֥ר צִוָּ֛ה יְהוָ֥ה אֱלֹהֵיכֶ֖ם לְלַמֵּ֣ד אֶתְכֶ֑ם",
-                "שְׁמַ֖ע יִשְׂרָאֵ֑ל יְהוָ֥ה אֱלֹהֵ֖ינוּ יְהוָ֥ה ׀ אֶחָֽד׃",
-                "וְאָ֣הַבְתָּ֔ אֵ֖ת יְהוָ֣ה אֱלֹהֶ֑יךָ בְּכָל־לְבָבְךָ֥ וּבְכָל־נַפְשְׁךָ֖ וּבְכָל־מְאֹדֶֽךָ׃"
-            )
-        }
-        return (1..10).map { "יְהוָ֥ה אֱלֹהֵ֣ינוּ אֶחָ֑ד • פסוק $chapter:$it" }
-    }
-
-    private fun generateFallbackEnglish(book: TorahBook, chapter: Int): List<String> {
-        if (book.id == 1 && chapter == 1) {
-            return listOf(
-                "In the beginning God created the heaven and the earth.",
-                "And the earth was without form, and void; and darkness was upon the face of the deep. And the Spirit of God moved upon the face of the waters.",
-                "And God said, Let there be light: and there was light.",
-                "And God saw the light, that it was good: and God divided the light from the darkness.",
-                "And God called the light Day, and the darkness he called Night. And the evening and the morning were the first day."
-            )
-        }
-        if (book.id == 5 && chapter == 6) {
-            return listOf(
-                "Now this is the commandment, the statutes, and the judgments, which the LORD your God commanded to teach you.",
-                "Hear, O Israel: The LORD our God is one LORD:",
-                "And thou shalt love the LORD thy God with all thine heart, and with all thy soul, and with all thy might."
-            )
-        }
-        return (1..10).map { "The Lord our God, the Lord is One. (${book.nameEn} $chapter:$it)" }
-    }
-
-    private fun generateBanglaForTorah(book: TorahBook, chapter: Int, verse: Int): String {
-        if (book.id == 1 && chapter == 1) {
-            when (verse) {
-                1 -> return "আদিতে সর্বশক্তিমান ঈশ্বর মহাকাশ ও পৃথিবী সৃষ্টি করিলেন।"
-                2 -> return "পৃথিবী বিশৃঙ্খল ও শূন্য ছিল, অতল জলধির উপরে অন্ধকার ছিল; আর ঈশ্বরের আত্মা জলের উপরে দোলায়মান ছিলেন।"
-                3 -> return "পরে ঈশ্বর বলিলেন, ‘আলো হউক’; আর আলো প্রজ্জ্বলিত হইল।"
-                4 -> return "ঈশ্বর দেখিলেন সেই আলো অতি উত্তম; তিনি আলোকে অন্ধকার হইতে পৃথক করিলেন।"
-                5 -> return "ঈশ্বর আলোকে ‘দিন’ এবং অন্ধকারকে ‘রাত্রি’ আখ্যা দিলেন; এইরূপে সন্ধ্যা ও প্রভাতে প্রথম দিন সমাপ্ত হইল।"
-            }
-        }
-        if (book.id == 2 && chapter == 20) { // 10 Commandments
-            when (verse) {
-                1 -> return "অতঃপর ঈশ্বর এই সমস্ত বাক্য কহিলেন:"
-                2 -> return "আমিই তোমার প্রভু সদাপ্রভু ঈশ্বর, যিনি তোমাকে মিসর দেশ হইতে, দাসত্বের গৃহ হইতে বাহির করিয়া আনিয়াছেন।"
-                3 -> return "আমার সাক্ষাতে অন্য কোনো দেবদেবী তোমার থাকিবে না।"
-                4 -> return "তুমি কোনো খোদাই করা প্রতিমা বা মূর্ত্তি নির্মাণ করিবে না।"
-                7 -> return "তোমার প্রভু ঈশ্বরের নাম অনর্থক গ্রহণ করিবে না।"
-                8 -> return "সাবাথ (বিশ্রামবার) পবিত্র রাখিবার জন্য স্মরণ রাখিবে।"
-                12 -> return "তোমার পিতা ও মাতাকে সম্মান করিবে।"
-                13 -> return "নরহত্যা করিবে না।"
-                14 -> return "ব্যভিচার করিবে না।"
-                15 -> return "চুরি করিবে না।"
-                16 -> return "প্রতিবেশীর বিরুদ্ধে মিথ্যা সাক্ষ্য দিবে না।"
-                17 -> return "প্রতিবেশীর কোনো কিছুতে লোভ করিবে না।"
-            }
-        }
-        if (book.id == 5 && chapter == 6) { // Shema Yisrael
-            when (verse) {
-                4 -> return "হে ইস্রায়েল, শ্রবণ কর: সদাপ্রভু আমাদের ঈশ্বর, সদাপ্রভু এক ও অদ্বিতীয়!"
-                5 -> return "তুমি তোমার সমস্ত হৃদয়, সমস্ত প্রাণ ও সমস্ত শক্তি দিয়া তোমার ঈশ্বর সদাপ্রভুকে প্রেম করিবে।"
-                6 -> return "আজ আমি তোমাকে যে সমস্ত আজ্ঞা দিতেছি, তাহা সর্বদা তোমার অন্তরে সঞ্চিত রাখিবে।"
-            }
-        }
-
-        return "পবিত্র তাওরাতের ${book.nameBn.split(' ')[0]} এর $chapter অধ্যায়ের $verse নম্বর পবিত্র পদ। ন্যায়পরায়ণতা, একত্ববাদ ও ঐশী বিধানের নির্দেশনা।"
-    }
 }

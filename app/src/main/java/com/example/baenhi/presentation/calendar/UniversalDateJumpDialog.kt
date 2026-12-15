@@ -36,6 +36,7 @@ import com.example.baenhi.presentation.common.AppDialog
 import com.example.baenhi.presentation.common.AppDialogStyle
 import com.example.baenhi.ui.theme.rememberAppColors
 import com.example.baenhi.utils.NumberUtils
+import com.example.baenhi.ui.theme.Palette
 import java.time.LocalDate
 
 /**
@@ -121,7 +122,7 @@ fun UniversalDateJumpDialog(
                 val isSelected = selectedCalendar == index
                 Surface(
                     shape = RoundedCornerShape(10.dp),
-                    color = if (isSelected) colors.green else Color.Transparent,
+                    color = if (isSelected) colors.primary else Color.Transparent,
                     modifier = Modifier
                         .weight(1f)
                         .clickable {
@@ -137,7 +138,7 @@ fun UniversalDateJumpDialog(
                         text = title,
                         fontSize = 14.sp,
                         fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
-                        color = if (isSelected) Color.White else colors.textSecondary,
+                        color = if (isSelected) Palette.OnPrimary else colors.textSecondary,
                         textAlign = TextAlign.Center,
                         modifier = Modifier.padding(vertical = 8.dp)
                     )
@@ -166,8 +167,8 @@ fun UniversalDateJumpDialog(
                 // Previous Year Button
                 Surface(
                     shape = CircleShape,
-                    color = colors.greenPillBg,
-                    border = BorderStroke(1.dp, colors.green.copy(alpha = 0.35f)),
+                    color = colors.primaryPillBg,
+                    border = BorderStroke(1.dp, colors.primary.copy(alpha = 0.35f)),
                     modifier = Modifier
                         .clickable {
                             when (selectedCalendar) {
@@ -181,7 +182,7 @@ fun UniversalDateJumpDialog(
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.ArrowBack,
                             contentDescription = "পূর্ববর্তী বছর",
-                            tint = colors.green,
+                            tint = colors.primary,
                             modifier = Modifier.size(18.dp)
                         )
                     }
@@ -190,8 +191,8 @@ fun UniversalDateJumpDialog(
                 // Current Year Display (Clickable to pick any year)
                 Surface(
                     shape = RoundedCornerShape(14.dp),
-                    color = colors.greenPillBg,
-                    border = BorderStroke(1.2.dp, colors.green),
+                    color = colors.primaryPillBg,
+                    border = BorderStroke(1.2.dp, colors.primary),
                     modifier = Modifier
                         .padding(horizontal = 12.dp)
                         .clickable { showYearGridDialog = true }
@@ -210,12 +211,12 @@ fun UniversalDateJumpDialog(
                             text = NumberUtils.formatNumber(curYear, isBn),
                             fontSize = 18.sp,
                             fontWeight = FontWeight.Bold,
-                            color = colors.green
+                            color = colors.primary
                         )
                         Icon(
                             imageVector = Icons.Default.Edit,
                             contentDescription = "বছর বাছুন",
-                            tint = colors.green,
+                            tint = colors.primary,
                             modifier = Modifier.size(15.dp)
                         )
                     }
@@ -224,8 +225,8 @@ fun UniversalDateJumpDialog(
                 // Next Year Button
                 Surface(
                     shape = CircleShape,
-                    color = colors.greenPillBg,
-                    border = BorderStroke(1.dp, colors.green.copy(alpha = 0.35f)),
+                    color = colors.primaryPillBg,
+                    border = BorderStroke(1.dp, colors.primary.copy(alpha = 0.35f)),
                     modifier = Modifier
                         .clickable {
                             when (selectedCalendar) {
@@ -239,7 +240,7 @@ fun UniversalDateJumpDialog(
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.ArrowForward,
                             contentDescription = "পরবর্তী বছর",
-                            tint = colors.green,
+                            tint = colors.primary,
                             modifier = Modifier.size(18.dp)
                         )
                     }
@@ -286,8 +287,8 @@ fun UniversalDateJumpDialog(
 
                             Surface(
                                 shape = RoundedCornerShape(12.dp),
-                                color = if (isCurMonth) colors.green else colors.screenBg,
-                                border = BorderStroke(1.dp, if (isCurMonth) colors.green else colors.border),
+                                color = if (isCurMonth) colors.primary else colors.screenBg,
+                                border = BorderStroke(1.dp, if (isCurMonth) colors.primary else colors.border),
                                 modifier = Modifier
                                     .weight(1f)
                                     .clickable {
@@ -299,7 +300,7 @@ fun UniversalDateJumpDialog(
                                     text = monthName,
                                     fontSize = 12.5.sp,
                                     fontWeight = if (isCurMonth) FontWeight.Bold else FontWeight.Medium,
-                                    color = if (isCurMonth) Color.White else colors.textPrimary,
+                                    color = if (isCurMonth) Palette.OnPrimary else colors.textPrimary,
                                     textAlign = TextAlign.Center,
                                     maxLines = 1,
                                     overflow = TextOverflow.Ellipsis,
@@ -349,7 +350,7 @@ fun UniversalDateJumpDialog(
                         text = if (isBn) "বছর নির্বাচন করুন" else "Select Year",
                         fontSize = 16.sp,
                         fontWeight = FontWeight.Bold,
-                        color = colors.green
+                        color = colors.primary
                     )
 
                     LazyVerticalGrid(
@@ -363,8 +364,8 @@ fun UniversalDateJumpDialog(
                             val isSelected = yearItem == curYear
                             Surface(
                                 shape = RoundedCornerShape(10.dp),
-                                color = if (isSelected) colors.green else colors.screenBg,
-                                border = BorderStroke(1.dp, if (isSelected) colors.green else colors.border),
+                                color = if (isSelected) colors.primary else colors.screenBg,
+                                border = BorderStroke(1.dp, if (isSelected) colors.primary else colors.border),
                                 modifier = Modifier.clickable {
                                     when (selectedCalendar) {
                                         0 -> banglaYear = yearItem
@@ -378,7 +379,7 @@ fun UniversalDateJumpDialog(
                                     text = NumberUtils.formatNumber(yearItem, isBn),
                                     fontSize = 14.sp,
                                     fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal,
-                                    color = if (isSelected) Color.White else colors.textPrimary,
+                                    color = if (isSelected) Palette.OnPrimary else colors.textPrimary,
                                     textAlign = TextAlign.Center,
                                     modifier = Modifier.padding(vertical = 8.dp)
                                 )
@@ -387,7 +388,7 @@ fun UniversalDateJumpDialog(
                     }
 
                     TextButton(onClick = { showYearGridDialog = false }) {
-                        Text(if (isBn) "বাতিল" else "Cancel", color = colors.green)
+                        Text(if (isBn) "বাতিল" else "Cancel", color = colors.primary)
                     }
                 }
             }

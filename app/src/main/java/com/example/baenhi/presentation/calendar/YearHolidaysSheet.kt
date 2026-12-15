@@ -27,6 +27,7 @@ import com.example.baenhi.domain.calendar.BanglaCalendarEngine
 import com.example.baenhi.domain.calendar.Holiday
 import com.example.baenhi.domain.calendar.HolidayType
 import com.example.baenhi.utils.NumberUtils
+import com.example.baenhi.ui.theme.Palette
 import java.time.LocalDate
 import java.time.format.TextStyle
 import java.util.Locale
@@ -193,7 +194,7 @@ fun YearHolidaysSheet(
                                     text = NumberUtils.formatNumber(date.dayOfMonth, useBengali),
                                     style = MaterialTheme.typography.titleMedium,
                                     fontWeight = FontWeight.Bold,
-                                    color = Color.White
+                                    color = Palette.OnPrimary
                                 )
                                 Text(
                                     text = date.month.getDisplayName(
@@ -201,7 +202,7 @@ fun YearHolidaysSheet(
                                         if (useBengali) Locale("bn", "BD") else Locale.ENGLISH
                                     ),
                                     style = MaterialTheme.typography.labelSmall,
-                                    color = Color.White.copy(alpha = 0.9f)
+                                    color = Palette.OnPrimary.copy(alpha = 0.9f)
                                 )
                             }
 

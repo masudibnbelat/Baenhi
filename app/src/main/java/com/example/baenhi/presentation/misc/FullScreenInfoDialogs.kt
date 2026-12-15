@@ -34,7 +34,10 @@ import com.example.baenhi.domain.prayer.PrayerTimesCalculator
 import com.example.baenhi.domain.calendar.HijriCalendarEngine
 import com.example.baenhi.data.datastore.LocalUserSettings
 import com.example.baenhi.domain.calendar.BangladeshSunTithiCalculator
+import com.example.baenhi.presentation.common.ModalCloseFooter
+import com.example.baenhi.presentation.common.ModalHeader
 import com.example.baenhi.ui.theme.Palette
+import com.example.baenhi.presentation.common.ModalBackHandler
 
 // =========================================================================
 // 1. জোয়ার ভাটা পূর্ণাঙ্গ ফুল-স্ক্রিন মডেল (Full Screen Tide Dialog)
@@ -165,6 +168,7 @@ fun FullScreenTideDialog(
         onDismissRequest = onDismiss,
         properties = DialogProperties(usePlatformDefaultWidth = false)
     ) {
+        ModalBackHandler(onDismiss)
         Surface(
             modifier = Modifier
                 .fillMaxSize()
@@ -173,44 +177,25 @@ fun FullScreenTideDialog(
             color = colors.screenBg
         ) {
             Column(modifier = Modifier.fillMaxSize()) {
-                // Clean Header - No top close icon
-                Surface(
-                    color = colors.headerBg,
-                    shadowElevation = 2.dp,
-                    modifier = Modifier.fillMaxWidth()
-                ) {
-                    Column(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(horizontal = 20.dp, vertical = 14.dp)
-                    ) {
-                        Text(
-                            text = "জোয়ার ভাটা সময়সূচি ও তথ্য",
-                            fontSize = 20.sp,
-                            fontWeight = FontWeight.Bold,
-                            color = colors.green
-                        )
-                        Text(
-                            text = "উপকূল ও নদীবন্দরের জোয়ার-ভাটার আনুমানিক ধারণা (নমুনা সময়)",
-                            fontSize = 12.5.sp,
-                            color = colors.textSecondary
-                        )
-                    }
-                }
+                ModalHeader(
+                    title = "জোয়ার ভাটা সময়সূচি ও তথ্য",
+                    subtitle = "উপকূল ও নদীবন্দরের জোয়ার-ভাটার আনুমানিক ধারণা (নমুনা সময়)",
+                    onDismiss = onDismiss
+                )
 
                 // Scrollable content
                 LazyColumn(
                     modifier = Modifier
                         .fillMaxWidth()
                         .weight(1f)
-                        .padding(horizontal = 16.dp),
+                        .padding(horizontal = com.example.baenhi.ui.theme.percentWidth(0.045f).coerceIn(14.dp, 32.dp)),
                     contentPadding = PaddingValues(top = 12.dp, bottom = 16.dp),
                     verticalArrangement = Arrangement.spacedBy(14.dp)
                 ) {
                     item {
                         Surface(
                             shape = RoundedCornerShape(12.dp),
-                            color = colors.todayPeachBg,
+                            color = colors.todayBg,
                             modifier = Modifier.fillMaxWidth()
                         ) {
                             Text(
@@ -243,8 +228,8 @@ fun FullScreenTideDialog(
                                     onClick = { selectedIndex = index },
                                     label = { Text(item.locationNameBn, fontSize = 13.sp) },
                                     colors = FilterChipDefaults.filterChipColors(
-                                        selectedContainerColor = colors.green,
-                                        selectedLabelColor = Color.White
+                                        selectedContainerColor = colors.primary,
+                                        selectedLabelColor = Palette.OnPrimary
                                     )
                                 )
                             }
@@ -256,7 +241,7 @@ fun FullScreenTideDialog(
                         Card(
                             shape = RoundedCornerShape(16.dp),
                             colors = CardDefaults.cardColors(containerColor = colors.cardBg),
-                            border = BorderStroke(1.dp, if (isDark) Palette.Emerald400.copy(alpha = 0.4f) else colors.divider),
+                            border = BorderStroke(1.dp, if (isDark) Palette.Red400.copy(alpha = 0.4f) else colors.divider),
                             modifier = Modifier.fillMaxWidth()
                         ) {
                             Column(modifier = Modifier.padding(16.dp)) {
@@ -276,13 +261,13 @@ fun FullScreenTideDialog(
                                     )
                                     Surface(
                                         shape = RoundedCornerShape(8.dp),
-                                        color = colors.greenPillBg
+                                        color = colors.primaryPillBg
                                     ) {
                                         Text(
                                             text = currentTide.zoneTypeBn,
                                             fontSize = 11.sp,
                                             fontWeight = FontWeight.Medium,
-                                            color = colors.green,
+                                            color = colors.primary,
                                             modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
                                             maxLines = 1
                                         )
@@ -294,7 +279,7 @@ fun FullScreenTideDialog(
                                     text = currentTide.tidePhaseBn,
                                     fontSize = 13.5.sp,
                                     fontWeight = FontWeight.SemiBold,
-                                    color = Palette.SkySea
+                                    color = Palette.RedAccent
                                 )
                                 Spacer(modifier = Modifier.height(14.dp))
 
@@ -372,7 +357,7 @@ fun FullScreenTideDialog(
                                     text = "🌊 জোয়ার-ভাটা সম্পর্কে গুরুত্বপূর্ণ নিয়মাবলী:",
                                     fontSize = 15.sp,
                                     fontWeight = FontWeight.Bold,
-                                    color = colors.green
+                                    color = colors.primary
                                 )
                                 Spacer(modifier = Modifier.height(10.dp))
                                 Text(
@@ -407,12 +392,12 @@ fun FullScreenTideDialog(
                                     text = "• সতর্কতা:",
                                     fontSize = 13.5.sp,
                                     fontWeight = FontWeight.Bold,
-                                    color = Palette.CoralRed
+                                    color = Palette.ErrorRed
                                 )
                                 Text(
                                     text = "সাগরে গোসল করার সবচেয়ে নিরাপদ সময় হলো জোয়ারের আগমন মুহূর্ত। ভাটা শুরু হলে সমুদ্রের স্রোত মানুষকে গভীরের দিকে টেনে নিয়ে যায়।",
                                     fontSize = 12.5.sp,
-                                    color = Palette.CoralRed,
+                                    color = Palette.ErrorRed,
                                     lineHeight = 18.sp,
                                     modifier = Modifier.padding(start = 12.dp, top = 2.dp)
                                 )
@@ -421,29 +406,7 @@ fun FullScreenTideDialog(
                     }
                 }
 
-                // Bottom Action Bar with Red Close Button
-                Surface(
-                    color = colors.cardBg,
-                    shadowElevation = 8.dp,
-                    modifier = Modifier.fillMaxWidth()
-                ) {
-                    Button(
-                        onClick = onDismiss,
-                        colors = ButtonDefaults.buttonColors(containerColor = Palette.CoralRed),
-                        shape = RoundedCornerShape(14.dp),
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(horizontal = 16.dp, vertical = 10.dp)
-                            .height(50.dp)
-                    ) {
-                        Text(
-                            text = "বন্ধ করুন",
-                            color = Color.White,
-                            fontSize = 16.sp,
-                            fontWeight = FontWeight.Bold
-                        )
-                    }
-                }
+                ModalCloseFooter(onDismiss = onDismiss)
             }
         }
     }
@@ -464,8 +427,8 @@ private fun TideStageBox(
 
     Surface(
         shape = RoundedCornerShape(12.dp),
-        color = if (isHighTide) Palette.SkySea.copy(alpha = 0.12f) else Palette.SunPeach.copy(alpha = 0.12f),
-        border = BorderStroke(1.dp, if (isHighTide) Palette.SkySea.copy(alpha = 0.3f) else Palette.SunPeach.copy(alpha = 0.3f)),
+        color = if (isHighTide) Palette.RedAccent.copy(alpha = 0.12f) else Palette.LightRedAccent.copy(alpha = 0.12f),
+        border = BorderStroke(1.dp, if (isHighTide) Palette.RedAccent.copy(alpha = 0.3f) else Palette.LightRedAccent.copy(alpha = 0.3f)),
         modifier = modifier
     ) {
         Column(
@@ -476,7 +439,7 @@ private fun TideStageBox(
                 text = stageName,
                 fontSize = 11.5.sp,
                 fontWeight = FontWeight.SemiBold,
-                color = if (isHighTide) Palette.SkySea else Palette.SunPeach,
+                color = if (isHighTide) Palette.RedAccent else Palette.LightRedAccent,
                 maxLines = 1
             )
             Text(
@@ -594,6 +557,7 @@ fun FullScreenEclipseDialog(
         onDismissRequest = onDismiss,
         properties = DialogProperties(usePlatformDefaultWidth = false)
     ) {
+        ModalBackHandler(onDismiss)
         Surface(
             modifier = Modifier
                 .fillMaxSize()
@@ -602,37 +566,18 @@ fun FullScreenEclipseDialog(
             color = colors.screenBg
         ) {
             Column(modifier = Modifier.fillMaxSize()) {
-                // Clean Header - No top close icon
-                Surface(
-                    color = colors.headerBg,
-                    shadowElevation = 2.dp,
-                    modifier = Modifier.fillMaxWidth()
-                ) {
-                    Column(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(horizontal = 20.dp, vertical = 14.dp)
-                    ) {
-                        Text(
-                            text = "গ্রহণ বিবরণ ২০২৬ (সূর্য ও চন্দ্রগ্রহণ)",
-                            fontSize = 20.sp,
-                            fontWeight = FontWeight.Bold,
-                            color = colors.green
-                        )
-                        Text(
-                            text = "২০২৬ সালের সকল মহাজাগতিক গ্রহণ, বাংলাদেশ সময়সূচি ও বৈজ্ঞানিক তথ্য",
-                            fontSize = 12.5.sp,
-                            color = colors.textSecondary
-                        )
-                    }
-                }
+                ModalHeader(
+                    title = "গ্রহণ বিবরণ ২০২৬ (সূর্য ও চন্দ্রগ্রহণ)",
+                    subtitle = "২০২৬ সালের সকল মহাজাগতিক গ্রহণ, বাংলাদেশ সময়সূচি ও বৈজ্ঞানিক তথ্য",
+                    onDismiss = onDismiss
+                )
 
                 // Scrollable Content
                 LazyColumn(
                     modifier = Modifier
                         .fillMaxWidth()
                         .weight(1f)
-                        .padding(horizontal = 16.dp),
+                        .padding(horizontal = com.example.baenhi.ui.theme.percentWidth(0.045f).coerceIn(14.dp, 32.dp)),
                     contentPadding = PaddingValues(top = 12.dp, bottom = 16.dp),
                     verticalArrangement = Arrangement.spacedBy(14.dp)
                 ) {
@@ -642,7 +587,7 @@ fun FullScreenEclipseDialog(
                             colors = CardDefaults.cardColors(containerColor = colors.cardBg),
                             border = BorderStroke(
                                 1.5.dp,
-                                if (eclipse.isVisibleFromBangladesh) colors.green else colors.divider
+                                if (eclipse.isVisibleFromBangladesh) colors.primary else colors.divider
                             ),
                             modifier = Modifier.fillMaxWidth()
                         ) {
@@ -661,13 +606,13 @@ fun FullScreenEclipseDialog(
                                     )
                                     Surface(
                                         shape = RoundedCornerShape(8.dp),
-                                        color = if (eclipse.isVisibleFromBangladesh) colors.greenPillBg else colors.divider.copy(alpha = 0.5f)
+                                        color = if (eclipse.isVisibleFromBangladesh) colors.primaryPillBg else colors.divider.copy(alpha = 0.5f)
                                     ) {
                                         Text(
                                             text = if (eclipse.isVisibleFromBangladesh) "🇧🇩 বাংলাদেশে দৃশ্যমান" else "অন্য দেশে দৃশ্যমান",
                                             fontSize = 11.5.sp,
                                             fontWeight = FontWeight.Bold,
-                                            color = if (eclipse.isVisibleFromBangladesh) colors.green else colors.textSecondary,
+                                            color = if (eclipse.isVisibleFromBangladesh) colors.primary else colors.textSecondary,
                                             modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
                                         )
                                     }
@@ -678,7 +623,7 @@ fun FullScreenEclipseDialog(
                                     text = "তারিখ: ${eclipse.dateBn}",
                                     fontSize = 13.5.sp,
                                     fontWeight = FontWeight.Medium,
-                                    color = if (isDark) Color(0xFF38BDF8) else Palette.SkySea
+                                    color = if (isDark) Palette.RedHighlightSoft else Palette.RedAccent
                                 )
                                 Text(
                                     text = "ধরন: ${eclipse.typeBn}",
@@ -713,7 +658,7 @@ fun FullScreenEclipseDialog(
                                 Spacer(modifier = Modifier.height(10.dp))
                                 Surface(
                                     shape = RoundedCornerShape(10.dp),
-                                    color = if (isDark) Color(0xFF1E293B) else Palette.Slate100,
+                                    color = if (isDark) Palette.DarkSurface300 else Palette.Neutral100,
                                     modifier = Modifier.fillMaxWidth()
                                 ) {
                                     Text(
@@ -741,7 +686,7 @@ fun FullScreenEclipseDialog(
                                     text = "⚠️ গ্রহণ দেখার বৈজ্ঞানিক সতর্কতা ও ধর্মীয় নির্দেশনা:",
                                     fontSize = 14.5.sp,
                                     fontWeight = FontWeight.Bold,
-                                    color = colors.green
+                                    color = colors.primary
                                 )
                                 Spacer(modifier = Modifier.height(6.dp))
                                 Text(
@@ -769,29 +714,7 @@ fun FullScreenEclipseDialog(
                     }
                 }
 
-                // Bottom Action Bar with Red Close Button
-                Surface(
-                    color = colors.cardBg,
-                    shadowElevation = 8.dp,
-                    modifier = Modifier.fillMaxWidth()
-                ) {
-                    Button(
-                        onClick = onDismiss,
-                        colors = ButtonDefaults.buttonColors(containerColor = Palette.CoralRed),
-                        shape = RoundedCornerShape(14.dp),
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(horizontal = 16.dp, vertical = 10.dp)
-                            .height(50.dp)
-                    ) {
-                        Text(
-                            text = "বন্ধ করুন",
-                            color = Color.White,
-                            fontSize = 16.sp,
-                            fontWeight = FontWeight.Bold
-                        )
-                    }
-                }
+                ModalCloseFooter(onDismiss = onDismiss)
             }
         }
     }
@@ -844,7 +767,7 @@ fun FullScreenIftarDialog(
             else ->
                 HijriCalendarEngine.toLocalDate(hijriToday.year + 1, 9, 1, userSettings.hijriAdjustment)
         }
-        val weekdaysBn = listOf("সোম", "মঙ্গল", "বুধ", "বৃহঃ", "শুক্র", "শনি", "রবি")
+        val weekdaysBn = listOf("সোমবার", "মঙ্গলবার", "বুধবার", "বৃহস্পতিবার", "শুক্রবার", "শনিবার", "রবিবার")
         (1..30).map { i ->
             val date = ramadanStart.plusDays((i - 1).toLong())
             val calc = PrayerTimesCalculator.calculate(selectedDistrict, date.atTime(12, 0))
@@ -869,6 +792,7 @@ fun FullScreenIftarDialog(
         onDismissRequest = onDismiss,
         properties = DialogProperties(usePlatformDefaultWidth = false)
     ) {
+        ModalBackHandler(onDismiss)
         Surface(
             modifier = Modifier
                 .fillMaxSize()
@@ -877,48 +801,18 @@ fun FullScreenIftarDialog(
             color = colors.screenBg
         ) {
             Column(modifier = Modifier.fillMaxSize()) {
-                // Header with Back Button
-                Surface(
-                    color = colors.headerBg,
-                    shadowElevation = 2.dp,
-                    modifier = Modifier.fillMaxWidth()
-                ) {
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(horizontal = 12.dp, vertical = 10.dp),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        IconButton(onClick = onDismiss) {
-                            Icon(
-                                imageVector = Icons.Default.ArrowBack,
-                                contentDescription = "Back",
-                                tint = colors.textPrimary
-                            )
-                        }
-                        Spacer(modifier = Modifier.width(6.dp))
-                        Column {
-                            Text(
-                                text = "আজকের সেহরি ও ইফতারের সময়সূচি",
-                                fontSize = 18.sp,
-                                fontWeight = FontWeight.Bold,
-                                color = colors.green
-                            )
-                            Text(
-                                text = "আজ $todayDateFormatted • জেলা: $selectedDistrict",
-                                fontSize = 12.sp,
-                                color = colors.textSecondary
-                            )
-                        }
-                    }
-                }
+                ModalHeader(
+                    title = "আজকের সেহরি ও ইফতারের সময়সূচি",
+                    subtitle = "আজ $todayDateFormatted • জেলা: $selectedDistrict",
+                    onDismiss = onDismiss
+                )
 
                 // Scrollable Content
                 LazyColumn(
                     modifier = Modifier
                         .fillMaxWidth()
                         .weight(1f)
-                        .padding(horizontal = 14.dp),
+                        .padding(horizontal = com.example.baenhi.ui.theme.percentWidth(0.045f).coerceIn(14.dp, 32.dp)),
                     contentPadding = PaddingValues(top = 10.dp, bottom = 12.dp),
                     verticalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
@@ -937,8 +831,8 @@ fun FullScreenIftarDialog(
                                     onClick = { selectedDistrict = dist },
                                     label = { Text(dist, fontSize = 12.sp) },
                                     colors = FilterChipDefaults.filterChipColors(
-                                        selectedContainerColor = colors.green,
-                                        selectedLabelColor = Color.White
+                                        selectedContainerColor = colors.primary,
+                                        selectedLabelColor = Palette.OnPrimary
                                     )
                                 )
                             }
@@ -950,34 +844,38 @@ fun FullScreenIftarDialog(
                         Card(
                             shape = RoundedCornerShape(16.dp),
                             colors = CardDefaults.cardColors(containerColor = colors.cardBg),
-                            border = BorderStroke(1.5.dp, colors.green.copy(alpha = 0.5f)),
+                            border = BorderStroke(1.5.dp, colors.primary.copy(alpha = 0.5f)),
                             modifier = Modifier.fillMaxWidth()
                         ) {
                             Column(modifier = Modifier.padding(14.dp)) {
                                 Row(
                                     modifier = Modifier.fillMaxWidth(),
-                                    horizontalArrangement = Arrangement.SpaceBetween,
+                                    horizontalArrangement = Arrangement.spacedBy(10.dp),
                                     verticalAlignment = Alignment.CenterVertically
                                 ) {
-                                    Row(verticalAlignment = Alignment.CenterVertically) {
+                                    Row(
+                                        verticalAlignment = Alignment.CenterVertically,
+                                        modifier = Modifier.weight(1f)
+                                    ) {
                                         Text(text = "🌙", fontSize = 18.sp)
                                         Spacer(modifier = Modifier.width(6.dp))
                                         Text(
                                             text = "আজকের লাইভ আপডেট ($selectedDistrict)",
                                             fontSize = 15.sp,
                                             fontWeight = FontWeight.Bold,
-                                            color = colors.green
+                                            color = colors.primary,
+                                            softWrap = true
                                         )
                                     }
                                     Surface(
                                         shape = RoundedCornerShape(8.dp),
-                                        color = colors.greenPillBg
+                                        color = colors.primaryPillBg
                                     ) {
                                         Text(
                                             text = todayDateFormatted,
                                             fontSize = 11.5.sp,
                                             fontWeight = FontWeight.Medium,
-                                            color = colors.green,
+                                            color = colors.primary,
                                             modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
                                         )
                                     }
@@ -992,7 +890,7 @@ fun FullScreenIftarDialog(
                                     // Sehri Card
                                     Surface(
                                         shape = RoundedCornerShape(12.dp),
-                                        color = if (isDark) Color(0xFF134E4A) else Color(0xFFCCFBF1),
+                                        color = if (isDark) Palette.Red900 else Palette.PaleRedLight,
                                         modifier = Modifier.weight(1f)
                                     ) {
                                         Column(
@@ -1003,19 +901,19 @@ fun FullScreenIftarDialog(
                                                 text = "সেহরি শেষ সময়",
                                                 fontSize = 12.sp,
                                                 fontWeight = FontWeight.SemiBold,
-                                                color = if (isDark) Palette.Emerald300 else Palette.Emerald600
+                                                color = if (isDark) Palette.Red300 else Palette.Red600
                                             )
                                             Spacer(modifier = Modifier.height(4.dp))
                                             Text(
                                                 text = todayCalc.sehriTimeBn,
                                                 fontSize = 20.sp,
                                                 fontWeight = FontWeight.ExtraBold,
-                                                color = if (isDark) Color.White else Color(0xFF134E4A)
+                                                color = if (isDark) Palette.OnPrimary else Palette.Red900
                                             )
                                             Text(
                                                 text = "ফজর: ${todayCalc.prayerList.firstOrNull { it.nameEn == "Fajr" }?.startTimeStr ?: "০৪:২৫"}",
                                                 fontSize = 11.sp,
-                                                color = if (isDark) Palette.Emerald300 else Palette.Emerald600
+                                                color = if (isDark) Palette.Red300 else Palette.Red600
                                             )
                                         }
                                     }
@@ -1023,7 +921,7 @@ fun FullScreenIftarDialog(
                                     // Iftar Card
                                     Surface(
                                         shape = RoundedCornerShape(12.dp),
-                                        color = if (isDark) Color(0xFF78350F) else Color(0xFFFEF3C7),
+                                        color = if (isDark) Palette.DeepRedButton else Palette.PaleRedLight,
                                         modifier = Modifier.weight(1f)
                                     ) {
                                         Column(
@@ -1034,19 +932,19 @@ fun FullScreenIftarDialog(
                                                 text = "ইফতার ও মাগরিব",
                                                 fontSize = 12.sp,
                                                 fontWeight = FontWeight.SemiBold,
-                                                color = if (isDark) Palette.WarmGold else Palette.SunPeach
+                                                color = if (isDark) Palette.PaleRed else Palette.LightRedAccent
                                             )
                                             Spacer(modifier = Modifier.height(4.dp))
                                             Text(
                                                 text = todayCalc.iftarTimeBn,
                                                 fontSize = 20.sp,
                                                 fontWeight = FontWeight.ExtraBold,
-                                                color = if (isDark) Color.White else Color(0xFF92400E)
+                                                color = if (isDark) Palette.OnPrimary else Palette.Red800
                                             )
                                             Text(
                                                 text = "সূর্যাস্ত: ${todayCalc.sunsetTimeBn}",
                                                 fontSize = 11.sp,
-                                                color = if (isDark) Palette.WarmGold else Palette.SunPeach
+                                                color = if (isDark) Palette.PaleRed else Palette.LightRedAccent
                                             )
                                         }
                                     }
@@ -1068,7 +966,7 @@ fun FullScreenIftarDialog(
                                     text = "🤲 রোজার নিয়ত ও ইফতারের দোয়া",
                                     fontSize = 14.sp,
                                     fontWeight = FontWeight.Bold,
-                                    color = colors.green
+                                    color = colors.primary
                                 )
                                 Spacer(modifier = Modifier.height(8.dp))
 
@@ -1081,7 +979,7 @@ fun FullScreenIftarDialog(
                                 Text(
                                     text = "اَللّٰهُمَّ لَكَ صُمْتُ وَعَلَى رِزْقِكَ اَفْطَرْتُ",
                                     fontSize = 15.sp,
-                                    color = colors.green,
+                                    color = colors.primary,
                                     lineHeight = 22.sp,
                                     softWrap = true,
                                     modifier = Modifier.padding(vertical = 3.dp)
@@ -1120,11 +1018,11 @@ fun FullScreenIftarDialog(
                     item {
                         Surface(
                             shape = RoundedCornerShape(10.dp),
-                            color = colors.greenPillBg,
+                            color = colors.primaryPillBg,
                             modifier = Modifier.fillMaxWidth()
                         ) {
                             Text(
-                                text = "📍 ঢাকার সময়ের সাথে সমন্বয়: চট্টগ্রাম (-৫ মি), সিলেট (-৬ মি), খুলনা (+৪ মি), রাজশাহী (+৭ মি), রংপুর (+৩ মি), বরিশাল (+১ মি)।",
+                                text = "📍 সময়গুলো নির্বাচিত জেলার অক্ষাংশ-দ্রাঘিমাংশ অনুযায়ী সূর্যের অবস্থান থেকে হিসাব করা। সেহরি শেষ = ফজর শুরুর ৫ মিনিট আগে, ইফতার = সূর্যাস্ত/মাগরিব।",
                                 fontSize = 11.5.sp,
                                 color = colors.textPrimary,
                                 lineHeight = 16.sp,
@@ -1140,77 +1038,102 @@ fun FullScreenIftarDialog(
                             text = "রমজানুল মুবারক পূর্ণাঙ্গ সময়সূচি",
                             fontSize = 14.sp,
                             fontWeight = FontWeight.Bold,
-                            color = colors.green,
+                            color = colors.primary,
                             modifier = Modifier.padding(top = 4.dp, bottom = 2.dp)
                         )
                     }
 
                     items(ramadanSchedule) { day ->
                         Surface(
-                            shape = RoundedCornerShape(10.dp),
+                            shape = RoundedCornerShape(14.dp),
                             color = colors.cardBg,
-                            border = BorderStroke(1.dp, colors.divider),
+                            border = BorderStroke(1.dp, colors.border),
                             modifier = Modifier.fillMaxWidth()
                         ) {
-                            Row(
+                            Column(
                                 modifier = Modifier
                                     .fillMaxWidth()
-                                    .padding(horizontal = 12.dp, vertical = 8.dp),
-                                horizontalArrangement = Arrangement.SpaceBetween,
-                                verticalAlignment = Alignment.CenterVertically
+                                    .padding(
+                                        horizontal = com.example.baenhi.ui.theme.percentWidth(0.04f).coerceIn(12.dp, 20.dp),
+                                        vertical = 10.dp
+                                    ),
+                                verticalArrangement = Arrangement.spacedBy(8.dp)
                             ) {
-                                Row(verticalAlignment = Alignment.CenterVertically) {
+                                Row(
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.spacedBy(10.dp)
+                                ) {
                                     Surface(
                                         shape = CircleShape,
-                                        color = colors.greenPillBg,
-                                        modifier = Modifier.size(28.dp)
+                                        color = colors.primaryPillBg,
+                                        modifier = Modifier.size(34.dp)
                                     ) {
                                         Box(contentAlignment = Alignment.Center) {
                                             Text(
                                                 text = NumberUtils.toBengaliDigits(day.dayNumber),
-                                                fontSize = 12.sp,
+                                                fontSize = 13.sp,
                                                 fontWeight = FontWeight.Bold,
-                                                color = colors.green
+                                                color = colors.primary
                                             )
                                         }
                                     }
-                                    Spacer(modifier = Modifier.width(8.dp))
-                                    Column {
+                                    Column(Modifier.weight(1f)) {
                                         Text(
-                                            text = "${day.dayNumber} রমজান (${day.weekdayBn})",
-                                            fontSize = 13.sp,
-                                            fontWeight = FontWeight.SemiBold,
-                                            color = colors.textPrimary
+                                            text = "${NumberUtils.toBengaliDigits(day.dayNumber)} রমজান • ${day.weekdayBn}",
+                                            fontSize = 14.sp,
+                                            fontWeight = FontWeight.Bold,
+                                            color = colors.textPrimary,
+                                            softWrap = true
                                         )
                                         Text(
-                                            text = day.phaseBn,
-                                            fontSize = 10.5.sp,
-                                            color = colors.textSecondary
+                                            text = "${day.englishDateBn} • ${day.phaseBn}",
+                                            fontSize = 12.sp,
+                                            color = colors.textSecondary,
+                                            softWrap = true
                                         )
                                     }
                                 }
-
                                 Row(
-                                    horizontalArrangement = Arrangement.spacedBy(14.dp),
-                                    verticalAlignment = Alignment.CenterVertically
+                                    modifier = Modifier.fillMaxWidth(),
+                                    horizontalArrangement = Arrangement.spacedBy(10.dp)
                                 ) {
-                                    Column(horizontalAlignment = Alignment.End) {
-                                        Text("সেহরি শেষ", fontSize = 10.sp, color = colors.textSecondary)
-                                        Text(
-                                            text = day.sehriEndBn,
-                                            fontSize = 13.sp,
-                                            fontWeight = FontWeight.Bold,
-                                            color = if (isDark) Palette.Emerald300 else Palette.Emerald600
-                                        )
+                                    Surface(
+                                        shape = RoundedCornerShape(10.dp),
+                                        color = colors.primaryPillBg,
+                                        modifier = Modifier.weight(1f)
+                                    ) {
+                                        Column(
+                                            Modifier.fillMaxWidth().padding(horizontal = 10.dp, vertical = 7.dp),
+                                            horizontalAlignment = Alignment.CenterHorizontally
+                                        ) {
+                                            Text("সেহরি শেষ", fontSize = 11.sp, color = colors.textSecondary)
+                                            Text(
+                                                text = day.sehriEndBn,
+                                                fontSize = 15.sp,
+                                                fontWeight = FontWeight.Bold,
+                                                color = colors.primary,
+                                                softWrap = true
+                                            )
+                                        }
                                     }
-                                    Column(horizontalAlignment = Alignment.End) {
-                                        Text("ইফতার", fontSize = 10.sp, color = colors.textSecondary)
-                                        Text(
-                                            text = day.iftarTimeBn,
-                                            fontSize = 13.sp,
-                                            fontWeight = FontWeight.Bold,
-                                            color = if (isDark) Palette.SunPeach else Palette.SunPeach
-                                        )
+                                    Surface(
+                                        shape = RoundedCornerShape(10.dp),
+                                        color = colors.primaryPillBg,
+                                        modifier = Modifier.weight(1f)
+                                    ) {
+                                        Column(
+                                            Modifier.fillMaxWidth().padding(horizontal = 10.dp, vertical = 7.dp),
+                                            horizontalAlignment = Alignment.CenterHorizontally
+                                        ) {
+                                            Text("ইফতার", fontSize = 11.sp, color = colors.textSecondary)
+                                            Text(
+                                                text = day.iftarTimeBn,
+                                                fontSize = 15.sp,
+                                                fontWeight = FontWeight.Bold,
+                                                color = colors.primary,
+                                                softWrap = true
+                                            )
+                                        }
                                     }
                                 }
                             }
@@ -1218,29 +1141,7 @@ fun FullScreenIftarDialog(
                     }
                 }
 
-                // Compact Bottom Close Button
-                Surface(
-                    color = colors.cardBg,
-                    shadowElevation = 4.dp,
-                    modifier = Modifier.fillMaxWidth()
-                ) {
-                    Button(
-                        onClick = onDismiss,
-                        colors = ButtonDefaults.buttonColors(containerColor = colors.green),
-                        shape = RoundedCornerShape(12.dp),
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(horizontal = 14.dp, vertical = 8.dp)
-                            .height(46.dp)
-                    ) {
-                        Text(
-                            text = "ফিরে যান",
-                            color = Color.White,
-                            fontSize = 15.sp,
-                            fontWeight = FontWeight.Bold
-                        )
-                    }
-                }
+                ModalCloseFooter(onDismiss = onDismiss)
             }
         }
     }

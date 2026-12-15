@@ -58,7 +58,7 @@ fun ConfirmDialog(
                     .weight(1f)
                     .then(if (confirmTestTag != null) Modifier.testTag(confirmTestTag) else Modifier),
                 colors = ButtonDefaults.buttonColors(
-                    containerColor = if (destructive) colors.fridayColor else colors.green
+                    containerColor = if (destructive) colors.fridayColor else colors.primary
                 )
             ) { Text(confirmText) }
         }

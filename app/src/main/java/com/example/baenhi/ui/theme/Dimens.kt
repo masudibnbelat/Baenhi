@@ -70,40 +70,59 @@ fun currentWindowWidthSizeClass(): WindowWidthSizeClass {
     }
 }
 
-/** Returns the design tokens scaled for the current viewport. */
+/**
+ * Percent-of-screen sizing helpers.
+ *
+ * Sizes, margins and paddings across the app are expressed as a percentage
+ * of the device's width/height (clamped to sane dp ranges), so the layout
+ * scales smoothly on small phones, large phones, foldables and tablets
+ * instead of being tuned for one screen.
+ */
+@Composable
+@ReadOnlyComposable
+fun percentWidth(fraction: Float): Dp =
+    (LocalConfiguration.current.screenWidthDp * fraction).dp
+
+@Composable
+@ReadOnlyComposable
+fun percentHeight(fraction: Float): Dp =
+    (LocalConfiguration.current.screenHeightDp * fraction).dp
+
+/**
+ * Design tokens derived from the viewport size in percent:
+ * gutter 4.5% of width, card padding 4.5%, card gap 3%, section gap 5%,
+ * each clamped so text never gets cramped on tiny screens or lost on tablets.
+ */
 @Composable
 fun rememberAppDimens(): AppDimens {
-    return when (currentWindowWidthSizeClass()) {
-        WindowWidthSizeClass.COMPACT -> PhoneDimens
-        WindowWidthSizeClass.MEDIUM -> PhoneDimens.copy(
-            screenGutter = 24.dp,
-            sectionGap = 22.dp,
-            cardGap = 14.dp,
-            cardPadding = 20.dp,
-            contentMaxWidth = 720.dp,
-            heroArtwork = 168.dp
-        )
-        WindowWidthSizeClass.EXPANDED -> PhoneDimens.copy(
-            screenGutter = 32.dp,
-            sectionGap = 26.dp,
-            cardGap = 16.dp,
-            cardPadding = 24.dp,
-            cardPaddingCompact = 18.dp,
-            contentMaxWidth = 960.dp,
-            iconLarge = 26.dp,
-            heroArtwork = 196.dp
-        )
-    }
+    val config = LocalConfiguration.current
+    val width = config.screenWidthDp.toFloat()
+    fun pct(fraction: Float, min: Float, max: Float): Dp =
+        (width * fraction).coerceIn(min, max).dp
+    return PhoneDimens.copy(
+        screenGutter = pct(0.045f, 14f, 32f),
+        sectionGap = pct(0.05f, 16f, 26f),
+        cardGap = pct(0.03f, 10f, 16f),
+        cardPadding = pct(0.045f, 14f, 24f),
+        cardPaddingCompact = pct(0.04f, 12f, 18f),
+        contentMaxWidth = when (currentWindowWidthSizeClass()) {
+            WindowWidthSizeClass.COMPACT -> 640.dp
+            WindowWidthSizeClass.MEDIUM -> pct(0.92f, 600f, 720f)
+            WindowWidthSizeClass.EXPANDED -> pct(0.86f, 720f, 960f)
+        },
+        iconLarge = pct(0.065f, 22f, 26f),
+        heroArtwork = pct(0.36f, 120f, 196f)
+    )
 }
 
 /** Corner tokens shared by cards, pills, sheets and dialogs. */
 object AppShape {
-    val card = RoundedCornerShape(24.dp)
-    val cardLarge = RoundedCornerShape(28.dp)
-    val dialog = RoundedCornerShape(28.dp)
+    val card = RoundedCornerShape(20.dp)
+    val cardLarge = RoundedCornerShape(24.dp)
+    val dialog = RoundedCornerShape(24.dp)
     val pill = RoundedCornerShape(50)
-    val medium = RoundedCornerShape(16.dp)
-    val small = RoundedCornerShape(12.dp)
+    val medium = RoundedCornerShape(14.dp)
+    val small = RoundedCornerShape(10.dp)
 }
 
 /** Typography sizes used by bespoke composables (keeps fontSize literals in one place). */

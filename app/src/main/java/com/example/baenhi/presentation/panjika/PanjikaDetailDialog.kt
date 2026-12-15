@@ -32,6 +32,8 @@ import com.example.baenhi.domain.calendar.BanglaCalendarEngine
 import com.example.baenhi.domain.calendar.BangladeshSunTithiCalculator
 import com.example.baenhi.ui.theme.rememberAppColors
 import com.example.baenhi.utils.NumberUtils
+import com.example.baenhi.presentation.common.ModalHeader
+import com.example.baenhi.presentation.common.ModalBackHandler
 import java.time.LocalDate
 
 data class PanjikaViewData(
@@ -121,6 +123,7 @@ fun PanjikaDetailDialog(
             decorFitsSystemWindows = false
         )
     ) {
+        ModalBackHandler(onDismiss)
         Surface(
             modifier = Modifier
                 .fillMaxSize()
@@ -133,62 +136,26 @@ fun PanjikaDetailDialog(
                     .statusBarsPadding()
                     .navigationBarsPadding()
             ) {
-                // Header
-                Surface(
-                    color = colors.headerBg,
-                    shadowElevation = 2.dp
-                ) {
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(horizontal = 16.dp, vertical = 12.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.SpaceBetween
-                    ) {
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            Box(
-                                modifier = Modifier
-                                    .size(38.dp)
-                                    .clip(CircleShape)
-                                    .background(colors.green.copy(alpha = 0.15f)),
-                                contentAlignment = Alignment.Center
-                            ) {
-                                Text("📜", fontSize = 20.sp)
-                            }
-                            Spacer(modifier = Modifier.width(12.dp))
-                            Column {
-                                Text(
-                                    text = "বিশুদ্ধ বাংলা পঞ্জিকা",
-                                    fontSize = 18.sp,
-                                    fontWeight = FontWeight.Bold,
-                                    color = colors.textPrimary
-                                )
-                                Text(
-                                    text = "${NumberUtils.formatNumber(bangla.day, true)} ${BanglaCalendarEngine.MONTHS_BN[bangla.month - 1]} ${NumberUtils.formatNumber(bangla.year, true)} বঙ্গাব্দ",
-                                    fontSize = 12.5.sp,
-                                    color = colors.green
-                                )
-                            }
-                        }
-
-                        IconButton(onClick = onDismiss) {
-                            Icon(
-                                imageVector = Icons.Default.Close,
-                                contentDescription = "Close",
-                                tint = colors.textPrimary
-                            )
-                        }
-                    }
-                }
+                ModalHeader(
+                    title = "বিশুদ্ধ বাংলা পঞ্জিকা",
+                    subtitle = "${NumberUtils.formatNumber(bangla.day, true)} ${BanglaCalendarEngine.MONTHS_BN[bangla.month - 1]} ${NumberUtils.formatNumber(bangla.year, true)} বঙ্গাব্দ • $districtName",
+                    onDismiss = onDismiss
+                )
 
                 // Scrollable Panjika Content
                 Column(
                     modifier = Modifier
                         .fillMaxSize()
                         .verticalScroll(rememberScrollState())
-                        .padding(16.dp),
+                        .padding(horizontal = com.example.baenhi.ui.theme.percentWidth(0.045f).coerceIn(14.dp, 32.dp), vertical = 14.dp),
                     verticalArrangement = Arrangement.spacedBy(14.dp)
                 ) {
+                    Text(
+                        text = "তিথি, নক্ষত্র, যোগ ও করণ প্রতিদিন সূর্য-চন্দ্রের অবস্থান থেকে জ্যোতির্বিজ্ঞান গণনায় (বিশুদ্ধ সিদ্ধান্ত পদ্ধতি) জেলার সূর্যোদয় অনুযায়ী হিসাব করা হয় — তাই প্রতিদিন নিজে নিজে হালনাগাদ হয়, পুরনো ছাপা পঞ্জিকার মতো মেয়াদ শেষ হয় না।",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = colors.textSecondary,
+                        softWrap = true
+                    )
                     // Action Bar: Copy Button & Share Button
                     Row(
                         modifier = Modifier.fillMaxWidth(),
@@ -201,7 +168,7 @@ fun PanjikaDetailDialog(
                                 clipboard.setPrimaryClip(clip)
                                 Toast.makeText(context, "সম্পূর্ণ পঞ্জিকা কপি করা হয়েছে! 📋", Toast.LENGTH_SHORT).show()
                             },
-                            colors = ButtonDefaults.buttonColors(containerColor = colors.green),
+                            colors = ButtonDefaults.buttonColors(containerColor = colors.primary),
                             shape = RoundedCornerShape(12.dp),
                             modifier = Modifier
                                 .weight(1f)
@@ -227,14 +194,14 @@ fun PanjikaDetailDialog(
                         Column(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .padding(16.dp),
+                                .padding(horizontal = com.example.baenhi.ui.theme.percentWidth(0.045f).coerceIn(14.dp, 32.dp), vertical = 14.dp),
                             verticalArrangement = Arrangement.spacedBy(10.dp)
                         ) {
                             Text(
                                 text = "তিথি, পক্ষ ও নক্ষত্র বিবরণ",
                                 fontSize = 16.sp,
                                 fontWeight = FontWeight.Bold,
-                                color = colors.green
+                                color = colors.primary
                             )
                             HorizontalDivider(color = colors.divider, thickness = 0.8.dp)
 
@@ -255,14 +222,14 @@ fun PanjikaDetailDialog(
                         Column(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .padding(16.dp),
+                                .padding(horizontal = com.example.baenhi.ui.theme.percentWidth(0.045f).coerceIn(14.dp, 32.dp), vertical = 14.dp),
                             verticalArrangement = Arrangement.spacedBy(10.dp)
                         ) {
                             Text(
                                 text = "সূর্যোদয়, সূর্যাস্ত ও রাশি",
                                 fontSize = 16.sp,
                                 fontWeight = FontWeight.Bold,
-                                color = colors.green
+                                color = colors.primary
                             )
                             HorizontalDivider(color = colors.divider, thickness = 0.8.dp)
 
@@ -282,14 +249,14 @@ fun PanjikaDetailDialog(
                         Column(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .padding(16.dp),
+                                .padding(horizontal = com.example.baenhi.ui.theme.percentWidth(0.045f).coerceIn(14.dp, 32.dp), vertical = 14.dp),
                             verticalArrangement = Arrangement.spacedBy(10.dp)
                         ) {
                             Text(
                                 text = "শুভ মুহূর্ত ও বর্জনীয় কাল",
                                 fontSize = 16.sp,
                                 fontWeight = FontWeight.Bold,
-                                color = colors.green
+                                color = colors.primary
                             )
                             HorizontalDivider(color = colors.divider, thickness = 0.8.dp)
 

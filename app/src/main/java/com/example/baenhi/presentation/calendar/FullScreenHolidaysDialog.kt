@@ -133,7 +133,7 @@ fun FullScreenHolidaysDialog(
                 singleLine = true,
                 shape = RoundedCornerShape(12.dp),
                 colors = OutlinedTextFieldDefaults.colors(
-                    focusedBorderColor = colors.green,
+                    focusedBorderColor = colors.primary,
                     unfocusedBorderColor = colors.divider,
                     focusedContainerColor = colors.cardBg,
                     unfocusedContainerColor = colors.cardBg
@@ -145,7 +145,7 @@ fun FullScreenHolidaysDialog(
                     val isYrSelected = selectedYear == yr
                     Surface(
                         shape = RoundedCornerShape(10.dp),
-                        color = if (isYrSelected) colors.green else colors.cardBg,
+                        color = if (isYrSelected) colors.primary else colors.cardBg,
                         modifier = Modifier.clickable { selectedYear = yr }
                     ) {
                         Text(
@@ -174,8 +174,7 @@ fun FullScreenHolidaysDialog(
             state = listState,
             modifier = Modifier
                 .fillMaxWidth()
-                .weight(1f)
-                .padding(horizontal = 16.dp),
+                .weight(1f),
             contentPadding = PaddingValues(top = 4.dp, bottom = 16.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp)
         ) {
@@ -197,7 +196,7 @@ fun FullScreenHolidaysDialog(
 
                             Surface(
                                 shape = RoundedCornerShape(14.dp),
-                                color = if (isDark) Color(0xFF06331C) else Palette.Emerald50,
+                                color = if (isDark) Palette.DarkRedTint else Palette.Red50,
                                 modifier = Modifier.fillMaxWidth()
                             ) {
                                 Row(
@@ -215,23 +214,23 @@ fun FullScreenHolidaysDialog(
                                             modifier = Modifier
                                                 .size(38.dp)
                                                 .clip(CircleShape)
-                                                .background(Palette.Emerald500),
+                                                .background(Palette.Red500),
                                             contentAlignment = Alignment.Center
                                         ) {
                                             Icon(
                                                 imageVector = Icons.Default.EventAvailable,
                                                 contentDescription = null,
-                                                tint = Color.White,
+                                                tint = Palette.OnPrimary,
                                                 modifier = Modifier.size(22.dp)
                                             )
                                         }
                                         Spacer(modifier = Modifier.width(12.dp))
-                                        Column {
+                                        Column(Modifier.weight(1f)) {
                                             Text(
                                                 text = "পরবর্তী ছুটি: ${nextHoliday.second.nameBn}",
                                                 fontSize = 15.sp,
                                                 fontWeight = FontWeight.Bold,
-                                                color = Palette.Emerald500
+                                                color = Palette.Red500
                                             )
                                             val mName = bengaliMonths[nextHoliday.first.monthValue - 1]
                                             val dNum = NumberUtils.formatNumber(nextHoliday.first.dayOfMonth, true)
@@ -258,7 +257,7 @@ fun FullScreenHolidaysDialog(
                                         Icon(
                                             imageVector = Icons.Default.ArrowDownward,
                                             contentDescription = "Jump to Next Holiday",
-                                            tint = Palette.Emerald500
+                                            tint = Palette.Red500
                                         )
                                     }
                                 }
@@ -270,7 +269,7 @@ fun FullScreenHolidaysDialog(
                             val daysPassed = ChronoUnit.DAYS.between(lastPastHoliday.first, today)
                             Surface(
                                 shape = RoundedCornerShape(14.dp),
-                                color = if (isDark) Color(0xFF331417) else Palette.CoralRedContainer,
+                                color = if (isDark) Palette.DarkRedTintStrong else Palette.ErrorContainer,
                                 modifier = Modifier.fillMaxWidth()
                             ) {
                                 Row(
@@ -283,23 +282,23 @@ fun FullScreenHolidaysDialog(
                                         modifier = Modifier
                                             .size(38.dp)
                                             .clip(CircleShape)
-                                            .background(Palette.CoralRed),
+                                            .background(Palette.ErrorRed),
                                         contentAlignment = Alignment.Center
                                     ) {
                                         Icon(
                                             imageVector = Icons.Default.History,
                                             contentDescription = null,
-                                            tint = Color.White,
+                                            tint = Palette.OnPrimary,
                                             modifier = Modifier.size(22.dp)
                                         )
                                     }
                                     Spacer(modifier = Modifier.width(12.dp))
-                                    Column {
+                                    Column(Modifier.weight(1f)) {
                                         Text(
                                             text = "সর্বশেষ ছুটি: ${lastPastHoliday.second.nameBn}",
                                             fontSize = 14.5.sp,
                                             fontWeight = FontWeight.Bold,
-                                            color = Palette.CoralRed
+                                            color = Palette.ErrorRed
                                         )
                                         val mName = bengaliMonths[lastPastHoliday.first.monthValue - 1]
                                         val dNum = NumberUtils.formatNumber(lastPastHoliday.first.dayOfMonth, true)
@@ -324,17 +323,16 @@ fun FullScreenHolidaysDialog(
 
                 // Strict User Requirement:
                 // "jegulo suti gece segulo red color hobe baki gula green color bg"
-                val cardBg = if (isPast) {
-                    if (isDark) Color(0xFF2D1416) else Palette.CoralRedContainer
-                } else {
-                    if (isDark) Color(0xFF0F2B1C) else Palette.Emerald50
-                }
+                val cardBg = colors.cardBg
 
-                val accentColor = if (isPast) Palette.CoralRed else Palette.Emerald500
+                val accentColor = if (isPast) Palette.ErrorRed else Palette.Red500
 
                 Surface(
-                    shape = RoundedCornerShape(14.dp),
+                    shape = RoundedCornerShape(16.dp),
                     color = cardBg,
+                    border = androidx.compose.foundation.BorderStroke(
+                        1.dp, if (isCurrentDay) colors.primary else colors.border
+                    ),
                     modifier = Modifier.fillMaxWidth()
                 ) {
                     Column(
@@ -360,7 +358,7 @@ fun FullScreenHolidaysDialog(
                                     },
                                     fontSize = 11.5.sp,
                                     fontWeight = FontWeight.Bold,
-                                    color = Color.White,
+                                    color = Palette.OnPrimary,
                                     modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
                                 )
                             }
@@ -403,7 +401,7 @@ fun FullScreenHolidaysDialog(
                                     text = holiday.nameBn,
                                     fontSize = 16.5.sp,
                                     fontWeight = FontWeight.Bold,
-                                    color = accentColor,
+                                    color = colors.textPrimary,
                                     lineHeight = 22.sp,
                                     softWrap = true
                                 )
@@ -423,11 +421,11 @@ fun FullScreenHolidaysDialog(
                             Surface(
                                 shape = RoundedCornerShape(10.dp),
                                 color = accentColor.copy(alpha = if (isDark) 0.25f else 0.12f),
-                                modifier = Modifier.padding(start = 4.dp)
+                                modifier = Modifier.padding(start = 4.dp).width(com.example.baenhi.ui.theme.percentWidth(0.17f).coerceIn(56.dp, 76.dp))
                             ) {
                                 Column(
                                     horizontalAlignment = Alignment.CenterHorizontally,
-                                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp)
+                                    modifier = Modifier.fillMaxWidth().padding(horizontal = 6.dp, vertical = 6.dp)
                                 ) {
                                     Text(
                                         text = NumberUtils.formatNumber(date.dayOfMonth, true),

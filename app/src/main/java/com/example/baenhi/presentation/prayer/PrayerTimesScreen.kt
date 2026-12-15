@@ -110,30 +110,11 @@ fun PrayerTimesScreen(
         )
     }
 
-    // Atmospheric gradient background adapting to Light & Dark green themes
-    val screenGradient = if (colors.isDark) {
-        Brush.verticalGradient(
-            colors = listOf(
-                Color(0xFF042F2E), // Deep dark teal/cyan
-                Color(0xFF07241F),
-                Color(0xFF0A1F13),
-                colors.screenBg
-            )
-        )
-    } else {
-        Brush.verticalGradient(
-            colors = listOf(
-                colors.greenPillBg,
-                colors.headerBg,
-                colors.screenBg
-            )
-        )
-    }
 
     Column(
         modifier = modifier
             .fillMaxSize()
-            .background(screenGradient)
+            .background(colors.screenBg)
             .statusBarsPadding()
             .testTag("prayer_times_screen")
     ) {
@@ -154,8 +135,8 @@ fun PrayerTimesScreen(
                     // Location Button on Top Left
                     Surface(
                         shape = RoundedCornerShape(20.dp),
-                        color = if (colors.isDark) colors.greenPillBg else colors.cardBg,
-                        border = BorderStroke(1.dp, if (colors.isDark) colors.green.copy(alpha = 0.35f) else colors.divider),
+                        color = if (colors.isDark) colors.primaryPillBg else colors.cardBg,
+                        border = BorderStroke(1.dp, if (colors.isDark) colors.primary.copy(alpha = 0.35f) else colors.divider),
                         modifier = Modifier.clickable { showDistrictDialog = true }
                     ) {
                         Row(
@@ -166,7 +147,7 @@ fun PrayerTimesScreen(
                             Icon(
                                 imageVector = Icons.Default.LocationOn,
                                 contentDescription = null,
-                                tint = colors.green,
+                                tint = colors.primary,
                                 modifier = Modifier.size(16.dp)
                             )
                             Text(
@@ -192,7 +173,7 @@ fun PrayerTimesScreen(
                         Surface(
                             shape = RoundedCornerShape(14.dp),
                             color = Color(currentReligion.primaryColorHex).copy(alpha = if (colors.isDark) 0.22f else 0.12f),
-                            border = BorderStroke(1.2.dp, Color(currentReligion.primaryColorHex).copy(alpha = 0.6f)),
+                            border = BorderStroke(1.dp, Color(currentReligion.primaryColorHex).copy(alpha = 0.4f)),
                             modifier = Modifier
                                 .clickable { showReligionMenu = true }
                                 .testTag("top_religion_picker_btn")
@@ -258,6 +239,18 @@ fun PrayerTimesScreen(
                         }
                     }
                 }
+            }
+
+            // Thin red gradient line under the header (the only gradient on
+            // this page — everything else stays flat).
+            item {
+                Box(
+                    Modifier
+                        .fillMaxWidth()
+                        .height(3.dp)
+                        .clip(RoundedCornerShape(50))
+                        .background(Brush.horizontalGradient(colors.headerGradientColors))
+                )
             }
 
             // 2. CONDITIONAL RELIGION SCREENS
@@ -341,7 +334,7 @@ fun PrayerTimesScreen(
                             .size(260.dp, 160.dp)
                             .align(Alignment.TopCenter)
                     ) {
-                        val strokeWidth = 14.dp.toPx()
+                        val strokeWidth = 7.dp.toPx() // thin arc
                         val arcRadiusPx = arcRadiusDp.toPx()
                         val centerXPx = size.width / 2
                         val centerYPx = 130.dp.toPx()
@@ -351,7 +344,7 @@ fun PrayerTimesScreen(
 
                         // Track arc: True half circle (180 to 360 deg)
                         drawArc(
-                            color = if (colors.isDark) Color.White.copy(alpha = 0.12f) else colors.green.copy(alpha = 0.15f),
+                            color = if (colors.isDark) Palette.OnPrimary.copy(alpha = 0.08f) else colors.primary.copy(alpha = 0.10f),
                             startAngle = 180f,
                             sweepAngle = 180f,
                             useCenter = false,
@@ -362,25 +355,7 @@ fun PrayerTimesScreen(
 
                         // Active sweep arc: Half circle prayer remaining progress
                         drawArc(
-                            brush = if (colors.isDark) {
-                                Brush.horizontalGradient(
-                                    colors = listOf(
-                                        Palette.Emerald500,
-                                        Palette.Emerald400,
-                                        Color(0xFF38BDF8),
-                                        Palette.SunPeach
-                                    )
-                                )
-                            } else {
-                                Brush.horizontalGradient(
-                                    colors = listOf(
-                                        colors.green,
-                                        Palette.Emerald500,
-                                        Palette.Emerald500,
-                                        Palette.SunPeach
-                                    )
-                                )
-                            },
+                            brush = Brush.horizontalGradient(colors.headerGradientColors),
                             startAngle = 180f,
                             sweepAngle = 180f * progress,
                             useCenter = false,
@@ -431,17 +406,17 @@ fun PrayerTimesScreen(
                                 fontWeight = FontWeight.Bold,
                                 color = colors.textPrimary,
                                 textAlign = TextAlign.Center,
-                                maxLines = 1,
-                                softWrap = false
+                                maxLines = 2,
+                                softWrap = true
                             )
                             Text(
                                 text = part2,
                                 fontSize = 13.5.sp,
                                 fontWeight = FontWeight.SemiBold,
-                                color = if (part2.contains("নিষিদ্ধ") || part2.contains("Forbidden")) Palette.CoralRed else colors.textSecondary,
+                                color = if (part2.contains("নিষিদ্ধ") || part2.contains("Forbidden")) Palette.ErrorRed else colors.textSecondary,
                                 textAlign = TextAlign.Center,
-                                maxLines = 1,
-                                softWrap = false
+                                maxLines = 2,
+                                softWrap = true
                             )
                         } else if (waktName.length > 16 && waktName.contains(" ")) {
                             val words = waktName.split(" ")
@@ -454,8 +429,8 @@ fun PrayerTimesScreen(
                                 fontWeight = FontWeight.Bold,
                                 color = colors.textPrimary,
                                 textAlign = TextAlign.Center,
-                                maxLines = 1,
-                                softWrap = false
+                                maxLines = 2,
+                                softWrap = true
                             )
                             Text(
                                 text = line2,
@@ -463,8 +438,8 @@ fun PrayerTimesScreen(
                                 fontWeight = FontWeight.Bold,
                                 color = colors.textPrimary,
                                 textAlign = TextAlign.Center,
-                                maxLines = 1,
-                                softWrap = false
+                                maxLines = 2,
+                                softWrap = true
                             )
                         } else {
                             Text(
@@ -473,8 +448,8 @@ fun PrayerTimesScreen(
                                 fontWeight = FontWeight.Bold,
                                 color = colors.textPrimary,
                                 textAlign = TextAlign.Center,
-                                maxLines = 1,
-                                softWrap = false
+                                maxLines = 2,
+                                softWrap = true
                             )
                         }
                         Text(
@@ -499,7 +474,7 @@ fun PrayerTimesScreen(
                     Surface(
                         shape = RoundedCornerShape(18.dp),
                         color = colors.cardBg,
-                        border = BorderStroke(1.dp, if (colors.isDark) Palette.Emerald400.copy(alpha = 0.35f) else colors.divider),
+                        border = BorderStroke(1.dp, if (colors.isDark) colors.border else colors.divider),
                         modifier = Modifier.weight(1f)
                     ) {
                         Row(
@@ -520,9 +495,9 @@ fun PrayerTimesScreen(
                                     text = if (isBn) prayerResult.sehriTimeBn else prayerResult.sehriTimeEn,
                                     fontSize = 14.5.sp,
                                     fontWeight = FontWeight.Bold,
-                                    color = if (colors.isDark) Palette.Emerald300 else Palette.Emerald600,
+                                    color = if (colors.isDark) Palette.Red300 else Palette.Red600,
                                     maxLines = 1,
-                                    softWrap = false
+                                    softWrap = true
                                 )
                             }
                         }
@@ -532,7 +507,7 @@ fun PrayerTimesScreen(
                     Surface(
                         shape = RoundedCornerShape(18.dp),
                         color = colors.cardBg,
-                        border = BorderStroke(1.dp, if (colors.isDark) Palette.SunPeach.copy(alpha = 0.35f) else colors.divider),
+                        border = BorderStroke(1.dp, if (colors.isDark) colors.border else colors.divider),
                         modifier = Modifier.weight(1f)
                     ) {
                         Row(
@@ -553,9 +528,9 @@ fun PrayerTimesScreen(
                                     text = if (isBn) prayerResult.iftarTimeBn else prayerResult.iftarTimeEn,
                                     fontSize = 14.5.sp,
                                     fontWeight = FontWeight.Bold,
-                                    color = if (colors.isDark) Palette.SunPeach else Palette.SunPeach,
+                                    color = if (colors.isDark) Palette.LightRedAccent else Palette.LightRedAccent,
                                     maxLines = 1,
-                                    softWrap = false
+                                    softWrap = true
                                 )
                             }
                         }
@@ -579,7 +554,7 @@ fun PrayerTimesScreen(
                         prayerResult.prayerList.forEachIndexed { index, item ->
                             val isCurrent = item.isCurrent
                             val rowBg = if (isCurrent) {
-                                colors.greenPillBg
+                                colors.primaryPillBg
                             } else {
                                 Color.Transparent
                             }
@@ -619,7 +594,7 @@ fun PrayerTimesScreen(
                                         text = waktName,
                                         fontSize = 16.sp,
                                         fontWeight = if (isCurrent) FontWeight.Bold else FontWeight.Medium,
-                                        color = if (isCurrent) colors.green else colors.textPrimary
+                                        color = if (isCurrent) colors.primary else colors.textPrimary
                                     )
                                 }
 
@@ -646,15 +621,15 @@ fun PrayerTimesScreen(
                                         text = timeRange,
                                         fontSize = 15.sp,
                                         fontWeight = if (isCurrent) FontWeight.Bold else FontWeight.Normal,
-                                        color = if (isCurrent) colors.green else colors.textSecondary,
+                                        color = if (isCurrent) colors.primary else colors.textSecondary,
                                         letterSpacing = 0.5.sp
                                     )
 
                                     // Round Check/Radio indicator
                                     Surface(
                                         shape = CircleShape,
-                                        color = if (isCurrent) colors.green else Color.Transparent,
-                                        border = BorderStroke(1.5.dp, if (isCurrent) colors.green else colors.divider),
+                                        color = if (isCurrent) colors.primary else Color.Transparent,
+                                        border = BorderStroke(1.2.dp, if (isCurrent) colors.primary else colors.divider),
                                         modifier = Modifier.size(18.dp)
                                     ) {
                                         if (isCurrent) {
@@ -662,7 +637,7 @@ fun PrayerTimesScreen(
                                                 Icon(
                                                     imageVector = Icons.Default.Check,
                                                     contentDescription = null,
-                                                    tint = Color.White,
+                                                    tint = Palette.OnPrimary,
                                                     modifier = Modifier.size(12.dp)
                                                 )
                                             }
@@ -693,7 +668,7 @@ fun PrayerTimesScreen(
                     Surface(
                         shape = RoundedCornerShape(16.dp),
                         color = colors.cardBg,
-                        border = BorderStroke(1.dp, if (colors.isDark) Palette.SkySea.copy(alpha = 0.35f) else Palette.Emerald50),
+                        border = BorderStroke(1.dp, if (colors.isDark) colors.border else Palette.Red50),
                         modifier = Modifier.fillMaxWidth()
                     ) {
                         Column(
@@ -720,7 +695,7 @@ fun PrayerTimesScreen(
                                 text = if (isBn) prayerResult.tahajjudTimeBn else prayerResult.tahajjudTimeEn,
                                 fontSize = 16.5.sp,
                                 fontWeight = FontWeight.ExtraBold,
-                                color = if (colors.isDark) Palette.Emerald300 else Palette.SkySea
+                                color = if (colors.isDark) Palette.Red300 else Palette.RedAccent
                             )
                             // 3. Details below
                             Text(
@@ -736,7 +711,7 @@ fun PrayerTimesScreen(
                     Surface(
                         shape = RoundedCornerShape(16.dp),
                         color = colors.cardBg,
-                        border = BorderStroke(1.dp, if (colors.isDark) Palette.SunPeach.copy(alpha = 0.35f) else Palette.WarmGold),
+                        border = BorderStroke(1.dp, if (colors.isDark) colors.border else Palette.PaleRed),
                         modifier = Modifier.fillMaxWidth()
                     ) {
                         Column(
@@ -763,7 +738,7 @@ fun PrayerTimesScreen(
                                 text = if (isBn) prayerResult.chashtTimeBn else prayerResult.chashtTimeEn,
                                 fontSize = 16.5.sp,
                                 fontWeight = FontWeight.ExtraBold,
-                                color = if (colors.isDark) Palette.WarmGold else Palette.SunPeach
+                                color = if (colors.isDark) Palette.PaleRed else Palette.LightRedAccent
                             )
                             // 3. Details below
                             Text(
@@ -786,16 +761,16 @@ fun PrayerTimesScreen(
                 Surface(
                     shape = RoundedCornerShape(16.dp),
                     color = if (fastingStatus.isFastingForbidden) {
-                        if (colors.isDark) Palette.CoralRedOnContainer.copy(alpha = 0.35f) else Palette.CoralRedContainer
+                        if (colors.isDark) Palette.ErrorOnContainer.copy(alpha = 0.35f) else Palette.ErrorContainer
                     } else if (fastingStatus.isFastingRecommended) {
-                        if (colors.isDark) Color(0xFF064E3B).copy(alpha = 0.40f) else Palette.Emerald50
+                        if (colors.isDark) Palette.Red900.copy(alpha = 0.40f) else Palette.Red50
                     } else {
                         colors.cardBg
                     },
                     border = BorderStroke(
                         1.2.dp,
-                        if (fastingStatus.isFastingForbidden) Palette.CoralRed
-                        else if (fastingStatus.isFastingRecommended) Palette.Emerald500
+                        if (fastingStatus.isFastingForbidden) Palette.ErrorRed
+                        else if (fastingStatus.isFastingRecommended) Palette.Red500
                         else colors.divider
                     ),
                     modifier = Modifier
@@ -823,17 +798,17 @@ fun PrayerTimesScreen(
                                     text = if (isBn) "রোজার দিন ও নির্দেশিকা" else "Muslim Fasting Guide",
                                     fontSize = 13.5.sp,
                                     fontWeight = FontWeight.Bold,
-                                    color = if (fastingStatus.isFastingForbidden) Palette.CoralRed
-                                    else if (fastingStatus.isFastingRecommended) Palette.Emerald500
-                                    else colors.green
+                                    color = if (fastingStatus.isFastingForbidden) Palette.ErrorRed
+                                    else if (fastingStatus.isFastingRecommended) Palette.Red500
+                                    else colors.primary
                                 )
                             }
 
                             Surface(
                                 shape = RoundedCornerShape(8.dp),
-                                color = (if (fastingStatus.isFastingForbidden) Palette.CoralRed
-                                else if (fastingStatus.isFastingRecommended) Palette.Emerald500
-                                else colors.green).copy(alpha = 0.15f)
+                                color = (if (fastingStatus.isFastingForbidden) Palette.ErrorRed
+                                else if (fastingStatus.isFastingRecommended) Palette.Red500
+                                else colors.primary).copy(alpha = 0.15f)
                             ) {
                                 Text(
                                     text = when (fastingStatus.category) {
@@ -845,9 +820,9 @@ fun PrayerTimesScreen(
                                     },
                                     fontSize = 11.5.sp,
                                     fontWeight = FontWeight.Bold,
-                                    color = if (fastingStatus.isFastingForbidden) Palette.CoralRed
-                                    else if (fastingStatus.isFastingRecommended) Palette.Emerald500
-                                    else colors.green,
+                                    color = if (fastingStatus.isFastingForbidden) Palette.ErrorRed
+                                    else if (fastingStatus.isFastingRecommended) Palette.Red500
+                                    else colors.primary,
                                     modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
                                 )
                             }
@@ -872,7 +847,7 @@ fun PrayerTimesScreen(
                         Button(
                             onClick = { showFastingDialog = true },
                             shape = RoundedCornerShape(10.dp),
-                            colors = ButtonDefaults.buttonColors(containerColor = colors.green),
+                            colors = ButtonDefaults.buttonColors(containerColor = colors.primary),
                             contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp),
                             modifier = Modifier
                                 .fillMaxWidth()
@@ -882,7 +857,7 @@ fun PrayerTimesScreen(
                                 text = "কবে ও কেন রোজা রাখবেন (নিয়ম, হাদিস ও ফজিলত)",
                                 fontSize = 12.5.sp,
                                 fontWeight = FontWeight.Bold,
-                                color = Color.White
+                                color = Palette.OnPrimary
                             )
                         }
                     }
@@ -893,8 +868,8 @@ fun PrayerTimesScreen(
             item {
                 Surface(
                     shape = RoundedCornerShape(18.dp),
-                    color = if (colors.isDark) Palette.CoralRedOnContainer.copy(alpha = 0.22f) else Palette.CoralRedContainer,
-                    border = BorderStroke(1.2.dp, if (colors.isDark) Palette.CoralRed.copy(alpha = 0.45f) else Palette.CoralRedContainer),
+                    color = if (colors.isDark) Palette.ErrorOnContainer.copy(alpha = 0.22f) else Palette.ErrorContainer,
+                    border = BorderStroke(1.dp, if (colors.isDark) Palette.ErrorRed.copy(alpha = 0.45f) else Palette.ErrorContainer),
                     modifier = Modifier.fillMaxWidth()
                 ) {
                     Column(
@@ -914,18 +889,18 @@ fun PrayerTimesScreen(
                                     text = if (isBn) "সালাতের নিষিদ্ধ সময়সমূহ" else "Forbidden Prayer Times",
                                     fontSize = 16.sp,
                                     fontWeight = FontWeight.Bold,
-                                    color = if (colors.isDark) Palette.CoralRedDark else Palette.CoralRed
+                                    color = if (colors.isDark) Palette.ErrorDark else Palette.ErrorRed
                                 )
                                 Text(
                                     text = if (isBn) "এই ৩টি সময়ে যেকোনো সালাত আদায় করা কঠোরভাবে নিষেধ" else "Prohibited to perform prayer at these 3 specific times",
                                     fontSize = 12.sp,
-                                    color = if (colors.isDark) Color(0xFFFECACA).copy(alpha = 0.8f) else Color(0xFFB71C1C).copy(alpha = 0.8f)
+                                    color = if (colors.isDark) Palette.RedTextPale.copy(alpha = 0.8f) else Palette.Red700.copy(alpha = 0.8f)
                                 )
                             }
                         }
 
                         HorizontalDivider(
-                            color = if (colors.isDark) Palette.CoralRed.copy(alpha = 0.25f) else Palette.CoralRedContainer,
+                            color = if (colors.isDark) Palette.ErrorRed.copy(alpha = 0.25f) else Palette.ErrorContainer,
                             thickness = 1.dp
                         )
 
@@ -938,12 +913,12 @@ fun PrayerTimesScreen(
                                 modifier = Modifier
                                     .fillMaxWidth()
                                     .background(
-                                        color = if (colors.isDark) Color(0xFF991B1B).copy(alpha = 0.15f) else Color.White.copy(alpha = 0.6f),
+                                        color = if (colors.isDark) Palette.RedTextDeep.copy(alpha = 0.15f) else Palette.OnPrimary.copy(alpha = 0.6f),
                                         shape = RoundedCornerShape(12.dp)
                                     )
                                     .border(
                                         width = 0.8.dp,
-                                        color = if (colors.isDark) Palette.CoralRed.copy(alpha = 0.25f) else Palette.CoralRedContainer,
+                                        color = if (colors.isDark) Palette.ErrorRed.copy(alpha = 0.25f) else Palette.ErrorContainer,
                                         shape = RoundedCornerShape(12.dp)
                                     )
                                     .padding(horizontal = 14.dp, vertical = 10.dp),
@@ -954,7 +929,7 @@ fun PrayerTimesScreen(
                                     text = if (isBn) forbidden.titleBn else forbidden.titleEn,
                                     fontSize = 15.sp,
                                     fontWeight = FontWeight.Bold,
-                                    color = if (colors.isDark) Color(0xFFFEE2E2) else Color(0xFF991B1B)
+                                    color = if (colors.isDark) Palette.RedTextPale2 else Palette.RedTextDeep
                                 )
 
                                 // 2. Time
@@ -962,7 +937,7 @@ fun PrayerTimesScreen(
                                     text = if (isBn) forbidden.timeRangeBn else forbidden.timeRangeEn,
                                     fontSize = 16.5.sp,
                                     fontWeight = FontWeight.ExtraBold,
-                                    color = if (colors.isDark) Palette.CoralRedDark else Palette.CoralRed,
+                                    color = if (colors.isDark) Palette.ErrorDark else Palette.ErrorRed,
                                     letterSpacing = 0.5.sp
                                 )
 
@@ -972,7 +947,7 @@ fun PrayerTimesScreen(
                                         text = if (isBn) forbidden.subtitleBn else forbidden.subtitleEn,
                                         fontSize = 12.5.sp,
                                         lineHeight = 17.sp,
-                                        color = if (colors.isDark) Color(0xFFFECACA).copy(alpha = 0.85f) else Palette.CoralRedOnContainer
+                                        color = if (colors.isDark) Palette.RedTextPale.copy(alpha = 0.85f) else Palette.ErrorOnContainer
                                     )
                                 }
                             }
@@ -1006,7 +981,7 @@ fun PrayerTimesScreen(
                             Icon(
                                 imageVector = Icons.Default.MenuBook,
                                 contentDescription = null,
-                                tint = colors.green,
+                                tint = colors.primary,
                                 modifier = Modifier.size(18.dp)
                             )
                             Column {
@@ -1044,7 +1019,7 @@ fun PrayerTimesScreen(
                             Icon(
                                 imageVector = Icons.Default.AutoStories,
                                 contentDescription = null,
-                                tint = colors.green,
+                                tint = colors.primary,
                                 modifier = Modifier.size(18.dp)
                             )
                             Column {
@@ -1091,5 +1066,5 @@ private fun WaktCountdown(end: LocalDateTime, bn: Boolean) {
     val seconds = java.time.temporal.ChronoUnit.SECONDS.between(tick.withNano(0), end).coerceAtLeast(0L)
     val text = "%02d:%02d:%02d".format(java.util.Locale.ROOT, seconds / 3600, seconds / 60 % 60, seconds % 60)
     Text(if (bn) text.toBnDigits() else text, fontSize = 32.sp, fontWeight = FontWeight.ExtraBold,
-        color = rememberAppColors().green, letterSpacing = 1.sp)
+        color = rememberAppColors().primary, letterSpacing = 1.sp)
 }

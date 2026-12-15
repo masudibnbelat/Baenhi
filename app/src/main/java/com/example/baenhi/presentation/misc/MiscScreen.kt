@@ -37,7 +37,6 @@ import com.example.baenhi.data.datastore.LocalUserSettings
 import com.example.baenhi.domain.calendar.BangladeshHolidays
 import com.example.baenhi.presentation.calendar.FullScreenHolidaysDialog
 import com.example.baenhi.presentation.panjika.PanjikaDetailDialog
-import com.example.baenhi.presentation.scriptures.SacredTextsDialog
 import com.example.baenhi.presentation.scriptures.ScriptureType
 import com.example.baenhi.presentation.common.AppCard
 import com.example.baenhi.presentation.common.EmptyState
@@ -56,8 +55,6 @@ import java.time.temporal.ChronoUnit
 fun MiscScreen(
     onNavigateToHijriCalendar: () -> Unit,
     onNavigateToAgeCalculator: () -> Unit,
-    onNavigateToCaltape: () -> Unit,
-    onNavigateToCalculator: () -> Unit,
     onNavigateToSettings: (String) -> Unit,
     onNavigateToScripture: (ScriptureType) -> Unit = {},
     modifier: Modifier = Modifier
@@ -68,17 +65,11 @@ fun MiscScreen(
 
     var showHolidaysDialog by remember { mutableStateOf(false) }
     var showPanjikaDialog by remember { mutableStateOf(false) }
-    var showSacredTextsDialog by remember { mutableStateOf(false) }
-    var selectedScriptureType by remember { mutableStateOf(ScriptureType.QURAN) }
-    var showTideDialog by remember { mutableStateOf(false) }
-    var showEclipseDialog by remember { mutableStateOf(false) }
     var showIftarDialog by remember { mutableStateOf(false) }
     var showDateDiffDialog by remember { mutableStateOf(false) }
-    var showDayCountDialog by remember { mutableStateOf(false) }
     var showWorldClockDialog by remember { mutableStateOf(false) }
     var showCompassDialog by remember { mutableStateOf(false) }
     var showZakatDialog by remember { mutableStateOf(false) }
-    var showUnitConverter by remember { mutableStateOf(false) }
     var showBmiDialog by remember { mutableStateOf(false) }
     var showLoanDialog by remember { mutableStateOf(false) }
     var showTasbihDialog by remember { mutableStateOf(false) }
@@ -92,6 +83,11 @@ fun MiscScreen(
     var favorites by rememberSaveable { mutableStateOf(false) }
     val sections = if (isBn) listOf("ইসলামিক আমল", "তথ্য", "দৈনন্দিন কাজ", "ধর্মগ্রন্থ ও পঞ্জিকা")
         else listOf("Islamic utilities", "Information", "Everyday tools", "Scriptures & Panjika")
+    // Trimmed shelf: only tools with complete, real information stay.
+    // Removed: tide (sample times), eclipse (2026-only list), day counter
+    // (duplicate of date difference) and the summary-only scriptures
+    // (Bible/Injeel/Torah/Zabur/Bedh/Tripitaka/Mahabharata/Talmud) — the
+    // Quran is the only scripture here with the full text.
     val tools = listOf(
         ShelfTool(0,
             "ডিজিটাল তাসবিহ", "Digital Tasbih",
@@ -133,18 +129,6 @@ fun MiscScreen(
             onClick = { showHolidaysDialog = true }
         ),
         ShelfTool(1,
-            "জোয়ার ভাটা", "Tide Times",
-            icon = Icons.Filled.Waves,
-            testTag = "btn_info_tide",
-            onClick = { showTideDialog = true }
-        ),
-        ShelfTool(1,
-            "গ্রহণ বিবরণ", "Eclipse Details",
-            icon = Icons.Filled.BrightnessMedium,
-            testTag = "btn_info_eclipse",
-            onClick = { showEclipseDialog = true }
-        ),
-        ShelfTool(1,
             "ইফতারের সময়সূচি", "Sehri & Iftar",
             icon = Icons.Filled.NightsStay,
             testTag = "btn_info_iftar",
@@ -161,12 +145,6 @@ fun MiscScreen(
             icon = Icons.Filled.DateRange,
             testTag = "btn_util_date_diff",
             onClick = { showDateDiffDialog = true }
-        ),
-        ShelfTool(2,
-            "দিন গণনা", "Day Counter",
-            icon = Icons.Filled.CalendarMonth,
-            testTag = "btn_util_day_count",
-            onClick = { showDayCountDialog = true }
         ),
         ShelfTool(2,
             "সময় মণ্ডল", "World Clock",
@@ -187,12 +165,6 @@ fun MiscScreen(
             onClick = { showZakatDialog = true }
         ),
         ShelfTool(2,
-            "ইউনিট কনভার্টার", "Unit Converter",
-            icon = Icons.Filled.SwapHoriz,
-            testTag = "btn_util_units",
-            onClick = { showUnitConverter = true }
-        ),
-        ShelfTool(2,
             "বিএমআই (BMI)", "BMI Calculator",
             icon = Icons.Filled.MonitorWeight,
             testTag = "btn_util_bmi",
@@ -204,8 +176,6 @@ fun MiscScreen(
             testTag = "btn_util_loan",
             onClick = { showLoanDialog = true }
         ),
-        ShelfTool(2, "ক্যালকুলেটর", "Scientific calculator", Icons.Filled.Calculate, testTag = "btn_scientific", onClick = onNavigateToCalculator),
-        ShelfTool(2, "হিসাব খাতা", "CalTape", Icons.Filled.ReceiptLong, testTag = "btn_caltape", onClick = onNavigateToCaltape),
         ShelfTool(3,
             "পবিত্র কুরআন", "Holy Quran",
             emoji = "📖",
@@ -215,68 +185,28 @@ fun MiscScreen(
             }
         ),
         ShelfTool(3,
-            "পবিত্র বাইবেল", "Holy Bible",
+            "পবিত্র বাইবেল", "Holy Bible (online)",
             emoji = "✝️",
             testTag = "btn_scripture_bible",
-            onClick = {
-                onNavigateToScripture(ScriptureType.BIBLE)
-            }
+            onClick = { onNavigateToScripture(ScriptureType.BIBLE) }
         ),
         ShelfTool(3,
-            "পবিত্র ইঞ্জিল", "Holy Injeel",
-            emoji = "🕊️",
+            "পবিত্র ইঞ্জিল", "Injeel (online)",
+            emoji = "✝️",
             testTag = "btn_scripture_injeel",
-            onClick = {
-                onNavigateToScripture(ScriptureType.INJEEL)
-            }
+            onClick = { onNavigateToScripture(ScriptureType.INJEEL) }
         ),
         ShelfTool(3,
-            "পবিত্র তাওরাত", "Holy Torah",
+            "পবিত্র তাওরাত", "Torah (online)",
             emoji = "✡️",
             testTag = "btn_scripture_torah",
-            onClick = {
-                onNavigateToScripture(ScriptureType.TORAH)
-            }
+            onClick = { onNavigateToScripture(ScriptureType.TORAH) }
         ),
         ShelfTool(3,
-            "পবিত্র যাবুর", "Holy Zabur",
-            emoji = "📜",
+            "পবিত্র জবুর", "Zabur / Psalms (online)",
+            emoji = "🕊️",
             testTag = "btn_scripture_zabur",
-            onClick = {
-                onNavigateToScripture(ScriptureType.ZABUR)
-            }
-        ),
-        ShelfTool(3,
-            "পবিত্র বেদ", "Vedas",
-            emoji = "🕉️",
-            testTag = "btn_scripture_bedh",
-            onClick = {
-                onNavigateToScripture(ScriptureType.BEDH)
-            }
-        ),
-        ShelfTool(3,
-            "পবিত্র ত্রিপিটক", "Tripitaka",
-            emoji = "☸️",
-            testTag = "btn_scripture_tripitaka",
-            onClick = {
-                onNavigateToScripture(ScriptureType.TRIPITAKA)
-            }
-        ),
-        ShelfTool(3,
-            "মহাভারত ও গীতা", "Mahabharata & Gita",
-            emoji = "🏹",
-            testTag = "btn_scripture_mahabharata",
-            onClick = {
-                onNavigateToScripture(ScriptureType.MAHABHARATA)
-            }
-        ),
-        ShelfTool(3,
-            "পবিত্র তালমুদ", "Holy Talmud",
-            emoji = "🕎",
-            testTag = "btn_scripture_talmud",
-            onClick = {
-                onNavigateToScripture(ScriptureType.TALMUD)
-            }
+            onClick = { onNavigateToScripture(ScriptureType.ZABUR) }
         ),
         ShelfTool(3,
             "বাংলা পঞ্জিকা", "Bangla Panjika",
@@ -347,7 +277,7 @@ fun MiscScreen(
             }
             results.forEach { (section, entries) ->
                 item(key = section, span = { GridItemSpan(maxLineSpan) }) {
-                    Text(sections[section], Modifier.padding(top = 10.dp), color = colors.green,
+                    Text(sections[section], Modifier.padding(top = 10.dp), color = colors.primary,
                         style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
                 }
                 itemsIndexed(entries, key = { _, it -> it.testTag }) { index, tool ->
@@ -379,9 +309,9 @@ fun MiscScreen(
                     ) {
                         Row(Modifier.fillMaxWidth(),
                             horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-                            Surface(shape = CircleShape, color = colors.greenPillBg) {
+                            Surface(shape = CircleShape, color = colors.primaryPillBg) {
                                 Box(Modifier.size(38.dp), contentAlignment = Alignment.Center) {
-                                    if (tool.icon != null) Icon(tool.icon, null, tint = colors.green)
+                                    if (tool.icon != null) Icon(tool.icon, null, tint = colors.primary)
                                     else Text(tool.emoji.orEmpty(), fontSize = 20.sp)
                                 }
                             }
@@ -421,28 +351,6 @@ fun MiscScreen(
         )
     }
 
-    // 1.2 পবিত্র ধর্মগ্রন্থ ডায়ালগ (কুরআন, বাইবেল, তালমুদ, তাওরাত, জবুর, বেদ - কপিসহ)
-    if (showSacredTextsDialog) {
-        SacredTextsDialog(
-            initialType = selectedScriptureType,
-            onDismiss = { showSacredTextsDialog = false }
-        )
-    }
-
-    // 2. জোয়ার ভাটা পূর্ণাঙ্গ ফুল-স্ক্রিন ডায়ালগ
-    if (showTideDialog) {
-        FullScreenTideDialog(
-            onDismiss = { showTideDialog = false }
-        )
-    }
-
-    // 3. গ্রহণ বিবরণ পূর্ণাঙ্গ ফুল-স্ক্রিন ডায়ালগ
-    if (showEclipseDialog) {
-        FullScreenEclipseDialog(
-            onDismiss = { showEclipseDialog = false }
-        )
-    }
-
     // 4. ইফতারের সময়সূচি পূর্ণাঙ্গ ফুল-স্ক্রিন ডায়ালগ
     if (showIftarDialog) {
         FullScreenIftarDialog(
@@ -454,14 +362,6 @@ fun MiscScreen(
     if (showDateDiffDialog) {
         FullScreenDateDiffDialog(
             onDismiss = { showDateDiffDialog = false },
-            isBn = isBn
-        )
-    }
-
-    // 6. দিন গণনা ও বার্ষিক অগ্রগতি পূর্ণাঙ্গ ফুল-স্ক্রিন ডায়ালগ
-    if (showDayCountDialog) {
-        FullScreenDayCountDialog(
-            onDismiss = { showDayCountDialog = false },
             isBn = isBn
         )
     }
@@ -483,9 +383,6 @@ fun MiscScreen(
     }
 
     // 8.1 যাকাত পূর্ণাঙ্গ ক্যালকুলেটর ডায়ালগ
-    if (showUnitConverter) {
-        FullScreenUnitConverterDialog(onDismiss = { showUnitConverter = false }, isBn = isBn)
-    }
     if (showBmiDialog) {
         FullScreenBmiDialog(onDismiss = { showBmiDialog = false }, isBn = isBn)
     }

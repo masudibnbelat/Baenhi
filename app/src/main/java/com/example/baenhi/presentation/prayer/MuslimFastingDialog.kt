@@ -40,6 +40,9 @@ import com.example.baenhi.domain.prayer.PrayerTimesResult
 import com.example.baenhi.ui.theme.rememberAppColors
 import java.time.LocalDate
 import com.example.baenhi.ui.theme.Palette
+import com.example.baenhi.presentation.common.ModalHeader
+import com.example.baenhi.presentation.common.ModalIconButton
+import com.example.baenhi.presentation.common.ModalBackHandler
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -61,40 +64,25 @@ fun MuslimFastingDialog(
         onDismissRequest = onDismissRequest,
         properties = DialogProperties(usePlatformDefaultWidth = false)
     ) {
+        ModalBackHandler(onDismissRequest)
         Scaffold(
             topBar = {
-                TopAppBar(
-                    title = {
-                        Column {
-                            Text(
-                                text = "কবে রোজা রাখতে হবে ও ফজিলত",
-                                fontSize = 17.sp,
-                                fontWeight = FontWeight.Bold,
-                                color = colors.textPrimary
-                            )
-                            Text(
-                                text = "পবিত্র হাদিস ও সুন্নাহ মোতাবেক রোজার বিধান",
-                                fontSize = 11.5.sp,
-                                color = colors.textSecondary
-                            )
-                        }
-                    },
-                    actions = {
-                        IconButton(
-                            onClick = onDismissRequest,
-                            modifier = Modifier.testTag("close_fasting_dialog_button")
-                        ) {
-                            Icon(
-                                imageVector = Icons.Default.Close,
+                Column(Modifier.statusBarsPadding()) {
+                    ModalHeader(
+                        title = "কবে রোজা রাখতে হবে ও ফজিলত",
+                        subtitle = "পবিত্র হাদিস ও সুন্নাহ মোতাবেক রোজার বিধান",
+                        onDismiss = onDismissRequest,
+                        leadingBack = false,
+                        headerActions = {
+                            ModalIconButton(
+                                icon = Icons.Default.Close,
                                 contentDescription = "বন্ধ করুন",
-                                tint = colors.textPrimary
+                                onClick = onDismissRequest,
+                                modifier = Modifier.testTag("close_fasting_dialog_button")
                             )
                         }
-                    },
-                    colors = TopAppBarDefaults.topAppBarColors(
-                        containerColor = colors.cardBg
                     )
-                )
+                }
             },
             containerColor = colors.screenBg
         ) { paddingValues ->
@@ -107,12 +95,12 @@ fun MuslimFastingDialog(
                 ScrollableTabRow(
                     selectedTabIndex = selectedTab,
                     containerColor = colors.cardBg,
-                    contentColor = colors.green,
+                    contentColor = colors.primary,
                     edgePadding = 12.dp,
                     indicator = { tabPositions ->
                         TabRowDefaults.SecondaryIndicator(
                             Modifier.tabIndicatorOffset(tabPositions[selectedTab]),
-                            color = colors.green,
+                            color = colors.primary,
                             height = 3.dp
                         )
                     }
@@ -127,7 +115,7 @@ fun MuslimFastingDialog(
                                     text = title,
                                     fontSize = 13.sp,
                                     fontWeight = if (selectedTab == idx) FontWeight.Bold else FontWeight.Normal,
-                                    color = if (selectedTab == idx) colors.green else colors.textSecondary
+                                    color = if (selectedTab == idx) colors.primary else colors.textSecondary
                                 )
                             }
                         )
@@ -174,16 +162,16 @@ private fun TodayFastingTabContent(
             Surface(
                 shape = RoundedCornerShape(16.dp),
                 color = if (todayStatus.isFastingForbidden) {
-                    if (colors.isDark) Palette.CoralRedOnContainer else Palette.CoralRedContainer
+                    if (colors.isDark) Palette.ErrorOnContainer else Palette.ErrorContainer
                 } else if (todayStatus.isFastingRecommended) {
-                    if (colors.isDark) Color(0xFF064E3B) else Palette.Emerald50
+                    if (colors.isDark) Palette.Red900 else Palette.Red50
                 } else {
-                    if (colors.isDark) Color(0xFF1E293B) else Palette.Slate100
+                    if (colors.isDark) Palette.DarkSurface300 else Palette.Neutral100
                 },
                 border = BorderStroke(
                     1.5.dp,
-                    if (todayStatus.isFastingForbidden) Palette.CoralRed
-                    else if (todayStatus.isFastingRecommended) Palette.Emerald500
+                    if (todayStatus.isFastingForbidden) Palette.ErrorRed
+                    else if (todayStatus.isFastingRecommended) Palette.Red500
                     else colors.divider
                 ),
                 modifier = Modifier.fillMaxWidth()
@@ -205,8 +193,8 @@ private fun TodayFastingTabContent(
                                 text = todayStatus.titleBn,
                                 fontSize = 16.sp,
                                 fontWeight = FontWeight.Bold,
-                                color = if (todayStatus.isFastingForbidden) Palette.CoralRed
-                                else if (todayStatus.isFastingRecommended) Palette.Emerald500
+                                color = if (todayStatus.isFastingForbidden) Palette.ErrorRed
+                                else if (todayStatus.isFastingRecommended) Palette.Red500
                                 else colors.textPrimary,
                                 softWrap = true
                             )
@@ -237,7 +225,7 @@ private fun TodayFastingTabContent(
                                 text = "কেন রাখা হয়:",
                                 fontSize = 12.sp,
                                 fontWeight = FontWeight.Bold,
-                                color = colors.green
+                                color = colors.primary
                             )
                             Text(
                                 text = todayStatus.reasonBn,
@@ -251,7 +239,7 @@ private fun TodayFastingTabContent(
                                 text = "হাদিসের ফজিলত:",
                                 fontSize = 12.sp,
                                 fontWeight = FontWeight.Bold,
-                                color = colors.green
+                                color = colors.primary
                             )
                             Text(
                                 text = todayStatus.virtueBn,
@@ -288,8 +276,8 @@ private fun TodayFastingTabContent(
                     ) {
                         Surface(
                             shape = RoundedCornerShape(12.dp),
-                            color = colors.greenPillBg,
-                            border = BorderStroke(1.dp, colors.green.copy(alpha = 0.3f)),
+                            color = colors.primaryPillBg,
+                            border = BorderStroke(1.dp, colors.primary.copy(alpha = 0.3f)),
                             modifier = Modifier.weight(1f)
                         ) {
                             Column(
@@ -302,15 +290,15 @@ private fun TodayFastingTabContent(
                                     text = prayerResult.sehriTimeBn,
                                     fontSize = 18.sp,
                                     fontWeight = FontWeight.Bold,
-                                    color = colors.green
+                                    color = colors.primary
                                 )
                             }
                         }
 
                         Surface(
                             shape = RoundedCornerShape(12.dp),
-                            color = if (colors.isDark) Palette.SunPeach.copy(alpha = 0.18f) else Palette.Slate50,
-                            border = BorderStroke(1.dp, Palette.SunPeach.copy(alpha = 0.35f)),
+                            color = if (colors.isDark) Palette.LightRedAccent.copy(alpha = 0.18f) else Palette.Neutral50,
+                            border = BorderStroke(1.dp, Palette.LightRedAccent.copy(alpha = 0.35f)),
                             modifier = Modifier.weight(1f)
                         ) {
                             Column(
@@ -323,7 +311,7 @@ private fun TodayFastingTabContent(
                                     text = prayerResult.iftarTimeBn,
                                     fontSize = 18.sp,
                                     fontWeight = FontWeight.Bold,
-                                    color = Palette.SunPeach
+                                    color = Palette.LightRedAccent
                                 )
                             }
                         }
@@ -337,14 +325,14 @@ private fun TodayFastingTabContent(
             Button(
                 onClick = onGoToAllFasts,
                 shape = RoundedCornerShape(12.dp),
-                colors = ButtonDefaults.buttonColors(containerColor = colors.green),
+                colors = ButtonDefaults.buttonColors(containerColor = colors.primary),
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Text(
                     text = "বছরের সকল রোজা ও ফজিলতের পূর্ণাঙ্গ তালিকা দেখুন",
                     fontSize = 13.5.sp,
                     fontWeight = FontWeight.Bold,
-                    color = Color.White
+                    color = Palette.OnPrimary
                 )
             }
         }
@@ -405,14 +393,14 @@ private fun AllFastingRulesTabContent(context: Context) {
                             text = item.titleBn,
                             fontSize = 15.sp,
                             fontWeight = FontWeight.Bold,
-                            color = colors.green,
+                            color = colors.primary,
                             modifier = Modifier.weight(1f),
                             softWrap = true
                         )
 
                         Surface(
                             shape = RoundedCornerShape(8.dp),
-                            color = colors.greenPillBg,
+                            color = colors.primaryPillBg,
                             modifier = Modifier.padding(start = 8.dp)
                         ) {
                             Text(
@@ -423,7 +411,7 @@ private fun AllFastingRulesTabContent(context: Context) {
                                 },
                                 fontSize = 11.sp,
                                 fontWeight = FontWeight.Bold,
-                                color = colors.green,
+                                color = colors.primary,
                                 modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
                             )
                         }
@@ -431,7 +419,7 @@ private fun AllFastingRulesTabContent(context: Context) {
 
                     Surface(
                         shape = RoundedCornerShape(6.dp),
-                        color = if (colors.isDark) Color.White.copy(alpha = 0.06f) else Palette.Slate100
+                        color = if (colors.isDark) Palette.OnPrimary.copy(alpha = 0.06f) else Palette.Neutral100
                     ) {
                         Text(
                             text = "🗓️ সময়: ${item.timingBn}",
@@ -463,7 +451,7 @@ private fun AllFastingRulesTabContent(context: Context) {
                     // ফজিলত ও হাদিস
                     Surface(
                         shape = RoundedCornerShape(8.dp),
-                        color = colors.greenPillBg.copy(alpha = 0.6f),
+                        color = colors.primaryPillBg.copy(alpha = 0.6f),
                         modifier = Modifier.fillMaxWidth()
                     ) {
                         Column(modifier = Modifier.padding(10.dp), verticalArrangement = Arrangement.spacedBy(3.dp)) {
@@ -471,7 +459,7 @@ private fun AllFastingRulesTabContent(context: Context) {
                                 text = "ফজিলত ও রেফারেন্স:",
                                 fontSize = 11.5.sp,
                                 fontWeight = FontWeight.Bold,
-                                color = colors.green
+                                color = colors.primary
                             )
                             Text(
                                 text = item.virtueBn,
@@ -510,8 +498,8 @@ private fun ForbiddenDaysTabContent(context: Context) {
         item {
             Surface(
                 shape = RoundedCornerShape(12.dp),
-                color = if (colors.isDark) Palette.CoralRedOnContainer.copy(alpha = 0.35f) else Palette.CoralRedContainer,
-                border = BorderStroke(1.dp, Palette.CoralRed),
+                color = if (colors.isDark) Palette.ErrorOnContainer.copy(alpha = 0.35f) else Palette.ErrorContainer,
+                border = BorderStroke(1.dp, Palette.ErrorRed),
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Row(
@@ -522,13 +510,13 @@ private fun ForbiddenDaysTabContent(context: Context) {
                     Icon(
                         imageVector = Icons.Default.Warning,
                         contentDescription = null,
-                        tint = Palette.CoralRed
+                        tint = Palette.ErrorRed
                     )
                     Text(
                         text = "শরীয়ত মোতাবেক এই দিনগুলোতে রোজা রাখা সম্পূর্ণ হারাম ও নিষেধ",
                         fontSize = 13.sp,
                         fontWeight = FontWeight.Bold,
-                        color = Palette.CoralRed,
+                        color = Palette.ErrorRed,
                         softWrap = true
                     )
                 }
@@ -539,7 +527,7 @@ private fun ForbiddenDaysTabContent(context: Context) {
             Card(
                 shape = RoundedCornerShape(14.dp),
                 colors = CardDefaults.cardColors(containerColor = colors.cardBg),
-                border = BorderStroke(1.dp, if (item.isForbidden) Palette.CoralRed.copy(alpha = 0.5f) else colors.divider),
+                border = BorderStroke(1.dp, if (item.isForbidden) Palette.ErrorRed.copy(alpha = 0.5f) else colors.divider),
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Column(
@@ -555,21 +543,21 @@ private fun ForbiddenDaysTabContent(context: Context) {
                             text = item.titleBn,
                             fontSize = 15.sp,
                             fontWeight = FontWeight.Bold,
-                            color = if (item.isForbidden) Palette.CoralRed else Palette.SunPeach,
+                            color = if (item.isForbidden) Palette.ErrorRed else Palette.LightRedAccent,
                             modifier = Modifier.weight(1f),
                             softWrap = true
                         )
 
                         Surface(
                             shape = RoundedCornerShape(8.dp),
-                            color = if (item.isForbidden) Palette.CoralRed.copy(alpha = 0.15f) else Palette.SunPeach.copy(alpha = 0.15f),
+                            color = if (item.isForbidden) Palette.ErrorRed.copy(alpha = 0.15f) else Palette.LightRedAccent.copy(alpha = 0.15f),
                             modifier = Modifier.padding(start = 8.dp)
                         ) {
                             Text(
                                 text = if (item.isForbidden) "হারাম" else "মাকরূহ",
                                 fontSize = 11.5.sp,
                                 fontWeight = FontWeight.Bold,
-                                color = if (item.isForbidden) Palette.CoralRed else Palette.SunPeach,
+                                color = if (item.isForbidden) Palette.ErrorRed else Palette.LightRedAccent,
                                 modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
                             )
                         }
@@ -642,7 +630,7 @@ private fun FastingDuasTabContent(context: Context) {
                             text = "রোজার নিয়ত (সেহরির সময়)",
                             fontSize = 15.sp,
                             fontWeight = FontWeight.Bold,
-                            color = colors.green
+                            color = colors.primary
                         )
 
                         IconButton(
@@ -655,7 +643,7 @@ private fun FastingDuasTabContent(context: Context) {
                             Icon(
                                 imageVector = Icons.Default.ContentCopy,
                                 contentDescription = "কপি করুন",
-                                tint = colors.green,
+                                tint = colors.primary,
                                 modifier = Modifier.size(18.dp)
                             )
                         }
@@ -689,7 +677,7 @@ private fun FastingDuasTabContent(context: Context) {
                     Text(
                         text = "* দ্রষ্টব্য: মনে মনে রোজা রাখার দৃঢ় সংকল্প করাই হলো মূল নিয়ত। মুখে আরবি পড়া আবশ্যকীয় নয়, তবে সুন্দর।",
                         fontSize = 11.5.sp,
-                        color = colors.green,
+                        color = colors.primary,
                         softWrap = true
                     )
                 }
@@ -717,7 +705,7 @@ private fun FastingDuasTabContent(context: Context) {
                             text = "ইফতারের দোয়া (প্রচলিত)",
                             fontSize = 15.sp,
                             fontWeight = FontWeight.Bold,
-                            color = colors.green
+                            color = colors.primary
                         )
 
                         IconButton(
@@ -730,7 +718,7 @@ private fun FastingDuasTabContent(context: Context) {
                             Icon(
                                 imageVector = Icons.Default.ContentCopy,
                                 contentDescription = "কপি করুন",
-                                tint = colors.green,
+                                tint = colors.primary,
                                 modifier = Modifier.size(18.dp)
                             )
                         }
@@ -785,7 +773,7 @@ private fun FastingDuasTabContent(context: Context) {
                             text = "ইফতারের সহিহ সুন্নাহ দোয়া (ইফতারের পর পাঠ্য)",
                             fontSize = 15.sp,
                             fontWeight = FontWeight.Bold,
-                            color = colors.green
+                            color = colors.primary
                         )
 
                         IconButton(
@@ -798,7 +786,7 @@ private fun FastingDuasTabContent(context: Context) {
                             Icon(
                                 imageVector = Icons.Default.ContentCopy,
                                 contentDescription = "কপি করুন",
-                                tint = colors.green,
+                                tint = colors.primary,
                                 modifier = Modifier.size(18.dp)
                             )
                         }

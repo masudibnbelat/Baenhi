@@ -47,7 +47,10 @@ import java.time.LocalDate
 import java.time.Period
 import java.time.temporal.ChronoUnit
 import kotlin.math.abs
+import com.example.baenhi.presentation.common.ModalCloseFooter
+import com.example.baenhi.presentation.common.ModalHeader
 import com.example.baenhi.ui.theme.Palette
+import com.example.baenhi.presentation.common.ModalBackHandler
 
 // =========================================================================
 // 1. তারিখ পার্থক্য পূর্ণাঙ্গ ক্যালকুলেটর (Full Screen Date Difference Dialog)
@@ -119,6 +122,7 @@ fun FullScreenDateDiffDialog(
         onDismissRequest = onDismiss,
         properties = DialogProperties(usePlatformDefaultWidth = false)
     ) {
+        ModalBackHandler(onDismiss)
         Surface(
             modifier = Modifier
                 .fillMaxSize()
@@ -127,38 +131,18 @@ fun FullScreenDateDiffDialog(
             color = colors.screenBg
         ) {
             Column(modifier = Modifier.fillMaxSize()) {
-                // Header
-                Surface(
-                    color = colors.headerBg,
-                    shadowElevation = 2.dp,
-                    modifier = Modifier.fillMaxWidth()
-                ) {
-                    Column(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(horizontal = 20.dp, vertical = 14.dp)
-                    ) {
-                        Text(
-                            text = if (isBn) "তারিখ পার্থক্য ক্যালকুলেটর" else "Date Difference Calculator",
-                            fontSize = 20.sp,
-                            fontWeight = FontWeight.Bold,
-                            color = colors.green
-                        )
-                        Text(
-                            text = if (isBn) "যেকোনো দুটি তারিখের মধ্যকার নিখুঁত ব্যবধান, দিন, সপ্তাহ ও কর্মদিবসের হিসাব"
-                            else "Accurate duration, breakdown, weeks and business days between dates",
-                            fontSize = 12.5.sp,
-                            color = colors.textSecondary
-                        )
-                    }
-                }
+                ModalHeader(
+                    title = if (isBn) "তারিখ পার্থক্য ক্যালকুলেটর" else "Date Difference Calculator",
+                    subtitle = if (isBn) "যেকোনো দুটি তারিখের মধ্যকার নিখুঁত ব্যবধান, দিন, সপ্তাহ ও কর্মদিবসের হিসাব" else "Accurate duration, breakdown, weeks and business days between dates",
+                    onDismiss = onDismiss
+                )
 
                 // Scrollable content
                 LazyColumn(
                     modifier = Modifier
                         .fillMaxWidth()
                         .weight(1f)
-                        .padding(horizontal = 16.dp),
+                        .padding(horizontal = com.example.baenhi.ui.theme.percentWidth(0.045f).coerceIn(14.dp, 32.dp)),
                     contentPadding = PaddingValues(top = 12.dp, bottom = 16.dp),
                     verticalArrangement = Arrangement.spacedBy(14.dp)
                 ) {
@@ -175,7 +159,7 @@ fun FullScreenDateDiffDialog(
                                     text = if (isBn) "১. শুরুর তারিখ (From Date)" else "1. From Date",
                                     fontSize = 14.sp,
                                     fontWeight = FontWeight.Bold,
-                                    color = colors.green
+                                    color = colors.primary
                                 )
                                 Spacer(modifier = Modifier.height(6.dp))
                                 Row(
@@ -229,7 +213,7 @@ fun FullScreenDateDiffDialog(
                                     text = if (isBn) "২. সমাপ্তি তারিখ (To Date)" else "2. To Date",
                                     fontSize = 14.sp,
                                     fontWeight = FontWeight.Bold,
-                                    color = colors.green
+                                    color = colors.primary
                                 )
                                 Spacer(modifier = Modifier.height(6.dp))
                                 Row(
@@ -310,7 +294,7 @@ fun FullScreenDateDiffDialog(
                         Card(
                             shape = RoundedCornerShape(16.dp),
                             colors = CardDefaults.cardColors(containerColor = colors.cardBg),
-                            border = BorderStroke(1.5.dp, colors.green.copy(alpha = 0.5f)),
+                            border = BorderStroke(1.5.dp, colors.primary.copy(alpha = 0.5f)),
                             modifier = Modifier.fillMaxWidth()
                         ) {
                             Column(modifier = Modifier.padding(16.dp)) {
@@ -318,14 +302,14 @@ fun FullScreenDateDiffDialog(
                                     text = if (isBn) "📊 বিস্তারিত ব্যবধান ফলাফল" else "Difference Breakdown",
                                     fontSize = 16.sp,
                                     fontWeight = FontWeight.Bold,
-                                    color = colors.green
+                                    color = colors.primary
                                 )
                                 Spacer(modifier = Modifier.height(10.dp))
 
                                 // Highlight Primary Difference: X years, Y months, Z days
                                 Surface(
                                     shape = RoundedCornerShape(12.dp),
-                                    color = colors.greenPillBg,
+                                    color = colors.primaryPillBg,
                                     modifier = Modifier.fillMaxWidth()
                                 ) {
                                     Column(
@@ -336,7 +320,7 @@ fun FullScreenDateDiffDialog(
                                             text = "${NumberUtils.formatNumber(period.years, isBn)} বছর, ${NumberUtils.formatNumber(period.months, isBn)} মাস, ${NumberUtils.formatNumber(period.days, isBn)} দিন",
                                             fontSize = 20.sp,
                                             fontWeight = FontWeight.Bold,
-                                            color = colors.green,
+                                            color = colors.primary,
                                             textAlign = TextAlign.Center
                                         )
                                         Text(
@@ -376,29 +360,7 @@ fun FullScreenDateDiffDialog(
                     }
                 }
 
-                // Close Button
-                Surface(
-                    color = colors.cardBg,
-                    shadowElevation = 8.dp,
-                    modifier = Modifier.fillMaxWidth()
-                ) {
-                    Button(
-                        onClick = onDismiss,
-                        colors = ButtonDefaults.buttonColors(containerColor = Palette.CoralRed),
-                        shape = RoundedCornerShape(14.dp),
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(horizontal = 16.dp, vertical = 10.dp)
-                            .height(50.dp)
-                    ) {
-                        Text(
-                            text = if (isBn) "বন্ধ করুন" else "Close",
-                            color = Color.White,
-                            fontSize = 16.sp,
-                            fontWeight = FontWeight.Bold
-                        )
-                    }
-                }
+                ModalCloseFooter(onDismiss = onDismiss)
             }
         }
     }
@@ -441,6 +403,7 @@ fun FullScreenZakatCalculatorDialog(
         onDismissRequest = onDismiss,
         properties = DialogProperties(usePlatformDefaultWidth = false)
     ) {
+        ModalBackHandler(onDismiss)
         Surface(
             modifier = Modifier
                 .fillMaxSize()
@@ -449,38 +412,18 @@ fun FullScreenZakatCalculatorDialog(
             color = colors.screenBg
         ) {
             Column(modifier = Modifier.fillMaxSize()) {
-                // Header
-                Surface(
-                    color = colors.headerBg,
-                    shadowElevation = 2.dp,
-                    modifier = Modifier.fillMaxWidth()
-                ) {
-                    Column(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(horizontal = 20.dp, vertical = 14.dp)
-                    ) {
-                        Text(
-                            text = if (isBn) "যাকাত ক্যালকুলেটর" else "Zakat Calculator",
-                            fontSize = 20.sp,
-                            fontWeight = FontWeight.Bold,
-                            color = colors.green
-                        )
-                        Text(
-                            text = if (isBn) "ইসলামি শরীয়ত মোতাবেক নিসাব ও ২.৫% প্রদেয় যাকাত হিসাব"
-                            else "Islamic Nisab assessment and 2.5% Zakat calculation",
-                            fontSize = 12.5.sp,
-                            color = colors.textSecondary
-                        )
-                    }
-                }
+                ModalHeader(
+                    title = if (isBn) "যাকাত ক্যালকুলেটর" else "Zakat Calculator",
+                    subtitle = if (isBn) "ইসলামি শরীয়ত মোতাবেক নিসাব ও ২.৫% প্রদেয় যাকাত হিসাব" else "Islamic Nisab assessment and 2.5% Zakat calculation",
+                    onDismiss = onDismiss
+                )
 
                 // Scrollable content
                 LazyColumn(
                     modifier = Modifier
                         .fillMaxWidth()
                         .weight(1f)
-                        .padding(horizontal = 16.dp),
+                        .padding(horizontal = com.example.baenhi.ui.theme.percentWidth(0.045f).coerceIn(14.dp, 32.dp)),
                     contentPadding = PaddingValues(top = 12.dp, bottom = 16.dp),
                     verticalArrangement = Arrangement.spacedBy(14.dp)
                 ) {
@@ -489,7 +432,7 @@ fun FullScreenZakatCalculatorDialog(
                         Card(
                             shape = RoundedCornerShape(16.dp),
                             colors = CardDefaults.cardColors(containerColor = colors.cardBg),
-                            border = BorderStroke(1.5.dp, colors.green.copy(alpha = 0.6f)),
+                            border = BorderStroke(1.5.dp, colors.primary.copy(alpha = 0.6f)),
                             modifier = Modifier.fillMaxWidth()
                         ) {
                             Column(modifier = Modifier.padding(16.dp)) {
@@ -504,19 +447,19 @@ fun FullScreenZakatCalculatorDialog(
                                     text = "৳ ${NumberUtils.formatNumber(zakatPayable.toLong(), isBn)}",
                                     fontSize = 28.sp,
                                     fontWeight = FontWeight.Bold,
-                                    color = colors.green
+                                    color = colors.primary
                                 )
                                 Spacer(modifier = Modifier.height(6.dp))
                                 Surface(
                                     shape = RoundedCornerShape(8.dp),
-                                    color = if (isNisabReached) colors.greenPillBg else Palette.SunPeach.copy(alpha = 0.15f)
+                                    color = if (isNisabReached) colors.primaryPillBg else Palette.LightRedAccent.copy(alpha = 0.15f)
                                 ) {
                                     Text(
                                         text = if (isNisabReached) "✓ সম্পদ নিসাব পরিমাণ অতিক্রম করেছে (যাকাত ফরজ)"
                                         else "সম্পদ রৌপ্য নিসাব (প্রায় ৳৭০,০০০) অতিক্রম না করায় যাকাত ওয়াজিব নয়",
                                         fontSize = 12.sp,
                                         fontWeight = FontWeight.Medium,
-                                        color = if (isNisabReached) colors.green else Palette.SunPeach,
+                                        color = if (isNisabReached) colors.primary else Palette.LightRedAccent,
                                         modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp)
                                     )
                                 }
@@ -585,7 +528,7 @@ fun FullScreenZakatCalculatorDialog(
                                     horizontalArrangement = Arrangement.SpaceBetween
                                 ) {
                                     Text("মোট নিট যাকাতযোগ্য সম্পদ:", fontSize = 13.5.sp, fontWeight = FontWeight.Bold, color = colors.textPrimary)
-                                    Text("৳ ${NumberUtils.formatNumber(netWealth.toLong(), isBn)}", fontSize = 14.sp, fontWeight = FontWeight.Bold, color = colors.green)
+                                    Text("৳ ${NumberUtils.formatNumber(netWealth.toLong(), isBn)}", fontSize = 14.sp, fontWeight = FontWeight.Bold, color = colors.primary)
                                 }
                             }
                         }
@@ -604,7 +547,7 @@ fun FullScreenZakatCalculatorDialog(
                                     text = "📖 যাকাত সম্পর্কিত জরুরি জ্ঞাতব্য:",
                                     fontSize = 14.5.sp,
                                     fontWeight = FontWeight.Bold,
-                                    color = colors.green
+                                    color = colors.primary
                                 )
                                 Spacer(modifier = Modifier.height(8.dp))
                                 Text(
@@ -625,29 +568,7 @@ fun FullScreenZakatCalculatorDialog(
                     }
                 }
 
-                // Close Button
-                Surface(
-                    color = colors.cardBg,
-                    shadowElevation = 8.dp,
-                    modifier = Modifier.fillMaxWidth()
-                ) {
-                    Button(
-                        onClick = onDismiss,
-                        colors = ButtonDefaults.buttonColors(containerColor = Palette.CoralRed),
-                        shape = RoundedCornerShape(14.dp),
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(horizontal = 16.dp, vertical = 10.dp)
-                            .height(50.dp)
-                    ) {
-                        Text(
-                            text = if (isBn) "বন্ধ করুন" else "Close",
-                            color = Color.White,
-                            fontSize = 16.sp,
-                            fontWeight = FontWeight.Bold
-                        )
-                    }
-                }
+                ModalCloseFooter(onDismiss = onDismiss)
             }
         }
     }
@@ -673,7 +594,7 @@ private fun ZakatInputField(
             colors = OutlinedTextFieldDefaults.colors(
                 focusedTextColor = colors.textPrimary,
                 unfocusedTextColor = colors.textPrimary,
-                focusedBorderColor = colors.green,
+                focusedBorderColor = colors.primary,
                 unfocusedBorderColor = colors.border
             ),
             modifier = Modifier.fillMaxWidth()
@@ -700,7 +621,7 @@ private fun DateNumberField(
         colors = OutlinedTextFieldDefaults.colors(
             focusedTextColor = colors.textPrimary,
             unfocusedTextColor = colors.textPrimary,
-            focusedBorderColor = colors.green,
+            focusedBorderColor = colors.primary,
             unfocusedBorderColor = colors.border
         ),
         modifier = modifier
@@ -721,7 +642,7 @@ private fun RowScope.QuickDiffChip(label: String, onClick: () -> Unit) {
         Text(
             text = label,
             fontSize = 11.sp,
-            color = colors.green,
+            color = colors.primary,
             fontWeight = FontWeight.Medium,
             textAlign = TextAlign.Center,
             modifier = Modifier.padding(vertical = 5.dp)
@@ -813,6 +734,7 @@ fun FullScreenDayCountDialog(
         onDismissRequest = onDismiss,
         properties = DialogProperties(usePlatformDefaultWidth = false)
     ) {
+        ModalBackHandler(onDismiss)
         Surface(
             modifier = Modifier
                 .fillMaxSize()
@@ -821,38 +743,18 @@ fun FullScreenDayCountDialog(
             color = colors.screenBg
         ) {
             Column(modifier = Modifier.fillMaxSize()) {
-                // Header
-                Surface(
-                    color = colors.headerBg,
-                    shadowElevation = 2.dp,
-                    modifier = Modifier.fillMaxWidth()
-                ) {
-                    Column(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(horizontal = 20.dp, vertical = 14.dp)
-                    ) {
-                        Text(
-                            text = if (isBn) "চলতি বছর ও দিন গণনা" else "Year Day Counter & Timeline",
-                            fontSize = 20.sp,
-                            fontWeight = FontWeight.Bold,
-                            color = colors.green
-                        )
-                        Text(
-                            text = if (isBn) "বছরের অগ্রগতি, ঋতু পরিবর্তন এবং আসন্ন প্রধান উৎসবসমূহের কাউন্টডাউন"
-                            else "Year progress, season tracking, and festival countdowns",
-                            fontSize = 12.5.sp,
-                            color = colors.textSecondary
-                        )
-                    }
-                }
+                ModalHeader(
+                    title = if (isBn) "চলতি বছর ও দিন গণনা" else "Year Day Counter & Timeline",
+                    subtitle = if (isBn) "বছরের অগ্রগতি, ঋতু পরিবর্তন এবং আসন্ন প্রধান উৎসবসমূহের কাউন্টডাউন" else "Year progress, season tracking, and festival countdowns",
+                    onDismiss = onDismiss
+                )
 
                 // Scrollable Content
                 LazyColumn(
                     modifier = Modifier
                         .fillMaxWidth()
                         .weight(1f)
-                        .padding(horizontal = 16.dp),
+                        .padding(horizontal = com.example.baenhi.ui.theme.percentWidth(0.045f).coerceIn(14.dp, 32.dp)),
                     contentPadding = PaddingValues(top = 12.dp, bottom = 16.dp),
                     verticalArrangement = Arrangement.spacedBy(14.dp)
                 ) {
@@ -880,7 +782,7 @@ fun FullScreenDayCountDialog(
                                         text = "${"%.1f".format(yearPercent)}% সম্পন্ন",
                                         fontSize = 14.sp,
                                         fontWeight = FontWeight.Bold,
-                                        color = colors.green
+                                        color = colors.primary
                                     )
                                 }
 
@@ -891,7 +793,7 @@ fun FullScreenDayCountDialog(
                                         .fillMaxWidth()
                                         .height(10.dp)
                                         .clip(RoundedCornerShape(5.dp)),
-                                    color = colors.green,
+                                    color = colors.primary,
                                     trackColor = colors.screenBg
                                 )
 
@@ -915,7 +817,7 @@ fun FullScreenDayCountDialog(
                                             "${NumberUtils.formatNumber(daysRemaining, isBn)} দিন",
                                             fontSize = 16.sp,
                                             fontWeight = FontWeight.Bold,
-                                            color = colors.green
+                                            color = colors.primary
                                         )
                                     }
                                 }
@@ -947,7 +849,7 @@ fun FullScreenDayCountDialog(
                                         text = "${"%.1f".format(bYearPercent)}% সম্পন্ন",
                                         fontSize = 14.sp,
                                         fontWeight = FontWeight.Bold,
-                                        color = Palette.SunPeach
+                                        color = Palette.LightRedAccent
                                     )
                                 }
 
@@ -958,7 +860,7 @@ fun FullScreenDayCountDialog(
                                         .fillMaxWidth()
                                         .height(10.dp)
                                         .clip(RoundedCornerShape(5.dp)),
-                                    color = Palette.SunPeach,
+                                    color = Palette.LightRedAccent,
                                     trackColor = colors.screenBg
                                 )
 
@@ -966,7 +868,7 @@ fun FullScreenDayCountDialog(
 
                                 Surface(
                                     shape = RoundedCornerShape(12.dp),
-                                    color = colors.greenPillBg,
+                                    color = colors.primaryPillBg,
                                     modifier = Modifier.fillMaxWidth()
                                 ) {
                                     Row(
@@ -982,7 +884,7 @@ fun FullScreenDayCountDialog(
                                                 "${banglaDate.seasonBn} কাল",
                                                 fontSize = 15.sp,
                                                 fontWeight = FontWeight.Bold,
-                                                color = colors.green
+                                                color = colors.primary
                                             )
                                         }
                                         Column(horizontalAlignment = Alignment.End) {
@@ -1006,7 +908,7 @@ fun FullScreenDayCountDialog(
                             text = if (isBn) "⏳ আসন্ন প্রধান উৎসব ও দিবসের কাউন্টডাউন:" else "Upcoming Festival Countdowns:",
                             fontSize = 15.sp,
                             fontWeight = FontWeight.Bold,
-                            color = colors.green,
+                            color = colors.primary,
                             modifier = Modifier.padding(top = 4.dp, bottom = 2.dp)
                         )
                     }
@@ -1043,13 +945,13 @@ fun FullScreenDayCountDialog(
 
                                 Surface(
                                     shape = RoundedCornerShape(8.dp),
-                                    color = if (diff <= 7) Palette.CoralRed.copy(alpha = 0.15f) else colors.greenPillBg
+                                    color = if (diff <= 7) Palette.ErrorRed.copy(alpha = 0.15f) else colors.primaryPillBg
                                 ) {
                                     Text(
                                         text = if (diff == 0L) "আজকে!" else "আর ${NumberUtils.formatNumber(diff, isBn)} দিন",
                                         fontSize = 12.sp,
                                         fontWeight = FontWeight.Bold,
-                                        color = if (diff <= 7) Palette.CoralRed else colors.green,
+                                        color = if (diff <= 7) Palette.ErrorRed else colors.primary,
                                         modifier = Modifier.padding(horizontal = 8.dp, vertical = 5.dp)
                                     )
                                 }
@@ -1058,29 +960,7 @@ fun FullScreenDayCountDialog(
                     }
                 }
 
-                // Close Button
-                Surface(
-                    color = colors.cardBg,
-                    shadowElevation = 8.dp,
-                    modifier = Modifier.fillMaxWidth()
-                ) {
-                    Button(
-                        onClick = onDismiss,
-                        colors = ButtonDefaults.buttonColors(containerColor = Palette.CoralRed),
-                        shape = RoundedCornerShape(14.dp),
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(horizontal = 16.dp, vertical = 10.dp)
-                            .height(50.dp)
-                    ) {
-                        Text(
-                            text = if (isBn) "বন্ধ করুন" else "Close",
-                            color = Color.White,
-                            fontSize = 16.sp,
-                            fontWeight = FontWeight.Bold
-                        )
-                    }
-                }
+                ModalCloseFooter(onDismiss = onDismiss)
             }
         }
     }
@@ -1158,6 +1038,7 @@ fun FullScreenCompassDialog(
         onDismissRequest = onDismiss,
         properties = DialogProperties(usePlatformDefaultWidth = false)
     ) {
+        ModalBackHandler(onDismiss)
         Surface(
             modifier = Modifier
                 .fillMaxSize()
@@ -1166,38 +1047,18 @@ fun FullScreenCompassDialog(
             color = colors.screenBg
         ) {
             Column(modifier = Modifier.fillMaxSize()) {
-                // Header
-                Surface(
-                    color = colors.headerBg,
-                    shadowElevation = 2.dp,
-                    modifier = Modifier.fillMaxWidth()
-                ) {
-                    Column(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(horizontal = 20.dp, vertical = 14.dp)
-                    ) {
-                        Text(
-                            text = if (isBn) "ক্বিবলা ও ডিজিটাল দিক নির্ণয়" else "Qibla & Compass Direction",
-                            fontSize = 20.sp,
-                            fontWeight = FontWeight.Bold,
-                            color = colors.green
-                        )
-                        Text(
-                            text = if (isBn) "বাংলাদেশ থেকে পবিত্র কাবা শরীফের সঠিক দিক ও ডিজিটাল কম্পাস"
-                            else "Live compass and accurate Qibla direction towards Holy Kaaba",
-                            fontSize = 12.5.sp,
-                            color = colors.textSecondary
-                        )
-                    }
-                }
+                ModalHeader(
+                    title = if (isBn) "ক্বিবলা ও ডিজিটাল দিক নির্ণয়" else "Qibla & Compass Direction",
+                    subtitle = if (isBn) "বাংলাদেশ থেকে পবিত্র কাবা শরীফের সঠিক দিক ও ডিজিটাল কম্পাস" else "Live compass and accurate Qibla direction towards Holy Kaaba",
+                    onDismiss = onDismiss
+                )
 
                 // Scrollable Content
                 LazyColumn(
                     modifier = Modifier
                         .fillMaxWidth()
                         .weight(1f)
-                        .padding(horizontal = 16.dp),
+                        .padding(horizontal = com.example.baenhi.ui.theme.percentWidth(0.045f).coerceIn(14.dp, 32.dp)),
                     contentPadding = PaddingValues(top = 16.dp, bottom = 16.dp),
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.spacedBy(16.dp)
@@ -1210,7 +1071,7 @@ fun FullScreenCompassDialog(
                                 .size(240.dp)
                                 .clip(CircleShape)
                                 .background(colors.cardBg)
-                                .border(BorderStroke(3.dp, if (isAlignedWithQibla) colors.green else colors.border), CircleShape)
+                                .border(BorderStroke(3.dp, if (isAlignedWithQibla) colors.primary else colors.border), CircleShape)
                         ) {
                             // Rotating Compass Card
                             Canvas(modifier = Modifier.fillMaxSize().rotate(animatedAzimuth)) {
@@ -1228,7 +1089,7 @@ fun FullScreenCompassDialog(
                                     val endY = center.y + radius * kotlin.math.sin(angleRad).toFloat()
 
                                     drawLine(
-                                        color = if (isMajor) (if (i == 0) Palette.CoralRed else colors.textPrimary) else colors.divider,
+                                        color = if (isMajor) (if (i == 0) Palette.ErrorRed else colors.textPrimary) else colors.divider,
                                         start = Offset(startX, startY),
                                         end = Offset(endX, endY),
                                         strokeWidth = if (isMajor) 2.5f else 1.2f,
@@ -1242,7 +1103,7 @@ fun FullScreenCompassDialog(
                                 Icon(
                                     imageVector = Icons.Filled.Navigation,
                                     contentDescription = null,
-                                    tint = if (isAlignedWithQibla) colors.green else Palette.CoralRed,
+                                    tint = if (isAlignedWithQibla) colors.primary else Palette.ErrorRed,
                                     modifier = Modifier.size(48.dp)
                                 )
                                 Spacer(modifier = Modifier.height(4.dp))
@@ -1260,8 +1121,8 @@ fun FullScreenCompassDialog(
                     item {
                         Surface(
                             shape = RoundedCornerShape(12.dp),
-                            color = if (isAlignedWithQibla) colors.greenPillBg else colors.cardBg,
-                            border = BorderStroke(1.dp, if (isAlignedWithQibla) colors.green else colors.border),
+                            color = if (isAlignedWithQibla) colors.primaryPillBg else colors.cardBg,
+                            border = BorderStroke(1.dp, if (isAlignedWithQibla) colors.primary else colors.border),
                             modifier = Modifier.fillMaxWidth()
                         ) {
                             Row(
@@ -1281,7 +1142,7 @@ fun FullScreenCompassDialog(
                                         else "ক্বিবলার দিক: পশ্চিম-দক্ষিণ-পশ্চিম (প্রায় ২৭৮°)",
                                         fontSize = 14.5.sp,
                                         fontWeight = FontWeight.Bold,
-                                        color = if (isAlignedWithQibla) colors.green else colors.textPrimary
+                                        color = if (isAlignedWithQibla) colors.primary else colors.textPrimary
                                     )
                                     Text(
                                         text = if (isAlignedWithQibla) "ফোনের মুখ যেদিকে আছে সেদিকে সালাত আদায় করতে পারেন।"
@@ -1307,7 +1168,7 @@ fun FullScreenCompassDialog(
                                     text = "📍 বিভাগভিত্তিক ক্বিবলার নিখুঁত কোণ (Degree):",
                                     fontSize = 15.sp,
                                     fontWeight = FontWeight.Bold,
-                                    color = colors.green
+                                    color = colors.primary
                                 )
                                 Spacer(modifier = Modifier.height(10.dp))
 
@@ -1355,29 +1216,7 @@ fun FullScreenCompassDialog(
                     }
                 }
 
-                // Close Button
-                Surface(
-                    color = colors.cardBg,
-                    shadowElevation = 8.dp,
-                    modifier = Modifier.fillMaxWidth()
-                ) {
-                    Button(
-                        onClick = onDismiss,
-                        colors = ButtonDefaults.buttonColors(containerColor = Palette.CoralRed),
-                        shape = RoundedCornerShape(14.dp),
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(horizontal = 16.dp, vertical = 10.dp)
-                            .height(50.dp)
-                    ) {
-                        Text(
-                            text = if (isBn) "বন্ধ করুন" else "Close",
-                            color = Color.White,
-                            fontSize = 16.sp,
-                            fontWeight = FontWeight.Bold
-                        )
-                    }
-                }
+                ModalCloseFooter(onDismiss = onDismiss)
             }
         }
     }

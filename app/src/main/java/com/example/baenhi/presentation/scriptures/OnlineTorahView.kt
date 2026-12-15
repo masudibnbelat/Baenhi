@@ -97,7 +97,7 @@ fun OnlineTorahView(
                         modifier = Modifier
                             .size(36.dp)
                             .clip(CircleShape)
-                            .background(colors.green.copy(alpha = 0.15f)),
+                            .background(colors.primary.copy(alpha = 0.15f)),
                         contentAlignment = Alignment.Center
                     ) {
                         Text("✡️", fontSize = 18.sp)
@@ -115,7 +115,7 @@ fun OnlineTorahView(
                         Text(
                             text = "${selectedBook.nameBn.split(' ')[0]} (${selectedBook.nameHebrew}) • অধ্যায় ${NumberUtils.toBengaliDigits(selectedChapter)}",
                             fontSize = 12.sp,
-                            color = colors.green,
+                            color = colors.primary,
                             fontWeight = FontWeight.SemiBold
                         )
                     }
@@ -132,8 +132,7 @@ fun OnlineTorahView(
                                 verses.forEach { v ->
                                     appendLine("[${v.reference}]")
                                     appendLine("עברית: ${v.textHebrew}")
-                                    appendLine("বাংলা: ${v.textBangla}")
-                                    appendLine("English: ${v.textEnglish}")
+                                                                        appendLine("English: ${v.textEnglish}")
                                     appendLine("──────────────────────────────")
                                 }
                             }
@@ -149,7 +148,7 @@ fun OnlineTorahView(
                         Icon(
                             imageVector = Icons.Default.ContentCopy,
                             contentDescription = "Copy",
-                            tint = colors.green,
+                            tint = colors.primary,
                             modifier = Modifier.size(18.dp)
                         )
                     }
@@ -174,7 +173,7 @@ fun OnlineTorahView(
                         val isSel = selectedBook.id == b.id
                         Surface(
                             shape = RoundedCornerShape(10.dp),
-                            color = if (isSel) colors.green else colors.cardBg,
+                            color = if (isSel) colors.primary else colors.cardBg,
                             modifier = Modifier.clickable {
                                 selectedBook = b
                                 selectedChapter = 1
@@ -184,7 +183,7 @@ fun OnlineTorahView(
                                 text = "${b.nameBn.split(' ')[0]} (${b.nameHebrew})",
                                 fontSize = 12.5.sp,
                                 fontWeight = if (isSel) FontWeight.Bold else FontWeight.Normal,
-                                color = if (isSel) Color.White else colors.textPrimary,
+                                color = if (isSel) Palette.OnPrimary else colors.textPrimary,
                                 modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp)
                             )
                         }
@@ -213,7 +212,7 @@ fun OnlineTorahView(
                             val isSel = selectedChapter == ch
                             Surface(
                                 shape = RoundedCornerShape(8.dp),
-                                color = if (isSel) colors.green else colors.cardBg,
+                                color = if (isSel) colors.primary else colors.cardBg,
                                 modifier = Modifier
                                     .size(34.dp)
                                     .clickable { selectedChapter = ch }
@@ -223,7 +222,7 @@ fun OnlineTorahView(
                                         text = NumberUtils.toBengaliDigits(ch),
                                         fontSize = 13.sp,
                                         fontWeight = FontWeight.Bold,
-                                        color = if (isSel) Color.White else colors.textPrimary
+                                        color = if (isSel) Palette.OnPrimary else colors.textPrimary
                                     )
                                 }
                             }
@@ -242,7 +241,7 @@ fun OnlineTorahView(
                 contentAlignment = Alignment.Center
             ) {
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                    CircularProgressIndicator(color = colors.green)
+                    CircularProgressIndicator(color = colors.primary)
                     Spacer(modifier = Modifier.height(12.dp))
                     Text(
                         text = "অনলাইন তাওরাত পদ লোড হচ্ছে...",
@@ -270,7 +269,7 @@ fun OnlineTorahView(
                                 text = selectedBook.nameBn,
                                 fontSize = 16.sp,
                                 fontWeight = FontWeight.Bold,
-                                color = colors.green
+                                color = colors.primary
                             )
                             Spacer(modifier = Modifier.height(4.dp))
                             Text(
@@ -302,13 +301,13 @@ fun OnlineTorahView(
                             ) {
                                 Surface(
                                     shape = RoundedCornerShape(6.dp),
-                                    color = colors.green.copy(alpha = 0.15f)
+                                    color = colors.primary.copy(alpha = 0.15f)
                                 ) {
                                     Text(
                                         text = "পদ ${NumberUtils.toBengaliDigits(v.verseNumber)} (${v.reference})",
                                         fontSize = 12.sp,
                                         fontWeight = FontWeight.Bold,
-                                        color = colors.green,
+                                        color = colors.primary,
                                         modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
                                     )
                                 }
@@ -316,7 +315,7 @@ fun OnlineTorahView(
                                 IconButton(
                                     onClick = {
                                         val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
-                                        val clip = ClipData.newPlainText(v.reference, "${v.reference}\n${v.textHebrew}\n${v.textBangla}\n${v.textEnglish}")
+                                        val clip = ClipData.newPlainText(v.reference, "${v.reference}\n${v.textHebrew}\n${v.textEnglish}")
                                         clipboard.setPrimaryClip(clip)
                                         Toast.makeText(context, "${v.reference} কপি হয়েছে! 📋", Toast.LENGTH_SHORT).show()
                                     },
@@ -325,7 +324,7 @@ fun OnlineTorahView(
                                     Icon(
                                         imageVector = Icons.Default.ContentCopy,
                                         contentDescription = "Copy",
-                                        tint = colors.green,
+                                        tint = colors.primary,
                                         modifier = Modifier.size(16.dp)
                                     )
                                 }
@@ -334,7 +333,7 @@ fun OnlineTorahView(
                             // Hebrew text
                             Surface(
                                 shape = RoundedCornerShape(8.dp),
-                                color = if (isDark) Color(0xFF1E2822) else Palette.Slate50,
+                                color = if (isDark) Palette.DarkSurface200 else Palette.Neutral50,
                                 modifier = Modifier.fillMaxWidth()
                             ) {
                                 Column(modifier = Modifier.padding(10.dp)) {
@@ -342,7 +341,7 @@ fun OnlineTorahView(
                                         text = "মূল হিব্রু পাঠ (עִבְרִית):",
                                         fontSize = 10.5.sp,
                                         fontWeight = FontWeight.Bold,
-                                        color = colors.green
+                                        color = colors.primary
                                     )
                                     Spacer(modifier = Modifier.height(3.dp))
                                     Text(
@@ -355,24 +354,6 @@ fun OnlineTorahView(
                                         modifier = Modifier.fillMaxWidth()
                                     )
                                 }
-                            }
-
-                            // Bangla text
-                            Column {
-                                Text(
-                                    text = "তাওরাত শরিফ বাংলা অনুবাদ:",
-                                    fontSize = 11.5.sp,
-                                    fontWeight = FontWeight.Bold,
-                                    color = colors.green
-                                )
-                                Spacer(modifier = Modifier.height(2.dp))
-                                Text(
-                                    text = v.textBangla,
-                                    fontSize = 14.5.sp,
-                                    lineHeight = 21.sp,
-                                    color = colors.textPrimary,
-                                    softWrap = true
-                                )
                             }
 
                             // English text

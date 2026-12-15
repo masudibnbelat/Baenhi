@@ -1,55 +1,86 @@
 package com.example.baenhi.presentation.settings
 
-import android.content.ClipData
-import android.content.ClipboardManager
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.widget.Toast
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.horizontalScroll
-import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.filled.ChevronRight
+import androidx.compose.material.icons.filled.Info
+import androidx.compose.material.icons.filled.Language
+import androidx.compose.material.icons.filled.Place
 import androidx.compose.material.icons.filled.PushPin
+import androidx.compose.material.icons.filled.Schedule
 import androidx.compose.material.icons.filled.SystemUpdateAlt
-import androidx.compose.material3.*
-import androidx.compose.runtime.*
+import androidx.compose.material.icons.filled.Timer
+import androidx.compose.material.icons.filled.Widgets
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Switch
+import androidx.compose.material3.SwitchColors
+import androidx.compose.material3.SwitchDefaults
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.example.baenhi.presentation.common.AppDialog
-import com.example.baenhi.presentation.common.AppDialogStyle
-import com.example.baenhi.presentation.common.AppListRow
-import com.example.baenhi.presentation.common.DialogActions
-import com.example.baenhi.presentation.common.ScreenHeader
+import com.example.baenhi.R
+import com.example.baenhi.data.update.UpdateManager
+import com.example.baenhi.presentation.common.DistrictPicker
+import com.example.baenhi.presentation.update.UpdateStatusBadge
+import com.example.baenhi.presentation.update.UpdateViewModel
 import com.example.baenhi.ui.theme.AppShape
+import com.example.baenhi.ui.theme.LightRedAppColors
+import com.example.baenhi.ui.theme.Palette
 import com.example.baenhi.ui.theme.rememberAppColors
 import com.example.baenhi.ui.theme.rememberAppDimens
 import com.example.baenhi.widget.CalendarAppWidgetProvider
 import com.example.baenhi.widget.MinimalTransparentWidgetProvider
-import com.example.baenhi.ui.theme.Palette
-import com.example.baenhi.presentation.update.UpdateStatusBadge
-import com.example.baenhi.presentation.update.UpdateViewModel
 
-@OptIn(ExperimentalMaterial3Api::class)
+/**
+ * Settings — simple grouped layout.
+ *
+ * One update card first (tap to check, as before), then clean groups:
+ * appearance (light red / dark red only), general, widgets & offline, about.
+ * Every row is the same shape: small red icon tile, title, subtitle, control.
+ */
 @Composable
 fun SettingsScreen(
     viewModel: SettingsViewModel,
@@ -61,12 +92,13 @@ fun SettingsScreen(
     val settings = uiState.settings
     val context = LocalContext.current
     val colors = rememberAppColors()
+    val dimens = rememberAppDimens()
     val updateVm = updateViewModel ?: androidx.lifecycle.viewmodel.compose.viewModel<UpdateViewModel>()
-    val installedVersion = remember { runCatching { context.packageManager.getPackageInfo(context.packageName, 0).versionName }.getOrNull() } ?: updateVm.installedVersion()
-
+    val installedVersion = remember {
+        runCatching { context.packageManager.getPackageInfo(context.packageName, 0).versionName }.getOrNull()
+    } ?: updateVm.installedVersion()
     val isBn = settings.appLanguage != "en"
 
-    // Display toast when backup status changes
     LaunchedEffect(uiState.statusMessage) {
         uiState.statusMessage?.let {
             Toast.makeText(context, it, Toast.LENGTH_LONG).show()
@@ -74,612 +106,472 @@ fun SettingsScreen(
         }
     }
 
-    // Dialog states
     var showCityDialog by remember { mutableStateOf(false) }
-    var showSubscriptionDialog by remember { mutableStateOf(false) }
-
-    // Selected city
-    val selectedCity = settings.district
-
-    val greenColor = colors.green
-    val dividerColor = colors.divider
-    val screenBg = colors.screenBg
 
     val switchColors = SwitchDefaults.colors(
-        checkedThumbColor = Color.White,
-        checkedTrackColor = greenColor,
-        uncheckedThumbColor = Color.White,
-        uncheckedTrackColor = if (colors.isDark) Palette.Slate600 else Palette.Slate400,
+        checkedThumbColor = Palette.OnPrimary,
+        checkedTrackColor = colors.primary,
+        uncheckedThumbColor = Palette.OnPrimary,
+        uncheckedTrackColor = if (colors.isDark) Palette.DarkSurface400 else Palette.Neutral200,
         uncheckedBorderColor = Color.Transparent
     )
 
     Box(
         modifier = modifier
             .fillMaxSize()
-            .background(screenBg)
+            .background(colors.screenBg)
             .statusBarsPadding()
     ) {
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .widthIn(max = rememberAppDimens().contentMaxWidth)
+                .widthIn(max = dimens.contentMaxWidth)
                 .verticalScroll(rememberScrollState())
-                .padding(horizontal = rememberAppDimens().screenGutter, vertical = 16.dp)
+                .padding(horizontal = dimens.screenGutter, vertical = 16.dp)
                 .testTag("settings_scroll_view")
-                .align(Alignment.TopCenter)
+                .align(Alignment.TopCenter),
+            verticalArrangement = Arrangement.spacedBy(14.dp)
         ) {
-            // Screen Header (shared component)
-            ScreenHeader(
-                title = if (isBn) "সেটিংস" else "Settings",
-                subtitle = if (isBn) "অ্যাপ ব্যক্তিগতকরণ ও পছন্দসমূহ" else "Personalise your experience",
-                modifier = Modifier.testTag("settings_title")
-            )
+            // Header: logo tile + title
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .testTag("settings_title"),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
+                LogoTile(size = 52.dp)
+                Column {
+                    Text(
+                        text = if (isBn) "সেটিংস" else "Settings",
+                        style = MaterialTheme.typography.headlineMedium,
+                        fontWeight = FontWeight.Bold,
+                        color = colors.textPrimary
+                    )
+                    Text(
+                        text = if (isBn) "অ্যাপ ব্যক্তিগতকরণ ও পছন্দসমূহ" else "Personalise your experience",
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = colors.textSecondary
+                    )
+                }
+            }
 
-            // --- App update card (first card in Settings, tap to check) ---
+            // --- App update (first card). Auto-update is always on. ---
             val updateState by updateVm.state.collectAsStateWithLifecycle()
-            var autoUpdate by remember { mutableStateOf(updateVm.isAutoUpdateEnabled()) }
             Surface(
-                modifier = Modifier.fillMaxWidth().testTag("update_card"),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .testTag("update_card"),
                 shape = AppShape.card,
                 color = colors.cardBg,
-                border = BorderStroke(1.5.dp, colors.green.copy(alpha = 0.45f)),
-                shadowElevation = if (colors.isDark) 0.dp else 2.dp
+                border = BorderStroke(1.dp, colors.border)
             ) {
-                Column(
-                    modifier = Modifier.padding(16.dp),
-                    verticalArrangement = Arrangement.spacedBy(12.dp)
-                ) {
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(12.dp)
+                Column(Modifier.clip(AppShape.card)) {
+                    com.example.baenhi.presentation.common.ThinGradientLine()
+                    Column(
+                        modifier = Modifier.padding(dimens.cardPadding),
+                        verticalArrangement = Arrangement.spacedBy(12.dp)
                     ) {
-                        androidx.compose.foundation.Image(
-                            painter = androidx.compose.ui.res.painterResource(
-                                id = com.example.baenhi.R.drawable.ic_app_logo
-                            ),
-                            contentDescription = null,
-                            modifier = Modifier.size(46.dp)
-                        )
-                        Column(Modifier.weight(1f)) {
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(12.dp)
+                        ) {
+                            LogoTile(size = 46.dp)
+                            Column(Modifier.weight(1f)) {
+                                Text(
+                                    text = if (isBn) "অ্যাপ আপডেট" else "App update",
+                                    style = MaterialTheme.typography.titleMedium,
+                                    fontWeight = FontWeight.Bold,
+                                    color = colors.textPrimary
+                                )
+                                Text(
+                                    text = if (isBn) "ভার্সন v$installedVersion • অটো আপডেট চালু"
+                                    else "Version v$installedVersion • Auto-update on",
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = colors.textSecondary
+                                )
+                            }
+                            UpdateStatusBadge(updateState)
+                        }
+                        if (updateState.phase == UpdateManager.Phase.Downloading) {
+                            androidx.compose.material3.LinearProgressIndicator(
+                                progress = { (updateState.progress / 100f).coerceIn(0f, 1f) },
+                                color = colors.primary,
+                                trackColor = colors.primaryPillBg,
+                                modifier = Modifier.fillMaxWidth()
+                            )
+                        }
+                        Button(
+                            onClick = {
+                                if (updateState.phase == UpdateManager.Phase.Ready) {
+                                    updateVm.openPrompt()
+                                } else {
+                                    updateVm.checkNow()
+                                }
+                            },
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .testTag("update_check_button"),
+                            shape = RoundedCornerShape(14.dp),
+                            colors = ButtonDefaults.buttonColors(containerColor = colors.primary)
+                        ) {
+                            Icon(
+                                imageVector = Icons.Filled.SystemUpdateAlt,
+                                contentDescription = null,
+                                modifier = Modifier.size(19.dp)
+                            )
+                            Spacer(Modifier.width(8.dp))
                             Text(
-                                if (isBn) "অ্যাপ আপডেট" else "App update",
-                                color = colors.textPrimary,
-                                style = MaterialTheme.typography.titleMedium,
+                                text = when (updateState.phase) {
+                                    UpdateManager.Phase.Ready ->
+                                        if (isBn) "আপডেট ইনস্টল করুন" else "Install update"
+                                    UpdateManager.Phase.Checking ->
+                                        if (isBn) "চেক হচ্ছে…" else "Checking…"
+                                    UpdateManager.Phase.Downloading ->
+                                        if (isBn) "ডাউনলোড হচ্ছে ${updateState.progress}%"
+                                        else "Downloading ${updateState.progress}%"
+                                    else -> if (isBn) "এখনই আপডেট চেক করুন" else "Check for updates now"
+                                },
                                 fontWeight = FontWeight.Bold
                             )
+                        }
+                        Text(
+                            text = if (isBn)
+                                "নতুন ভার্সন এলে নিজে নিজে ডাউনলোড হয়ে ইনস্টলের অপশন আসবে।"
+                            else
+                                "New versions download automatically; you only tap Install.",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = colors.textSecondary
+                        )
+                        val lastCheck = updateVm.lastCheckMs()
+                        if (lastCheck > 0L) {
                             Text(
-                                if (isBn) "ইনস্টলড ভার্সন v$installedVersion" else "Installed version v$installedVersion",
-                                color = colors.textSecondary, fontSize = 13.sp
+                                text = (if (isBn) "শেষ চেক: " else "Last checked: ") +
+                                    java.text.SimpleDateFormat("d MMM, h:mm:ss a", java.util.Locale.ENGLISH)
+                                        .format(java.util.Date(lastCheck)),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = colors.textSecondary
                             )
                         }
-                        UpdateStatusBadge(updateState)
-                    }
-                    Button(
-                        onClick = {
-                            if (updateState.phase == com.example.baenhi.data.update.UpdateManager.Phase.Ready) {
-                                updateVm.openPrompt()
-                            } else {
-                                updateVm.checkNow()
-                            }
-                        },
-                        modifier = Modifier.fillMaxWidth().testTag("update_check_button"),
-                        shape = AppShape.pill,
-                        colors = ButtonDefaults.buttonColors(containerColor = colors.green)
-                    ) {
-                        Icon(
-                            imageVector = Icons.Filled.SystemUpdateAlt,
-                            contentDescription = null,
-                            modifier = Modifier.size(19.dp)
-                        )
-                        Spacer(Modifier.width(8.dp))
-                        Text(
-                            when {
-                                updateState.phase == com.example.baenhi.data.update.UpdateManager.Phase.Ready ->
-                                    if (isBn) "আপডেট ইনস্টল করুন" else "Install update"
-                                updateState.phase == com.example.baenhi.data.update.UpdateManager.Phase.Checking ->
-                                    if (isBn) "চেক হচ্ছে…" else "Checking…"
-                                updateState.phase == com.example.baenhi.data.update.UpdateManager.Phase.Downloading ->
-                                    if (isBn) "ডাউনলোড হচ্ছে ${updateState.progress}%" else "Downloading ${updateState.progress}%"
-                                else -> if (isBn) "এখনই আপডেট চেক করুন" else "Check for updates now"
-                            },
-                            fontWeight = FontWeight.Bold
-                        )
-                    }
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Column(Modifier.weight(1f)) {
-                            Text(
-                                if (isBn) "অটো আপডেট ডাউনলোড" else "Auto-download updates",
-                                color = colors.textPrimary, fontWeight = FontWeight.SemiBold
-                            )
-                            Text(
-                                if (isBn) "অ্যাপ খোলা থাকলে প্রতি ১ মিনিটে চেক হবে; নতুন রিলিজ এলে ব্যাকগ্রাউন্ডে ডাউনলোড হয়ে ইনস্টল ডায়ালগ আসবে"
-                                else "Checks every minute while the app is open; new releases download in the background, then an install dialog appears",
-                                color = colors.textSecondary, fontSize = 12.sp
-                            )
-                        }
-                        Switch(
-                            checked = autoUpdate,
-                            onCheckedChange = { autoUpdate = it; updateVm.setAutoUpdateEnabled(it) },
-                            colors = switchColors,
-                            modifier = Modifier.testTag("auto_update_switch")
-                        )
-                    }
-                    val lastCheck = updateVm.lastCheckMs()
-                    if (lastCheck > 0L) {
-                        Text(
-                            (if (isBn) "শেষ চেক: " else "Last checked: ") +
-                                java.text.SimpleDateFormat("d MMM, h:mm:ss a", java.util.Locale.ENGLISH)
-                                    .format(java.util.Date(lastCheck)),
-                            color = colors.textSecondary, fontSize = 12.sp
-                        )
                     }
                 }
             }
-            Spacer(Modifier.height(16.dp))
 
-            Text(if (isBn) "থিম ও রঙ" else "Theme & colour", color = greenColor, style = MaterialTheme.typography.titleMedium)
-            Spacer(Modifier.height(10.dp))
-            ThemePicker(
+            // --- Appearance: light red / dark red only ---
+            SectionLabel(if (isBn) "চেহারা" else "Appearance")
+            AppearancePicker(
                 themeMode = settings.themeMode,
                 isBn = isBn,
                 onThemeChange = { viewModel.setThemeMode(it) }
             )
-            Spacer(Modifier.height(12.dp))
 
-            HorizontalDivider(color = dividerColor)
+            // --- General ---
+            SectionLabel(if (isBn) "সাধারণ" else "General")
+            GroupCard {
+                SettingsRow(
+                    icon = Icons.Filled.Language,
+                    title = if (isBn) "অ্যাপ ভাষা" else "App language",
+                    subtitle = if (isBn) "বাংলা / English" else "English / বাংলা"
+                ) {
+                    Row(
+                        modifier = Modifier
+                            .clip(AppShape.pill)
+                            .background(colors.headerBg)
+                            .padding(3.dp)
+                    ) {
+                        LanguageChip("বাং", selected = isBn) { viewModel.setAppLanguage("bn") }
+                        LanguageChip("EN", selected = !isBn) { viewModel.setAppLanguage("en") }
+                    }
+                }
+                RowDivider()
+                SettingsRow(
+                    icon = Icons.Filled.Place,
+                    title = if (isBn) "শহর / জেলা" else "District / City",
+                    subtitle = settings.district,
+                    testTag = "setting_city",
+                    onClick = { showCityDialog = true }
+                )
+            }
 
-            // 2. অ্যাপ ভাষা (App Language - Immediate toggle)
-            Text(
-                text = if (isBn) "ভাষা ও হরফ" else "Language & Typography",
-                fontSize = 17.sp,
-                fontWeight = FontWeight.Bold,
-                color = greenColor,
-                modifier = Modifier.padding(vertical = 4.dp)
-            )
+            // --- Widgets & offline ---
+            SectionLabel(if (isBn) "উইজেট" else "Widgets")
+            GroupCard {
+                SwitchRow(
+                    icon = Icons.Filled.Timer,
+                    title = if (isBn) "উইজেটে লাইভ সেকেন্ড" else "Live seconds on widget",
+                    subtitle = if (isBn) "হোম স্ক্রিন উইজেটের ঘড়িতে সেকেন্ড দেখাবে"
+                    else "Show seconds on the home-screen widget clock",
+                    checked = settings.widgetShowSeconds,
+                    onCheckedChange = { viewModel.setWidgetShowSeconds(it) },
+                    testTag = "setting_widget_show_seconds",
+                    switchColors = switchColors
+                )
+                RowDivider()
+                SettingsRow(
+                    icon = Icons.Filled.Widgets,
+                    title = if (isBn) "স্বচ্ছ ক্যালেন্ডার উইজেট" else "Transparent calendar widget",
+                    subtitle = if (isBn) "৪×২ • ঘড়ি ও পূর্ণাঙ্গ দিনপঞ্জি" else "4×2 • clock & full calendar",
+                    testTag = "setting_pin_widget_1",
+                    onClick = {
+                        CalendarAppWidgetProvider.requestPinWidget(context)
+                        Toast.makeText(
+                            context,
+                            if (isBn) "উইজেট রিকোয়েস্ট পাঠানো হয়েছে" else "Widget pin request sent",
+                            Toast.LENGTH_SHORT
+                        ).show()
+                    }
+                ) { PinBadge() }
+                RowDivider()
+                SettingsRow(
+                    icon = Icons.Filled.Schedule,
+                    title = if (isBn) "মিনিমাল নামাজ উইজেট" else "Minimal prayer widget",
+                    subtitle = if (isBn) "ঘড়ি, ওয়াক্ত ও ইফতারের সময়" else "Clock, waqt & iftar time",
+                    testTag = "setting_pin_widget_2",
+                    onClick = {
+                        MinimalTransparentWidgetProvider.requestPinWidget(context)
+                        Toast.makeText(
+                            context,
+                            if (isBn) "উইজেট রিকোয়েস্ট পাঠানো হয়েছে" else "Widget pin request sent",
+                            Toast.LENGTH_SHORT
+                        ).show()
+                    }
+                ) { PinBadge() }
+                RowDivider()
+                SettingsRow(
+                    icon = Icons.Filled.Schedule,
+                    title = if (isBn) "পরবর্তী নামাজ উইজেট" else "Next prayer widget",
+                    subtitle = if (isBn) "৪×২ • পরবর্তী ওয়াক্ত ও বাকি সময়" else "4×2 • next waqt & countdown",
+                    testTag = "setting_pin_widget_3",
+                    onClick = {
+                        com.example.baenhi.widget.NextPrayerWidgetProvider.requestPinWidget(context)
+                        Toast.makeText(
+                            context,
+                            if (isBn) "উইজেট রিকোয়েস্ট পাঠানো হয়েছে" else "Widget pin request sent",
+                            Toast.LENGTH_SHORT
+                        ).show()
+                    }
+                ) { PinBadge() }
+                RowDivider()
+                SettingsRow(
+                    icon = Icons.Filled.Widgets,
+                    title = if (isBn) "বাংলা তারিখ উইজেট" else "Bangla date widget",
+                    subtitle = if (isBn) "২×২ • বাংলা, ইংরেজি ও হিজরি তারিখ" else "2×2 • Bangla, English & Hijri date",
+                    testTag = "setting_pin_widget_4",
+                    onClick = {
+                        com.example.baenhi.widget.BanglaDateWidgetProvider.requestPinWidget(context)
+                        Toast.makeText(
+                            context,
+                            if (isBn) "উইজেট রিকোয়েস্ট পাঠানো হয়েছে" else "Widget pin request sent",
+                            Toast.LENGTH_SHORT
+                        ).show()
+                    }
+                ) { PinBadge() }
+                RowDivider()
+                SettingsRow(
+                    icon = Icons.Filled.Timer,
+                    title = if (isBn) "সেহরি ও ইফতার উইজেট" else "Sehri & Iftar widget",
+                    subtitle = if (isBn) "৪×১ • আজকের সেহরি শেষ ও ইফতার" else "4×1 • today's sehri end & iftar",
+                    testTag = "setting_pin_widget_5",
+                    onClick = {
+                        com.example.baenhi.widget.SehriIftarWidgetProvider.requestPinWidget(context)
+                        Toast.makeText(
+                            context,
+                            if (isBn) "উইজেট রিকোয়েস্ট পাঠানো হয়েছে" else "Widget pin request sent",
+                            Toast.LENGTH_SHORT
+                        ).show()
+                    }
+                ) { PinBadge() }
+            }
 
-            Row(
+            // --- About ---
+            SectionLabel(if (isBn) "সম্পর্কে" else "About")
+            GroupCard {
+                SettingsRow(
+                    icon = Icons.Filled.Language,
+                    title = if (isBn) "ডেভেলপারের ওয়েবসাইট" else "Developer website",
+                    subtitle = "github.com/masudibnbelat",
+                    testTag = "setting_developer_website",
+                    onClick = {
+                        try {
+                            context.startActivity(
+                                Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/masudibnbelat"))
+                            )
+                        } catch (_: Exception) {
+                            Toast.makeText(
+                                context,
+                                "https://github.com/masudibnbelat",
+                                Toast.LENGTH_LONG
+                            ).show()
+                        }
+                    }
+                )
+                RowDivider()
+                SettingsRow(
+                    icon = Icons.Filled.Info,
+                    title = if (isBn) "সংস্করণ" else "App version",
+                    subtitle = "Baenhi v${com.example.baenhi.BuildConfig.VERSION_NAME}",
+                    testTag = "setting_version",
+                    onClick = {
+                        Toast.makeText(
+                            context,
+                            "Baenhi v${com.example.baenhi.BuildConfig.VERSION_NAME}",
+                            Toast.LENGTH_SHORT
+                        ).show()
+                    }
+                )
+            }
+
+            // Footer
+            Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(vertical = 8.dp),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
+                    .padding(top = 6.dp, bottom = 28.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(6.dp)
             ) {
-                Column(modifier = Modifier.weight(1f)) {
-                    Text(
-                        text = if (isBn) "অ্যাপ ভাষা (Language)" else "App Language",
-                        fontSize = 16.sp,
-                        fontWeight = FontWeight.Normal,
-                        color = colors.textPrimary
-                    )
-                    Spacer(modifier = Modifier.height(2.dp))
-                    Text(
-                        text = if (isBn) "বর্তমান: বাংলা (বাংলা / English)" else "Current: English (English / বাংলা)",
-                        fontSize = 13.5.sp,
-                        color = colors.textSecondary
-                    )
-                }
-
-                // Immediate switch or pill buttons for BN/EN
-                Row(
-                    modifier = Modifier
-                        .clip(RoundedCornerShape(20.dp))
-                        .background(if (colors.isDark) Palette.Midnight200 else Palette.Slate200)
-                        .padding(3.dp)
-                ) {
-                    Box(
-                        modifier = Modifier
-                            .clip(RoundedCornerShape(16.dp))
-                            .background(if (isBn) greenColor else Color.Transparent)
-                            .clickable { viewModel.setAppLanguage("bn") }
-                            .padding(horizontal = 14.dp, vertical = 6.dp),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Text(
-                            text = "বাং",
-                            fontWeight = FontWeight.Bold,
-                            fontSize = 13.5.sp,
-                            color = if (isBn) Color.White else colors.textSecondary
-                        )
-                    }
-                    Box(
-                        modifier = Modifier
-                            .clip(RoundedCornerShape(16.dp))
-                            .background(if (!isBn) greenColor else Color.Transparent)
-                            .clickable { viewModel.setAppLanguage("en") }
-                            .padding(horizontal = 14.dp, vertical = 6.dp),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Text(
-                            text = "EN",
-                            fontWeight = FontWeight.Bold,
-                            fontSize = 13.5.sp,
-                            color = if (!isBn) Color.White else colors.textSecondary
-                        )
-                    }
-                }
+                LogoTile(size = 40.dp)
+                Text(
+                    text = "Baenhi v${com.example.baenhi.BuildConfig.VERSION_NAME}",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = colors.textSecondary
+                )
             }
-
-            Spacer(modifier = Modifier.height(10.dp))
-            HorizontalDivider(color = dividerColor, thickness = 1.dp)
-            Spacer(modifier = Modifier.height(10.dp))
-
-            // 3. নামাজের অবস্থান ও জেলা (Location / District)
-            Text(
-                text = if (isBn) "অবস্থান ও নামাজের সময়" else "Location & Prayer Times",
-                fontSize = 17.sp,
-                fontWeight = FontWeight.Bold,
-                color = greenColor,
-                modifier = Modifier.padding(vertical = 4.dp)
-            )
-
-            SettingsRowWithSubtitle(
-                title = if (isBn) "শহর / জেলা নির্বাচন করুন" else "Select District / City",
-                subtitle = selectedCity,
-                testTag = "setting_city",
-                onClick = { showCityDialog = true }
-            )
-
-            Spacer(modifier = Modifier.height(10.dp))
-            HorizontalDivider(color = dividerColor, thickness = 1.dp)
-            Spacer(modifier = Modifier.height(10.dp))
-
-            // 4. হোম স্ক্রিন উইজেট (Home Screen Widgets & Live seconds toggle)
-            Text(
-                text = if (isBn) "হোম স্ক্রিন উইজেট" else "Home Screen Widgets",
-                fontSize = 17.sp,
-                fontWeight = FontWeight.Bold,
-                color = greenColor,
-                modifier = Modifier.padding(vertical = 4.dp)
-            )
-
-            SettingsRowWithSwitch(
-                title = if (isBn) "সম্পূর্ণ অফলাইন মোড" else "Fully offline mode",
-                checked = settings.offlineMode,
-                onCheckedChange = { viewModel.setOfflineMode(it) },
-                testTag = "setting_offline_mode",
-                switchColors = switchColors
-            )
-            Text(
-                if (isBn)
-                    "চালু থাকলে নামাজের সময়, বাংলা/হিজরি ক্যালেন্ডার, দোয়া, কুরআন, ক্যালকুলেটর, উইজেট — সব ইন্টারনেট ছাড়াই চলে। শুধু অবস্থান ও অ্যাপ আপডেটের জন্য নেটওয়ার্ক লাগে।"
-                else
-                    "When on, prayer times, calendars, duas, Quran, calculators and widgets work with no internet. Only location lookup and app updates use the network.",
-                color = colors.textSecondary, fontSize = 12.sp,
-                modifier = Modifier.padding(start = 2.dp, bottom = 6.dp)
-            )
-
-            SettingsRowWithSwitch(
-                title = if (isBn) "উইজেটে সেকেন্ড লাইভ প্রদর্শন" else "Show Live Seconds on Widget",
-                checked = settings.widgetShowSeconds,
-                onCheckedChange = { isChecked ->
-                    viewModel.setWidgetShowSeconds(isChecked)
-                },
-                testTag = "setting_widget_show_seconds",
-                switchColors = switchColors
-            )
-
-            Spacer(modifier = Modifier.height(6.dp))
-
-            // Visual Widget 1 Preview Card
-            WidgetVisualPreviewCard(
-                title = if (isBn) "১ম উইজেট: স্বচ্ছ ঘড়ি ও পূর্ণাঙ্গ দিনপঞ্জি" else "Widget 1: Transparent Clock & Calendar",
-                subtitle = if (isBn) "হোম স্ক্রিনে সরাসরি ৪x২ আকারের স্বচ্ছ দিনপঞ্জি উইজেট" else "4x2 transparent live clock & full calendar widget",
-                buttonText = if (isBn) "হোম স্ক্রিনে পিন করুন" else "Pin to Home Screen",
-                testTag = "setting_pin_widget_1",
-                onPinClick = {
-                    CalendarAppWidgetProvider.requestPinWidget(context)
-                    Toast.makeText(
-                        context,
-                        if (isBn) "১ম উইজেট রিকোয়েস্ট পাঠানো হয়েছে" else "Widget 1 pinned request sent",
-                        Toast.LENGTH_SHORT
-                    ).show()
-                }
-            ) {
-                // Realistic Widget 1 Mockup
-                Box(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .clip(RoundedCornerShape(16.dp))
-                        .background(
-                            Brush.linearGradient(
-                                colors = listOf(Palette.Midnight300, Palette.Midnight0, Palette.Midnight300)
-                            )
-                        )
-                        .padding(12.dp)
-                ) {
-                    Column(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .clip(RoundedCornerShape(12.dp))
-                            .background(Color.White.copy(alpha = 0.12f))
-                            .border(1.dp, Color.White.copy(alpha = 0.25f), RoundedCornerShape(12.dp))
-                            .padding(10.dp)
-                    ) {
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.SpaceBetween,
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            Row(verticalAlignment = Alignment.CenterVertically) {
-                                Text(
-                                    text = if (isBn) "১০:৪৫" else "10:45",
-                                    fontSize = 24.sp,
-                                    fontWeight = FontWeight.Bold,
-                                    color = Color.White
-                                )
-                                Spacer(modifier = Modifier.width(4.dp))
-                                Text(
-                                    text = if (isBn) "২৬" else "26",
-                                    fontSize = 12.sp,
-                                    fontWeight = FontWeight.Bold,
-                                    color = Palette.Emerald300
-                                )
-                                Spacer(modifier = Modifier.width(4.dp))
-                                Text(
-                                    text = if (isBn) "সকাল" else "AM",
-                                    fontSize = 11.sp,
-                                    color = Color.White.copy(alpha = 0.8f)
-                                )
-                            }
-                            Text(
-                                text = if (isBn) "📍 ঢাকা" else "📍 Dhaka",
-                                fontSize = 11.sp,
-                                fontWeight = FontWeight.SemiBold,
-                                color = Palette.Emerald300
-                            )
-                        }
-                        Spacer(modifier = Modifier.height(4.dp))
-                        Text(
-                            text = if (isBn) "২৩ ভাদ্র ১৪৩৩, শরৎকাল" else "23 Bhadra 1433, Autumn",
-                            fontSize = 13.sp,
-                            fontWeight = FontWeight.Bold,
-                            color = Color.White
-                        )
-                        Text(
-                            text = if (isBn) "০৭ সেপ্টেম্বর ২০২৬, সোমবার | ২৫ রবিউল আউয়াল" else "07 Sep 2026, Monday | 25 Rabiul Awwal",
-                            fontSize = 11.sp,
-                            color = Color.White.copy(alpha = 0.85f)
-                        )
-                        Spacer(modifier = Modifier.height(4.dp))
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.SpaceBetween
-                        ) {
-                            Text(
-                                text = if (isBn) "🌅 ০৫:৪৫" else "🌅 05:45",
-                                fontSize = 10.5.sp,
-                                color = Palette.CreamMint
-                            )
-                            Text(
-                                text = if (isBn) "🌇 ০৬:১০" else "🌇 06:10",
-                                fontSize = 10.5.sp,
-                                color = Palette.CreamMint
-                            )
-                            Text(
-                                text = if (isBn) "⏱️ ১২ঘ ২৫মি" else "⏱️ 12h 25m",
-                                fontSize = 10.5.sp,
-                                color = Palette.CreamMint
-                            )
-                        }
-                    }
-                }
-            }
-
-            Spacer(modifier = Modifier.height(14.dp))
-
-            // Visual Widget 2 Preview Card
-            WidgetVisualPreviewCard(
-                title = if (isBn) "২য় উইজেট: মিনিমাল স্বচ্ছ ঘড়ি ও নামাজের সময়" else "Widget 2: Minimal Transparent Clock & Prayer",
-                subtitle = if (isBn) "হোম স্ক্রিনে সরাসরি নামাজের ওয়াক্তসহ মিনিমাল উইজেট" else "Minimal transparent clock with live waqt & iftar widget",
-                buttonText = if (isBn) "হোম স্ক্রিনে পিন করুন" else "Pin to Home Screen",
-                testTag = "setting_pin_widget_2",
-                onPinClick = {
-                    MinimalTransparentWidgetProvider.requestPinWidget(context)
-                    Toast.makeText(
-                        context,
-                        if (isBn) "২য় উইজেট রিকোয়েস্ট পাঠানো হয়েছে" else "Widget 2 pinned request sent",
-                        Toast.LENGTH_SHORT
-                    ).show()
-                }
-            ) {
-                // Realistic Widget 2 Mockup
-                Box(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .clip(RoundedCornerShape(16.dp))
-                        .background(
-                            Brush.linearGradient(
-                                colors = listOf(Palette.Midnight0, Palette.Midnight200, Palette.Midnight300)
-                            )
-                        )
-                        .padding(12.dp)
-                ) {
-                    Column(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .clip(RoundedCornerShape(12.dp))
-                            .background(Color.White.copy(alpha = 0.12f))
-                            .border(1.dp, Color.White.copy(alpha = 0.25f), RoundedCornerShape(12.dp))
-                            .padding(10.dp)
-                    ) {
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.SpaceBetween,
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            Text(
-                                text = if (isBn) "১০:৪৫" else "10:45",
-                                fontSize = 24.sp,
-                                fontWeight = FontWeight.Bold,
-                                color = Color.White
-                            )
-                            Surface(
-                                shape = RoundedCornerShape(8.dp),
-                                color = Palette.Emerald600.copy(alpha = 0.4f),
-                                border = BorderStroke(0.8.dp, Palette.Emerald300)
-                            ) {
-                                Text(
-                                    text = if (isBn) "🕌 যোহর ওয়াক্ত" else "🕌 Dhuhr Waqt",
-                                    fontSize = 11.5.sp,
-                                    fontWeight = FontWeight.Bold,
-                                    color = Palette.Emerald300,
-                                    modifier = Modifier.padding(horizontal = 7.dp, vertical = 3.dp)
-                                )
-                            }
-                        }
-                        Spacer(modifier = Modifier.height(4.dp))
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.SpaceBetween
-                        ) {
-                            Text(
-                                text = if (isBn) "পরবর্তী: আসর ০৩:৪৫" else "Next: Asr 03:45",
-                                fontSize = 11.5.sp,
-                                fontWeight = FontWeight.Medium,
-                                color = Color.White.copy(alpha = 0.9f)
-                            )
-                            Text(
-                                text = if (isBn) "ইফতার: ০৬:১৫" else "Iftar: 06:15",
-                                fontSize = 11.5.sp,
-                                fontWeight = FontWeight.Bold,
-                                color = Palette.WarmGold
-                            )
-                        }
-                        Spacer(modifier = Modifier.height(3.dp))
-                        Text(
-                            text = if (isBn) "সেহরি শেষ: ০৪:২৩ | সূর্যোদয়: ০৫:৪৫" else "Sehri End: 04:23 | Sunrise: 05:45",
-                            fontSize = 10.5.sp,
-                            color = Color.White.copy(alpha = 0.75f)
-                        )
-                    }
-                }
-            }
-
-            Spacer(modifier = Modifier.height(10.dp))
-            HorizontalDivider(color = dividerColor, thickness = 1.dp)
-            Spacer(modifier = Modifier.height(10.dp))
-
-            // 4. যোগাযোগ ও তথ্য (Simplified Developer Contact & Info)
-            Text(
-                text = if (isBn) "যোগাযোগ ও তথ্য" else "Contact & Information",
-                fontSize = 17.sp,
-                fontWeight = FontWeight.Bold,
-                color = greenColor,
-                modifier = Modifier.padding(vertical = 4.dp)
-            )
-
-            // Contact us: masudibnbelat@gmail.com
-            SettingsRowWithSubtitle(
-                title = if (isBn) "Contact us: masudibnbelat@gmail.com" else "Contact us: masudibnbelat@gmail.com",
-                subtitle = if (isBn) "ফিডব্যাক বা যোগাযোগ করতে ট্যাপ করুন" else "Tap to send feedback or inquiries",
-                testTag = "setting_developer_email",
-                onClick = {
-                    val email = "masudibnbelat@gmail.com"
-                    val intent = Intent(Intent.ACTION_SENDTO).apply {
-                        data = Uri.parse("mailto:$email")
-                        putExtra(Intent.EXTRA_SUBJECT, "Baenhi App Feedback (v${com.example.baenhi.BuildConfig.VERSION_NAME})")
-                    }
-                    try {
-                        context.startActivity(intent)
-                    } catch (_: Exception) {
-                        val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
-                        clipboard.setPrimaryClip(ClipData.newPlainText("Contact Email", email))
-                        Toast.makeText(context, if (isBn) "ইমেইল কপি করা হয়েছে: $email" else "Copied: $email", Toast.LENGTH_SHORT).show()
-                    }
-                }
-            )
-
-            SettingsRowWithSubtitle(
-                title = if (isBn) "সংস্করণ" else "App Version",
-                subtitle = "v${com.example.baenhi.BuildConfig.VERSION_NAME}",
-                testTag = "setting_version",
-                onClick = {
-                    Toast.makeText(context, "Baenhi v${com.example.baenhi.BuildConfig.VERSION_NAME}", Toast.LENGTH_SHORT).show()
-                }
-            )
-
-            SettingsRowWithSubtitle(
-                title = if (isBn) "সাবস্ক্রিপশন স্ট্যাটাস" else "Subscription Status",
-                subtitle = if (isBn) "বিজ্ঞাপনমুক্ত প্রিমিয়াম সক্রিয়" else "Ad-free Premium Active",
-                testTag = "setting_subscription",
-                onClick = { showSubscriptionDialog = true }
-            )
-
-            Spacer(modifier = Modifier.height(40.dp))
         }
     }
 
-    // --- Dialogs ---
-
-    // City Selector Dialog
     if (showCityDialog) {
-        com.example.baenhi.presentation.common.DistrictPicker(selectedCity, isBn, { showCityDialog = false }, viewModel::setDistrict)
-
+        DistrictPicker(settings.district, isBn, { showCityDialog = false }, viewModel::setDistrict)
     }
 
-    // Subscription modal uses the same shell as every other modal in the app
-    AppDialog(
-        visible = showSubscriptionDialog,
-        onDismissRequest = { showSubscriptionDialog = false },
-        title = if (isBn) "সাবস্ক্রিপশন" else "Subscription",
-        subtitle = if (isBn) "বর্তমান স্ট্যাটাস: প্রিমিয়াম লাইফটাইম" else "Status: Premium Lifetime",
-        badge = if (isBn) "✓ সক্রিয়" else "✓ Active",
-        style = AppDialogStyle.Alert,
-        footer = {
-            DialogActions(
-                closeText = if (isBn) "ঠিক আছে" else "OK",
-                onClose = { showSubscriptionDialog = false }
-            )
-        }
+}
+
+/** App logo on a pale light-red tile, so the dark part of the mark stays visible in dark mode. */
+@Composable
+private fun LogoTile(size: androidx.compose.ui.unit.Dp) {
+    Box(
+        modifier = Modifier
+            .size(size)
+            .clip(RoundedCornerShape(size / 3))
+            .background(LightRedAppColors.headerBg),
+        contentAlignment = Alignment.Center
     ) {
-        listOf(
-            if (isBn) "• বিজ্ঞাপন সম্পূর্ণ বন্ধ" else "• 100% Ad-Free experience",
-            if (isBn) "• উভয় স্বচ্ছ উইজেট ও নামাজ ফিচার সক্রিয়" else "• Both transparent widgets & prayer times unlocked",
-            if (isBn) "• অফলাইন ক্যালেন্ডার ও ক্যালকুলেটর এক্সেস" else "• Complete offline utilities enabled"
-        ).forEach { line ->
-            Text(line, color = colors.textPrimary, style = MaterialTheme.typography.bodyMedium)
+        Image(
+            painter = painterResource(id = R.drawable.ic_app_logo),
+            contentDescription = null,
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(size / 8)
+        )
+    }
+}
+
+@Composable
+private fun SectionLabel(text: String) {
+    Text(
+        text = text,
+        style = MaterialTheme.typography.labelLarge,
+        fontWeight = FontWeight.Bold,
+        color = rememberAppColors().primary,
+        modifier = Modifier.padding(start = 4.dp, top = 4.dp)
+    )
+}
+
+/** One clean rounded group holding related settings rows. */
+@Composable
+private fun GroupCard(content: @Composable () -> Unit) {
+    val colors = rememberAppColors()
+    Surface(
+        modifier = Modifier.fillMaxWidth(),
+        shape = AppShape.card,
+        color = colors.cardBg,
+        border = BorderStroke(1.dp, colors.border)
+    ) {
+        Column(modifier = Modifier.padding(vertical = 6.dp)) {
+            content()
         }
     }
 }
 
 @Composable
-private fun SettingsRowWithSubtitle(
-    title: String,
-    subtitle: String,
-    testTag: String,
-    onClick: () -> Unit,
-    modifier: Modifier = Modifier
-) {
-    AppListRow(title = title, subtitle = subtitle, testTag = testTag, onClick = onClick, modifier = modifier)
+private fun RowDivider() {
+    HorizontalDivider(
+        color = rememberAppColors().divider,
+        modifier = Modifier.padding(start = 68.dp, end = 16.dp)
+    )
 }
 
+/** The one settings row shape: red icon tile, title, subtitle, trailing control. */
 @Composable
-private fun SettingsRowWithSwitch(
+private fun SettingsRow(
+    icon: ImageVector,
     title: String,
-    checked: Boolean,
-    onCheckedChange: (Boolean) -> Unit,
-    testTag: String,
-    switchColors: SwitchColors,
-    modifier: Modifier = Modifier
+    subtitle: String? = null,
+    testTag: String = "",
+    onClick: (() -> Unit)? = null,
+    trailing: (@Composable () -> Unit)? = null
 ) {
     val colors = rememberAppColors()
     Row(
-        modifier = modifier
+        modifier = Modifier
             .fillMaxWidth()
-            .padding(vertical = 6.dp)
-            .testTag(testTag),
-        horizontalArrangement = Arrangement.SpaceBetween,
-        verticalAlignment = Alignment.CenterVertically
+            .then(if (testTag.isNotEmpty()) Modifier.testTag(testTag) else Modifier)
+            .then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier)
+            .padding(horizontal = 16.dp, vertical = 12.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(12.dp)
     ) {
-        Text(
-            text = title,
-            style = MaterialTheme.typography.bodyLarge,
-            color = colors.textPrimary
-        )
+        Box(
+            modifier = Modifier
+                .size(40.dp)
+                .clip(RoundedCornerShape(12.dp))
+                .background(colors.primaryPillBg),
+            contentAlignment = Alignment.Center
+        ) {
+            Icon(
+                imageVector = icon,
+                contentDescription = null,
+                tint = colors.primary,
+                modifier = Modifier.size(20.dp)
+            )
+        }
+        Column(Modifier.weight(1f)) {
+            Text(
+                text = title,
+                style = MaterialTheme.typography.bodyLarge,
+                fontWeight = FontWeight.Medium,
+                color = colors.textPrimary
+            )
+            if (subtitle != null) {
+                Text(
+                    text = subtitle,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = colors.textSecondary
+                )
+            }
+        }
+        when {
+            trailing != null -> trailing()
+            onClick != null -> Icon(
+                imageVector = Icons.Filled.ChevronRight,
+                contentDescription = null,
+                tint = colors.textSecondary,
+                modifier = Modifier.size(20.dp)
+            )
+        }
+    }
+}
+
+@Composable
+private fun SwitchRow(
+    icon: ImageVector,
+    title: String,
+    subtitle: String,
+    checked: Boolean,
+    onCheckedChange: (Boolean) -> Unit,
+    testTag: String,
+    switchColors: SwitchColors
+) {
+    SettingsRow(icon = icon, title = title, subtitle = subtitle, testTag = testTag) {
         Switch(
             checked = checked,
             onCheckedChange = onCheckedChange,
@@ -689,71 +581,40 @@ private fun SettingsRowWithSwitch(
 }
 
 @Composable
-private fun WidgetVisualPreviewCard(
-    title: String,
-    subtitle: String,
-    buttonText: String,
-    testTag: String,
-    onPinClick: () -> Unit,
-    modifier: Modifier = Modifier,
-    previewContent: @Composable () -> Unit
-) {
+private fun LanguageChip(text: String, selected: Boolean, onClick: () -> Unit) {
     val colors = rememberAppColors()
-    Card(
-        shape = RoundedCornerShape(18.dp),
-        colors = CardDefaults.cardColors(containerColor = colors.cardBg),
-        border = BorderStroke(1.dp, colors.border),
-        elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
-        modifier = modifier.fillMaxWidth()
+    Box(
+        modifier = Modifier
+            .clip(AppShape.pill)
+            .background(if (selected) colors.primary else Color.Transparent)
+            .clickable(onClick = onClick)
+            .padding(horizontal = 14.dp, vertical = 6.dp),
+        contentAlignment = Alignment.Center
     ) {
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(14.dp),
-            verticalArrangement = Arrangement.spacedBy(10.dp)
-        ) {
-            Column {
-                Text(
-                    text = title,
-                    fontSize = 16.sp,
-                    fontWeight = FontWeight.Bold,
-                    color = colors.textPrimary
-                )
-                Spacer(modifier = Modifier.height(2.dp))
-                Text(
-                    text = subtitle,
-                    fontSize = 13.sp,
-                    color = colors.textSecondary
-                )
-            }
+        Text(
+            text = text,
+            fontSize = 13.5.sp,
+            fontWeight = FontWeight.Bold,
+            color = if (selected) Palette.OnPrimary else colors.textSecondary
+        )
+    }
+}
 
-            // Visual Rendering Mockup
-            previewContent()
-
-            // Pin Action Button
-            Button(
-                onClick = onPinClick,
-                colors = ButtonDefaults.buttonColors(containerColor = colors.green),
-                shape = RoundedCornerShape(12.dp),
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .testTag(testTag),
-                contentPadding = PaddingValues(vertical = 10.dp)
-            ) {
-                Icon(
-                    imageVector = Icons.Filled.PushPin,
-                    contentDescription = buttonText,
-                    tint = Color.White,
-                    modifier = Modifier.size(18.dp)
-                )
-                Spacer(modifier = Modifier.width(8.dp))
-                Text(
-                    text = buttonText,
-                    fontSize = 14.5.sp,
-                    fontWeight = FontWeight.Bold,
-                    color = Color.White
-                )
-            }
-        }
+@Composable
+private fun PinBadge() {
+    val colors = rememberAppColors()
+    Box(
+        modifier = Modifier
+            .size(36.dp)
+            .clip(RoundedCornerShape(12.dp))
+            .background(colors.primaryPillBg),
+        contentAlignment = Alignment.Center
+    ) {
+        Icon(
+            imageVector = Icons.Filled.PushPin,
+            contentDescription = null,
+            tint = colors.primary,
+            modifier = Modifier.size(18.dp)
+        )
     }
 }

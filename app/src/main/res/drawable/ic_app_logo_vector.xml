@@ -1,11 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Notification small icon: the logo's centre diamond as a clean silhouette. -->
+<!-- Notification small icon: silhouette of the Baenhi "b" logo (upper mark + circle).
+     Android tints small icons from their alpha, so the fill colour is plain white. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="24dp"
     android:height="24dp"
     android:viewportWidth="24"
     android:viewportHeight="24">
     <path
-        android:pathData="M12,2 L22,12 L12,22 L2,12 Z"
-        android:fillColor="#E60012" />
+        android:pathData="M5.4,14.0 L5.4,6.2 C5.4,3.9 7.3,2.0 9.8,2.0 C12.3,2.0 14.2,3.8 14.2,6.1 C14.2,8.0 12.6,9.1 10.4,9.2 C8.0,10.2 6.2,11.8 5.4,14.0 Z"
+        android:fillColor="#FFFFFFFF" />
+    <path
+        android:pathData="M12.1,9.36 a6.3,6.3 0 1,0 0,12.6 a6.3,6.3 0 1,0 0,-12.6 Z"
+        android:fillColor="#FFFFFFFF" />
 </vector>

@@ -2,7 +2,7 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
-    <color name="brand_red">#FFE60012</color>
-    <!-- Shown for the few ms before Compose draws; matches the white+red theme. -->
-    <color name="window_background">#FFFFFFFF</color>
+    <color name="brand_red">#FFCC2623</color>
+    <!-- Shown for the few ms before Compose draws; matches the light-red theme. -->
+    <color name="window_background">#FFFFF8F8</color>
 </resources>

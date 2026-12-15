@@ -137,7 +137,7 @@ fun DateDetailScreen(
 
     val colors = rememberAppColors()
     // Dynamic theme accent color
-    val emeraldGreen = colors.green
+    val primaryColor = colors.primary
 
     val datePickerDialog = remember(selectedDate) {
         DatePickerDialog(
@@ -159,7 +159,7 @@ fun DateDetailScreen(
                         text = "$bDayBn ${unified.bangla.monthNameBn} $bYearBn",
                         style = MaterialTheme.typography.titleLarge.copy(fontSize = 20.sp),
                         fontWeight = FontWeight.Bold,
-                        color = emeraldGreen
+                        color = primaryColor
                     )
                 },
                 navigationIcon = {
@@ -170,7 +170,7 @@ fun DateDetailScreen(
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.ArrowBack,
                             contentDescription = stringResource(R.string.back),
-                            tint = emeraldGreen
+                            tint = primaryColor
                         )
                     }
                 },
@@ -182,7 +182,7 @@ fun DateDetailScreen(
                         Icon(
                             imageVector = Icons.Default.Refresh,
                             contentDescription = stringResource(R.string.today),
-                            tint = emeraldGreen
+                            tint = primaryColor
                         )
                     }
                 },
@@ -216,10 +216,10 @@ fun DateDetailScreen(
                             .height(44.dp)
                             .testTag("btn_date_detail_prev"),
                         colors = ButtonDefaults.outlinedButtonColors(
-                            contentColor = emeraldGreen
+                            contentColor = primaryColor
                         ),
                         border = ButtonDefaults.outlinedButtonBorder.copy(
-                            brush = androidx.compose.ui.graphics.SolidColor(emeraldGreen)
+                            brush = androidx.compose.ui.graphics.SolidColor(primaryColor)
                         ),
                         contentPadding = PaddingValues(horizontal = 6.dp)
                     ) {
@@ -240,10 +240,10 @@ fun DateDetailScreen(
                             .height(44.dp)
                             .testTag("btn_date_detail_next"),
                         colors = ButtonDefaults.outlinedButtonColors(
-                            contentColor = emeraldGreen
+                            contentColor = primaryColor
                         ),
                         border = ButtonDefaults.outlinedButtonBorder.copy(
-                            brush = androidx.compose.ui.graphics.SolidColor(emeraldGreen)
+                            brush = androidx.compose.ui.graphics.SolidColor(primaryColor)
                         ),
                         contentPadding = PaddingValues(horizontal = 6.dp)
                     ) {
@@ -263,13 +263,13 @@ fun DateDetailScreen(
                             .size(44.dp)
                             .testTag("btn_date_detail_pick_calendar"),
                         border = ButtonDefaults.outlinedButtonBorder.copy(
-                            brush = androidx.compose.ui.graphics.SolidColor(emeraldGreen)
+                            brush = androidx.compose.ui.graphics.SolidColor(primaryColor)
                         )
                     ) {
                         Icon(
                             imageVector = Icons.Default.CalendarMonth,
                             contentDescription = "তারিখ নির্বাচন করুন",
-                            tint = emeraldGreen,
+                            tint = primaryColor,
                             modifier = Modifier.size(22.dp)
                         )
                     }
@@ -306,7 +306,7 @@ fun DateDetailScreen(
                         text = "তারিখ",
                         style = MaterialTheme.typography.titleLarge.copy(fontSize = 24.sp),
                         fontWeight = FontWeight.Bold,
-                        color = emeraldGreen
+                        color = primaryColor
                     )
 
                     Spacer(modifier = Modifier.height(14.dp))
@@ -332,13 +332,13 @@ fun DateDetailScreen(
                         Spacer(modifier = Modifier.height(10.dp))
                         Surface(
                             shape = CircleShape,
-                            color = emeraldGreen.copy(alpha = 0.15f)
+                            color = primaryColor.copy(alpha = 0.15f)
                         ) {
                             Text(
                                 text = "আজ",
                                 style = MaterialTheme.typography.labelMedium,
                                 fontWeight = FontWeight.Bold,
-                                color = emeraldGreen,
+                                color = primaryColor,
                                 modifier = Modifier.padding(horizontal = 12.dp, vertical = 4.dp)
                             )
                         }
@@ -366,7 +366,7 @@ fun DateDetailScreen(
                         text = "হিজরী তারিখ",
                         style = MaterialTheme.typography.titleLarge.copy(fontSize = 24.sp),
                         fontWeight = FontWeight.Bold,
-                        color = emeraldGreen
+                        color = primaryColor
                     )
 
                     Spacer(modifier = Modifier.height(14.dp))
@@ -410,7 +410,7 @@ fun DateDetailScreen(
                         text = "বাংলা পঞ্জিকা ও ঋতু",
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.Bold,
-                        color = emeraldGreen
+                        color = primaryColor
                     )
 
                     Spacer(modifier = Modifier.height(10.dp))
@@ -458,7 +458,7 @@ fun DateDetailScreen(
                         text = "বৈদিক পঞ্জিকা বিবরণ",
                         style = MaterialTheme.typography.titleSmall,
                         fontWeight = FontWeight.Bold,
-                        color = emeraldGreen
+                        color = primaryColor
                     )
                     Spacer(modifier = Modifier.height(6.dp))
 
@@ -499,20 +499,20 @@ fun DateDetailScreen(
                             text = "চন্দ্র রাশি: ${panjika.moonSignBn}",
                             style = MaterialTheme.typography.bodySmall,
                             fontWeight = FontWeight.SemiBold,
-                            color = emeraldGreen
+                            color = primaryColor
                         )
                         Text(
                             text = "সূর্য রাশি: ${panjika.sunSignBn}",
                             style = MaterialTheme.typography.bodySmall,
                             fontWeight = FontWeight.SemiBold,
-                            color = emeraldGreen
+                            color = primaryColor
                         )
                     }
 
                     Spacer(modifier = Modifier.height(6.dp))
                     Surface(
                         shape = RoundedCornerShape(8.dp),
-                        color = emeraldGreen.copy(alpha = 0.08f),
+                        color = primaryColor.copy(alpha = 0.08f),
                         modifier = Modifier.fillMaxWidth()
                     ) {
                         Column(modifier = Modifier.padding(8.dp)) {
@@ -520,7 +520,7 @@ fun DateDetailScreen(
                                 text = "✨ শুভ মুহূর্ত: ${panjika.shubhTimeBn}",
                                 style = MaterialTheme.typography.bodySmall,
                                 fontWeight = FontWeight.Medium,
-                                color = emeraldGreen
+                                color = primaryColor
                             )
                             Spacer(modifier = Modifier.height(2.dp))
                             Text(
@@ -590,7 +590,7 @@ fun DateDetailScreen(
                             Icon(
                                 imageVector = Icons.Default.Event,
                                 contentDescription = null,
-                                tint = emeraldGreen,
+                                tint = primaryColor,
                                 modifier = Modifier.size(20.dp)
                             )
                             Spacer(modifier = Modifier.width(8.dp))
@@ -598,7 +598,7 @@ fun DateDetailScreen(
                                 text = "এই দিনের ইভেন্ট ও নোট",
                                 style = MaterialTheme.typography.titleMedium,
                                 fontWeight = FontWeight.Bold,
-                                color = emeraldGreen
+                                color = primaryColor
                             )
                         }
 
@@ -635,7 +635,7 @@ fun DateDetailScreen(
                                 )
                                 Spacer(modifier = Modifier.height(6.dp))
                                 TextButton(onClick = { showAddEventDialog = true }) {
-                                    Text("+ নতুন ইভেন্ট বা স্মারক লিখুন", color = emeraldGreen, fontWeight = FontWeight.Bold)
+                                    Text("+ নতুন ইভেন্ট বা স্মারক লিখুন", color = primaryColor, fontWeight = FontWeight.Bold)
                                 }
                             }
                         }
@@ -667,7 +667,7 @@ fun DateDetailScreen(
                                                 Text(
                                                     text = "⏰ ${event.timeString}",
                                                     style = MaterialTheme.typography.labelSmall,
-                                                    color = emeraldGreen,
+                                                    color = primaryColor,
                                                     fontWeight = FontWeight.Medium
                                                 )
                                             }
@@ -736,7 +736,7 @@ fun DateDetailScreen(
                             text = "✨ আজকের রাশিফল (১২ রাশি)",
                             style = MaterialTheme.typography.titleMedium,
                             fontWeight = FontWeight.Bold,
-                            color = emeraldGreen
+                            color = primaryColor
                         )
                     }
 
@@ -754,7 +754,7 @@ fun DateDetailScreen(
                         Surface(
                             shape = RoundedCornerShape(12.dp),
                             color = if (isExpanded) {
-                                emeraldGreen.copy(alpha = 0.10f)
+                                primaryColor.copy(alpha = 0.10f)
                             } else {
                                 MaterialTheme.colorScheme.surface.copy(alpha = 0.6f)
                             },
@@ -792,13 +792,13 @@ fun DateDetailScreen(
                                             text = "শুভ: ${rashi.luckyNumberBn}",
                                             style = MaterialTheme.typography.bodySmall,
                                             fontWeight = FontWeight.SemiBold,
-                                            color = emeraldGreen
+                                            color = primaryColor
                                         )
                                         Spacer(modifier = Modifier.width(4.dp))
                                         Icon(
                                             imageVector = if (isExpanded) Icons.Default.ExpandLess else Icons.Default.ExpandMore,
                                             contentDescription = if (isExpanded) "Collapse" else "Expand",
-                                            tint = emeraldGreen,
+                                            tint = primaryColor,
                                             modifier = Modifier.size(20.dp)
                                         )
                                     }
@@ -824,13 +824,13 @@ fun DateDetailScreen(
                                         Text(
                                             text = "শুভ রং: ${rashi.luckyColor}",
                                             style = MaterialTheme.typography.bodySmall,
-                                            color = emeraldGreen,
+                                            color = primaryColor,
                                             fontWeight = FontWeight.Medium
                                         )
                                         Text(
                                             text = "শুভ সংখ্যা: ${rashi.luckyNumberBn}",
                                             style = MaterialTheme.typography.bodySmall,
-                                            color = emeraldGreen,
+                                            color = primaryColor,
                                             fontWeight = FontWeight.Medium
                                         )
                                     }
@@ -863,7 +863,7 @@ fun DateDetailScreen(
                             fontSize = 14.sp,
                             lineHeight = 22.sp
                         ),
-                        color = emeraldGreen.copy(alpha = 0.85f),
+                        color = primaryColor.copy(alpha = 0.85f),
                         textAlign = TextAlign.Center
                     )
                 }

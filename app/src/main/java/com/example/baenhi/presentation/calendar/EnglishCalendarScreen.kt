@@ -10,7 +10,6 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -24,6 +23,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.baenhi.ui.theme.rememberAppColors
+import com.example.baenhi.ui.theme.Palette
 import kotlinx.coroutines.launch
 import java.time.LocalDate
 import java.time.YearMonth
@@ -70,20 +70,26 @@ fun EnglishCalendarScreen(
                 text = "$currentMonthName $currentYear",
                 fontSize = 24.sp,
                 fontWeight = FontWeight.Bold,
-                color = colors.green
+                color = colors.textPrimary
             )
 
-            IconButton(onClick = {
-                viewModel.goToToday()
-                val today = LocalDate.now()
-                coroutineScope.launch {
-                    listState.animateScrollToItem((today.monthValue - 1).coerceAtLeast(0))
+            Surface(
+                shape = RoundedCornerShape(50),
+                color = colors.primaryPillBg,
+                modifier = Modifier.clickable {
+                    viewModel.goToToday()
+                    val today = LocalDate.now()
+                    coroutineScope.launch {
+                        listState.animateScrollToItem((today.monthValue - 1).coerceAtLeast(0))
+                    }
                 }
-            }) {
-                Icon(
-                    imageVector = Icons.Default.Refresh,
-                    contentDescription = "আজকের দিনে ফিরে যান",
-                    tint = colors.green
+            ) {
+                Text(
+                    text = "আজ",
+                    fontSize = 12.5.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = colors.primary,
+                    modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp)
                 )
             }
         }
@@ -97,7 +103,7 @@ fun EnglishCalendarScreen(
             contentPadding = PaddingValues(bottom = 28.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
-            items(months) { ym ->
+            items(months, key = { it.toString() }) { ym ->
                 EnglishMonthCard(
                     yearMonth = ym,
                     selectedDate = uiState.selectedDate,
@@ -133,7 +139,7 @@ private fun EnglishMonthCard(
         border = BorderStroke(1.dp, colors.border),
         elevation = CardDefaults.cardElevation(defaultElevation = 0.dp)
     ) {
-        Column(modifier = Modifier.padding(20.dp)) {
+        Column(modifier = Modifier.padding(18.dp)) {
             // Month Header: "2026" (left) | "September" (right)
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -159,12 +165,12 @@ private fun EnglishMonthCard(
             // Weekdays: S  S  M  T  W  T  F (Saturday to Friday)
             val weekLabels = listOf("S", "S", "M", "T", "W", "T", "F")
             Row(modifier = Modifier.fillMaxWidth()) {
-                weekLabels.forEach { label ->
+                weekLabels.forEachIndexed { index, label ->
                     Text(
                         text = label,
-                        fontSize = 14.sp,
-                        fontWeight = FontWeight.Medium,
-                        color = colors.textSecondary,
+                        fontSize = 13.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = if (index == 6) colors.fridayColor else colors.textSecondary,
                         textAlign = TextAlign.Center,
                         modifier = Modifier.weight(1f)
                     )
@@ -198,6 +204,8 @@ private fun EnglishMonthCard(
                         } else {
                             val date = yearMonth.atDay(dayNum)
                             val isToday = date == today
+                            val isSelected = date == selectedDate
+                            val isFriday = i == 6
                             val hasEvent = datesWithEvents.contains(date.toString())
 
                             Box(
@@ -208,10 +216,9 @@ private fun EnglishMonthCard(
                                 contentAlignment = Alignment.Center
                             ) {
                                 if (isToday) {
-                                    // Highlighted in solid green rounded square (Image 3)
                                     Surface(
-                                        shape = RoundedCornerShape(8.dp),
-                                        color = colors.green,
+                                        shape = CircleShape,
+                                        color = colors.primary,
                                         modifier = Modifier.size(34.dp)
                                     ) {
                                         Box(contentAlignment = Alignment.Center) {
@@ -219,11 +226,19 @@ private fun EnglishMonthCard(
                                                 text = dayNum.toString(),
                                                 fontSize = 15.sp,
                                                 fontWeight = FontWeight.Bold,
-                                                color = Color.White
+                                                color = Palette.OnPrimary
                                             )
                                         }
                                     }
                                 } else {
+                                    if (isSelected) {
+                                        Surface(
+                                            shape = CircleShape,
+                                            color = colors.primaryPillBg.copy(alpha = 0.55f),
+                                            border = BorderStroke(1.dp, colors.primary.copy(alpha = 0.4f)),
+                                            modifier = Modifier.size(34.dp)
+                                        ) {}
+                                    }
                                     Column(
                                         horizontalAlignment = Alignment.CenterHorizontally,
                                         verticalArrangement = Arrangement.Center
@@ -232,7 +247,7 @@ private fun EnglishMonthCard(
                                             text = dayNum.toString(),
                                             fontSize = 15.sp,
                                             fontWeight = FontWeight.Normal,
-                                            color = colors.textPrimary
+                                            color = if (isFriday) colors.fridayColor else colors.textPrimary
                                         )
                                         if (hasEvent) {
                                             Spacer(modifier = Modifier.height(2.dp))
@@ -240,7 +255,7 @@ private fun EnglishMonthCard(
                                                 modifier = Modifier
                                                     .size(3.5.dp)
                                                     .clip(CircleShape)
-                                                    .background(colors.green)
+                                                    .background(colors.primary)
                                             )
                                         }
                                     }

@@ -17,7 +17,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -60,13 +59,11 @@ fun DistrictPicker(
         title = if (bn) "জেলা নির্বাচন" else "Choose district",
         subtitle = if (bn) "${total}টি জেলার মধ্যে থেকে বেছে নিন" else "Pick from $total districts",
         badge = if (bn) "📍 অবস্থান" else "📍 Location",
-        headerActions = {
-            IconButton(onClick = onDismiss) {
-                Icon(Icons.Filled.Close, contentDescription = if (bn) "বন্ধ করুন" else "Close")
-            }
-        },
         footer = {
-            TextButton(onClick = onDismiss) { Text(if (bn) "বাতিল" else "Cancel") }
+            DialogActions(
+                closeText = if (bn) "বাতিল" else "Cancel",
+                onClose = onDismiss
+            )
         },
         testTag = "district_picker_dialog",
         // The list below scrolls on its own. A LazyColumn inside the dialog's
@@ -97,7 +94,7 @@ fun DistrictPicker(
             LazyColumn(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .heightIn(max = 380.dp)
+                    .heightIn(max = com.example.baenhi.ui.theme.percentHeight(0.48f).coerceAtMost(420.dp))
                     .testTag("district_list")
             ) {
                 groups.forEach { (division, districts) ->
@@ -106,7 +103,7 @@ fun DistrictPicker(
                             text = "$division · ${districts.size}",
                             modifier = Modifier.padding(start = 2.dp, top = 14.dp, bottom = 6.dp),
                             style = MaterialTheme.typography.labelLarge,
-                            color = colors.green
+                            color = colors.primary
                         )
                     }
                     items(districts, key = { it.nameEn }) { district ->

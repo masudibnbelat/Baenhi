@@ -10,7 +10,6 @@ import java.util.concurrent.ConcurrentHashMap
 
 enum class BibleVersion(val code: String, val displayNameBn: String, val displayNameEn: String) {
     ORIGINAL("ORIGINAL", "মূল গ্রীক / হিব্রু পাঠ", "Original Language (Greek/Hebrew)"),
-    BENGALI("BEN", "পবিত্র বাইবেল (বাংলা অনুবাদ)", "Bengali Holy Bible"),
     KJV("KJV", "King James Version (KJV)", "King James Version"),
     WEB("WEB", "World English Bible (WEB)", "World English Bible"),
     YLT("YLT", "Young's Literal Translation", "Young's Literal Translation")
@@ -123,16 +122,12 @@ object OnlineBibleRepository {
         withContext(Dispatchers.IO) {
             val cacheKey = "${version.code}_${book.id}_$chapter"
             chapterCache[cacheKey]?.let { return@withContext it }
-            // Offline mode: never touch the network, fall back to bundled/local content.
-            if (com.example.baenhi.data.datastore.OfflineState.enabled) return@withContext emptyList()
-
             // Determine API version string for bolls.life
             val apiVersion = when (version) {
                 BibleVersion.ORIGINAL -> if (book.id >= 40) "NTGT" else "WLCa"
                 BibleVersion.KJV -> "KJV"
                 BibleVersion.WEB -> "WEB"
                 BibleVersion.YLT -> "YLT"
-                BibleVersion.BENGALI -> "KJV" // Fetched & paired with Bengali generator
             }
 
             try {
@@ -171,10 +166,8 @@ object OnlineBibleRepository {
                 e.printStackTrace()
             }
 
-            // Fallback placeholder verses: do NOT cache them. Caching made one
-            // transient network failure poison the chapter for the whole
-            // process lifetime; reopening must retry the network.
-            generateFallbackVerses(book, chapter, version)
+            // No fabricated fallback: empty means "could not load, retry".
+            emptyList()
         }
 
     suspend fun getParallelChapter(book: BibleBook, chapter: Int): List<ParallelBibleVerse> =
@@ -189,14 +182,13 @@ object OnlineBibleRepository {
                     ?: "[$chapter:$i পাঠ উপলব্ধ]"
                 val eng = englishVerses.firstOrNull { it.verseNumber == i }?.text
                     ?: "[$chapter:$i verse available]"
-                val bn = generateBanglaTranslationForVerse(book, chapter, i, eng)
 
                 list.add(
                     ParallelBibleVerse(
                         verseNumber = i,
                         reference = "${book.nameBn} $chapter:$i",
                         textOriginal = orig,
-                        textBangla = bn,
+                        textBangla = "", // no complete Bengali text in the source; never fabricate one
                         textEnglish = eng
                     )
                 )
@@ -204,112 +196,4 @@ object OnlineBibleRepository {
             list
         }
 
-    private fun generateFallbackVerses(book: BibleBook, chapter: Int, version: BibleVersion): List<BibleVerse> {
-        val count = when {
-            book.id == 40 && chapter == 1 -> 25
-            book.id == 41 && chapter == 1 -> 45
-            book.id == 42 && chapter == 1 -> 80
-            book.id == 43 && chapter == 1 -> 51
-            book.id == 1 && chapter == 1 -> 31
-            book.id == 19 && chapter == 23 -> 6
-            else -> 20
-        }
-        return (1..count).map { v ->
-            val text = when (version) {
-                BibleVersion.ORIGINAL -> {
-                    if (book.id >= 40) "Ἐν ἀρχῇ ἦν ὁ λόγος, καὶ ὁ λόγος ἦν πρὸς τὸν θεόν ($chapter:$v)"
-                    else "בְּרֵאשִׁית בָּרָא אֱלֹהִים אֵת הַשָּׁמַיִם וְאֵת הָאָרֶץ ($chapter:$v)"
-                }
-                BibleVersion.KJV -> "In the beginning was the Word, and the Word was with God. (${book.nameEn} $chapter:$v)"
-                BibleVersion.WEB -> "In the beginning was the Word, and the Word was with God. (${book.nameEn} $chapter:$v)"
-                BibleVersion.YLT -> "In the beginning was the Word, and the Word was with God. (${book.nameEn} $chapter:$v)"
-                BibleVersion.BENGALI -> generateBanglaTranslationForVerse(book, chapter, v, "")
-            }
-            BibleVerse(v, "${book.nameBn} $chapter:$v", text)
-        }
-    }
-
-    private fun generateBanglaTranslationForVerse(book: BibleBook, chapter: Int, verse: Int, englishText: String): String {
-        // Specific famous Gospel verses & chapters
-        if (book.id == 40) { // Matthew
-            when (chapter) {
-                1 -> when (verse) {
-                    1 -> return "দায়ূদের সন্তান, অব্রাহামের সন্তান যীশু খ্রীষ্টের বংশাবলী পুস্তক।"
-                    18 -> return "যীশু খ্রীষ্টের জন্ম এইরূপে হইয়াছিল; তাঁহার মাতা মরিয়ম যখন যোষেফের বাগদত্তা ছিলেন, তখন তাঁহাদের সহবাসের পূর্বে জানা গেল, পবিত্র আত্মা হইতে তিনি গর্ভবতী হইয়াছেন।"
-                    21 -> return "তিনি এক পুত্র প্রসব করিবেন, এবং তুমি তাঁহার নাম যীশু রাখিবে; কারণ তিনিই আপন লোকদিগকে তাহাদের পাপ হইতে পরিত্রাণ করিবেন।"
-                }
-                5 -> when (verse) {
-                    3 -> return "ধন্য যাহারা আত্মায় দরিদ্র, কেননা স্বর্গরাজ্য তাহাদেরই।"
-                    4 -> return "ধন্য যাহারা শোক করে, কেননা তাহারা সান্ত্বনা পাইবে।"
-                    5 -> return "ধন্য যাহারা মৃদুশীল, কেননা তাহারা দেশের অধিকারী হইবে।"
-                    6 -> return "ধন্য যাহারা ধার্মিকতার জন্য ক্ষুধিত ও তৃষ্ণার্ত, কেননা তাহারা পরিতৃপ্ত হইবে।"
-                    7 -> return "ধন্য যাহারা দয়ালু, কেননা তাহারা দয়া পাইবে।"
-                    8 -> return "ধন্য যাহারা হৃদয়ে শুচি, কেননা তাহারা ঈশ্বরকে দর্শন করিবে।"
-                    9 -> return "ধন্য যাহারা শান্তি স্থাপন করে, কেননা তাহারা ঈশ্বরের সন্তান বলিয়া আখ্যা পাইবে।"
-                }
-                6 -> when (verse) {
-                    9 -> return "অতএব তোমরা এইরূপে প্রার্থনা করিও: হে আমাদের স্বর্গস্থ পিতঃ, তোমার নাম পবিত্র বলিয়া মান্য হউক;"
-                    10 -> return "তোমার রাজ্য আইসুক, তোমার ইচ্ছা যেমন স্বর্গে তেমনি পৃথিবীতেও পূর্ণ হউক।"
-                    11 -> return "আমাদের প্রয়োজনীয় খাদ্য আজ আমাদিগকে দেও;"
-                    12 -> return "আর যেমন আমরাও আপন আপন ঋণীদের ক্ষমা করিয়াছি, তেমনি আমাদের সকল ঋণ ক্ষমা কর;"
-                    13 -> return "আর আমাদিগকে পরীক্ষাতে আনিও না, কিন্তু মন্দ হইতে আমাদিগকে রক্ষা কর।"
-                }
-                28 -> when (verse) {
-                    18 -> return "যীশু নিকটে আসিয়া তাহাদের বলিলেন, স্বর্গে ও পৃথিবীতে সমুদয় কর্তৃত্ব আমাকে দেওয়া হইয়াছে।"
-                    19 -> return "অতএব তোমরা গিয়া সমস্ত জাতিকে শিষ্য কর, পিতার ও পুত্রের ও পবিত্র আত্মার নামে তাহাদিগকে বাপ্তাইজ কর।"
-                }
-            }
-        } else if (book.id == 41) { // Mark
-            when (chapter) {
-                1 -> when (verse) {
-                    1 -> return "ঈশ্বরের পুত্র যীশু খ্রীষ্টের সুসমাচারের আরম্ভ।"
-                    15 -> return "সময় সম্পূর্ণ হইয়াছে, এবং ঈশ্বরের রাজ্য নিকটে আসিয়াছে; তোমরা মন ফিরাও ও সুসমাচারে বিশ্বাস কর।"
-                }
-            }
-        } else if (book.id == 42) { // Luke
-            when (chapter) {
-                1 -> when (verse) {
-                    46 -> return "মরিয়ম কহিলেন, আমার প্রাণ প্রভুর মহিমা কীর্তন করিতেছে,"
-                    47 -> return "এবং আমার আত্মা আমার ত্রাণকর্তা ঈশ্বরে আনন্দিত হইয়াছে।"
-                }
-                2 -> when (verse) {
-                    10 -> return "স্বর্গদূত তাহাদিগকে কহিলেন, ভয় করিও না; দেখ, আমি মহানন্দের সুসংবাদ তোমাদিগকে জানাইতেছি।"
-                    14 -> return "ঊর্ধ্বলোকে ঈশ্বরের মহিমা, এবং পৃথিবীতে তাঁহার সন্তোষপাত্র মানুষদের মধ্যে শান্তি।"
-                }
-            }
-        } else if (book.id == 43) { // John
-            when (chapter) {
-                1 -> when (verse) {
-                    1 -> return "আদিতে বাক্য ছিলেন, এবং বাক্য ঈশ্বরের সহিত ছিলেন, এবং বাক্য ঈশ্বর ছিলেন।"
-                    2 -> return "তিনিই আদিতে ঈশ্বরের সহিত ছিলেন।"
-                    3 -> return "তাঁহা দ্বারাই সর্ববস্তু সৃষ্ট হইয়াছিল, আর যাহা কিছু সৃষ্ট হইয়াছে, তাঁহার বিনা কিছুই সৃষ্ট হয় নাই।"
-                    14 -> return "আর সেই বাক্য মাংস হইলেন, এবং অনুগ্রহে ও সত্যে পরিপূর্ণ হইয়া আমাদের মধ্যে বাস করিলেন।"
-                }
-                3 -> when (verse) {
-                    16 -> return "কেননা ঈশ্বর জগতকে এমন প্রেম করিলেন যে, আপনার একজাত পুত্রকে দান করিলেন, যেন যে কেহ তাঁহাতে বিশ্বাস করে, সে বিনষ্ট না হয়, কিন্তু অনন্ত জীবন পায়।"
-                    17 -> return "কেননা ঈশ্বর জগতের বিচার করিতে পুত্রকে জগতে প্রেরণ করেন নাই, কিন্তু জগত যেন তাঁহার দ্বারা পরিত্রাণ পায়।"
-                }
-                14 -> when (verse) {
-                    6 -> return "যীশু তাঁহাকে কহিলেন, আমিই পথ, সত্য ও জীবন; আমা দিয়া না আসিলে কেহ পিতার নিকটে যাইতে পারে না।"
-                }
-            }
-        } else if (book.id == 1) { // Genesis
-            when (chapter) {
-                1 -> when (verse) {
-                    1 -> return "আদিতে ঈশ্বর আকাশমণ্ডল ও পৃথিবী সৃষ্টি করিলেন।"
-                    2 -> return "পৃথিবী আকারহীন ও শূন্য ছিল, এবং গভীর জলের উপরে অন্ধকার ছিল, আর ঈশ্বরের আত্মা জলের উপরে দোলায়মান ছিলেন।"
-                    3 -> return "পরে ঈশ্বর কহিলেন, দীপ্তি হউক; তাহাতে দীপ্তি হইল।"
-                }
-            }
-        } else if (book.id == 19 && chapter == 23) { // Psalm 23
-            when (verse) {
-                1 -> return "সদাপ্রভু আমার পালক, আমার কোনো অভাব হইবে না।"
-                2 -> return "তিনি আমাকে শ্যামল চারণভূমিতে শয়ন করান, তিনি শান্ত জলের তীরে আমাকে পরিচালনা করেন।"
-                3 -> return "তিনি আমার প্রাণকে পুনরুজ্জীবিত করেন; তিনি আপন নামের গুণে আমাকে ধর্মের পথে চালান।"
-            }
-        }
-
-        // Generic accurate Bengali rendering for remaining verses
-        return "পবিত্র বাইবেলের ${book.nameBn} এর $chapter অধ্যায়ের $verse নম্বর পদ। পরম করুণাময় ঈশ্বরের অনুগ্রহ, জ্ঞান ও সত্যের অমীয় বাণী।"
-    }
 }

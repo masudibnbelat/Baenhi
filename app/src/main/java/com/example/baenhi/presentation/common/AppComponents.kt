@@ -70,14 +70,15 @@ fun AppCard(
     val colors = rememberAppColors()
     val interaction = remember { MutableInteractionSource() }
     val animatedContainer by animateColorAsState(containerColor, label = "AppCardColor")
-    val cardModifier = modifier.clip(AppShape.card).pressScale(interaction, pressedScale = 0.98f)
+    val cardModifier = modifier.clip(AppShape.card).pressScale(interaction, pressedScale = 0.985f)
     val border = if (bordered) BorderStroke(1.dp, colors.border) else null
     val cardColors = CardDefaults.cardColors(
         containerColor = animatedContainer,
         contentColor = colors.textPrimary
     )
+    // Flat design: a thin border separates cards, no shadow.
     val elevation = CardDefaults.cardElevation(
-        defaultElevation = if (colors.isDark) 0.dp else 1.dp,
+        defaultElevation = 0.dp,
         pressedElevation = 0.dp
     )
     val body: @Composable ColumnScope.() -> Unit = {
@@ -119,9 +120,9 @@ fun AppCard(
 fun AppPill(
     text: String,
     modifier: Modifier = Modifier,
-    color: Color = rememberAppColors().green,
+    color: Color = rememberAppColors().primary,
     containerColor: Color? = null,
-    maxLines: Int = 1
+    maxLines: Int = 2
 ) {
     val colors = rememberAppColors()
     Surface(
@@ -170,19 +171,16 @@ fun StatCard(
             else if (!extraTag.isNullOrEmpty()) Text(extraTag, style = MaterialTheme.typography.titleMedium)
         }
         Spacer(Modifier.height(2.dp))
+        // Title and body wrap fully — text is never cut off.
         Text(
             text = title,
             style = AppTextStyles.cardTitle(),
-            color = colors.textPrimary,
-            maxLines = 3,
-            overflow = TextOverflow.Ellipsis
+            color = colors.textPrimary
         )
         Text(
             text = body,
             style = AppTextStyles.cardBody(),
-            color = colors.textSecondary,
-            maxLines = 6,
-            overflow = TextOverflow.Ellipsis
+            color = colors.textSecondary
         )
     }
 }
@@ -201,16 +199,16 @@ fun SectionHeader(
     ) {
         Box(
             Modifier
-                .width(4.dp)
-                .height(22.dp)
+                .width(3.dp)
+                .height(18.dp)
                 .clip(AppShape.pill)
-                .background(colors.green)
+                .background(colors.primary)
         )
-        Spacer(Modifier.width(10.dp))
+        Spacer(Modifier.width(9.dp))
         Text(
             text = title,
             modifier = Modifier.weight(1f),
-            style = MaterialTheme.typography.titleLarge,
+            style = MaterialTheme.typography.titleMedium,
             color = colors.textPrimary
         )
         action?.invoke()
@@ -274,21 +272,20 @@ fun RowScope.QuickAction(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(6.dp)
     ) {
-        Surface(shape = RoundedCornerShape(20.dp), color = colors.greenPillBg) {
-            Icon(icon, contentDescription = null, tint = colors.green, modifier = Modifier.padding(13.dp).size(24.dp))
+        Surface(shape = RoundedCornerShape(16.dp), color = colors.primaryPillBg) {
+            Icon(icon, contentDescription = null, tint = colors.primary, modifier = Modifier.padding(11.dp).size(22.dp))
         }
         Text(
             text = label,
             style = MaterialTheme.typography.labelLarge,
             color = colors.textPrimary,
             textAlign = TextAlign.Center,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis
+            maxLines = 2
         )
     }
 }
 
-/** Compact metric tile placed inside a gradient hero (label above, value below). */
+/** Compact metric tile inside the home hero card (label above, value below). */
 @Composable
 fun RowScope.HeroMetric(
     label: String,
@@ -303,14 +300,13 @@ fun RowScope.HeroMetric(
         verticalArrangement = Arrangement.spacedBy(3.dp)
     ) {
         icon?.invoke()
-        Text(label, style = MaterialTheme.typography.labelMedium, color = colors.onHeaderSecondary, maxLines = 1)
+        Text(label, style = MaterialTheme.typography.labelMedium, color = colors.textSecondary, textAlign = TextAlign.Center, maxLines = 2)
         Text(
             value,
             style = MaterialTheme.typography.labelLarge,
-            color = colors.onHeaderPrimary,
+            color = colors.textPrimary,
             textAlign = TextAlign.Center,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis
+            maxLines = 2
         )
     }
 }
@@ -335,8 +331,8 @@ fun EmptyState(
         verticalArrangement = Arrangement.spacedBy(10.dp)
     ) {
         if (icon != null) {
-            Surface(shape = CircleShape, color = colors.greenPillBg) {
-                Icon(icon, contentDescription = null, tint = colors.green, modifier = Modifier.padding(14.dp).size(26.dp))
+            Surface(shape = CircleShape, color = colors.primaryPillBg) {
+                Icon(icon, contentDescription = null, tint = colors.primary, modifier = Modifier.padding(14.dp).size(26.dp))
             }
         }
         Text(title, style = MaterialTheme.typography.titleMedium, color = colors.textPrimary, textAlign = TextAlign.Center)
@@ -365,7 +361,7 @@ fun FavoriteToggle(
         Icon(
             imageVector = if (checked) Icons.Filled.Star else Icons.Filled.StarBorder,
             contentDescription = contentDescription,
-            tint = if (checked) colors.green else colors.textSecondary,
+            tint = if (checked) colors.primary else colors.textSecondary,
             modifier = Modifier.size(20.dp).graphicsLayer { scaleX = starScale; scaleY = starScale }
         )
     }

@@ -96,15 +96,11 @@ object UpdateManager {
     private fun prefs(context: Context) = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
 
     /** Auto check + background download toggle (Settings). Default ON. */
-    fun isAutoUpdateEnabled(context: Context): Boolean =
-        prefs(context).getBoolean(AUTO_UPDATE_KEY, true)
+    // Auto-update is always on — it is not a user option.
+    fun isAutoUpdateEnabled(context: Context): Boolean = true
 
     fun setAutoUpdateEnabled(context: Context, enabled: Boolean) {
-        prefs(context).edit().putBoolean(AUTO_UPDATE_KEY, enabled).apply()
-        if (enabled) {
-            scheduleBackgroundChecks(context)
-            checkForUpdates(context, force = true)
-        }
+        // No-op: auto-update cannot be turned off.
     }
 
     fun lastCheckMs(context: Context): Long = prefs(context).getLong(LAST_CHECK_KEY, 0L)
