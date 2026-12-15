@@ -51,6 +51,7 @@ fun DateDetailScreen(
     modifier: Modifier = Modifier
 ) {
     var selectedDate by remember { mutableStateOf(initialDate) }
+    val isBn = com.example.baenhi.data.datastore.LocalUserSettings.current.appLanguage != "en"
     val context = LocalContext.current
 
     LaunchedEffect(selectedDate) {
@@ -286,6 +287,47 @@ fun DateDetailScreen(
                 .padding(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 24.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp)
         ) {
+            // Holiday first: big highlighted banner, impossible to miss.
+            if (unified.holidays.isNotEmpty()) {
+                unified.holidays.forEach { h ->
+                    Surface(
+                        shape = RoundedCornerShape(16.dp),
+                        color = primaryColor,
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Row(
+                            modifier = Modifier.padding(horizontal = 16.dp, vertical = 16.dp),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Icon(
+                                imageVector = Icons.Default.Celebration,
+                                contentDescription = null,
+                                tint = androidx.compose.ui.graphics.Color.White,
+                                modifier = Modifier.size(26.dp)
+                            )
+                            Spacer(modifier = Modifier.width(12.dp))
+                            Column {
+                                Text(
+                                    text = if (isBn) h.nameBn else h.nameEn.ifBlank { h.nameBn },
+                                    style = MaterialTheme.typography.titleLarge,
+                                    fontWeight = FontWeight.Bold,
+                                    color = androidx.compose.ui.graphics.Color.White
+                                )
+                                Text(
+                                    text = if (isBn) {
+                                        if (h.isPublicHoliday) "সরকারি ছুটি" else "ঐচ্ছিক/ধর্মীয় দিবস"
+                                    } else {
+                                        if (h.isPublicHoliday) "Public holiday" else "Optional/religious day"
+                                    },
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    color = androidx.compose.ui.graphics.Color.White.copy(alpha = 0.9f)
+                                )
+                            }
+                        }
+                    }
+                }
+            }
+
             // Card 1: তারিখ (Gregorian Date Card matching screenshot)
             Card(
                 shape = RoundedCornerShape(20.dp),
@@ -303,7 +345,7 @@ fun DateDetailScreen(
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
                     Text(
-                        text = "তারিখ",
+                        text = if (isBn) "তারিখ" else "Date",
                         style = MaterialTheme.typography.titleLarge.copy(fontSize = 24.sp),
                         fontWeight = FontWeight.Bold,
                         color = primaryColor
@@ -312,7 +354,7 @@ fun DateDetailScreen(
                     Spacer(modifier = Modifier.height(14.dp))
 
                     Text(
-                        text = "$gDayBn ${unified.gregorian.monthNameBn} $gYearBn",
+                        text = if (isBn) "$gDayBn ${unified.gregorian.monthNameBn} $gYearBn" else "${unified.gregorian.day} ${unified.gregorian.monthNameEn} ${unified.gregorian.year}",
                         style = MaterialTheme.typography.headlineMedium.copy(fontSize = 26.sp),
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.onSurface,
@@ -322,7 +364,7 @@ fun DateDetailScreen(
                     Spacer(modifier = Modifier.height(6.dp))
 
                     Text(
-                        text = unified.dayOfWeekBn,
+                        text = if (isBn) unified.dayOfWeekBn else unified.dayOfWeekEn,
                         style = MaterialTheme.typography.titleMedium.copy(fontSize = 20.sp),
                         fontWeight = FontWeight.Medium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -335,7 +377,7 @@ fun DateDetailScreen(
                             color = primaryColor.copy(alpha = 0.15f)
                         ) {
                             Text(
-                                text = "আজ",
+                                text = if (isBn) "আজ" else "Today",
                                 style = MaterialTheme.typography.labelMedium,
                                 fontWeight = FontWeight.Bold,
                                 color = primaryColor,
@@ -363,7 +405,7 @@ fun DateDetailScreen(
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
                     Text(
-                        text = "হিজরী তারিখ",
+                        text = if (isBn) "হিজরী তারিখ" else "Hijri Date",
                         style = MaterialTheme.typography.titleLarge.copy(fontSize = 24.sp),
                         fontWeight = FontWeight.Bold,
                         color = primaryColor
@@ -372,7 +414,7 @@ fun DateDetailScreen(
                     Spacer(modifier = Modifier.height(14.dp))
 
                     Text(
-                        text = "$hDayBn ${unified.hijri.monthNameBn} $hYearBn",
+                        text = if (isBn) "$hDayBn ${unified.hijri.monthNameBn} $hYearBn" else "${unified.hijri.day} ${unified.hijri.monthNameEn} ${unified.hijri.year}",
                         style = MaterialTheme.typography.headlineMedium.copy(fontSize = 24.sp),
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.onSurface,
@@ -382,7 +424,7 @@ fun DateDetailScreen(
                     Spacer(modifier = Modifier.height(16.dp))
 
                     Text(
-                        text = "বিঃ দ্রঃ হিজরী পঞ্জিকা চাঁদ দেখার উপর নির্ভরশীল। এই গণনা আগাম আনুমানিক ধারনা দেয় মাত্র। বাস্তব তারিখের সাথে ১ থেকে ২ দিনের তফাত হতে পারে।",
+                        text = if (isBn) "বিঃ দ্রঃ হিজরী পঞ্জিকা চাঁদ দেখার উপর নির্ভরশীল। এই গণনা আগাম আনুমানিক ধারনা দেয় মাত্র। বাস্তব তারিখের সাথে ১ থেকে ২ দিনের তফাত হতে পারে।" else "Note: The Hijri calendar depends on moon sighting. This is an advance estimate and may differ from the actual date by 1–2 days.",
                         style = MaterialTheme.typography.bodyMedium.copy(fontSize = 14.sp, lineHeight = 20.sp),
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         textAlign = TextAlign.Center,
@@ -407,7 +449,7 @@ fun DateDetailScreen(
                         .padding(vertical = 20.dp, horizontal = 18.dp)
                 ) {
                     Text(
-                        text = "বাংলা পঞ্জিকা ও ঋতু",
+                        text = if (isBn) "বাংলা পঞ্জিকা ও ঋতু" else "Bangla Panjika & Season",
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.Bold,
                         color = primaryColor
@@ -455,7 +497,7 @@ fun DateDetailScreen(
                     Spacer(modifier = Modifier.height(10.dp))
 
                     Text(
-                        text = "বৈদিক পঞ্জিকা বিবরণ",
+                        text = if (isBn) "বৈদিক পঞ্জিকা বিবরণ" else "Vedic Panjika Details",
                         style = MaterialTheme.typography.titleSmall,
                         fontWeight = FontWeight.Bold,
                         color = primaryColor
@@ -496,13 +538,13 @@ fun DateDetailScreen(
                         horizontalArrangement = Arrangement.SpaceBetween
                     ) {
                         Text(
-                            text = "চন্দ্র রাশি: ${panjika.moonSignBn}",
+                            text = if (isBn) "চন্দ্র রাশি: ${panjika.moonSignBn}" else "Moon sign: ${panjika.moonSignBn}",
                             style = MaterialTheme.typography.bodySmall,
                             fontWeight = FontWeight.SemiBold,
                             color = primaryColor
                         )
                         Text(
-                            text = "সূর্য রাশি: ${panjika.sunSignBn}",
+                            text = if (isBn) "সূর্য রাশি: ${panjika.sunSignBn}" else "Sun sign: ${panjika.sunSignBn}",
                             style = MaterialTheme.typography.bodySmall,
                             fontWeight = FontWeight.SemiBold,
                             color = primaryColor
@@ -554,7 +596,7 @@ fun DateDetailScreen(
                                     )
                                     Spacer(modifier = Modifier.width(6.dp))
                                     Text(
-                                        text = h.nameBn,
+                                        text = if (isBn) h.nameBn else h.nameEn.ifBlank { h.nameBn },
                                         style = MaterialTheme.typography.bodySmall,
                                         fontWeight = FontWeight.Bold,
                                         color = MaterialTheme.colorScheme.onErrorContainer
@@ -595,7 +637,7 @@ fun DateDetailScreen(
                             )
                             Spacer(modifier = Modifier.width(8.dp))
                             Text(
-                                text = "এই দিনের ইভেন্ট ও নোট",
+                                text = if (isBn) "এই দিনের ইভেন্ট ও নোট" else "Events & Notes",
                                 style = MaterialTheme.typography.titleMedium,
                                 fontWeight = FontWeight.Bold,
                                 color = primaryColor
@@ -628,7 +670,7 @@ fun DateDetailScreen(
                                 horizontalAlignment = Alignment.CenterHorizontally
                             ) {
                                 Text(
-                                    text = "এই তারিখে কোনো ইভেন্ট বা নোট নেই।",
+                                    text = if (isBn) "এই তারিখে কোনো ইভেন্ট বা নোট নেই।" else "No events or notes on this date.",
                                     style = MaterialTheme.typography.bodyMedium,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                                     textAlign = TextAlign.Center
@@ -733,7 +775,7 @@ fun DateDetailScreen(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Text(
-                            text = "✨ আজকের রাশিফল (১২ রাশি)",
+                            text = if (isBn) "✨ আজকের রাশিফল (১২ রাশি)" else "✨ Today's Horoscope (12 signs)",
                             style = MaterialTheme.typography.titleMedium,
                             fontWeight = FontWeight.Bold,
                             color = primaryColor
@@ -742,7 +784,7 @@ fun DateDetailScreen(
 
                     Spacer(modifier = Modifier.height(4.dp))
                     Text(
-                        text = "তারিখ ভিত্তিক বৈদিক জ্যোতিষ গণনা ও শুভ সংখ্যা",
+                        text = if (isBn) "তারিখ ভিত্তিক বৈদিক জ্যোতিষ গণনা ও শুভ সংখ্যা" else "Date-based Vedic astrology & lucky numbers",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )

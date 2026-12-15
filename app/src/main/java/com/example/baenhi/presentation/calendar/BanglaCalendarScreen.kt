@@ -5,6 +5,7 @@ import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
+import androidx.compose.foundation.basicMarquee
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
@@ -127,7 +128,7 @@ fun BanglaCalendarScreen(
         LazyColumn(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(horizontal = 16.dp)
+                .padding(horizontal = 8.dp)
                 .testTag("bangla_calendar_scroll"),
             contentPadding = PaddingValues(bottom = 28.dp)
         ) {
@@ -216,21 +217,33 @@ fun BanglaCalendarScreen(
 
                         Spacer(Modifier.weight(1f))
 
-                        // Back to today
+                        // Today + date jump in one pill button.
                         Surface(
                             shape = RoundedCornerShape(50),
                             color = colors.primaryPillBg,
+                            border = BorderStroke(1.dp, colors.primary.copy(alpha = 0.45f)),
                             modifier = Modifier
                                 .clickable { viewModel.goToToday() }
                                 .testTag("btn_calendar_today")
                         ) {
-                            Text(
-                                text = if (isBn) "আজ" else "Today",
-                                fontSize = 12.5.sp,
-                                fontWeight = FontWeight.Bold,
-                                color = colors.primary,
-                                modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp)
-                            )
+                            Row(
+                                modifier = Modifier.padding(horizontal = 14.dp, vertical = 9.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(7.dp)
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Filled.CalendarMonth,
+                                    contentDescription = null,
+                                    tint = colors.primary,
+                                    modifier = Modifier.size(18.dp)
+                                )
+                                Text(
+                                    text = if (isBn) "আজ" else "Today",
+                                    fontSize = 13.sp,
+                                    fontWeight = FontWeight.Bold,
+                                    color = colors.primary
+                                )
+                            }
                         }
                         Spacer(Modifier.width(8.dp))
                         CalendarNavButton(
@@ -345,12 +358,12 @@ fun BanglaCalendarScreen(
                                 },
                                 label = "CalendarMonthGridSlide"
                             ) { (_, grid) ->
-                                Column(modifier = Modifier.fillMaxWidth().padding(horizontal = 6.dp, vertical = 6.dp)) {
+                                Column(modifier = Modifier.fillMaxWidth().padding(horizontal = 2.dp, vertical = 4.dp)) {
                                     grid.chunked(7).forEach { week ->
                                 Row(
                                     modifier = Modifier
                                         .fillMaxWidth()
-                                        .height(80.dp)
+                                        .height(72.dp)
                                     ) {
                                     week.forEachIndexed { cIndex, cell ->
                                         val isFriday = cIndex == 0
@@ -475,18 +488,19 @@ fun BanglaCalendarScreen(
                                                     if (showEnglish) {
                                                         Text(
                                                             text = gDayText,
-                                                            fontSize = 19.sp,
-                                                            lineHeight = 22.sp,
+                                                            fontSize = 17.sp,
+                                                            lineHeight = 20.sp,
                                                             fontWeight = FontWeight.ExtraBold,
                                                             color = numeralColor,
-                                                            maxLines = 2
+                                                            maxLines = 1,
+                                                            softWrap = false
                                                         )
                                                     }
                                                 }
                                                 // Occasion line: always reserved so
                                                 // text is never cut or overlapped.
                                                 Box(
-                                                    modifier = Modifier.height(22.dp),
+                                                    modifier = Modifier.height(14.dp),
                                                     contentAlignment = Alignment.Center
                                                 ) {
                                                     if (isCurrentMonth && cell.bottomLabel != null) {
@@ -504,7 +518,8 @@ fun BanglaCalendarScreen(
                                                             textAlign = androidx.compose.ui.text.style.TextAlign.Center,
                                                             fontWeight = FontWeight.Bold,
                                                             color = if (cell.isHoliday) colors.fridayColor else colors.textSecondary,
-                                                            maxLines = 2
+                                                            maxLines = 1,
+                                                            softWrap = false
                                                         )
                                                     }
                                                 }
@@ -542,6 +557,22 @@ fun BanglaCalendarScreen(
                         .clickable { onNavigateToDateDetail(uiState.selectedDate) }
                 ) {
                     Column(modifier = Modifier.padding(16.dp)) {
+                        if (holiday != null) {
+                            Surface(
+                                shape = RoundedCornerShape(12.dp),
+                                color = colors.primary,
+                                modifier = Modifier.fillMaxWidth()
+                            ) {
+                                Text(
+                                    text = if (isBn) "★ ${holiday.nameBn} — ${if (holiday.isPublicHoliday) "সরকারি ছুটি" else "ঐচ্ছিক/ধর্মীয় দিবস"}" else "★ ${holiday.nameEn.ifBlank { holiday.nameBn }} — ${if (holiday.isPublicHoliday) "Public holiday" else "Optional/religious day"}",
+                                    fontSize = 16.sp,
+                                    fontWeight = FontWeight.Bold,
+                                    color = Palette.OnPrimary,
+                                    modifier = Modifier.padding(horizontal = 14.dp, vertical = 12.dp)
+                                )
+                            }
+                            Spacer(modifier = Modifier.height(12.dp))
+                        }
                         Row(
                             modifier = Modifier.fillMaxWidth(),
                             horizontalArrangement = Arrangement.SpaceBetween,
@@ -587,23 +618,6 @@ fun BanglaCalendarScreen(
                                 tint = colors.primary,
                                 modifier = Modifier.size(20.dp)
                             )
-                        }
-
-                        if (holiday != null) {
-                            Spacer(modifier = Modifier.height(10.dp))
-                            Surface(
-                                shape = RoundedCornerShape(8.dp),
-                                color = if (holiday.isPublicHoliday) colors.fridayColor.copy(alpha = 0.12f) else colors.primaryPillBg,
-                                modifier = Modifier.fillMaxWidth()
-                            ) {
-                                Text(
-                                    text = if (isBn) "★ ${holiday.nameBn} (${if (holiday.isPublicHoliday) "সরকারি ছুটি" else "ঐচ্ছিক/ধর্মীয় দিবস"})" else "★ ${holiday.nameEn.ifBlank { holiday.nameBn }} (${if (holiday.isPublicHoliday) "Public holiday" else "Optional/religious day"})",
-                                    fontSize = 12.5.sp,
-                                    fontWeight = FontWeight.Bold,
-                                    color = if (holiday.isPublicHoliday) colors.fridayColor else colors.primary,
-                                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp)
-                                )
-                            }
                         }
 
                         Spacer(modifier = Modifier.height(12.dp))
@@ -815,7 +829,7 @@ private fun CalendarTogglePill(
             fontSize = 12.5.sp,
             fontWeight = FontWeight.Bold,
             color = fg,
-            modifier = Modifier.padding(horizontal = 13.dp, vertical = 7.dp)
+            modifier = Modifier.padding(horizontal = 15.dp, vertical = 9.dp)
         )
     }
 }
