@@ -193,8 +193,8 @@ fun SettingsScreen(
                                     color = colors.textSecondary
                                 )
                             }
-                            UpdateStatusBadge(updateState)
                         }
+                        UpdateStatusBadge(updateState)
                         if (updateState.phase == UpdateManager.Phase.Downloading) {
                             androidx.compose.material3.LinearProgressIndicator(
                                 progress = { (updateState.progress / 100f).coerceIn(0f, 1f) },

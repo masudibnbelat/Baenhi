@@ -104,31 +104,42 @@ class UpdateRepository(private val context: Context) {
             0
         }
 
-    /** Fetches the newest release and returns it only when it is newer than the installed build. */
+    /**
+     * Fetches the newest release and returns it only when it is newer than
+     * the installed build.
+     *
+     * The releases page redirect is checked FIRST: it has no rate limit.
+     * The GitHub API allows only 60 unauthenticated requests/hour per IP,
+     * and checking every minute from a shared mobile-network IP exhausted
+     * that limit, so checks silently failed with HTTP 403. The API is now
+     * only a fallback for release notes/size when the redirect fails.
+     */
     suspend fun checkForUpdate(forceFresh: Boolean = false): UpdateCheckResult = withContext(Dispatchers.IO) {
+        fallbackCheck()?.let { return@withContext it }
+        checkViaApi(forceFresh)
+    }
+
+    private fun checkViaApi(forceFresh: Boolean): UpdateCheckResult {
         val connection = (URL(UpdateConfig.API_URL).openConnection() as HttpURLConnection).apply {
             connectTimeout = 15_000
             readTimeout = 15_000
             setRequestProperty("Accept", "application/vnd.github+json")
             setRequestProperty("User-Agent", "Baenhi-Android-Update")
-            // Conditional request: a 304 answer does not count against
-            // GitHub's 60/hour unauthenticated rate limit, which is what
-            // makes checking every minute while the app is open safe.
             if (!forceFresh) etagPrefs().getString(ETAG_KEY, null)?.let { setRequestProperty("If-None-Match", it) }
         }
         try {
             val code = connection.responseCode
-            if (code == 304) return@withContext UpdateCheckResult.Unchanged
-            if (code == 404) return@withContext UpdateCheckResult.NoRelease
-            if (code !in 200..299) return@withContext fallbackCheck() ?: UpdateCheckResult.Error("GitHub returned HTTP $code")
+            if (code == 304) return UpdateCheckResult.Unchanged
+            if (code == 404) return UpdateCheckResult.NoRelease
+            if (code !in 200..299) return UpdateCheckResult.Error("GitHub returned HTTP $code")
             connection.getHeaderField("ETag")?.let {
                 etagPrefs().edit().putString(ETAG_KEY, it).apply()
             }
             val json = JSONObject(connection.inputStream.bufferedReader().use { it.readText() })
-            if (json.optBoolean("draft", false)) return@withContext UpdateCheckResult.NoUpdate
+            if (json.optBoolean("draft", false)) return UpdateCheckResult.NoUpdate
             val tag = json.optString("tag_name", "")
             val name = json.optString("name", tag)
-            if (UpdateConfig.isPrerelease(tag, name)) return@withContext UpdateCheckResult.NoUpdate
+            if (UpdateConfig.isPrerelease(tag, name)) return UpdateCheckResult.NoUpdate
 
             val asset = json.optJSONArray("assets")?.let { assets ->
                 val apks = (0 until assets.length())
@@ -136,9 +147,9 @@ class UpdateRepository(private val context: Context) {
                     .filter { it.optString("name").endsWith(".apk", ignoreCase = true) }
                 val picked = pickApkAsset(apks.map { it.optString("name") }, Build.SUPPORTED_ABIS.toList())
                 apks.firstOrNull { it.optString("name") == picked }
-            } ?: return@withContext UpdateCheckResult.NoRelease
+            } ?: return UpdateCheckResult.NoRelease
             val downloadUrl = asset.optString("browser_download_url", "")
-            if (downloadUrl.isBlank()) return@withContext UpdateCheckResult.NoRelease
+            if (downloadUrl.isBlank()) return UpdateCheckResult.NoRelease
 
             val release = UpdateRelease(
                     tag = tag,
@@ -151,21 +162,20 @@ class UpdateRepository(private val context: Context) {
                     versionName = tag.removePrefix("v").removePrefix("V")
                 )
 
-            if (compareVersions(release.versionName, installedVersionName()) <= 0) {
+            return if (compareVersions(release.versionName, installedVersionName()) <= 0) {
                 UpdateCheckResult.NoUpdate
             } else {
                 UpdateCheckResult.Available(release)
             }
         } catch (e: Exception) {
-            fallbackCheck() ?: UpdateCheckResult.Error(e.message ?: "Network error")
+            return UpdateCheckResult.Error(e.message ?: "Network error")
         } finally {
             connection.disconnect()
         }
     }
 
     /**
-     * Fallback when the GitHub API fails (rate limit 403 on shared mobile
-     * IPs is the usual cause): github.com/releases/latest redirects to the
+     * Primary check: github.com/releases/latest redirects to the
      * newest tag without using the API at all. The APK asset name follows
      * the release naming Baenhi-<tag>-universal.apk, and the downloaded
      * file is still verified as a newer APK before it is offered.
