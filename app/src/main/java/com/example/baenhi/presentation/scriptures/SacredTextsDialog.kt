@@ -312,6 +312,7 @@ private fun ScriptureChapterListView(
 ) {
     val colors = rememberAppColors()
     val isDark = colors.isDark
+    val isBn = com.example.baenhi.data.datastore.LocalUserSettings.current.appLanguage != "en"
 
     Column(modifier = Modifier.fillMaxSize()) {
         // Modern Top App Bar
@@ -360,7 +361,7 @@ private fun ScriptureChapterListView(
 
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
-                            text = scriptureType.titleBn,
+                            text = if (isBn) scriptureType.titleBn else scriptureType.titleEn,
                             fontSize = 18.sp,
                             fontWeight = FontWeight.Bold,
                             color = colors.textPrimary,
@@ -469,7 +470,7 @@ private fun ScriptureChapterListView(
                         FilterChip(
                             selected = filterCategory == "all",
                             onClick = { onFilterChange("all") },
-                            label = { Text("সকল সূরা (১১৪)", fontSize = 12.sp, maxLines = 1) },
+                            label = { Text(if (isBn) "সকল সূরা (১১৪)" else "All Surahs (114)", fontSize = 12.sp, maxLines = 1) },
                             colors = FilterChipDefaults.filterChipColors(
                                 selectedContainerColor = colors.primary,
                                 selectedLabelColor = Palette.OnPrimary
@@ -478,7 +479,7 @@ private fun ScriptureChapterListView(
                         FilterChip(
                             selected = filterCategory == "makki",
                             onClick = { onFilterChange("makki") },
-                            label = { Text("মাক্কী সূরা (৮৬)", fontSize = 12.sp, maxLines = 1) },
+                            label = { Text(if (isBn) "মাক্কী সূরা (৮৬)" else "Makki (86)", fontSize = 12.sp, maxLines = 1) },
                             colors = FilterChipDefaults.filterChipColors(
                                 selectedContainerColor = colors.primary,
                                 selectedLabelColor = Palette.OnPrimary
@@ -487,7 +488,7 @@ private fun ScriptureChapterListView(
                         FilterChip(
                             selected = filterCategory == "madani",
                             onClick = { onFilterChange("madani") },
-                            label = { Text("মাদানী সূরা (২৮)", fontSize = 12.sp, maxLines = 1) },
+                            label = { Text(if (isBn) "মাদানী সূরা (২৮)" else "Madani (28)", fontSize = 12.sp, maxLines = 1) },
                             colors = FilterChipDefaults.filterChipColors(
                                 selectedContainerColor = colors.primary,
                                 selectedLabelColor = Palette.OnPrimary
@@ -564,7 +565,7 @@ private fun ScriptureChapterListView(
                     Text("🔍", fontSize = 40.sp)
                     Spacer(modifier = Modifier.height(12.dp))
                     Text(
-                        text = "কোনো ফলাফল পাওয়া যায়নি",
+                        text = if (isBn) "কোনো ফলাফল পাওয়া যায়নি" else "No results found",
                         fontSize = 16.sp,
                         fontWeight = FontWeight.Bold,
                         color = colors.textPrimary

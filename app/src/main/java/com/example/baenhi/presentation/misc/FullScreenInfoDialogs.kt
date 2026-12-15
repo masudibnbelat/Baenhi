@@ -744,14 +744,15 @@ fun FullScreenIftarDialog(
 
     val now = remember { LocalDateTime.now() }
     val userSettings = LocalUserSettings.current
+    val isBn = userSettings.appLanguage != "en"
     var selectedDistrict by remember { mutableStateOf(userSettings.district) }
 
     val todayCalc = remember(selectedDistrict, now) {
         PrayerTimesCalculator.calculate(selectedDistrict, now)
     }
 
-    val monthNamesBn = listOf("জানুয়ারি", "ফেব্রুয়ারি", "মার্চ", "এপ্রিল", "মে", "জুন", "জুলাই", "আগস্ট", "সেপ্টেম্বর", "অক্টোবর", "নভেম্বর", "ডিসেম্বর")
-    val todayDateFormatted = "${NumberUtils.toBengaliDigits(now.dayOfMonth)} ${monthNamesBn[now.monthValue - 1]} ${NumberUtils.toBengaliDigits(now.year)}"
+    val monthNamesBn = if (isBn) listOf("জানুয়ারি", "ফেব্রুয়ারি", "মার্চ", "এপ্রিল", "মে", "জুন", "জুলাই", "আগস্ট", "সেপ্টেম্বর", "অক্টোবর", "নভেম্বর", "ডিসেম্বর") else listOf("January","February","March","April","May","June","July","August","September","October","November","December")
+    val todayDateFormatted = if (isBn) "${NumberUtils.toBengaliDigits(now.dayOfMonth)} ${monthNamesBn[now.monthValue - 1]} ${NumberUtils.toBengaliDigits(now.year)}" else "${now.dayOfMonth} ${monthNamesBn[now.monthValue - 1]} ${now.year}"
 
     // Real 30-day Ramadan schedule: actual Ramadan dates from the Hijri
     // engine, sehri/iftar computed per day for the selected district.
@@ -767,22 +768,21 @@ fun FullScreenIftarDialog(
             else ->
                 HijriCalendarEngine.toLocalDate(hijriToday.year + 1, 9, 1, userSettings.hijriAdjustment)
         }
-        val weekdaysBn = listOf("সোমবার", "মঙ্গলবার", "বুধবার", "বৃহস্পতিবার", "শুক্রবার", "শনিবার", "রবিবার")
+        val weekdaysBn = if (isBn) listOf("সোমবার", "মঙ্গলবার", "বুধবার", "বৃহস্পতিবার", "শুক্রবার", "শনিবার", "রবিবার") else listOf("Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday")
         (1..30).map { i ->
             val date = ramadanStart.plusDays((i - 1).toLong())
             val calc = PrayerTimesCalculator.calculate(selectedDistrict, date.atTime(12, 0))
             RamadanDayInfo(
                 dayNumber = i,
                 weekdayBn = weekdaysBn[date.dayOfWeek.value - 1],
-                englishDateBn = "${NumberUtils.toBengaliDigits(date.dayOfMonth)} " +
-                    "${monthNamesBn[date.monthValue - 1]} ${NumberUtils.toBengaliDigits(date.year)}",
+                englishDateBn = if (isBn) "${NumberUtils.toBengaliDigits(date.dayOfMonth)} ${monthNamesBn[date.monthValue - 1]} ${NumberUtils.toBengaliDigits(date.year)}" else "${date.dayOfMonth} ${monthNamesBn[date.monthValue - 1]} ${date.year}",
                 sehriEndBn = calc.sehriTimeBn,
                 fajrTimeBn = calc.prayerList.firstOrNull()?.startTimeStr ?: calc.sehriTimeBn,
                 iftarTimeBn = calc.iftarTimeBn,
                 phaseBn = when {
-                    i <= 10 -> "রহমত"
-                    i <= 20 -> "মাগফিরাত"
-                    else -> "নাজাত"
+                    i <= 10 -> if (isBn) "রহমত" else "Mercy"
+                    i <= 20 -> if (isBn) "মাগফিরাত" else "Forgiveness"
+                    else -> if (isBn) "নাজাত" else "Salvation"
                 }
             )
         }
@@ -802,8 +802,8 @@ fun FullScreenIftarDialog(
         ) {
             Column(modifier = Modifier.fillMaxSize()) {
                 ModalHeader(
-                    title = "আজকের সেহরি ও ইফতারের সময়সূচি",
-                    subtitle = "আজ $todayDateFormatted • জেলা: $selectedDistrict",
+                    title = if (isBn) "আজকের সেহরি ও ইফতারের সময়সূচি" else "Sehri & Iftar Times",
+                    subtitle = if (isBn) "আজ $todayDateFormatted • জেলা: $selectedDistrict" else "Today $todayDateFormatted • District: $selectedDistrict",
                     onDismiss = onDismiss
                 )
 
@@ -860,7 +860,7 @@ fun FullScreenIftarDialog(
                                         Text(text = "🌙", fontSize = 18.sp)
                                         Spacer(modifier = Modifier.width(6.dp))
                                         Text(
-                                            text = "আজকের লাইভ আপডেট ($selectedDistrict)",
+                                            text = if (isBn) "আজকের লাইভ আপডেট ($selectedDistrict)" else "Today\u2019s times ($selectedDistrict)",
                                             fontSize = 15.sp,
                                             fontWeight = FontWeight.Bold,
                                             color = colors.primary,
@@ -898,7 +898,7 @@ fun FullScreenIftarDialog(
                                             horizontalAlignment = Alignment.CenterHorizontally
                                         ) {
                                             Text(
-                                                text = "সেহরি শেষ সময়",
+                                                text = if (isBn) "সেহরি শেষ সময়" else "Sehri ends",
                                                 fontSize = 12.sp,
                                                 fontWeight = FontWeight.SemiBold,
                                                 color = if (isDark) Palette.Red300 else Palette.Red600
@@ -929,7 +929,7 @@ fun FullScreenIftarDialog(
                                             horizontalAlignment = Alignment.CenterHorizontally
                                         ) {
                                             Text(
-                                                text = "ইফতার ও মাগরিব",
+                                                text = if (isBn) "ইফতার ও মাগরিব" else "Iftar & Maghrib",
                                                 fontSize = 12.sp,
                                                 fontWeight = FontWeight.SemiBold,
                                                 color = if (isDark) Palette.PaleRed else Palette.LightRedAccent
@@ -1035,7 +1035,7 @@ fun FullScreenIftarDialog(
                     // Compact 30-Day Ramadan Table
                     item {
                         Text(
-                            text = "রমজানুল মুবারক পূর্ণাঙ্গ সময়সূচি",
+                            text = if (isBn) "রমজানুল মুবারক পূর্ণাঙ্গ সময়সূচি" else "Full Ramadan Schedule",
                             fontSize = 14.sp,
                             fontWeight = FontWeight.Bold,
                             color = colors.primary,
@@ -1079,7 +1079,7 @@ fun FullScreenIftarDialog(
                                     }
                                     Column(Modifier.weight(1f)) {
                                         Text(
-                                            text = "${NumberUtils.toBengaliDigits(day.dayNumber)} রমজান • ${day.weekdayBn}",
+                                            text = if (isBn) "${NumberUtils.toBengaliDigits(day.dayNumber)} রমজান • ${day.weekdayBn}" else "Ramadan ${day.dayNumber} • ${day.weekdayBn}",
                                             fontSize = 14.sp,
                                             fontWeight = FontWeight.Bold,
                                             color = colors.textPrimary,
@@ -1106,7 +1106,7 @@ fun FullScreenIftarDialog(
                                             Modifier.fillMaxWidth().padding(horizontal = 10.dp, vertical = 7.dp),
                                             horizontalAlignment = Alignment.CenterHorizontally
                                         ) {
-                                            Text("সেহরি শেষ", fontSize = 11.sp, color = colors.textSecondary)
+                                            Text(if (isBn) "সেহরি শেষ" else "Sehri ends", fontSize = 11.sp, color = colors.textSecondary)
                                             Text(
                                                 text = day.sehriEndBn,
                                                 fontSize = 15.sp,
@@ -1125,7 +1125,7 @@ fun FullScreenIftarDialog(
                                             Modifier.fillMaxWidth().padding(horizontal = 10.dp, vertical = 7.dp),
                                             horizontalAlignment = Alignment.CenterHorizontally
                                         ) {
-                                            Text("ইফতার", fontSize = 11.sp, color = colors.textSecondary)
+                                            Text(if (isBn) "ইফতার" else "Iftar", fontSize = 11.sp, color = colors.textSecondary)
                                             Text(
                                                 text = day.iftarTimeBn,
                                                 fontSize = 15.sp,

@@ -407,7 +407,7 @@ private fun LiveCityClockCard(
     val diffMins = (kotlin.math.abs(offsetDiffSeconds) % 3600) / 60
 
     val diffTextBn = when {
-        offsetDiffSeconds == 0 -> "একই সময়"
+        offsetDiffSeconds == 0 -> if (isBn) "একই সময়" else "Same time"
         offsetDiffSeconds > 0 -> {
             val hStr = if (diffHours > 0) "${diffHours.toString().toBnDigits()} ঘণ্টা " else ""
             val mStr = if (diffMins > 0) "${diffMins.toString().toBnDigits()} মিনিট " else ""

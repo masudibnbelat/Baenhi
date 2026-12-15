@@ -58,6 +58,7 @@ fun PanjikaDetailDialog(
     onDismiss: () -> Unit
 ) {
     val context = LocalContext.current
+    val isBn = com.example.baenhi.data.datastore.LocalUserSettings.current.appLanguage != "en"
     val colors = rememberAppColors()
     val isDark = colors.isDark
 
@@ -137,7 +138,7 @@ fun PanjikaDetailDialog(
                     .navigationBarsPadding()
             ) {
                 ModalHeader(
-                    title = "বিশুদ্ধ বাংলা পঞ্জিকা",
+                    title = if (isBn) "বিশুদ্ধ বাংলা পঞ্জিকা" else "Bangla Panjika",
                     subtitle = "${NumberUtils.formatNumber(bangla.day, true)} ${BanglaCalendarEngine.MONTHS_BN[bangla.month - 1]} ${NumberUtils.formatNumber(bangla.year, true)} বঙ্গাব্দ • $districtName",
                     onDismiss = onDismiss
                 )
@@ -181,7 +182,7 @@ fun PanjikaDetailDialog(
                                 modifier = Modifier.size(18.dp)
                             )
                             Spacer(modifier = Modifier.width(8.dp))
-                            Text("পঞ্জিকা কপি করুন", fontSize = 14.5.sp, fontWeight = FontWeight.Bold)
+                            Text(if (isBn) "পঞ্জিকা কপি করুন" else "Copy Panjika", fontSize = 14.5.sp, fontWeight = FontWeight.Bold)
                         }
                     }
 
@@ -198,18 +199,18 @@ fun PanjikaDetailDialog(
                             verticalArrangement = Arrangement.spacedBy(10.dp)
                         ) {
                             Text(
-                                text = "তিথি, পক্ষ ও নক্ষত্র বিবরণ",
+                                text = if (isBn) "তিথি, পক্ষ ও নক্ষত্র বিবরণ" else "Tithi, Paksha & Nakshatra",
                                 fontSize = 16.sp,
                                 fontWeight = FontWeight.Bold,
                                 color = colors.primary
                             )
                             HorizontalDivider(color = colors.divider, thickness = 0.8.dp)
 
-                            PanjikaRowItem("তিথি", "${panjika.tithiBn} (${panjika.tithiPakshaBn})")
-                            PanjikaRowItem("নক্ষত্র", panjika.nakshatraBn)
-                            PanjikaRowItem("যোগ", panjika.yogaBn)
-                            PanjikaRowItem("করণ", panjika.karanaBn)
-                            PanjikaRowItem("ঋতু", "${bangla.seasonBn} কাল")
+                            PanjikaRowItem(if (isBn) "তিথি" else "Tithi", "${panjika.tithiBn} (${panjika.tithiPakshaBn})")
+                            PanjikaRowItem(if (isBn) "নক্ষত্র" else "Nakshatra", panjika.nakshatraBn)
+                            PanjikaRowItem(if (isBn) "যোগ" else "Yoga", panjika.yogaBn)
+                            PanjikaRowItem(if (isBn) "করণ" else "Karana", panjika.karanaBn)
+                            PanjikaRowItem(if (isBn) "ঋতু" else "Season", "${bangla.seasonBn} কাল")
                         }
                     }
 
@@ -226,17 +227,17 @@ fun PanjikaDetailDialog(
                             verticalArrangement = Arrangement.spacedBy(10.dp)
                         ) {
                             Text(
-                                text = "সূর্যোদয়, সূর্যাস্ত ও রাশি",
+                                text = if (isBn) "সূর্যোদয়, সূর্যাস্ত ও রাশি" else "Sunrise, Sunset & Signs",
                                 fontSize = 16.sp,
                                 fontWeight = FontWeight.Bold,
                                 color = colors.primary
                             )
                             HorizontalDivider(color = colors.divider, thickness = 0.8.dp)
 
-                            PanjikaRowItem("সূর্যোদয়", panjika.sunriseTime)
-                            PanjikaRowItem("সূর্যাস্ত", panjika.sunsetTime)
-                            PanjikaRowItem("সূর্য রাশি", panjika.sunSignBn)
-                            PanjikaRowItem("চন্দ্র রাশি", panjika.moonSignBn)
+                            PanjikaRowItem(if (isBn) "সূর্যোদয়" else "Sunrise", panjika.sunriseTime)
+                            PanjikaRowItem(if (isBn) "সূর্যাস্ত" else "Sunset", panjika.sunsetTime)
+                            PanjikaRowItem(if (isBn) "সূর্য রাশি" else "Sun sign", panjika.sunSignBn)
+                            PanjikaRowItem(if (isBn) "চন্দ্র রাশি" else "Moon sign", panjika.moonSignBn)
                         }
                     }
 
@@ -253,16 +254,16 @@ fun PanjikaDetailDialog(
                             verticalArrangement = Arrangement.spacedBy(10.dp)
                         ) {
                             Text(
-                                text = "শুভ মুহূর্ত ও বর্জনীয় কাল",
+                                text = if (isBn) "শুভ মুহূর্ত ও বর্জনীয় কাল" else "Auspicious & Avoid Times",
                                 fontSize = 16.sp,
                                 fontWeight = FontWeight.Bold,
                                 color = colors.primary
                             )
                             HorizontalDivider(color = colors.divider, thickness = 0.8.dp)
 
-                            PanjikaRowItem("✨ অমৃতযোগ/শুভ সময়", panjika.amritaYogaBn)
-                            PanjikaRowItem("⚠️ রাহুকাল (বর্জনীয়)", panjika.rahuKalamBn)
-                            PanjikaRowItem("🧭 দিকশূল", panjika.dikShulBn)
+                            PanjikaRowItem(if (isBn) "✨ অমৃতযোগ/শুভ সময়" else "✨ Amrita Yoga (auspicious)", panjika.amritaYogaBn)
+                            PanjikaRowItem(if (isBn) "⚠️ রাহুকাল (বর্জনীয়)" else "⚠️ Rahu Kalam (avoid)", panjika.rahuKalamBn)
+                            PanjikaRowItem(if (isBn) "🧭 দিকশূল" else "🧭 Dikshul", panjika.dikShulBn)
                         }
                     }
                 }

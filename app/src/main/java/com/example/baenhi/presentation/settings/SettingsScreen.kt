@@ -63,6 +63,7 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.baenhi.R
 import com.example.baenhi.data.update.UpdateManager
+import com.example.baenhi.presentation.common.AppDialog
 import com.example.baenhi.presentation.common.DistrictPicker
 import com.example.baenhi.presentation.update.UpdateStatusBadge
 import com.example.baenhi.presentation.update.UpdateViewModel
@@ -107,6 +108,7 @@ fun SettingsScreen(
     }
 
     var showCityDialog by remember { mutableStateOf(false) }
+    var showLogoDialog by remember { mutableStateOf(false) }
 
     val switchColors = SwitchDefaults.colors(
         checkedThumbColor = Palette.OnPrimary,
@@ -264,6 +266,51 @@ fun SettingsScreen(
                 isBn = isBn,
                 onThemeChange = { viewModel.setThemeMode(it) }
             )
+            Spacer(Modifier.size(10.dp))
+            GroupCard {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clickable { showLogoDialog = true }
+                        .testTag("setting_logo")
+                        .padding(horizontal = 16.dp, vertical = 14.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Surface(
+                        shape = RoundedCornerShape(12.dp),
+                        color = if (settings.logoVariant == "black") Color.Black else Color.White,
+                        border = BorderStroke(1.dp, colors.border),
+                        modifier = Modifier.size(48.dp)
+                    ) {
+                        Image(
+                            painter = painterResource(
+                                if (settings.logoVariant == "black") R.drawable.ic_app_logo_black
+                                else R.drawable.ic_app_logo
+                            ),
+                            contentDescription = null,
+                            modifier = Modifier.padding(6.dp)
+                        )
+                    }
+                    Spacer(Modifier.width(12.dp))
+                    Column(Modifier.weight(1f)) {
+                        Text(
+                            if (isBn) "লোগো" else "Logo",
+                            style = MaterialTheme.typography.titleMedium,
+                            fontWeight = FontWeight.Bold,
+                            color = colors.textPrimary
+                        )
+                        Text(
+                            if (settings.logoVariant == "black")
+                                if (isBn) "কালো ব্যাকগ্রাউন্ড" else "Black background"
+                            else
+                                if (isBn) "সাদা ব্যাকগ্রাউন্ড" else "White background",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = colors.textSecondary
+                        )
+                    }
+                    Icon(Icons.Filled.ChevronRight, null, tint = colors.textSecondary)
+                }
+            }
 
             // --- General ---
             SectionLabel(if (isBn) "সাধারণ" else "General")
@@ -443,20 +490,78 @@ fun SettingsScreen(
         DistrictPicker(settings.district, isBn, { showCityDialog = false }, viewModel::setDistrict)
     }
 
+    if (showLogoDialog) {
+        AppDialog(
+            visible = true,
+            onDismissRequest = { showLogoDialog = false },
+            title = if (isBn) "লোগো বাছুন" else "Choose logo",
+            subtitle = if (isBn) "হোম স্ক্রিনের আইকনও বদলে যাবে" else "The home-screen icon changes too",
+            testTag = "logo_picker_dialog"
+        ) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
+                listOf("white", "black").forEach { variant ->
+                    val selected = settings.logoVariant == variant
+                    Column(
+                        modifier = Modifier
+                            .weight(1f)
+                            .clip(RoundedCornerShape(16.dp))
+                            .background(if (variant == "black") Color.Black else Color.White)
+                            .clickable {
+                                viewModel.setLogoVariant(variant)
+                                applyLogoVariant(context, variant)
+                                showLogoDialog = false
+                            }
+                            .testTag("logo_option_$variant")
+                            .padding(vertical = 18.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally
+                    ) {
+                        Image(
+                            painter = painterResource(
+                                if (variant == "black") R.drawable.ic_app_logo_black
+                                else R.drawable.ic_app_logo
+                            ),
+                            contentDescription = null,
+                            modifier = Modifier.size(84.dp)
+                        )
+                        Spacer(Modifier.size(10.dp))
+                        Text(
+                            if (variant == "black")
+                                if (isBn) "কালো" else "Black"
+                            else
+                                if (isBn) "সাদা" else "White",
+                            fontWeight = FontWeight.Bold,
+                            color = if (variant == "black") Color.White else Color.Black
+                        )
+                        Text(
+                            if (selected) if (isBn) "✓ চালু আছে" else "✓ Active" else "",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = colors.primary,
+                            fontWeight = FontWeight.Bold
+                        )
+                    }
+                }
+            }
+        }
+    }
+
 }
 
 /** App logo on a pale light-red tile, so the dark part of the mark stays visible in dark mode. */
 @Composable
 private fun LogoTile(size: androidx.compose.ui.unit.Dp) {
+    val black = com.example.baenhi.data.datastore.LocalUserSettings.current.logoVariant == "black"
     Box(
         modifier = Modifier
             .size(size)
             .clip(RoundedCornerShape(size / 3))
-            .background(LightRedAppColors.headerBg),
+            .background(if (black) Color.Black else Color.White),
         contentAlignment = Alignment.Center
     ) {
         Image(
-            painter = painterResource(id = R.drawable.ic_app_logo),
+            painter = painterResource(id = if (black) R.drawable.ic_app_logo_black else R.drawable.ic_app_logo),
             contentDescription = null,
             modifier = Modifier
                 .fillMaxSize()
@@ -617,4 +722,24 @@ private fun PinBadge() {
             modifier = Modifier.size(18.dp)
         )
     }
+}
+
+
+/** Switch the launcher icon between the white and black logo aliases. */
+private fun applyLogoVariant(context: Context, variant: String) {
+    val pm = context.packageManager
+    val white = android.content.ComponentName(context, "com.example.baenhi.MainActivityWhite")
+    val black = android.content.ComponentName(context, "com.example.baenhi.MainActivityBlack")
+    val enable = if (variant == "black") black else white
+    val disable = if (variant == "black") white else black
+    pm.setComponentEnabledSetting(
+        enable,
+        android.content.pm.PackageManager.COMPONENT_ENABLED_STATE_ENABLED,
+        android.content.pm.PackageManager.DONT_KILL_APP
+    )
+    pm.setComponentEnabledSetting(
+        disable,
+        android.content.pm.PackageManager.COMPONENT_ENABLED_STATE_DISABLED,
+        android.content.pm.PackageManager.DONT_KILL_APP
+    )
 }

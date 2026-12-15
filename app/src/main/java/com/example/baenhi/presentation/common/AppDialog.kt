@@ -203,7 +203,8 @@ fun ModalIconButton(
     icon: ImageVector,
     contentDescription: String,
     onClick: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    tint: androidx.compose.ui.graphics.Color? = null
 ) {
     val colors = rememberAppColors()
     Surface(
@@ -216,7 +217,7 @@ fun ModalIconButton(
             Icon(
                 imageVector = icon,
                 contentDescription = contentDescription,
-                tint = colors.textPrimary,
+                tint = tint ?: colors.textPrimary,
                 modifier = Modifier.size(20.dp)
             )
         }
@@ -247,7 +248,7 @@ fun ModalHeader(
                 .fillMaxWidth()
                 .padding(
                     horizontal = dimens.screenGutter,
-                    vertical = percentHeight(0.014f).coerceIn(10.dp, 16.dp)
+                    vertical = percentHeight(0.01f).coerceIn(7.dp, 11.dp)
                 ),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(percentWidth(0.025f).coerceIn(8.dp, 14.dp))
@@ -259,13 +260,19 @@ fun ModalHeader(
                     onClick = onDismiss
                 )
             }
-            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
-                if (badge != null) AppPill(badge)
-                Text(
-                    title,
-                    style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
-                    color = colors.textPrimary
-                )
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    Text(
+                        title,
+                        style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
+                        color = colors.textPrimary,
+                        modifier = Modifier.weight(1f, fill = false)
+                    )
+                    if (badge != null) AppPill(badge)
+                }
                 if (subtitle != null) {
                     Text(subtitle, style = AppTextStyles.caption(), color = colors.textSecondary)
                 }
@@ -276,7 +283,8 @@ fun ModalHeader(
                 ModalIconButton(
                     icon = Icons.Filled.Close,
                     contentDescription = if (isBn) "বন্ধ করুন" else "Close",
-                    onClick = onDismiss
+                    onClick = onDismiss,
+                    tint = colors.primary
                 )
             }
         }
@@ -435,13 +443,19 @@ private fun AppDialogCard(
                     verticalAlignment = Alignment.Top,
                     horizontalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
-                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                        if (badge != null) AppPill(badge)
-                        Text(
-                            title,
-                            style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
-                            color = colors.textPrimary
-                        )
+                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(8.dp)
+                        ) {
+                            Text(
+                                title,
+                                style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
+                                color = colors.textPrimary,
+                                modifier = Modifier.weight(1f, fill = false)
+                            )
+                            if (badge != null) AppPill(badge)
+                        }
                         if (subtitle != null) {
                             Text(
                                 subtitle,
@@ -456,7 +470,8 @@ private fun AppDialogCard(
                         ModalIconButton(
                             icon = Icons.Filled.Close,
                             contentDescription = if (isBn) "বন্ধ করুন" else "Close",
-                            onClick = onDismiss
+                            onClick = onDismiss,
+                            tint = colors.primary
                         )
                     }
                 }

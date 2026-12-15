@@ -117,9 +117,9 @@ fun rememberAppDimens(): AppDimens {
 
 /** Corner tokens shared by cards, pills, sheets and dialogs. */
 object AppShape {
-    val card = RoundedCornerShape(20.dp)
-    val cardLarge = RoundedCornerShape(24.dp)
-    val dialog = RoundedCornerShape(24.dp)
+    val card = RoundedCornerShape(16.dp)
+    val cardLarge = RoundedCornerShape(18.dp)
+    val dialog = RoundedCornerShape(18.dp)
     val pill = RoundedCornerShape(50)
     val medium = RoundedCornerShape(14.dp)
     val small = RoundedCornerShape(10.dp)

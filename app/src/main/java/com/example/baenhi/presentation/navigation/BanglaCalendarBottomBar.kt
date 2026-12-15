@@ -119,7 +119,7 @@ fun BanglaCalendarBottomBar(
                             "christianity", "judaism" -> if (isBn) "প্রার্থনা" else "Prayer"
                             else -> if (isBn) "নামাজ" else "Prayer"
                         }
-                        BottomTabType.BANGLA -> if (isBn) "বাংলা" else "Bangla"
+                        BottomTabType.BANGLA -> if (isBn) "ক্যালেন্ডার" else "Calendar"
                     }
 
                     val tint by animateColorAsState(

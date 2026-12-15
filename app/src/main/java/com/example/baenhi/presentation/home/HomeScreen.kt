@@ -250,12 +250,12 @@ fun HomeScreen(
             ) {
                 Surface(
                     shape = RoundedCornerShape(14.dp),
-                    color = Palette.LogoTileBg,
+                    color = if (uiState.settings.logoVariant == "black") androidx.compose.ui.graphics.Color.Black else androidx.compose.ui.graphics.Color.White,
                     modifier = Modifier.size(44.dp).clickable { showAboutDialog = true }
                 ) {
                     Box(contentAlignment = Alignment.Center) {
                         Image(
-                            painter = painterResource(R.drawable.ic_app_logo),
+                            painter = painterResource(if (uiState.settings.logoVariant == "black") R.drawable.ic_app_logo_black else R.drawable.ic_app_logo),
                             contentDescription = null,
                             modifier = Modifier.size(30.dp)
                         )
@@ -277,37 +277,14 @@ fun HomeScreen(
                         maxLines = 2
                     )
                 }
-                Surface(
-                    shape = RoundedCornerShape(50),
-                    color = colors.primaryPillBg,
-                    modifier = Modifier
-                        .clickable { showDistrictDialog = true }
-                        .testTag("btn_select_district")
-                ) {
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp)
-                    ) {
-                        Icon(Icons.Filled.LocationOn, null, Modifier.size(15.dp), tint = colors.primary)
-                        Spacer(Modifier.width(4.dp))
-                        Text(
-                            districtDisplay,
-                            color = colors.primary,
-                            style = MaterialTheme.typography.labelLarge,
-                            fontWeight = FontWeight.Bold,
-                            maxLines = 1
-                        )
-                        Icon(Icons.Filled.ExpandMore, null, Modifier.size(15.dp), tint = colors.primary)
-                    }
-                }
             }
             // Hero: flat card, thin red gradient line on top, season pill,
             // big Bangla date, then sunrise/sunset/day-length metrics.
             Box(
                 Modifier.entrance(0).padding(horizontal = rememberAppDimens().screenGutter).fillMaxWidth()
-                    .clip(AppShape.dialog)
+                    .clip(RoundedCornerShape(16.dp))
                     .background(colors.cardBg)
-                    .border(1.dp, colors.border, AppShape.dialog)
+                    .border(1.dp, colors.primary.copy(alpha = 0.65f), RoundedCornerShape(16.dp))
                     .clickable { onNavigateToDateDetail(todayDate) }
             ) {
                 Box(

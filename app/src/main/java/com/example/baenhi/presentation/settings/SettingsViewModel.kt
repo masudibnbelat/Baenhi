@@ -58,6 +58,10 @@ class SettingsViewModel(
         viewModelScope.launch { repository.setDistrict(name) }
     }
 
+    fun setLogoVariant(variant: String) {
+        viewModelScope.launch { repository.setLogoVariant(variant) }
+    }
+
     fun setThemeMode(mode: String) {
         viewModelScope.launch { repository.setThemeMode(mode) }
     }

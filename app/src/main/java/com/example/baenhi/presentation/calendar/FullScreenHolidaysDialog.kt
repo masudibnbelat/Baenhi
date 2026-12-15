@@ -66,6 +66,9 @@ fun FullScreenHolidaysDialog(
     val today = now.toLocalDate()
 
     val adjustment = com.example.baenhi.data.datastore.LocalUserSettings.current.hijriAdjustment
+    val isBn = com.example.baenhi.data.datastore.LocalUserSettings.current.appLanguage != "en"
+    fun num(n: Int) = NumberUtils.formatNumber(n, isBn)
+    fun holidayName(h: Holiday) = if (isBn) h.nameBn else h.nameEn.ifBlank { h.nameBn }
     val allHolidays by produceState<List<Pair<LocalDate, Holiday>>>(emptyList(), selectedYear, adjustment) {
         val year = selectedYear
         value = emptyList()
@@ -95,33 +98,37 @@ fun FullScreenHolidaysDialog(
         }
     }
 
-    val bengaliMonths = listOf(
+    val bengaliMonths = if (isBn) listOf(
         "জানুয়ারি", "ফেব্রুয়ারি", "মার্চ", "এপ্রিল", "মে", "জুন",
         "জুলাই", "আগস্ট", "সেপ্টেম্বর", "অক্টোবর", "নভেম্বর", "ডিসেম্বর"
+    ) else listOf(
+        "January", "February", "March", "April", "May", "June",
+        "July", "August", "September", "October", "November", "December"
     )
-    val bengaliWeekdays = listOf(
+    val bengaliWeekdays = if (isBn) listOf(
         "সোমবার", "মঙ্গলবার", "বুধবার", "বৃহস্পতিবার", "শুক্রবার", "শনিবার", "রবিবার"
+    ) else listOf(
+        "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"
     )
 
     AppDialog(
         visible = true,
         onDismissRequest = onDismiss,
-        title = "ছুটি ও দিবস ক্যালেন্ডার",
-        subtitle = "${NumberUtils.formatNumber(selectedYear, true)} সালের ছুটি",
-        badge = "🇧🇩 ক্যালেন্ডার",
+        title = if (isBn) "সরকারি ছুটি" else "Public Holidays",
+        subtitle = if (isBn) "${num(selectedYear)} সালের ছুটি" else "Holidays of ${num(selectedYear)}",
         style = AppDialogStyle.FullScreenPage,
         leadingBack = true,
         scrollable = false,
         testTag = "full_screen_holidays_dialog",
         footer = {
-            DialogActions(closeText = "বন্ধ করুন", onClose = onDismiss)
+            DialogActions(closeText = if (isBn) "বন্ধ করুন" else "Close", onClose = onDismiss)
         }
     ) {
         Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             OutlinedTextField(
                 value = searchQuery,
                 onValueChange = { searchQuery = it },
-                placeholder = { Text("ছুটির নাম দিয়ে খুঁজুন...", fontSize = 13.5.sp) },
+                placeholder = { Text(if (isBn) "ছুটির নাম দিয়ে খুঁজুন..." else "Search holidays...", fontSize = 13.5.sp) },
                 leadingIcon = { Icon(Icons.Default.Search, contentDescription = null, tint = colors.textSecondary) },
                 trailingIcon = {
                     if (searchQuery.isNotEmpty()) {
@@ -149,7 +156,7 @@ fun FullScreenHolidaysDialog(
                         modifier = Modifier.clickable { selectedYear = yr }
                     ) {
                         Text(
-                            text = NumberUtils.formatNumber(yr, true),
+                            text = num(yr),
                             fontSize = 12.sp,
                             fontWeight = if (isYrSelected) FontWeight.Bold else FontWeight.Normal,
                             color = if (isYrSelected) colors.onHeaderPrimary else colors.textPrimary,
@@ -161,10 +168,10 @@ fun FullScreenHolidaysDialog(
         }
         AppFilterChips(
             options = listOf(
-                HolidayFilterMode.ALL to "সকল (${allHolidays.size})",
-                HolidayFilterMode.UPCOMING to "আসন্ন (${upcomingHolidays.size})",
-                HolidayFilterMode.PAST to "অতিক্রান্ত (${pastHolidays.size})",
-                HolidayFilterMode.GOVT_ONLY to "সরকারি ছুটি"
+                HolidayFilterMode.ALL to if (isBn) "সকল (${num(allHolidays.size)})" else "All (${allHolidays.size})",
+                HolidayFilterMode.UPCOMING to if (isBn) "আসন্ন (${num(upcomingHolidays.size)})" else "Upcoming (${upcomingHolidays.size})",
+                HolidayFilterMode.PAST to if (isBn) "অতিক্রান্ত (${num(pastHolidays.size)})" else "Past (${pastHolidays.size})",
+                HolidayFilterMode.GOVT_ONLY to if (isBn) "সরকারি ছুটি" else "Govt only"
             ),
             selected = filterMode,
             onSelect = { filterMode = it }
@@ -189,14 +196,14 @@ fun FullScreenHolidaysDialog(
                         if (nextHoliday != null) {
                             val daysRemaining = ChronoUnit.DAYS.between(today, nextHoliday.first)
                             val daysText = if (daysRemaining == 0L) {
-                                "আজকের ছুটি!"
+                                if (isBn) "আজকের ছুটি!" else "Holiday today!"
                             } else {
-                                "আর ${NumberUtils.formatNumber(daysRemaining.toInt(), true)} দিন বাকি"
+                                if (isBn) "আর ${num(daysRemaining.toInt())} দিন বাকি" else "${daysRemaining.toInt()} days left"
                             }
 
                             Surface(
                                 shape = RoundedCornerShape(14.dp),
-                                color = if (isDark) Palette.DarkRedTint else Palette.Red50,
+                                color = if (isDark) Palette.GreenTintDark else Palette.GreenTintLight,
                                 modifier = Modifier.fillMaxWidth()
                             ) {
                                 Row(
@@ -214,7 +221,7 @@ fun FullScreenHolidaysDialog(
                                             modifier = Modifier
                                                 .size(38.dp)
                                                 .clip(CircleShape)
-                                                .background(Palette.Red500),
+                                                .background(if (isDark) Palette.GreenBright else Palette.GreenDark),
                                             contentAlignment = Alignment.Center
                                         ) {
                                             Icon(
@@ -227,10 +234,10 @@ fun FullScreenHolidaysDialog(
                                         Spacer(modifier = Modifier.width(12.dp))
                                         Column(Modifier.weight(1f)) {
                                             Text(
-                                                text = "পরবর্তী ছুটি: ${nextHoliday.second.nameBn}",
+                                                text = if (isBn) "পরবর্তী ছুটি: ${holidayName(nextHoliday.second)}" else "Next holiday: ${holidayName(nextHoliday.second)}",
                                                 fontSize = 15.sp,
                                                 fontWeight = FontWeight.Bold,
-                                                color = Palette.Red500
+                                                color = if (isDark) Palette.GreenBright else Palette.GreenDark
                                             )
                                             val mName = bengaliMonths[nextHoliday.first.monthValue - 1]
                                             val dNum = NumberUtils.formatNumber(nextHoliday.first.dayOfMonth, true)
@@ -257,7 +264,7 @@ fun FullScreenHolidaysDialog(
                                         Icon(
                                             imageVector = Icons.Default.ArrowDownward,
                                             contentDescription = "Jump to Next Holiday",
-                                            tint = Palette.Red500
+                                            tint = if (isDark) Palette.GreenBright else Palette.GreenDark
                                         )
                                     }
                                 }
@@ -295,7 +302,7 @@ fun FullScreenHolidaysDialog(
                                     Spacer(modifier = Modifier.width(12.dp))
                                     Column(Modifier.weight(1f)) {
                                         Text(
-                                            text = "সর্বশেষ ছুটি: ${lastPastHoliday.second.nameBn}",
+                                            text = if (isBn) "সর্বশেষ ছুটি: ${holidayName(lastPastHoliday.second)}" else "Last holiday: ${holidayName(lastPastHoliday.second)}",
                                             fontSize = 14.5.sp,
                                             fontWeight = FontWeight.Bold,
                                             color = Palette.ErrorRed
@@ -303,7 +310,7 @@ fun FullScreenHolidaysDialog(
                                         val mName = bengaliMonths[lastPastHoliday.first.monthValue - 1]
                                         val dNum = NumberUtils.formatNumber(lastPastHoliday.first.dayOfMonth, true)
                                         Text(
-                                            text = "$dNum $mName (${NumberUtils.formatNumber(daysPassed.toInt(), true)} দিন আগে শেষ)",
+                                            text = if (isBn) "$dNum $mName (${num(daysPassed.toInt())} দিন আগে শেষ)" else "$dNum $mName (${daysPassed.toInt()} days ago)",
                                             fontSize = 12.sp,
                                             color = colors.textSecondary
                                         )
@@ -325,7 +332,7 @@ fun FullScreenHolidaysDialog(
                 // "jegulo suti gece segulo red color hobe baki gula green color bg"
                 val cardBg = colors.cardBg
 
-                val accentColor = if (isPast) Palette.ErrorRed else Palette.Red500
+                val accentColor = if (isPast) Palette.ErrorRed else if (isDark) Palette.GreenBright else Palette.GreenDark
 
                 Surface(
                     shape = RoundedCornerShape(16.dp),
@@ -352,9 +359,9 @@ fun FullScreenHolidaysDialog(
                             ) {
                                 Text(
                                     text = when {
-                                        isCurrentDay -> "🎉 আজকের ছুটি!"
-                                        isPast -> "ছুটি শেষ (অতিক্রান্ত)"
-                                        else -> "আসন্ন (আর ${NumberUtils.formatNumber(daysRemaining.toInt(), true)} দিন)"
+                                        isCurrentDay -> if (isBn) "🎉 আজকের ছুটি!" else "🎉 Today!"
+                                        isPast -> if (isBn) "ছুটি শেষ (অতিক্রান্ত)" else "Past holiday"
+                                        else -> if (isBn) "আসন্ন (আর ${num(daysRemaining.toInt())} দিন)" else "Upcoming (${daysRemaining.toInt()} days)"
                                     },
                                     fontSize = 11.5.sp,
                                     fontWeight = FontWeight.Bold,
@@ -398,14 +405,14 @@ fun FullScreenHolidaysDialog(
                                     .padding(end = 10.dp)
                             ) {
                                 Text(
-                                    text = holiday.nameBn,
+                                    text = holidayName(holiday),
                                     fontSize = 16.5.sp,
                                     fontWeight = FontWeight.Bold,
                                     color = colors.textPrimary,
                                     lineHeight = 22.sp,
                                     softWrap = true
                                 )
-                                if (holiday.nameEn.isNotBlank()) {
+                                if (isBn && holiday.nameEn.isNotBlank()) {
                                     Spacer(modifier = Modifier.height(2.dp))
                                     Text(
                                         text = holiday.nameEn,
@@ -428,7 +435,7 @@ fun FullScreenHolidaysDialog(
                                     modifier = Modifier.fillMaxWidth().padding(horizontal = 6.dp, vertical = 6.dp)
                                 ) {
                                     Text(
-                                        text = NumberUtils.formatNumber(date.dayOfMonth, true),
+                                        text = num(date.dayOfMonth),
                                         fontSize = 18.sp,
                                         fontWeight = FontWeight.Bold,
                                         color = accentColor
@@ -453,7 +460,7 @@ fun FullScreenHolidaysDialog(
                         ) {
                             val wDay = bengaliWeekdays[date.dayOfWeek.value - 1]
                             Text(
-                                text = "$wDay • ${if (holiday.isPublicHoliday) "সরকারি ছুটি" else "ঐচ্ছিক ছুটি"}",
+                                text = "$wDay • ${if (holiday.isPublicHoliday) (if (isBn) "সরকারি ছুটি" else "Public holiday") else (if (isBn) "ঐচ্ছিক ছুটি" else "Optional holiday")}",
                                 fontSize = 12.sp,
                                 fontWeight = FontWeight.Medium,
                                 color = colors.textSecondary,
@@ -461,9 +468,9 @@ fun FullScreenHolidaysDialog(
                             )
                             Text(
                                 text = when (holiday.type) {
-                                    HolidayType.NATIONAL -> "জাতীয় দিবস"
-                                    HolidayType.RELIGIOUS -> "ধর্মীয় উৎসব"
-                                    HolidayType.OBSERVANCE -> "বিশেষ পালনীয়"
+                                    HolidayType.NATIONAL -> if (isBn) "জাতীয় দিবস" else "National day"
+                                    HolidayType.RELIGIOUS -> if (isBn) "ধর্মীয় উৎসব" else "Religious festival"
+                                    HolidayType.OBSERVANCE -> if (isBn) "বিশেষ পালনীয়" else "Observance"
                                 },
                                 fontSize = 12.sp,
                                 fontWeight = FontWeight.SemiBold,

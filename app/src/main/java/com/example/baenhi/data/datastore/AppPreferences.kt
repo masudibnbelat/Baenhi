@@ -39,7 +39,8 @@ data class UserSettings(
     // Offline-first: when true (default) every feature except location lookup and the
     // update check uses local data only. Bible/Torah online text and Quran audio are
     // disabled while this stays on.
-    val offlineMode: Boolean = true
+    val offlineMode: Boolean = true,
+    val logoVariant: String = "white" // "white" or "black" launcher/in-app logo
 )
 
 class AppPreferences(private val context: Context) {
@@ -65,6 +66,7 @@ class AppPreferences(private val context: Context) {
         val APP_LANGUAGE = stringPreferencesKey("app_language")
         val APP_FONT = stringPreferencesKey("app_font")
         val SELECTED_RELIGION = stringPreferencesKey("selected_religion")
+        val LOGO_VARIANT = stringPreferencesKey("logo_variant")
     }
 
     val userSettingsFlow: Flow<UserSettings> = context.dataStore.data.map { preferences ->
@@ -88,7 +90,8 @@ class AppPreferences(private val context: Context) {
             appLanguage = preferences[PreferencesKeys.APP_LANGUAGE] ?: "bn",
             appFont = preferences[PreferencesKeys.APP_FONT] ?: "default",
             selectedReligion = preferences[PreferencesKeys.SELECTED_RELIGION] ?: "islam",
-            offlineMode = false // offline-mode option removed; never block online features
+            offlineMode = false, // offline-mode option removed; never block online features
+            logoVariant = preferences[PreferencesKeys.LOGO_VARIANT] ?: "white"
         )
     }
 
@@ -98,6 +101,10 @@ class AppPreferences(private val context: Context) {
 
     suspend fun setDistrict(district: String) {
         context.dataStore.edit { it[PreferencesKeys.DISTRICT] = district }
+    }
+
+    suspend fun setLogoVariant(variant: String) {
+        context.dataStore.edit { it[PreferencesKeys.LOGO_VARIANT] = variant }
     }
 
     suspend fun setThemeMode(mode: String) {

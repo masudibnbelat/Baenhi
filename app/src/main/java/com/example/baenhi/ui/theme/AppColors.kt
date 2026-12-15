@@ -76,10 +76,15 @@ object Palette {
     val DarkChip = Color(0xFF2C2C2C)
     val DarkCardAlt = Color(0xFF1E1E1E)
     val LightChip = Color(0xFFF3D9DB)
-    val GradientLightStart = Color(0xFFC92A42)
-    val GradientDarkStart = Color(0xFF7A2E33)
-    val GradientDarkMid = Color(0xFFA83A40)
-    val GradientDarkEnd = Color(0xFFD95F66)
+    val GradientLightStart = Color(0xFF9E1B30)
+    val GradientDarkStart = Color(0xFF5E1F24)
+    val GradientDarkMid = Color(0xFF8F2A30)
+    val GradientDarkEnd = Color(0xFFC2434A)
+    // Upcoming-holiday green (thin, dark) — the one non-red accent, by request
+    val GreenDark = Color(0xFF14663A)
+    val GreenBright = Color(0xFF2FA866)
+    val GreenTintLight = Color(0xFFE1F2E7)
+    val GreenTintDark = Color(0xFF12291C)
 }
 
 @Immutable
