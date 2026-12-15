@@ -116,63 +116,143 @@ fun AppDialog(
     val latestDismiss by rememberUpdatedState(onDismissRequest)
     androidx.activity.compose.BackHandler(enabled = dismissible) { latestDismiss() }
 
-    Dialog(
+    BottomSheetDialog(
         onDismissRequest = { if (dismissible) latestDismiss() },
         properties = DialogProperties(
             usePlatformDefaultWidth = false,
             dismissOnBackPress = dismissible,
-            dismissOnClickOutside = dismissible,
-            decorFitsSystemWindows = style != AppDialogStyle.FullScreenPage
-        )
+            dismissOnClickOutside = dismissible
+        ),
+        heightFraction = if (style == AppDialogStyle.FullScreenPage) 0.96f else null
     ) {
-        AnimatedVisibility(
-            visibleState = transition,
-            enter = fadeIn(tween(180)) +
-                slideInVertically(tween(220)) { it / 16 } +
-                scaleIn(tween(200), initialScale = 0.98f),
-            exit = fadeOut(tween(140)) + slideOutVertically(tween(160)) { it / 20 } +
-                scaleOut(tween(140), targetScale = 0.99f)
-        ) {
-            when (style) {
-                AppDialogStyle.FullScreenPage -> AppDialogPage(
-                    onDismiss = { latestDismiss() },
-                    title = title,
-                    subtitle = subtitle,
-                    badge = badge,
-                    leadingBack = leadingBack,
-                    scrollable = scrollable,
-                    headerActions = headerActions,
-                    footer = footer,
-                    testTag = testTag,
-                    modifier = modifier,
-                    content = content
-                )
-                AppDialogStyle.Centered -> AppDialogCard(
-                    onDismiss = { latestDismiss() },
-                    title = title,
-                    subtitle = subtitle,
-                    badge = badge,
-                    headerActions = headerActions,
-                    footer = footer,
-                    scrollable = scrollable,
-                    testTag = testTag,
-                    modifier = modifier,
-                    maxWidthFraction = 0.92f,
-                    content = content
-                )
-                AppDialogStyle.Alert -> AppDialogCard(
-                    onDismiss = { latestDismiss() },
-                    title = title,
-                    subtitle = subtitle,
-                    badge = badge,
-                    headerActions = headerActions,
-                    footer = footer,
-                    scrollable = scrollable,
-                    testTag = testTag,
-                    modifier = modifier,
-                    maxWidthFraction = 0.88f,
-                    content = content
-                )
+        when (style) {
+            AppDialogStyle.FullScreenPage -> AppDialogPage(
+                onDismiss = { latestDismiss() },
+                title = title,
+                subtitle = subtitle,
+                badge = badge,
+                leadingBack = leadingBack,
+                scrollable = scrollable,
+                headerActions = headerActions,
+                footer = footer,
+                testTag = testTag,
+                modifier = modifier,
+                content = content
+            )
+            AppDialogStyle.Centered, AppDialogStyle.Alert -> AppDialogCard(
+                onDismiss = { latestDismiss() },
+                title = title,
+                subtitle = subtitle,
+                badge = badge,
+                headerActions = headerActions,
+                footer = footer,
+                scrollable = scrollable,
+                testTag = testTag,
+                modifier = modifier,
+                maxWidthFraction = if (style == AppDialogStyle.Alert) 0.94f else 1f,
+                content = content
+            )
+        }
+    }
+}
+
+/**
+ * The one close button every modal uses: red circle, white X — the same
+ * in light and dark mode.
+ */
+@Composable
+fun RedCloseButton(onClick: () -> Unit, modifier: Modifier = Modifier) {
+    val colors = rememberAppColors()
+    val isBn = isBanglaUi()
+    Surface(
+        shape = CircleShape,
+        color = colors.primary,
+        shadowElevation = 4.dp,
+        modifier = modifier.size(40.dp)
+    ) {
+        androidx.compose.material3.IconButton(onClick = onClick) {
+            Icon(
+                imageVector = Icons.Filled.Close,
+                contentDescription = if (isBn) "বন্ধ করুন" else "Close",
+                tint = Palette.OnPrimary,
+                modifier = Modifier.size(20.dp)
+            )
+        }
+    }
+}
+
+/** Small drag-handle pill at the top of every bottom sheet. */
+@Composable
+fun SheetHandle(modifier: Modifier = Modifier) {
+    val colors = rememberAppColors()
+    Box(
+        modifier
+            .fillMaxWidth()
+            .background(colors.screenBg)
+            .padding(vertical = 8.dp),
+        contentAlignment = Alignment.Center
+    ) {
+        Box(
+            Modifier
+                .width(44.dp)
+                .height(5.dp)
+                .clip(RoundedCornerShape(50))
+                .background(colors.primary.copy(alpha = 0.55f))
+        )
+    }
+}
+
+/**
+ * Reusable bottom-sheet modal shell: slides up from the bottom with a
+ * smooth animation, rounded top corners and a drag handle. Height is
+ * only as tall as the content needs, or [heightFraction] of the screen
+ * when the modal needs (nearly) the full screen. Every modal in the app
+ * goes through this shell or [AppDialog], so one design change here
+ * changes them all.
+ */
+@Composable
+fun BottomSheetDialog(
+    onDismissRequest: () -> Unit,
+    properties: DialogProperties = DialogProperties(usePlatformDefaultWidth = false),
+    heightFraction: Float? = 0.96f,
+    content: @Composable () -> Unit
+) {
+    val colors = rememberAppColors()
+    val transition = remember { MutableTransitionState(false) }
+    transition.targetState = true
+    Dialog(
+        onDismissRequest = onDismissRequest,
+        properties = properties.copy(decorFitsSystemWindows = false)
+    ) {
+        Box(Modifier.fillMaxSize(), contentAlignment = Alignment.BottomCenter) {
+            AnimatedVisibility(
+                visibleState = transition,
+                enter = slideInVertically(
+                    tween(340, easing = androidx.compose.animation.core.FastOutSlowInEasing)
+                ) { it } + fadeIn(tween(200)),
+                exit = slideOutVertically(tween(240)) { it } + fadeOut(tween(160))
+            ) {
+                val sheetShape = RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp)
+                Surface(
+                    shape = sheetShape,
+                    color = colors.screenBg,
+                    shadowElevation = 12.dp,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .then(
+                            if (heightFraction != null) Modifier.fillMaxHeight(heightFraction)
+                            else Modifier
+                        )
+                ) {
+                    Column(Modifier.clip(sheetShape)) {
+                        SheetHandle()
+                        Box(
+                            Modifier.then(
+                                if (heightFraction != null) Modifier.weight(1f) else Modifier
+                            )
+                        ) { content() }
+                    }
+                }
             }
         }
     }
@@ -279,13 +359,9 @@ fun ModalHeader(
             }
             if (headerActions != null) {
                 headerActions()
+                RedCloseButton(onClick = onDismiss)
             } else {
-                ModalIconButton(
-                    icon = Icons.Filled.Close,
-                    contentDescription = if (isBn) "বন্ধ করুন" else "Close",
-                    onClick = onDismiss,
-                    tint = colors.primary
-                )
+                RedCloseButton(onClick = onDismiss)
             }
         }
         ThinGradientLine()
@@ -355,7 +431,6 @@ private fun AppDialogPage(
         Column(
             Modifier
                 .fillMaxSize()
-                .statusBarsPadding()
                 .navigationBarsPadding()
                 .imePadding()
         ) {
@@ -419,15 +494,15 @@ private fun AppDialogCard(
     val isBn = isBanglaUi()
     BoxWithConstraints(
         Modifier.fillMaxSize().imePadding(),
-        contentAlignment = Alignment.Center
+        contentAlignment = Alignment.BottomCenter
     ) {
-        // Percent sizing: width % of screen (capped), height at most 88%.
-        val dialogWidth = minOf(maxWidth * maxWidthFraction, 520.dp)
+        // Bottom sheet: full width (capped on tablets), height as needed.
+        val dialogWidth = minOf(maxWidth * maxWidthFraction, 640.dp)
         val sidePadding = (dialogWidth * 0.055f).coerceIn(16.dp, 26.dp)
         Surface(
             modifier = modifier
                 .width(dialogWidth)
-                .heightIn(max = maxHeight * 0.88f)
+                .heightIn(max = maxHeight * 0.92f)
                 .then(if (testTag != null) Modifier.testTag(testTag) else Modifier),
             shape = AppShape.dialog,
             color = colors.cardBg,
@@ -466,13 +541,9 @@ private fun AppDialogCard(
                     }
                     if (headerActions != null) {
                         headerActions()
+                        RedCloseButton(onClick = onDismiss)
                     } else {
-                        ModalIconButton(
-                            icon = Icons.Filled.Close,
-                            contentDescription = if (isBn) "বন্ধ করুন" else "Close",
-                            onClick = onDismiss,
-                            tint = colors.primary
-                        )
+                        RedCloseButton(onClick = onDismiss)
                     }
                 }
                 Column(

@@ -43,7 +43,7 @@ fun HomePanjikaSections(
     district: String,
     hijriAdjustment: Int,
     onOpenPanjika: () -> Unit,
-    onOpenNotifications: () -> Unit
+    onOpenList: (com.example.baenhi.presentation.panjika.PanjikaListKind) -> Unit
 ) {
     val colors = rememberAppColors()
     val gutter = rememberAppDimens().screenGutter
@@ -91,16 +91,16 @@ fun HomePanjikaSections(
     ) {
         items(cards) { (label, name, detail) ->
             Surface(
-                shape = RoundedCornerShape(16.dp),
+                shape = com.example.baenhi.ui.theme.AppShape.card,
                 color = colors.cardBg,
-                modifier = Modifier.width(260.dp).clickable { onOpenPanjika() }
+                modifier = Modifier.width(218.dp).clickable { onOpenPanjika() }
             ) {
-                Column(Modifier.padding(16.dp)) {
-                    Text(label, color = colors.primary, fontWeight = FontWeight.Bold, fontSize = 15.sp)
+                Column(Modifier.padding(14.dp)) {
+                    Text(label, color = colors.primary, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.labelLarge)
                     Spacer(Modifier.height(6.dp))
-                    Text(name, color = colors.textPrimary, fontWeight = FontWeight.Bold, fontSize = 20.sp)
+                    Text(name, color = colors.textPrimary, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleMedium)
                     Spacer(Modifier.height(6.dp))
-                    Text(detail, color = colors.textSecondary, style = MaterialTheme.typography.bodyMedium)
+                    Text(detail, color = colors.textSecondary, style = MaterialTheme.typography.bodySmall)
                 }
             }
         }
@@ -124,10 +124,10 @@ fun HomePanjikaSections(
                     Surface(
                         shape = RoundedCornerShape(50),
                         color = colors.cardBg,
-                        modifier = Modifier.weight(1f).clickable { onOpenNotifications() }
+                        modifier = Modifier.weight(1f).clickable { onOpenList(com.example.baenhi.presentation.panjika.PanjikaListKind.TITHI_DAYS) }
                     ) {
                         Row(
-                            Modifier.padding(horizontal = 14.dp, vertical = 12.dp),
+                            Modifier.padding(horizontal = 12.dp, vertical = 10.dp),
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             Text(icon, fontSize = 18.sp)
@@ -141,7 +141,7 @@ fun HomePanjikaSections(
                                 },
                                 color = colors.textPrimary,
                                 fontWeight = FontWeight.SemiBold,
-                                fontSize = 14.sp
+                                fontSize = 13.sp
                             )
                         }
                     }
@@ -160,7 +160,7 @@ fun HomePanjikaSections(
             text = if (isBn) "সম্পূর্ণ লিস্ট ›" else "Full list ›",
             color = colors.primary,
             fontWeight = FontWeight.Bold,
-            modifier = Modifier.clickable { onOpenNotifications() }
+            modifier = Modifier.clickable { onOpenList(com.example.baenhi.presentation.panjika.PanjikaListKind.PUJA_DIBOSH) }
         )
     }
     LazyRow(
@@ -171,16 +171,16 @@ fun HomePanjikaSections(
         items(upcoming) { event ->
             val days = ChronoUnit.DAYS.between(today, event.date).toInt()
             Surface(
-                shape = RoundedCornerShape(16.dp),
+                shape = com.example.baenhi.ui.theme.AppShape.card,
                 color = colors.cardBg,
-                modifier = Modifier.width(240.dp).clickable { onOpenNotifications() }
+                modifier = Modifier.width(200.dp).clickable { onOpenList(com.example.baenhi.presentation.panjika.PanjikaListKind.PUJA_DIBOSH) }
             ) {
-                Column(Modifier.padding(16.dp)) {
+                Column(Modifier.padding(14.dp)) {
                     Text(
                         text = if (isBn) event.titleBn else event.titleEn,
                         color = colors.textPrimary,
                         fontWeight = FontWeight.Bold,
-                        fontSize = 16.sp,
+                        style = MaterialTheme.typography.titleSmall,
                         maxLines = 2
                     )
                     Spacer(Modifier.height(8.dp))

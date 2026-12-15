@@ -33,6 +33,7 @@ import androidx.compose.ui.window.DialogProperties
 import com.example.baenhi.domain.calendar.BanglaCalendarEngine
 import com.example.baenhi.domain.calendar.HijriCalendarEngine
 import com.example.baenhi.presentation.common.AppDialog
+import com.example.baenhi.presentation.common.BottomSheetDialog
 import com.example.baenhi.presentation.common.AppDialogStyle
 import com.example.baenhi.ui.theme.rememberAppColors
 import com.example.baenhi.utils.NumberUtils
@@ -329,7 +330,7 @@ fun UniversalDateJumpDialog(
         }
         val gridState = rememberLazyGridState(initialFirstVisibleItemIndex = (initialScrollIndex - 6).coerceAtLeast(0))
 
-        Dialog(onDismissRequest = { showYearGridDialog = false }) {
+        BottomSheetDialog(onDismissRequest = { showYearGridDialog = false }, heightFraction = null) {
             Surface(
                 shape = RoundedCornerShape(20.dp),
                 color = colors.cardBg,

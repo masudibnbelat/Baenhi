@@ -119,7 +119,7 @@ fun NotificationCenterDialog(
     val colors = rememberAppColors()
     val today = remember { LocalDate.now() }
     val events = remember(today, hijriAdjustment) {
-        UpcomingEvents.build(today, hijriAdjustment)
+        UpcomingEvents.build(today, hijriAdjustment, daysAhead = 0).filter { it.date == today }
     }
 
     // Live sehri/iftar countdown, ticking every 30 seconds.
@@ -136,7 +136,7 @@ fun NotificationCenterDialog(
         visible = true,
         onDismissRequest = onDismiss,
         title = if (isBn) "নোটিফিকেশন" else "Notifications",
-        subtitle = if (isBn) "আসন্ন পূজা, পার্বণ, রোজা, গ্রহণ ও ছুটি" else "Upcoming puja, festivals, fasts, eclipses & holidays",
+        subtitle = if (isBn) "আজকের নোটিশ — প্রতিদিন নতুন, ২৪ ঘণ্টা পর চলে যায়" else "Today's notices — fresh daily, gone after 24 hours",
         style = AppDialogStyle.FullScreenPage,
         testTag = "notification_center"
     ) {
@@ -162,6 +162,13 @@ fun NotificationCenterDialog(
         }
         Spacer(Modifier.size(6.dp))
 
+        if (events.isEmpty()) {
+            Text(
+                text = if (isBn) "আজ বিশেষ কোনো ছুটি, পূজা বা দিবস নেই।" else "No holiday, puja or special day today.",
+                color = colors.textSecondary,
+                style = MaterialTheme.typography.bodyMedium
+            )
+        }
         events.forEach { event ->
             EventRow(event, today, isBn)
         }

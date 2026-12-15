@@ -479,14 +479,14 @@ fun BanglaCalendarScreen(
                                                             lineHeight = 22.sp,
                                                             fontWeight = FontWeight.ExtraBold,
                                                             color = numeralColor,
-                                                            maxLines = 1
+                                                            maxLines = 2
                                                         )
                                                     }
                                                 }
                                                 // Occasion line: always reserved so
                                                 // text is never cut or overlapped.
                                                 Box(
-                                                    modifier = Modifier.height(13.dp),
+                                                    modifier = Modifier.height(22.dp),
                                                     contentAlignment = Alignment.Center
                                                 ) {
                                                     if (isCurrentMonth && cell.bottomLabel != null) {
@@ -499,11 +499,12 @@ fun BanglaCalendarScreen(
                                                                 "একাদশী" -> "Ekadashi"
                                                                 else -> cell.bottomLabel
                                                             },
-                                                            fontSize = 8.5.sp,
-                                                            lineHeight = 10.sp,
+                                                            fontSize = 8.sp,
+                                                            lineHeight = 9.5.sp,
+                                                            textAlign = androidx.compose.ui.text.style.TextAlign.Center,
                                                             fontWeight = FontWeight.Bold,
                                                             color = if (cell.isHoliday) colors.fridayColor else colors.textSecondary,
-                                                            maxLines = 1
+                                                            maxLines = 2
                                                         )
                                                     }
                                                 }
@@ -700,7 +701,7 @@ private fun buildBanglaGrid(
         val isEkadashi = tithi.nameBn.contains("একাদশী")
 
         val bottomLabel = when {
-            holiday != null -> if (holiday.isPublicHoliday) "ছুটি" else "দিবস"
+            holiday != null -> "★ " + holiday.nameBn
             isPurnima -> "পূর্ণিমা"
             isAmavasya -> "অমাবস্যা"
             isEkadashi -> "একাদশী"

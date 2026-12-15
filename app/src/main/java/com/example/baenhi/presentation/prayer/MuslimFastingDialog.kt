@@ -41,6 +41,7 @@ import com.example.baenhi.ui.theme.rememberAppColors
 import java.time.LocalDate
 import com.example.baenhi.ui.theme.Palette
 import com.example.baenhi.presentation.common.ModalHeader
+import com.example.baenhi.presentation.common.BottomSheetDialog
 import com.example.baenhi.presentation.common.ModalIconButton
 import com.example.baenhi.presentation.common.ModalBackHandler
 
@@ -60,7 +61,7 @@ fun MuslimFastingDialog(
         MuslimFastingHelper.getTodayStatus(todayDate, unifiedDate)
     }
 
-    Dialog(
+    BottomSheetDialog(
         onDismissRequest = onDismissRequest,
         properties = DialogProperties(usePlatformDefaultWidth = false)
     ) {

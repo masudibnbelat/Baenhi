@@ -30,6 +30,7 @@ import com.example.baenhi.domain.calendar.BanglaCalendarEngine
 import com.example.baenhi.domain.calendar.HijriCalendarEngine
 import com.example.baenhi.utils.NumberUtils
 import java.time.LocalDate
+import com.example.baenhi.presentation.common.BottomSheetDialog
 
 @Composable
 fun YearMonthPickerDialog(
@@ -61,7 +62,7 @@ fun YearMonthPickerDialog(
         else -> stringResource(R.string.calendar_gregorian) + " " + stringResource(R.string.gregorian_era)
     }
 
-    Dialog(onDismissRequest = onDismiss) {
+    BottomSheetDialog(onDismissRequest = onDismiss, heightFraction = null) {
         Card(
             shape = RoundedCornerShape(24.dp),
             colors = CardDefaults.cardColors(

@@ -41,6 +41,7 @@ import java.util.*
 import kotlin.math.cos
 import kotlin.math.sin
 import com.example.baenhi.presentation.common.AppDialog
+import com.example.baenhi.presentation.common.BottomSheetDialog
 import com.example.baenhi.presentation.common.AppDialogStyle
 import com.example.baenhi.presentation.common.DialogActions
 import com.example.baenhi.presentation.common.ModalHeader
@@ -121,7 +122,7 @@ fun FullScreenWorldClockDialog(
         AVAILABLE_WORLD_CITIES.filter { pinnedCityIds.contains(it.id) }
     }
 
-    Dialog(
+    BottomSheetDialog(
         onDismissRequest = onDismiss,
         properties = DialogProperties(
             usePlatformDefaultWidth = false,

@@ -33,6 +33,7 @@ import com.example.baenhi.domain.calendar.BangladeshSunTithiCalculator
 import com.example.baenhi.ui.theme.rememberAppColors
 import com.example.baenhi.utils.NumberUtils
 import com.example.baenhi.presentation.common.ModalHeader
+import com.example.baenhi.presentation.common.BottomSheetDialog
 import com.example.baenhi.presentation.common.ModalBackHandler
 import java.time.LocalDate
 
@@ -117,7 +118,7 @@ fun PanjikaDetailDialog(
         }
     }
 
-    Dialog(
+    BottomSheetDialog(
         onDismissRequest = onDismiss,
         properties = DialogProperties(
             usePlatformDefaultWidth = false,

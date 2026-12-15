@@ -48,6 +48,7 @@ import java.time.Period
 import java.time.temporal.ChronoUnit
 import kotlin.math.abs
 import com.example.baenhi.presentation.common.ModalCloseFooter
+import com.example.baenhi.presentation.common.BottomSheetDialog
 import com.example.baenhi.presentation.common.ModalHeader
 import com.example.baenhi.ui.theme.Palette
 import com.example.baenhi.presentation.common.ModalBackHandler
@@ -118,7 +119,7 @@ fun FullScreenDateDiffDialog(
     val startBangla = remember(earlierDate) { BanglaCalendarEngine.fromLocalDate(earlierDate) }
     val endBangla = remember(laterDate) { BanglaCalendarEngine.fromLocalDate(laterDate) }
 
-    Dialog(
+    BottomSheetDialog(
         onDismissRequest = onDismiss,
         properties = DialogProperties(usePlatformDefaultWidth = false)
     ) {
@@ -399,7 +400,7 @@ fun FullScreenZakatCalculatorDialog(
     val isNisabReached = netWealth >= nisabThreshold
     val zakatPayable = if (isNisabReached) netWealth * 0.025 else 0.0
 
-    Dialog(
+    BottomSheetDialog(
         onDismissRequest = onDismiss,
         properties = DialogProperties(usePlatformDefaultWidth = false)
     ) {
@@ -730,7 +731,7 @@ fun FullScreenDayCountDialog(
         ).sortedBy { ChronoUnit.DAYS.between(today, it.targetDate) }
     }
 
-    Dialog(
+    BottomSheetDialog(
         onDismissRequest = onDismiss,
         properties = DialogProperties(usePlatformDefaultWidth = false)
     ) {
@@ -1034,7 +1035,7 @@ fun FullScreenCompassDialog(
     val diffToQibla = abs((azimuth - qiblaAngle + 540) % 360 - 180)
     val isAlignedWithQibla = diffToQibla <= 5f
 
-    Dialog(
+    BottomSheetDialog(
         onDismissRequest = onDismiss,
         properties = DialogProperties(usePlatformDefaultWidth = false)
     ) {

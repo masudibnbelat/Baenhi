@@ -35,6 +35,7 @@ import com.example.baenhi.domain.calendar.HijriCalendarEngine
 import com.example.baenhi.data.datastore.LocalUserSettings
 import com.example.baenhi.domain.calendar.BangladeshSunTithiCalculator
 import com.example.baenhi.presentation.common.ModalCloseFooter
+import com.example.baenhi.presentation.common.BottomSheetDialog
 import com.example.baenhi.presentation.common.ModalHeader
 import com.example.baenhi.ui.theme.Palette
 import com.example.baenhi.presentation.common.ModalBackHandler
@@ -164,7 +165,7 @@ fun FullScreenTideDialog(
     var selectedIndex by remember { mutableIntStateOf(0) }
     val currentTide = coastalLocations[selectedIndex]
 
-    Dialog(
+    BottomSheetDialog(
         onDismissRequest = onDismiss,
         properties = DialogProperties(usePlatformDefaultWidth = false)
     ) {
@@ -553,7 +554,7 @@ fun FullScreenEclipseDialog(
         )
     }
 
-    Dialog(
+    BottomSheetDialog(
         onDismissRequest = onDismiss,
         properties = DialogProperties(usePlatformDefaultWidth = false)
     ) {
@@ -788,7 +789,7 @@ fun FullScreenIftarDialog(
         }
     }
 
-    Dialog(
+    BottomSheetDialog(
         onDismissRequest = onDismiss,
         properties = DialogProperties(usePlatformDefaultWidth = false)
     ) {

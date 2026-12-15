@@ -148,6 +148,7 @@ fun HomeScreen(
     var showAboutDialog by remember { mutableStateOf(false) }
     var showNotifications by remember { mutableStateOf(false) }
     var showPanjika by remember { mutableStateOf(false) }
+    var panjikaListKind by remember { mutableStateOf<com.example.baenhi.presentation.panjika.PanjikaListKind?>(null) }
     var selectedModalCard by remember { mutableStateOf<CardModalData?>(null) }
 
     DisposableEffect(selectedModalCard != null) {
@@ -165,6 +166,14 @@ fun HomeScreen(
         com.example.baenhi.presentation.panjika.PanjikaDetailDialog(
             districtName = uiState.settings.district,
             onDismiss = { showPanjika = false }
+        )
+    }
+    panjikaListKind?.let { kind ->
+        com.example.baenhi.presentation.panjika.PanjikaListsDialog(
+            kind = kind,
+            isBn = isBn,
+            hijriAdjustment = uiState.settings.hijriAdjustment,
+            onDismiss = { panjikaListKind = null }
         )
     }
     if (showNotifications) {
@@ -296,7 +305,7 @@ fun HomeScreen(
                 val badgeCount = remember(uiState.settings.hijriAdjustment) {
                     val today = java.time.LocalDate.now()
                     com.example.baenhi.domain.calendar.UpcomingEvents
-                        .build(today, uiState.settings.hijriAdjustment, daysAhead = 7).size
+                        .build(today, uiState.settings.hijriAdjustment, daysAhead = 0).count { it.date == today }
                 }
                 NotificationBell(badgeCount = badgeCount) { showNotifications = true }
             }
@@ -388,7 +397,7 @@ fun HomeScreen(
                 district = uiState.settings.district,
                 hijriAdjustment = uiState.settings.hijriAdjustment,
                 onOpenPanjika = { showPanjika = true },
-                onOpenNotifications = { showNotifications = true }
+                onOpenList = { kind -> panjikaListKind = kind }
             )
             SectionHeader(
                 title = if (isBn) "এক নজরে" else "At a glance",

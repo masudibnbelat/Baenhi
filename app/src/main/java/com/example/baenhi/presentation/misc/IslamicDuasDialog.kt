@@ -55,6 +55,7 @@ import com.example.baenhi.domain.islamic.PrayerNiyatsRepository
 import com.example.baenhi.ui.theme.rememberAppColors
 import com.example.baenhi.ui.theme.Palette
 import com.example.baenhi.presentation.common.ModalHeader
+import com.example.baenhi.presentation.common.BottomSheetDialog
 import com.example.baenhi.presentation.common.ModalIconButton
 import com.example.baenhi.presentation.common.ModalBackHandler
 
@@ -88,7 +89,7 @@ fun IslamicDuasDialog(
         Toast.makeText(context, if (isBn) "$title কপি করা হয়েছে" else "$title copied to clipboard", Toast.LENGTH_SHORT).show()
     }
 
-    Dialog(
+    BottomSheetDialog(
         onDismissRequest = onDismissRequest,
         properties = DialogProperties(usePlatformDefaultWidth = false)
     ) {
