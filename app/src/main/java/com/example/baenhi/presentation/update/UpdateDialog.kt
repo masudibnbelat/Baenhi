@@ -199,19 +199,20 @@ private fun IconArrow(color: androidx.compose.ui.graphics.Color) {
 @Composable
 fun UpdateStatusBadge(state: UpdateState) {
     val colors = rememberAppColors()
+    val isBn = com.example.baenhi.data.datastore.LocalUserSettings.current.appLanguage != "en"
     when (state.phase) {
         UpdateManager.Phase.Checking -> Row(verticalAlignment = Alignment.CenterVertically) {
             CircularProgressIndicator(modifier = Modifier.size(14.dp), strokeWidth = 2.dp, color = colors.primary)
             Spacer(Modifier.size(6.dp))
-            Text("চেক হচ্ছে…", style = AppTextStyles.caption(), color = colors.textSecondary)
+            Text(if (isBn) "চেক হচ্ছে…" else "Checking…", style = AppTextStyles.caption(), color = colors.textSecondary)
         }
         UpdateManager.Phase.Downloading -> Text(
-            "ডাউনলোড ${state.progress}%",
+            if (isBn) "ডাউনলোড ${state.progress}%" else "Downloading ${state.progress}%",
             style = AppTextStyles.caption(),
             color = colors.primary
         )
-        UpdateManager.Phase.Ready -> AppPill("ইনস্টলের জন্য প্রস্তুত")
-        UpdateManager.Phase.UpToDate -> Text("সর্বশেষ সংস্করণ", style = AppTextStyles.caption(), color = colors.textSecondary)
+        UpdateManager.Phase.Ready -> AppPill(if (isBn) "ইনস্টলের জন্য প্রস্তুত" else "Ready to install")
+        UpdateManager.Phase.UpToDate -> Text(if (isBn) "সর্বশেষ সংস্করণ" else "Latest version", style = AppTextStyles.caption(), color = colors.textSecondary)
         else -> Box(Modifier.size(0.dp))
     }
 }

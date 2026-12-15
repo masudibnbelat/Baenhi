@@ -105,7 +105,7 @@ class UpdateRepository(private val context: Context) {
         }
 
     /** Fetches the newest release and returns it only when it is newer than the installed build. */
-    suspend fun checkForUpdate(): UpdateCheckResult = withContext(Dispatchers.IO) {
+    suspend fun checkForUpdate(forceFresh: Boolean = false): UpdateCheckResult = withContext(Dispatchers.IO) {
         val connection = (URL(UpdateConfig.API_URL).openConnection() as HttpURLConnection).apply {
             connectTimeout = 15_000
             readTimeout = 15_000
@@ -114,13 +114,13 @@ class UpdateRepository(private val context: Context) {
             // Conditional request: a 304 answer does not count against
             // GitHub's 60/hour unauthenticated rate limit, which is what
             // makes checking every minute while the app is open safe.
-            etagPrefs().getString(ETAG_KEY, null)?.let { setRequestProperty("If-None-Match", it) }
+            if (!forceFresh) etagPrefs().getString(ETAG_KEY, null)?.let { setRequestProperty("If-None-Match", it) }
         }
         try {
             val code = connection.responseCode
             if (code == 304) return@withContext UpdateCheckResult.Unchanged
             if (code == 404) return@withContext UpdateCheckResult.NoRelease
-            if (code !in 200..299) return@withContext UpdateCheckResult.Error("GitHub returned HTTP $code")
+            if (code !in 200..299) return@withContext fallbackCheck() ?: UpdateCheckResult.Error("GitHub returned HTTP $code")
             connection.getHeaderField("ETag")?.let {
                 etagPrefs().edit().putString(ETAG_KEY, it).apply()
             }
@@ -157,9 +157,50 @@ class UpdateRepository(private val context: Context) {
                 UpdateCheckResult.Available(release)
             }
         } catch (e: Exception) {
-            UpdateCheckResult.Error(e.message ?: "Network error")
+            fallbackCheck() ?: UpdateCheckResult.Error(e.message ?: "Network error")
         } finally {
             connection.disconnect()
+        }
+    }
+
+    /**
+     * Fallback when the GitHub API fails (rate limit 403 on shared mobile
+     * IPs is the usual cause): github.com/releases/latest redirects to the
+     * newest tag without using the API at all. The APK asset name follows
+     * the release naming Baenhi-<tag>-universal.apk, and the downloaded
+     * file is still verified as a newer APK before it is offered.
+     */
+    private fun fallbackCheck(): UpdateCheckResult? {
+        return try {
+            val connection = (URL(UpdateConfig.RELEASES_PAGE).openConnection() as HttpURLConnection).apply {
+                connectTimeout = 15_000
+                readTimeout = 15_000
+                instanceFollowRedirects = false
+                setRequestProperty("User-Agent", "Baenhi-Android-Update")
+            }
+            val location = connection.getHeaderField("Location") ?: return null
+            connection.disconnect()
+            val tag = location.substringAfterLast("/tag/").substringBefore("?").trim()
+            if (tag.isBlank() || !tag.startsWith("v")) return null
+            val version = tag.removePrefix("v")
+            if (compareVersions(version, installedVersionName()) <= 0) {
+                return UpdateCheckResult.NoUpdate
+            }
+            val fileName = "Baenhi-$tag-universal.apk"
+            UpdateCheckResult.Available(
+                UpdateRelease(
+                    tag = tag,
+                    name = "Baenhi $tag",
+                    notes = "",
+                    publishedAt = "",
+                    downloadUrl = "https://github.com/${UpdateConfig.OWNER}/${UpdateConfig.REPO}/releases/download/$tag/$fileName",
+                    downloadSize = 0L,
+                    fileName = fileName,
+                    versionName = version
+                )
+            )
+        } catch (_: Exception) {
+            null
         }
     }
 

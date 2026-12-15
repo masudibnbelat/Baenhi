@@ -85,6 +85,11 @@ object Palette {
     val GreenBright = Color(0xFF2FA866)
     val GreenTintLight = Color(0xFFE1F2E7)
     val GreenTintDark = Color(0xFF12291C)
+    // Home hero: light but dense red background
+    val HeroRedDarkTop = Color(0xFF4A1E22)
+    val HeroRedDarkBottom = Color(0xFF331619)
+    val HeroRedLightTop = Color(0xFFFFE3E5)
+    val HeroRedLightBottom = Color(0xFFFFC9CD)
 }
 
 @Immutable

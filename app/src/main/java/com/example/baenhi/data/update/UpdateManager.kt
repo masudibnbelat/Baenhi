@@ -126,7 +126,7 @@ object UpdateManager {
                     return@launch
                 }
 
-                when (val result = repository.checkForUpdate()) {
+                when (val result = repository.checkForUpdate(forceFresh = force)) {
                     is UpdateCheckResult.Available -> {
                         prefs(app).edit().putLong(LAST_CHECK_KEY, System.currentTimeMillis()).apply()
                         // The same APK may already be sitting on disk from an earlier check:

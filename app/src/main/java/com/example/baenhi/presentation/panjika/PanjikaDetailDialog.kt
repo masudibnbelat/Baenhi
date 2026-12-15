@@ -266,6 +266,71 @@ fun PanjikaDetailDialog(
                             PanjikaRowItem(if (isBn) "🧭 দিকশূল" else "🧭 Dikshul", panjika.dikShulBn)
                         }
                     }
+
+                    // Card 4: আরও তথ্য — মুহূর্ত, দিনের দৈর্ঘ্য, আসন্ন পার্বণ
+                    run {
+                        val daily = remember(date, districtName) {
+                            BangladeshSunTithiCalculator.calculateDailyPanjika(date, districtName)
+                        }
+                        val extra = remember(daily, date) { panjikaExtraTimes(daily.sunTimes.sunriseEn, daily.sunTimes.sunsetEn, date) }
+                        val upcoming = remember(date) {
+                            com.example.baenhi.domain.calendar.UpcomingEvents.build(date, 0, daysAhead = 365)
+                        }
+                        Surface(
+                            shape = RoundedCornerShape(16.dp),
+                            color = colors.cardBg,
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
+                            Column(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(horizontal = com.example.baenhi.ui.theme.percentWidth(0.045f).coerceIn(14.dp, 32.dp), vertical = 14.dp),
+                                verticalArrangement = Arrangement.spacedBy(10.dp)
+                            ) {
+                                Text(
+                                    text = if (isBn) "আরও পঞ্জিকা তথ্য" else "More Panjika Info",
+                                    fontSize = 16.sp,
+                                    fontWeight = FontWeight.Bold,
+                                    color = colors.primary
+                                )
+                                HorizontalDivider(color = colors.divider, thickness = 0.8.dp)
+                                PanjikaRowItem(if (isBn) "দিনের দৈর্ঘ্য" else "Day length",
+                                    if (isBn) daily.sunTimes.dayDurationBn else daily.sunTimes.dayDurationEn)
+                                PanjikaRowItem(if (isBn) "চাঁদের অবস্থা" else "Moon phase",
+                                    "${daily.tithi.moonPhaseIcon} ${daily.tithi.nameBn}")
+                                PanjikaRowItem(if (isBn) "ব্রহ্ম মুহূর্ত" else "Brahma Muhurta", extra.first)
+                                PanjikaRowItem(if (isBn) "অভিজিৎ মুহূর্ত" else "Abhijit Muhurta", extra.second)
+                                PanjikaRowItem(if (isBn) "রাহুকাল (হিসাবি)" else "Rahu Kalam (computed)", extra.third)
+                                PanjikaRowItem(if (isBn) "গুলিক কাল" else "Gulika Kalam", extra.fourth)
+                                PanjikaRowItem(if (isBn) "যমগণ্ড" else "Yamaganda", extra.fifth)
+                                val windows = remember(date, districtName) {
+                                    com.example.baenhi.domain.calendar.PanjikaData.dayWindows(date, districtName)
+                                }
+                                val moon = remember(date, districtName) {
+                                    com.example.baenhi.domain.calendar.PanjikaData.moonTimes(date, districtName)
+                                }
+                                PanjikaRowItem(if (isBn) "অমৃতযোগ" else "Amrita Yoga", windows.amritaYoga)
+                                PanjikaRowItem(if (isBn) "মাহেন্দ্রযোগ" else "Mahendra Yoga", windows.mahendraYoga)
+                                PanjikaRowItem(if (isBn) "বারবেলা" else "Bar-bela", windows.barBela)
+                                PanjikaRowItem(if (isBn) "কালবেলা" else "Kal-bela", windows.kalBela)
+                                PanjikaRowItem(if (isBn) "কালরাত্রি" else "Kal-ratri", windows.kalRatri)
+                                PanjikaRowItem(if (isBn) "চন্দ্রোদয় (আনুমানিক)" else "Moonrise (approx.)", moon.first)
+                                PanjikaRowItem(if (isBn) "চন্দ্রাস্ত (আনুমানিক)" else "Moonset (approx.)", moon.second)
+                                upcoming.firstOrNull {
+                                    it.kind == com.example.baenhi.domain.calendar.UpcomingKind.PUJA
+                                }?.let { puja ->
+                                    PanjikaRowItem(if (isBn) "এরপরের পূজা/পার্বণ" else "Next puja/parbon",
+                                        "${if (isBn) puja.titleBn else puja.titleEn} — ${puja.date.dayOfMonth}/${puja.date.monthValue}/${puja.date.year}")
+                                }
+                                upcoming.firstOrNull {
+                                    it.kind == com.example.baenhi.domain.calendar.UpcomingKind.ECLIPSE
+                                }?.let { eclipse ->
+                                    PanjikaRowItem(if (isBn) "এরপরের গ্রহণ" else "Next eclipse",
+                                        "${if (isBn) eclipse.titleBn else eclipse.titleEn} — ${eclipse.date.dayOfMonth}/${eclipse.date.monthValue}/${eclipse.date.year} (${if (isBn) eclipse.detailBn else eclipse.detailEn})")
+                                }
+                            }
+                        }
+                    }
                 }
             }
         }
@@ -292,4 +357,51 @@ private fun PanjikaRowItem(label: String, value: String) {
             color = colors.textPrimary
         )
     }
+}
+
+
+private data class PanjikaExtra(
+    val first: String, val second: String, val third: String,
+    val fourth: String, val fifth: String
+)
+
+/**
+ * Muhurta windows computed from the district sunrise/sunset, the way a
+ * printed panjika derives them: daylight split into 8 parts; Rahu Kalam,
+ * Gulika and Yamaganda each take one part depending on the weekday.
+ */
+private fun panjikaExtraTimes(sunriseEn: String, sunsetEn: String, date: LocalDate): PanjikaExtra {
+    fun parse(s: String): Int {
+        val parts = s.trim().split(" ")
+        val hm = parts[0].split(":")
+        var h = hm[0].toIntOrNull() ?: 6
+        val m = hm.getOrNull(1)?.toIntOrNull() ?: 0
+        if (parts.getOrNull(1)?.uppercase() == "PM" && h != 12) h += 12
+        if (parts.getOrNull(1)?.uppercase() == "AM" && h == 12) h = 0
+        return h * 60 + m
+    }
+    fun fmt(minutes: Int): String {
+        val h24 = ((minutes / 60) % 24 + 24) % 24
+        val m = ((minutes % 60) + 60) % 60
+        val amPm = if (h24 < 12) "AM" else "PM"
+        val h12 = if (h24 % 12 == 0) 12 else h24 % 12
+        return "%d:%02d %s".format(h12, m, amPm)
+    }
+    val rise = parse(sunriseEn)
+    val set = parse(sunsetEn)
+    val part = (set - rise) / 8
+    // Weekday segment tables (1-based part of daylight), Sunday first.
+    val rahuPart = listOf(8, 2, 7, 5, 6, 4, 3)
+    val gulikaPart = listOf(7, 6, 5, 4, 3, 2, 1)
+    val yamaPart = listOf(5, 4, 3, 2, 1, 7, 6)
+    val idx = date.dayOfWeek.value % 7 // Sunday=0
+    fun window(p: Int) = "${fmt(rise + (p - 1) * part)} – ${fmt(rise + p * part)}"
+    val midday = (rise + set) / 2
+    return PanjikaExtra(
+        first = "${fmt(rise - 96)} – ${fmt(rise - 48)}",
+        second = "${fmt(midday - 24)} – ${fmt(midday + 24)}",
+        third = window(rahuPart[idx]),
+        fourth = window(gulikaPart[idx]),
+        fifth = window(yamaPart[idx])
+    )
 }

@@ -38,7 +38,8 @@ fun AgeCalculatorScreen(
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val context = LocalContext.current
-    val useBengali = uiState.settings.bengaliNumerals
+    val isBn = uiState.settings.appLanguage != "en"
+    val useBengali = isBn && uiState.settings.bengaliNumerals
 
     var showDobPicker by remember { mutableStateOf(false) }
     var showTargetDatePicker by remember { mutableStateOf(false) }
@@ -155,7 +156,7 @@ fun AgeCalculatorScreen(
                 .fillMaxSize()
                 .padding(innerPadding)
                 .testTag("age_calc_scroll_view"),
-            contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 96.dp),
+            contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 160.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
             // Input Cards: DOB and Target Date
@@ -205,12 +206,12 @@ fun AgeCalculatorScreen(
                                     Spacer(modifier = Modifier.width(12.dp))
                                     Column {
                                         Text(
-                                            text = "$dobDay ${dobUnified.gregorian.monthNameBn} $dobYear",
+                                            text = if (isBn) "$dobDay ${dobUnified.gregorian.monthNameBn} $dobYear" else "$dobDay ${dobUnified.gregorian.monthNameEn} $dobYear",
                                             style = MaterialTheme.typography.titleMedium,
                                             fontWeight = FontWeight.Bold
                                         )
                                         Text(
-                                            text = "${uiState.dob} (${dobUnified.dayOfWeekBn})",
+                                            text = if (isBn) "${uiState.dob} (${dobUnified.dayOfWeekBn})" else "${uiState.dob} (${dobUnified.dayOfWeekEn})",
                                             style = MaterialTheme.typography.bodySmall,
                                             color = MaterialTheme.colorScheme.onSurfaceVariant
                                         )
@@ -262,12 +263,12 @@ fun AgeCalculatorScreen(
                                     Spacer(modifier = Modifier.width(12.dp))
                                     Column {
                                         Text(
-                                            text = "$targetDay ${targetUnified.gregorian.monthNameBn} $targetYear",
+                                            text = if (isBn) "$targetDay ${targetUnified.gregorian.monthNameBn} $targetYear" else "$targetDay ${targetUnified.gregorian.monthNameEn} $targetYear",
                                             style = MaterialTheme.typography.titleMedium,
                                             fontWeight = FontWeight.Bold
                                         )
                                         Text(
-                                            text = "${uiState.targetDate} (${targetUnified.dayOfWeekBn})",
+                                            text = if (isBn) "${uiState.targetDate} (${targetUnified.dayOfWeekBn})" else "${uiState.targetDate} (${targetUnified.dayOfWeekEn})",
                                             style = MaterialTheme.typography.bodySmall,
                                             color = MaterialTheme.colorScheme.onSurfaceVariant
                                         )
@@ -305,7 +306,7 @@ fun AgeCalculatorScreen(
                             horizontalAlignment = Alignment.CenterHorizontally
                         ) {
                             Text(
-                                text = "বর্তমান বয়স",
+                                text = if (isBn) "বর্তমান বয়স" else "Current Age",
                                 style = MaterialTheme.typography.titleMedium,
                                 color = MaterialTheme.colorScheme.onPrimaryContainer,
                                 fontWeight = FontWeight.Bold
@@ -334,7 +335,7 @@ fun AgeCalculatorScreen(
                             Spacer(modifier = Modifier.height(12.dp))
 
                             Text(
-                                text = "জন্মবার: ${result.birthDayOfWeekBn} (${result.birthDayOfWeekEn})",
+                                text = if (isBn) "জন্মবার: ${result.birthDayOfWeekBn} (${result.birthDayOfWeekEn})" else "Born on: ${result.birthDayOfWeekEn}",
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.8f)
                             )
@@ -378,12 +379,12 @@ fun AgeCalculatorScreen(
                                 }
                                 Spacer(modifier = Modifier.height(6.dp))
                                 Text(
-                                    text = "${nextBday.date} (${nextBday.dayOfWeekBn})",
+                                    text = if (isBn) "${nextBday.date} (${nextBday.dayOfWeekBn})" else "${nextBday.date} (${nextBday.dayOfWeekEn})",
                                     style = MaterialTheme.typography.bodyMedium,
                                     color = MaterialTheme.colorScheme.onSecondaryContainer
                                 )
                                 Text(
-                                    text = "${NumberUtils.formatNumber(nextBday.monthsRemaining, useBengali)} মাস ${NumberUtils.formatNumber(nextBday.daysRemainingInMonth, useBengali)} দিন বাকি",
+                                    text = if (isBn) "${NumberUtils.formatNumber(nextBday.monthsRemaining, useBengali)} মাস ${NumberUtils.formatNumber(nextBday.daysRemainingInMonth, useBengali)} দিন বাকি" else "${nextBday.monthsRemaining} months ${nextBday.daysRemainingInMonth} days left",
                                     style = MaterialTheme.typography.bodySmall,
                                     color = MaterialTheme.colorScheme.onSecondaryContainer.copy(alpha = 0.8f)
                                 )
@@ -531,7 +532,11 @@ private fun androidx.compose.foundation.layout.RowScope.AgeStatPill(value: Strin
         ) {
             Text(
                 text = value,
-                style = MaterialTheme.typography.headlineMedium,
+                style = MaterialTheme.typography.headlineMedium.copy(
+                    fontSize = 26.sp,
+                    lineHeight = 32.sp
+                ),
+                maxLines = 1,
                 fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.primary
             )

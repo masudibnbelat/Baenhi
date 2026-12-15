@@ -38,6 +38,7 @@ import com.example.baenhi.domain.calendar.BanglaCalendarEngine
 import com.example.baenhi.domain.calendar.BangladeshSunTithiCalculator
 import com.example.baenhi.domain.calendar.CalendarConversionEngine
 import com.example.baenhi.domain.calendar.UnifiedDate
+import com.example.baenhi.ui.theme.Palette
 import com.example.baenhi.ui.theme.rememberAppColors
 import com.example.baenhi.utils.NumberUtils
 import kotlinx.coroutines.launch
@@ -349,7 +350,7 @@ fun BanglaCalendarScreen(
                                 Row(
                                     modifier = Modifier
                                         .fillMaxWidth()
-                                        .height(70.dp)
+                                        .height(80.dp)
                                     ) {
                                     week.forEachIndexed { cIndex, cell ->
                                         val isFriday = cIndex == 0
@@ -416,8 +417,9 @@ fun BanglaCalendarScreen(
                                             // Hijri Day string
                                             val hDayStr = NumberUtils.formatNumber(cell.unifiedDate.hijri.day, isBn)
 
-                                            // Date item: Bangla small (top), English big
-                                            // (middle), Hijri small (bottom), all centred.
+                                            // Date item: Bangla + Hijri small on ONE
+                                            // line, English big below, occasion label
+                                            // under that (reserved line, never clipped).
                                             Column(
                                                 modifier = Modifier
                                                     .align(Alignment.Center)
@@ -426,78 +428,82 @@ fun BanglaCalendarScreen(
                                                 verticalArrangement = Arrangement.Center
                                             ) {
                                                 val onlyOne = listOf(showBangla, showEnglish, showHijri).count { it } == 1
-                                                if (showBangla) {
+                                                if (onlyOne) {
                                                     Text(
-                                                        text = bDayStr,
-                                                        fontSize = if (onlyOne) 21.sp else 10.5.sp,
-                                                        fontWeight = FontWeight.Bold,
-                                                        color = if (onlyOne) numeralColor else colors.textSecondary,
-                                                        maxLines = 1
-                                                    )
-                                                }
-                                                if (showEnglish) {
-                                                    Text(
-                                                        text = gDayText,
-                                                        fontSize = if (onlyOne) 21.sp else 19.sp,
+                                                        text = when {
+                                                            showBangla -> bDayStr
+                                                            showEnglish -> gDayText
+                                                            else -> hDayStr
+                                                        },
+                                                        fontSize = 21.sp,
                                                         fontWeight = FontWeight.ExtraBold,
                                                         color = numeralColor,
                                                         maxLines = 1
                                                     )
-                                                }
-                                                if (showHijri) {
-                                                    Text(
-                                                        text = hDayStr,
-                                                        fontSize = if (onlyOne) 21.sp else 10.sp,
-                                                        fontWeight = FontWeight.Bold,
-                                                        color = colors.primary.copy(alpha = 0.85f),
-                                                        maxLines = 1
-                                                    )
-                                                }
-                                            }
-
-                                            // Bottom indicators (Tithi / Moon Phase / Event / Holiday)
-                                            if (isCurrentMonth) {
-                                                Row(
-                                                    modifier = Modifier
-                                                        .align(Alignment.BottomCenter)
-                                                        .padding(bottom = 1.dp),
-                                                    verticalAlignment = Alignment.CenterVertically
-                                                ) {
-                                                    // Moon icon (Purnima, Amavasya, Ekadashi)
-                                                    if (cell.isPurnima) {
-                                                        Box(
-                                                            modifier = Modifier
-                                                                .size(7.dp)
-                                                                .clip(CircleShape)
-                                                                .background(colors.primary)
-                                                        )
-                                                        Spacer(modifier = Modifier.width(1.dp))
-                                                    } else if (cell.isAmavasya) {
-                                                        Box(
-                                                            modifier = Modifier
-                                                                .size(7.dp)
-                                                                .clip(CircleShape)
-                                                                .background(colors.onHeaderPrimary)
-                                                        )
-                                                        Spacer(modifier = Modifier.width(1.dp))
-                                                    } else if (cell.isEkadashi) {
+                                                } else {
+                                                    Row(
+                                                        horizontalArrangement = Arrangement.Center,
+                                                        verticalAlignment = Alignment.CenterVertically
+                                                    ) {
+                                                        if (showBangla) {
+                                                            Text(
+                                                                text = bDayStr,
+                                                                fontSize = 10.5.sp,
+                                                                fontWeight = FontWeight.Bold,
+                                                                color = colors.textSecondary,
+                                                                maxLines = 1
+                                                            )
+                                                        }
+                                                        if (showBangla && showHijri) {
+                                                            Text(
+                                                                text = " • ",
+                                                                fontSize = 9.sp,
+                                                                color = colors.textSecondary,
+                                                                maxLines = 1
+                                                            )
+                                                        }
+                                                        if (showHijri) {
+                                                            Text(
+                                                                text = hDayStr,
+                                                                fontSize = 10.5.sp,
+                                                                fontWeight = FontWeight.Bold,
+                                                                color = colors.primary.copy(alpha = 0.9f),
+                                                                maxLines = 1
+                                                            )
+                                                        }
+                                                    }
+                                                    if (showEnglish) {
                                                         Text(
-                                                            text = "☽",
-                                                            fontSize = 8.sp,
-                                                            color = colors.textSecondary,
-                                                            modifier = Modifier.padding(end = 1.dp)
+                                                            text = gDayText,
+                                                            fontSize = 19.sp,
+                                                            lineHeight = 22.sp,
+                                                            fontWeight = FontWeight.ExtraBold,
+                                                            color = numeralColor,
+                                                            maxLines = 1
                                                         )
                                                     }
-
-                                                    // Label
-                                                    if (cell.bottomLabel != null) {
+                                                }
+                                                // Occasion line: always reserved so
+                                                // text is never cut or overlapped.
+                                                Box(
+                                                    modifier = Modifier.height(13.dp),
+                                                    contentAlignment = Alignment.Center
+                                                ) {
+                                                    if (isCurrentMonth && cell.bottomLabel != null) {
                                                         Text(
-                                                            text = cell.bottomLabel,
-                                                            fontSize = 7.5.sp,
+                                                            text = if (isBn) cell.bottomLabel else when (cell.bottomLabel) {
+                                                                "ছুটি" -> "Holiday"
+                                                                "দিবস" -> "Day"
+                                                                "পূর্ণিমা" -> "Purnima"
+                                                                "অমাবস্যা" -> "Amavasya"
+                                                                "একাদশী" -> "Ekadashi"
+                                                                else -> cell.bottomLabel
+                                                            },
+                                                            fontSize = 8.5.sp,
+                                                            lineHeight = 10.sp,
                                                             fontWeight = FontWeight.Bold,
                                                             color = if (cell.isHoliday) colors.fridayColor else colors.textSecondary,
-                                                            maxLines = 1,
-                                                            modifier = Modifier.padding(horizontal = 1.dp)
+                                                            maxLines = 1
                                                         )
                                                     }
                                                 }
@@ -561,13 +567,13 @@ fun BanglaCalendarScreen(
                                 Spacer(modifier = Modifier.width(12.dp))
                                 Column {
                                     Text(
-                                        text = "${selUnified.bangla.day} ${selUnified.bangla.monthNameBn} ${selUnified.bangla.year} বঙ্গাব্দ",
+                                        text = if (isBn) "${NumberUtils.formatNumber(selUnified.bangla.day, true)} ${selUnified.bangla.monthNameBn} ${NumberUtils.formatNumber(selUnified.bangla.year, true)} বঙ্গাব্দ" else "${selUnified.bangla.day} ${selUnified.bangla.monthNameEn} ${selUnified.bangla.year} BS",
                                         fontSize = 16.sp,
                                         fontWeight = FontWeight.Bold,
                                         color = colors.textPrimary
                                     )
                                     Text(
-                                        text = "${selUnified.dayOfWeekBn}, ${selUnified.gregorian.day} ${selUnified.gregorian.monthNameBn} ${selUnified.gregorian.year} খ্রিঃ | ${selUnified.hijri.day} ${selUnified.hijri.monthNameBn} ${selUnified.hijri.year} হিজরি",
+                                        text = if (isBn) "${selUnified.dayOfWeekBn}, ${NumberUtils.formatNumber(selUnified.gregorian.day, true)} ${selUnified.gregorian.monthNameBn} ${NumberUtils.formatNumber(selUnified.gregorian.year, true)} খ্রিঃ | ${NumberUtils.formatNumber(selUnified.hijri.day, true)} ${selUnified.hijri.monthNameBn} ${NumberUtils.formatNumber(selUnified.hijri.year, true)} হিজরি" else "${selUnified.dayOfWeekEn}, ${selUnified.gregorian.day} ${selUnified.gregorian.monthNameEn} ${selUnified.gregorian.year} | ${selUnified.hijri.day} ${selUnified.hijri.monthNameEn} ${selUnified.hijri.year} Hijri",
                                         fontSize = 12.sp,
                                         color = colors.textSecondary
                                     )
@@ -590,7 +596,7 @@ fun BanglaCalendarScreen(
                                 modifier = Modifier.fillMaxWidth()
                             ) {
                                 Text(
-                                    text = "★ ${holiday.nameBn} (${if (holiday.isPublicHoliday) "সরকারি ছুটি" else "ঐচ্ছিক/ধর্মীয় দিবস"})",
+                                    text = if (isBn) "★ ${holiday.nameBn} (${if (holiday.isPublicHoliday) "সরকারি ছুটি" else "ঐচ্ছিক/ধর্মীয় দিবস"})" else "★ ${holiday.nameEn.ifBlank { holiday.nameBn }} (${if (holiday.isPublicHoliday) "Public holiday" else "Optional/religious day"})",
                                     fontSize = 12.5.sp,
                                     fontWeight = FontWeight.Bold,
                                     color = if (holiday.isPublicHoliday) colors.fridayColor else colors.primary,
@@ -608,16 +614,16 @@ fun BanglaCalendarScreen(
                             horizontalArrangement = Arrangement.SpaceBetween
                         ) {
                             Column {
-                                Text("সূর্যোদয় ও সূর্যাস্ত", fontSize = 11.5.sp, color = colors.textSecondary)
+                                Text(if (isBn) "সূর্যোদয় ও সূর্যাস্ত" else "Sunrise & sunset", fontSize = 11.5.sp, color = colors.textSecondary)
                                 Text(
-                                    "ভোর ${sunTimes.sunriseTime} - সন্ধ্যা ${sunTimes.sunsetTime}",
+                                    if (isBn) "ভোর ${sunTimes.sunriseTime} - সন্ধ্যা ${sunTimes.sunsetTime}" else "${sunTimes.sunriseEn} - ${sunTimes.sunsetEn}",
                                     fontSize = 13.sp,
                                     fontWeight = FontWeight.SemiBold,
                                     color = colors.textPrimary
                                 )
                             }
                             Column(horizontalAlignment = Alignment.End) {
-                                Text("তিথি ও পক্ষ", fontSize = 11.5.sp, color = colors.textSecondary)
+                                Text(if (isBn) "তিথি ও পক্ষ" else "Tithi & paksha", fontSize = 11.5.sp, color = colors.textSecondary)
                                 Text(
                                     "${tithiInfo.nameBn} (${tithiInfo.pakshaBn})",
                                     fontSize = 13.sp,
@@ -786,12 +792,12 @@ private fun CalendarTogglePill(
 ) {
     val colors = rememberAppColors()
     val bg by animateColorAsState(
-        targetValue = if (selected) colors.cardBg else Color.Transparent,
+        targetValue = if (selected) colors.primary else Color.Transparent,
         animationSpec = tween(220),
         label = "toggleBg"
     )
     val fg by animateColorAsState(
-        targetValue = if (selected) colors.primary else colors.textSecondary,
+        targetValue = if (selected) Palette.OnPrimary else colors.textSecondary,
         animationSpec = tween(220),
         label = "toggleFg"
     )

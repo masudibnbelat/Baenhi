@@ -65,6 +65,7 @@ fun MiscScreen(
 
     var showHolidaysDialog by remember { mutableStateOf(false) }
     var showPanjikaDialog by remember { mutableStateOf(false) }
+    var panjikaListKind by remember { mutableStateOf<com.example.baenhi.presentation.panjika.PanjikaListKind?>(null) }
     var showIftarDialog by remember { mutableStateOf(false) }
     var showDateDiffDialog by remember { mutableStateOf(false) }
     var showWorldClockDialog by remember { mutableStateOf(false) }
@@ -214,6 +215,24 @@ fun MiscScreen(
             testTag = "btn_scripture_panjika",
             onClick = { showPanjikaDialog = true }
         ),
+        ShelfTool(3,
+            "পূর্ণিমা, অমাবস্যা, একাদশী", "Purnima, Amavasya, Ekadashi",
+            emoji = "🌕",
+            testTag = "btn_panjika_tithi_days",
+            onClick = { panjikaListKind = com.example.baenhi.presentation.panjika.PanjikaListKind.TITHI_DAYS }
+        ),
+        ShelfTool(3,
+            "গ্রহণের সময়", "Eclipse Schedule",
+            emoji = "🌑",
+            testTag = "btn_panjika_eclipses",
+            onClick = { panjikaListKind = com.example.baenhi.presentation.panjika.PanjikaListKind.ECLIPSES }
+        ),
+        ShelfTool(3,
+            "কোন দিনে কি পূজা, দিবস", "Puja & Special Days",
+            emoji = "🪔",
+            testTag = "btn_panjika_puja_dibosh",
+            onClick = { panjikaListKind = com.example.baenhi.presentation.panjika.PanjikaListKind.PUJA_DIBOSH }
+        ),
     )
     val results = tools.filter { tool ->
         (!favorites || tool.testTag in pins) && tool.matches(query)
@@ -348,6 +367,15 @@ fun MiscScreen(
             date = LocalDate.now(),
             districtName = userSettings.district,
             onDismiss = { showPanjikaDialog = false }
+        )
+    }
+
+    panjikaListKind?.let { kind ->
+        com.example.baenhi.presentation.panjika.PanjikaListsDialog(
+            kind = kind,
+            isBn = isBn,
+            hijriAdjustment = userSettings.hijriAdjustment,
+            onDismiss = { panjikaListKind = null }
         )
     }
 

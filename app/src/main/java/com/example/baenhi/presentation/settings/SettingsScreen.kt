@@ -245,6 +245,15 @@ fun SettingsScreen(
                             style = MaterialTheme.typography.bodySmall,
                             color = colors.textSecondary
                         )
+                        if (updateState.phase == UpdateManager.Phase.Error) {
+                            Text(
+                                text = (if (isBn) "আপডেট চেক ব্যর্থ: " else "Update check failed: ") +
+                                    (updateState.error ?: ""),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = colors.primary,
+                                fontWeight = FontWeight.Bold
+                            )
+                        }
                         val lastCheck = updateVm.lastCheckMs()
                         if (lastCheck > 0L) {
                             Text(

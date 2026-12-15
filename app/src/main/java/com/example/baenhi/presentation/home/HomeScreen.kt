@@ -146,6 +146,8 @@ fun HomeScreen(
 
     var showDistrictDialog by remember { mutableStateOf(false) }
     var showAboutDialog by remember { mutableStateOf(false) }
+    var showNotifications by remember { mutableStateOf(false) }
+    var showPanjika by remember { mutableStateOf(false) }
     var selectedModalCard by remember { mutableStateOf<CardModalData?>(null) }
 
     DisposableEffect(selectedModalCard != null) {
@@ -159,6 +161,20 @@ fun HomeScreen(
     }
 
     // About modal uses the shared dialog shell
+    if (showPanjika) {
+        com.example.baenhi.presentation.panjika.PanjikaDetailDialog(
+            districtName = uiState.settings.district,
+            onDismiss = { showPanjika = false }
+        )
+    }
+    if (showNotifications) {
+        NotificationCenterDialog(
+            isBn = isBn,
+            district = uiState.settings.district,
+            hijriAdjustment = uiState.settings.hijriAdjustment,
+            onDismiss = { showNotifications = false }
+        )
+    }
     AppDialog(
         visible = showAboutDialog,
         onDismissRequest = { showAboutDialog = false },
@@ -277,13 +293,26 @@ fun HomeScreen(
                         maxLines = 2
                     )
                 }
+                val badgeCount = remember(uiState.settings.hijriAdjustment) {
+                    val today = java.time.LocalDate.now()
+                    com.example.baenhi.domain.calendar.UpcomingEvents
+                        .build(today, uiState.settings.hijriAdjustment, daysAhead = 7).size
+                }
+                NotificationBell(badgeCount = badgeCount) { showNotifications = true }
             }
             // Hero: flat card, thin red gradient line on top, season pill,
             // big Bangla date, then sunrise/sunset/day-length metrics.
             Box(
                 Modifier.entrance(0).padding(horizontal = rememberAppDimens().screenGutter).fillMaxWidth()
                     .clip(RoundedCornerShape(16.dp))
-                    .background(colors.cardBg)
+                    .background(
+                        Brush.verticalGradient(
+                            if (colors.isDark)
+                                listOf(Palette.HeroRedDarkTop, Palette.HeroRedDarkBottom)
+                            else
+                                listOf(Palette.HeroRedLightTop, Palette.HeroRedLightBottom)
+                        )
+                    )
                     .border(1.dp, colors.primary.copy(alpha = 0.65f), RoundedCornerShape(16.dp))
                     .clickable { onNavigateToDateDetail(todayDate) }
             ) {
@@ -354,6 +383,13 @@ fun HomeScreen(
                     }
                 }
             }
+            HomePanjikaSections(
+                isBn = isBn,
+                district = uiState.settings.district,
+                hijriAdjustment = uiState.settings.hijriAdjustment,
+                onOpenPanjika = { showPanjika = true },
+                onOpenNotifications = { showNotifications = true }
+            )
             SectionHeader(
                 title = if (isBn) "এক নজরে" else "At a glance",
                 modifier = Modifier.entrance(2).padding(horizontal = rememberAppDimens().screenGutter)
