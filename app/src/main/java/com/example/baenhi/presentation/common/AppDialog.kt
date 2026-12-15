@@ -222,7 +222,12 @@ fun BottomSheetDialog(
     transition.targetState = true
     Dialog(
         onDismissRequest = onDismissRequest,
-        properties = properties.copy(decorFitsSystemWindows = false)
+        properties = DialogProperties(
+            dismissOnBackPress = properties.dismissOnBackPress,
+            dismissOnClickOutside = properties.dismissOnClickOutside,
+            usePlatformDefaultWidth = false,
+            decorFitsSystemWindows = false
+        )
     ) {
         Box(Modifier.fillMaxSize(), contentAlignment = Alignment.BottomCenter) {
             AnimatedVisibility(
