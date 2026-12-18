@@ -1,5 +1,7 @@
 package com.example.baenhi.presentation.age
 
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
+
 import android.content.Intent
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.FastOutSlowInEasing
