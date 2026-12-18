@@ -79,8 +79,15 @@ object HolidayNotificationManager {
         )
 
         val notificationManager = NotificationManagerCompat.from(context)
+        // Send each alert at most once per day (boot/date-change/app-open
+        // checks used to re-send the same notification repeatedly).
+        val prefs = context.getSharedPreferences("holiday_notifications", Context.MODE_PRIVATE)
+        fun alreadySentToday(id: Int): Boolean =
+            prefs.getString("sent_$id", null) == today.toString()
+        fun markSent(id: Int) =
+            prefs.edit().putString("sent_$id", today.toString()).apply()
 
-        if (todayHolidays.isNotEmpty()) {
+        if (todayHolidays.isNotEmpty() && !alreadySentToday(NOTIFICATION_ID_TODAY)) {
             val h = todayHolidays.first()
             val builder = NotificationCompat.Builder(context, CHANNEL_ID)
                 .setSmallIcon(R.mipmap.ic_launcher)
@@ -96,8 +103,9 @@ object HolidayNotificationManager {
 
             try {
                 notificationManager.notify(NOTIFICATION_ID_TODAY, builder.build())
+                markSent(NOTIFICATION_ID_TODAY)
             } catch (_: SecurityException) {}
-        } else if (tomorrowHolidays.isNotEmpty()) {
+        } else if (tomorrowHolidays.isNotEmpty() && !alreadySentToday(NOTIFICATION_ID_UPCOMING)) {
             val h = tomorrowHolidays.first()
             val builder = NotificationCompat.Builder(context, CHANNEL_ID)
                 .setSmallIcon(R.mipmap.ic_launcher)
@@ -113,6 +121,7 @@ object HolidayNotificationManager {
 
             try {
                 notificationManager.notify(NOTIFICATION_ID_UPCOMING, builder.build())
+                markSent(NOTIFICATION_ID_UPCOMING)
             } catch (_: SecurityException) {}
         } else if (forceDemo) {
             // Send demo notification when user clicks test button
@@ -170,12 +179,17 @@ object HolidayNotificationManager {
         }
 
         try {
-            alarmManager.setInexactRepeating(
-                AlarmManager.RTC_WAKEUP,
-                calendar.timeInMillis,
-                AlarmManager.INTERVAL_DAY,
-                pendingIntent
-            )
+            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S ||
+                alarmManager.canScheduleExactAlarms()
+            ) {
+                alarmManager.setExactAndAllowWhileIdle(
+                    AlarmManager.RTC_WAKEUP, calendar.timeInMillis, pendingIntent
+                )
+            } else {
+                alarmManager.setAndAllowWhileIdle(
+                    AlarmManager.RTC_WAKEUP, calendar.timeInMillis, pendingIntent
+                )
+            }
         } catch (_: SecurityException) {}
     }
 }

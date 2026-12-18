@@ -237,8 +237,21 @@ fun MiscScreen(
     val results = tools.filter { tool ->
         (!favorites || tool.testTag in pins) && tool.matches(query)
     }.groupBy { it.section }
-    val grid = rememberLazyGridState()
-    LaunchedEffect(query, favorites) { grid.scrollToItem(0) }
+    // Keep scroll position when returning from a tool (2026-12-18):
+    // saveable grid state + only scroll to top when search/filter
+    // actually changes, not on first composition after back.
+    val grid = androidx.compose.runtime.saveable.rememberSaveable(
+        saver = androidx.compose.foundation.lazy.grid.LazyGridState.Saver
+    ) { androidx.compose.foundation.lazy.grid.LazyGridState() }
+    var lastQuery by rememberSaveable { mutableStateOf<String?>(null) }
+    var lastFavorites by rememberSaveable { mutableStateOf<Boolean?>(null) }
+    LaunchedEffect(query, favorites) {
+        if (lastQuery != null && (lastQuery != query || lastFavorites != favorites)) {
+            grid.scrollToItem(0)
+        }
+        lastQuery = query
+        lastFavorites = favorites
+    }
     val dimens = rememberAppDimens()
     Column(
         modifier

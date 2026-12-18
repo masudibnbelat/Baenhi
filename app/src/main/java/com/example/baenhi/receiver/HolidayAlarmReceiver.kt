@@ -19,6 +19,8 @@ class HolidayAlarmReceiver : BroadcastReceiver() {
             }
             ACTION_CHECK_HOLIDAY -> {
                 HolidayNotificationManager.checkAndSendHolidayAlerts(context)
+                // One-shot exact alarm chain: arm tomorrow's 7:30 check.
+                HolidayNotificationManager.scheduleDailyHolidayCheck(context)
             }
             Intent.ACTION_DATE_CHANGED,
             Intent.ACTION_TIME_CHANGED,

@@ -41,7 +41,11 @@ class AppRepository(context: Context) {
         showSeconds: Boolean = true
     ) = preferences.setWidgetSettings(transparency, textColor, showBangla, showHijri, showGregorian, showSeconds)
     suspend fun setWidgetShowSeconds(show: Boolean) = preferences.setWidgetShowSeconds(show)
-    suspend fun setDistrict(district: String) = preferences.setDistrict(district)
+    suspend fun setDistrict(district: String) {
+        preferences.setDistrict(district)
+        // Prayer alarm must follow the new district's times.
+        com.example.baenhi.notification.PrayerNotificationScheduler.scheduleNext(appContext)
+    }
     suspend fun setSelectedReligion(religion: String) = preferences.setSelectedReligion(religion)
     suspend fun setAppLanguage(lang: String) = preferences.setAppLanguage(lang)
     suspend fun setAppFont(font: String) = preferences.setAppFont(font)

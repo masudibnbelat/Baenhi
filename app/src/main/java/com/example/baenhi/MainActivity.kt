@@ -114,6 +114,7 @@ class MainActivity : ComponentActivity() {
         // (covers reboot, app update and exact-alarm permission changes).
         lifecycleScope.launch(Dispatchers.IO) {
             com.example.baenhi.notification.EventReminderScheduler.rescheduleAll(applicationContext)
+            com.example.baenhi.notification.PrayerNotificationScheduler.scheduleNext(applicationContext)
         }
         requestNotificationPermissionOnce()
         if (intent?.getBooleanExtra("open_update_dialog", false) == true) {

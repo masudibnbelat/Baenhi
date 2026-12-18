@@ -297,7 +297,7 @@ object UpdateManager {
         )
         val interval = TimeUnit.MINUTES.toMillis(CHECK_INTERVAL_MINUTES)
         try {
-            alarmManager.setInexactRepeating(AlarmManager.RTC, System.currentTimeMillis() + interval, interval, pending)
+            alarmManager.setInexactRepeating(AlarmManager.RTC_WAKEUP, System.currentTimeMillis() + interval, interval, pending)
         } catch (_: SecurityException) {
             // Alarms unavailable on some OEM builds; the in-app check still covers it.
         }

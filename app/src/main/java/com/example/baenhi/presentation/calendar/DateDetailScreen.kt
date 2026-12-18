@@ -280,24 +280,6 @@ fun DateDetailScreen(
                         )
                     }
 
-                    // Calendar Picker Button
-                    OutlinedIconButton(
-                        onClick = { datePickerDialog.show() },
-                        shape = RoundedCornerShape(12.dp),
-                        modifier = Modifier
-                            .size(50.dp)
-                            .testTag("btn_date_detail_pick_calendar"),
-                        border = ButtonDefaults.outlinedButtonBorder.copy(
-                            brush = androidx.compose.ui.graphics.SolidColor(primaryColor)
-                        )
-                    ) {
-                        Icon(
-                            imageVector = Icons.Default.CalendarMonth,
-                            contentDescription = "তারিখ নির্বাচন করুন",
-                            tint = primaryColor,
-                            modifier = Modifier.size(22.dp)
-                        )
-                    }
                 }
             }
         },
@@ -510,7 +492,9 @@ fun DateDetailScreen(
                             Spacer(modifier = Modifier.width(10.dp))
                             Text(
                                 text = "${tithi.nameBn} (${tithi.pakshaBn})",
-                                fontSize = 25.sp,
+                                fontSize = 20.sp,
+                                maxLines = 1,
+                                softWrap = false,
                                 fontWeight = FontWeight.Bold,
                                 color = colors.textPrimary
                             )
@@ -1083,17 +1067,17 @@ private fun BigInfoTile(icon: String, label: String, value: String, modifier: Mo
                 modifier = Modifier.align(Alignment.BottomEnd)
             )
             Column(
-                Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 14.dp),
+                Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 14.dp),
                 verticalArrangement = Arrangement.spacedBy(5.dp),
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
                 Text(icon, fontSize = 30.sp, textAlign = TextAlign.Center)
-                Text(label, fontSize = 14.sp, fontWeight = FontWeight.SemiBold,
+                Text(label, fontSize = if (label.length > 12) 12.sp else 14.sp, fontWeight = FontWeight.SemiBold,
                     color = colors.textSecondary, textAlign = TextAlign.Center,
                     maxLines = 1, softWrap = false)
                 Text(
                     value,
-                    fontSize = if (value.length > 9) 16.sp else 20.sp,
+                    fontSize = when { value.length > 12 -> 13.sp; value.length > 9 -> 14.sp; value.length > 6 -> 15.sp; else -> 19.sp },
                     maxLines = 1, softWrap = false,
                     fontWeight = FontWeight.ExtraBold,
                     color = colors.textPrimary,

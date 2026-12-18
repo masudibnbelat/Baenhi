@@ -275,7 +275,8 @@ fun BottomSheetDialog(
             decorFitsSystemWindows = false
         )
     ) {
-        // No dark dim behind the sheet — blur the background instead.
+        // No dim, no tint, no blur: app screen stays visible behind
+        // the sheet, only the sheet shadow falls on it (2026-12-18).
         val view = LocalView.current
         SideEffect {
             val window = (view.parent as? DialogWindowProvider)?.window
@@ -286,19 +287,11 @@ fun BottomSheetDialog(
                 val insetsController = androidx.core.view.WindowInsetsControllerCompat(window, view)
                 insetsController.isAppearanceLightStatusBars = !colors.isDark
                 insetsController.isAppearanceLightNavigationBars = !colors.isDark
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-                    window.addFlags(WindowManager.LayoutParams.FLAG_BLUR_BEHIND)
-                    val attrs = window.attributes
-                    attrs.blurBehindRadius = 36
-                    window.attributes = attrs
-                }
             }
         }
         BoxWithConstraints(
             Modifier
                 .fillMaxSize()
-                // Blue tint outside the modal (2026-12-18).
-                .background(androidx.compose.ui.graphics.Color(0xFF1565C0).copy(alpha = 0.18f))
                 .clickable(
                     interactionSource = remember { MutableInteractionSource() },
                     indication = null

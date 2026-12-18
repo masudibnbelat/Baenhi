@@ -156,64 +156,6 @@ fun FullScreenWorldClockDialog(
                     }
                 )
 
-                // Reference Dhaka Banner
-                val dhakaTime = remember(currentInstant) {
-                    ZonedDateTime.ofInstant(currentInstant, ZoneId.of("Asia/Dhaka"))
-                }
-                val dhakaH = dhakaTime.hour
-                val dhaka12H = if (dhakaH % 12 == 0) 12 else dhakaH % 12
-                val dhakaAmPm = if (dhakaH < 12) "AM" else "PM"
-                val dhakaTimeFormatted = "%02d:%02d:%02d %s".format(dhaka12H, dhakaTime.minute, dhakaTime.second, dhakaAmPm).toBnDigits()
-                val dhakaDateFormatted = dhakaTime.format(DateTimeFormatter.ofPattern("dd MMMM yyyy, EEEE", Locale("bn", "BD")))
-
-                Surface(
-                    shape = RoundedCornerShape(16.dp),
-                    color = if (isDark) Palette.DarkRedTint else Palette.Red50,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 16.dp, vertical = 12.dp)
-                ) {
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(14.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.SpaceBetween
-                    ) {
-                        Column(modifier = Modifier.weight(1f)) {
-                            Row(verticalAlignment = Alignment.CenterVertically) {
-                                Text("🇧🇩", fontSize = 20.sp)
-                                Spacer(modifier = Modifier.width(8.dp))
-                                Text(
-                                    text = if (isBn) "বাংলাদেশ স্ট্যান্ডার্ড টাইম (রেফারেন্স)" else "Bangladesh Standard Time",
-                                    fontSize = 14.5.sp,
-                                    fontWeight = FontWeight.Bold,
-                                    color = colors.primary
-                                )
-                            }
-                            Spacer(modifier = Modifier.height(3.dp))
-                            Text(
-                                text = dhakaDateFormatted,
-                                fontSize = 12.sp,
-                                color = colors.textSecondary
-                            )
-                        }
-
-                        Surface(
-                            shape = RoundedCornerShape(10.dp),
-                            color = colors.primary
-                        ) {
-                            Text(
-                                text = dhakaTimeFormatted,
-                                fontSize = 15.sp,
-                                fontWeight = FontWeight.Bold,
-                                color = Palette.OnPrimary,
-                                modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp)
-                            )
-                        }
-                    }
-                }
-
                 // Cities Clock List
                 LazyColumn(
                     modifier = Modifier
@@ -339,7 +281,7 @@ fun FullScreenWorldClockDialog(
                                         )
                                         Text(
                                             text = if (isBn) city.countryBn else city.countryEn,
-                                            fontSize = 12.sp,
+                                            fontSize = 14.sp,
                                             color = colors.textSecondary
                                         )
                                     }
@@ -443,7 +385,7 @@ private fun LiveCityClockCard(
                 second = second,
                 accentColor = colors.primary,
                 isDark = isDark,
-                modifier = Modifier.size(52.dp)
+                modifier = Modifier.size(76.dp)
             )
             Spacer(modifier = Modifier.width(12.dp))
             Column(
@@ -455,11 +397,11 @@ private fun LiveCityClockCard(
                     Modifier.fillMaxWidth(),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Text(city.flagEmoji, fontSize = 17.sp)
+                    Text(city.flagEmoji, fontSize = 22.sp)
                     Spacer(modifier = Modifier.width(6.dp))
                     Text(
                         text = if (isBn) city.cityNameBn else city.cityNameEn,
-                        fontSize = 16.sp,
+                        fontSize = 20.sp,
                         fontWeight = FontWeight.Bold,
                         color = colors.textPrimary,
                         maxLines = 1, softWrap = false,
@@ -469,7 +411,7 @@ private fun LiveCityClockCard(
                     Spacer(modifier = Modifier.width(4.dp))
                     Text(
                         text = timeFormatted,
-                        fontSize = 14.sp,
+                        fontSize = 18.sp,
                         fontWeight = FontWeight.Bold,
                         maxLines = 1, softWrap = false,
                         color = colors.primary
@@ -482,7 +424,7 @@ private fun LiveCityClockCard(
                 ) {
                     Text(
                         text = (if (isBn) city.countryBn else city.countryEn) + " • GMT " + gmtOffsetStr,
-                        fontSize = 12.sp,
+                        fontSize = 14.sp,
                         color = colors.textSecondary,
                         maxLines = 1, softWrap = false,
                         modifier = Modifier.weight(1f)
@@ -490,7 +432,7 @@ private fun LiveCityClockCard(
                     val dateStr = zonedDateTime.format(DateTimeFormatter.ofPattern("d MMM", Locale("bn", "BD")))
                     Text(
                         text = dateStr,
-                        fontSize = 12.sp,
+                        fontSize = 14.sp,
                         color = colors.textSecondary,
                         maxLines = 1, softWrap = false
                     )
@@ -502,7 +444,7 @@ private fun LiveCityClockCard(
                 ) {
                     Text(
                         text = if (isBn) "ঢাকার চেয়ে $diffTextBn" else diffTextEn,
-                        fontSize = 11.sp,
+                        fontSize = 13.sp,
                         maxLines = 1, softWrap = false,
                         fontWeight = FontWeight.Medium,
                         color = if (offsetDiffSeconds == 0) colors.primary else Palette.RedAccent,
