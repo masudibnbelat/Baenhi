@@ -37,6 +37,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -325,7 +326,7 @@ fun BottomSheetDialog(
                             interactionSource = remember { MutableInteractionSource() },
                             indication = null
                         ) { /* taps on the sheet itself never close it */ }
-                        .androidx.compose.ui.layout.onSizeChanged { size ->
+                        .onSizeChanged { size ->
                             if (!autoFull && heightFraction == null &&
                                 size.height >= maxSheetHeightPx - 2f
                             ) autoFull = true
