@@ -11,6 +11,7 @@ import com.example.baenhi.data.datastore.UserSettings
 import kotlinx.coroutines.flow.Flow
 
 class AppRepository(context: Context) {
+    private val appContext = context.applicationContext
     private val database = AppDatabase.getInstance(context)
     private val eventDao = database.eventDao()
     private val caltapeDao = database.caltapeDao()
@@ -50,11 +51,34 @@ class AppRepository(context: Context) {
     fun getAllEvents(): Flow<List<EventEntity>> = eventDao.getAllEvents()
     suspend fun getAllEventsList(): List<EventEntity> = eventDao.getAllEventsList()
     fun getDatesWithEvents(): Flow<List<String>> = eventDao.getDatesWithEvents()
-    suspend fun insertEvent(event: EventEntity) = eventDao.insertEvent(event)
-    suspend fun updateEvent(event: EventEntity) = eventDao.updateEvent(event)
-    suspend fun deleteEvent(event: EventEntity) = eventDao.deleteEvent(event)
-    suspend fun deleteEventById(id: Long) = eventDao.deleteEventById(id)
-    suspend fun clearAllEvents() = eventDao.clearAllEvents()
+    suspend fun insertEvent(event: EventEntity): Long {
+        val id = eventDao.insertEvent(event)
+        com.example.baenhi.notification.EventReminderScheduler
+            .schedule(appContext, event.copy(id = id))
+        return id
+    }
+
+    suspend fun updateEvent(event: EventEntity) {
+        eventDao.updateEvent(event)
+        com.example.baenhi.notification.EventReminderScheduler.schedule(appContext, event)
+    }
+
+    suspend fun deleteEvent(event: EventEntity) {
+        com.example.baenhi.notification.EventReminderScheduler.cancel(appContext, event.id)
+        eventDao.deleteEvent(event)
+    }
+
+    suspend fun deleteEventById(id: Long) {
+        com.example.baenhi.notification.EventReminderScheduler.cancel(appContext, id)
+        eventDao.deleteEventById(id)
+    }
+
+    suspend fun clearAllEvents() {
+        eventDao.getAllEventsList().forEach {
+            com.example.baenhi.notification.EventReminderScheduler.cancel(appContext, it.id)
+        }
+        eventDao.clearAllEvents()
+    }
 
     // Caltape
     fun getAllTapeItems(): Flow<List<CaltapeEntity>> = caltapeDao.getAllTapeItems()

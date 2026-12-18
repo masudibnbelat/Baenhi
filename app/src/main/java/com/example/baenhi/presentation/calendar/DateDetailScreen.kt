@@ -12,6 +12,8 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.CalendarMonth
+import androidx.compose.material.icons.filled.ChevronLeft
+import androidx.compose.material.icons.filled.ChevronRight
 import androidx.compose.material.icons.filled.Celebration
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Edit
@@ -37,6 +39,8 @@ import com.example.baenhi.R
 import com.example.baenhi.data.database.EventEntity
 import com.example.baenhi.domain.calendar.BangladeshSunTithiCalculator
 import com.example.baenhi.domain.calendar.CalendarConversionEngine
+import com.example.baenhi.domain.calendar.PanjikaData
+import com.example.baenhi.domain.calendar.UpcomingEvents
 import com.example.baenhi.ui.theme.rememberAppColors
 import com.example.baenhi.utils.NumberUtils
 import com.example.baenhi.presentation.common.ConfirmDialog
@@ -73,11 +77,11 @@ fun DateDetailScreen(
                 showAddEventDialog = false
                 eventToEdit = null
             },
-            onSave = { title, description, time ->
+            onSave = { title, description, time, reminder ->
                 if (eventToEdit != null) {
-                    viewModel?.updateEvent(eventToEdit!!.copy(title = title, description = description, timeString = time))
+                    viewModel?.updateEvent(eventToEdit!!.copy(title = title, description = description, timeString = time, reminderMinutesBefore = reminder))
                 } else {
-                    viewModel?.addEvent(title, description, time)
+                    viewModel?.addEvent(title, description, time, reminder)
                 }
                 showAddEventDialog = false
                 eventToEdit = null
@@ -115,6 +119,15 @@ fun DateDetailScreen(
         BangladeshSunTithiCalculator.calculateHoroscopes(selectedDate)
     }
     var expandedRashiIndex by remember { mutableStateOf<Int?>(null) }
+    val dayWindows = remember(selectedDate, calendarUiState.settings.district) {
+        PanjikaData.dayWindows(selectedDate, calendarUiState.settings.district)
+    }
+    val moonTimes = remember(selectedDate, calendarUiState.settings.district) {
+        PanjikaData.moonTimes(selectedDate, calendarUiState.settings.district)
+    }
+    val upcomingFromDate = remember(selectedDate, calendarUiState.settings.hijriAdjustment) {
+        UpcomingEvents.build(selectedDate, calendarUiState.settings.hijriAdjustment, daysAhead = 90).take(3)
+    }
 
     val prevDate = remember(selectedDate) { selectedDate.minusDays(1) }
     val nextDate = remember(selectedDate) { selectedDate.plusDays(1) }
@@ -214,7 +227,7 @@ fun DateDetailScreen(
                         shape = RoundedCornerShape(12.dp),
                         modifier = Modifier
                             .weight(1f)
-                            .height(44.dp)
+                            .height(50.dp)
                             .testTag("btn_date_detail_prev"),
                         colors = ButtonDefaults.outlinedButtonColors(
                             contentColor = primaryColor
@@ -224,9 +237,14 @@ fun DateDetailScreen(
                         ),
                         contentPadding = PaddingValues(horizontal = 6.dp)
                     ) {
+                        Icon(
+                            imageVector = Icons.Default.ChevronLeft,
+                            contentDescription = null,
+                            modifier = Modifier.size(24.dp)
+                        )
                         Text(
-                            text = "< $prevDayBn $prevMonthBn",
-                            style = MaterialTheme.typography.labelMedium.copy(fontSize = 13.sp),
+                            text = "$prevDayBn $prevMonthBn",
+                            style = MaterialTheme.typography.labelMedium.copy(fontSize = 15.sp),
                             fontWeight = FontWeight.Bold,
                             maxLines = 1
                         )
@@ -238,7 +256,7 @@ fun DateDetailScreen(
                         shape = RoundedCornerShape(12.dp),
                         modifier = Modifier
                             .weight(1f)
-                            .height(44.dp)
+                            .height(50.dp)
                             .testTag("btn_date_detail_next"),
                         colors = ButtonDefaults.outlinedButtonColors(
                             contentColor = primaryColor
@@ -249,10 +267,15 @@ fun DateDetailScreen(
                         contentPadding = PaddingValues(horizontal = 6.dp)
                     ) {
                         Text(
-                            text = "$nextDayBn $nextMonthBn >",
-                            style = MaterialTheme.typography.labelMedium.copy(fontSize = 13.sp),
+                            text = "$nextDayBn $nextMonthBn",
+                            style = MaterialTheme.typography.labelMedium.copy(fontSize = 15.sp),
                             fontWeight = FontWeight.Bold,
                             maxLines = 1
+                        )
+                        Icon(
+                            imageVector = Icons.Default.ChevronRight,
+                            contentDescription = null,
+                            modifier = Modifier.size(24.dp)
                         )
                     }
 
@@ -261,7 +284,7 @@ fun DateDetailScreen(
                         onClick = { datePickerDialog.show() },
                         shape = RoundedCornerShape(12.dp),
                         modifier = Modifier
-                            .size(44.dp)
+                            .size(50.dp)
                             .testTag("btn_date_detail_pick_calendar"),
                         border = ButtonDefaults.outlinedButtonBorder.copy(
                             brush = androidx.compose.ui.graphics.SolidColor(primaryColor)
@@ -355,7 +378,7 @@ fun DateDetailScreen(
 
                     Text(
                         text = if (isBn) "$gDayBn ${unified.gregorian.monthNameBn} $gYearBn" else "${unified.gregorian.day} ${unified.gregorian.monthNameEn} ${unified.gregorian.year}",
-                        style = MaterialTheme.typography.headlineMedium.copy(fontSize = 26.sp),
+                        style = MaterialTheme.typography.headlineMedium.copy(fontSize = 32.sp),
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.onSurface,
                         textAlign = TextAlign.Center
@@ -365,10 +388,25 @@ fun DateDetailScreen(
 
                     Text(
                         text = if (isBn) unified.dayOfWeekBn else unified.dayOfWeekEn,
-                        style = MaterialTheme.typography.titleMedium.copy(fontSize = 20.sp),
-                        fontWeight = FontWeight.Medium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                        style = MaterialTheme.typography.headlineMedium.copy(fontSize = 28.sp),
+                        fontWeight = FontWeight.Bold,
+                        color = primaryColor
                     )
+
+                    Spacer(modifier = Modifier.height(14.dp))
+
+                    Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                        val dayOfYear = selectedDate.dayOfYear
+                        val daysLeftInYear = selectedDate.lengthOfYear() - dayOfYear
+                        HighlightPill(
+                            if (isBn) "বছরের ${NumberUtils.toBengaliDigits(dayOfYear)}তম দিন"
+                            else "Day $dayOfYear of the year"
+                        )
+                        HighlightPill(
+                            if (isBn) "বছর শেষ হতে বাকি ${NumberUtils.toBengaliDigits(daysLeftInYear)} দিন"
+                            else "$daysLeftInYear days left in the year"
+                        )
+                    }
 
                     if (isToday) {
                         Spacer(modifier = Modifier.height(10.dp))
@@ -415,7 +453,7 @@ fun DateDetailScreen(
 
                     Text(
                         text = if (isBn) "$hDayBn ${unified.hijri.monthNameBn} $hYearBn" else "${unified.hijri.day} ${unified.hijri.monthNameEn} ${unified.hijri.year}",
-                        style = MaterialTheme.typography.headlineMedium.copy(fontSize = 24.sp),
+                        style = MaterialTheme.typography.headlineMedium.copy(fontSize = 30.sp),
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.onSurface,
                         textAlign = TextAlign.Center
@@ -433,175 +471,239 @@ fun DateDetailScreen(
                 }
             }
 
-            // Card 3: বাংলা পঞ্জিকা, তিথি ও সূর্যোদয়-সূর্যাস্ত
-            Card(
-                shape = RoundedCornerShape(20.dp),
-                colors = CardDefaults.cardColors(
-                    containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.55f)
-                ),
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .testTag("card_date_detail_bangla")
+            // Card 3: বাংলা তারিখ + সূর্য-চন্দ্রের বড় টাইল (আলাদা আলাদা, বড় ফন্ট)
+            DetailSectionCard(
+                title = if (isBn) "বাংলা পঞ্জিকা ও ঋতু" else "Bangla Panjika & Season",
+                testTag = "card_date_detail_bangla"
             ) {
-                Column(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(vertical = 20.dp, horizontal = 18.dp)
+                // Season huge (2026-12-18): no Bangla date line here,
+                // it already sits in the top bar.
+                val seasonIcon = when (unified.bangla.seasonBn) {
+                    "গ্রীষ্ম" -> "☀️"
+                    "বর্ষা" -> "🌧️"
+                    "শরৎ" -> "🍂"
+                    "হেমন্ত" -> "🌾"
+                    "শীত" -> "❄️"
+                    else -> "🌸"
+                }
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.Center,
+                    verticalAlignment = Alignment.CenterVertically
                 ) {
+                    Text(seasonIcon, fontSize = 44.sp)
+                    Spacer(modifier = Modifier.width(12.dp))
                     Text(
-                        text = if (isBn) "বাংলা পঞ্জিকা ও ঋতু" else "Bangla Panjika & Season",
-                        style = MaterialTheme.typography.titleMedium,
-                        fontWeight = FontWeight.Bold,
+                        text = if (isBn) "${unified.bangla.seasonBn}কাল" else unified.bangla.seasonEn,
+                        fontSize = 42.sp,
+                        fontWeight = FontWeight.ExtraBold,
                         color = primaryColor
                     )
-
-                    Spacer(modifier = Modifier.height(10.dp))
-
-                    Text(
-                        text = "$bDayBn ${unified.bangla.monthNameBn} $bYearBn বঙ্গাব্দ (${unified.bangla.seasonBn}কাল)",
-                        style = MaterialTheme.typography.bodyLarge,
-                        fontWeight = FontWeight.SemiBold,
-                        color = MaterialTheme.colorScheme.onSurface
-                    )
-
-                    Spacer(modifier = Modifier.height(10.dp))
-                    HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f))
-                    Spacer(modifier = Modifier.height(10.dp))
-
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically
+                }
+                Spacer(modifier = Modifier.height(16.dp))
+                // Tithi + sun times: two big lines in their own surface.
+                Surface(
+                    shape = RoundedCornerShape(16.dp),
+                    color = primaryColor.copy(alpha = 0.08f),
+                    border = BorderStroke(1.dp, primaryColor.copy(alpha = 0.30f)),
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Column(
+                        Modifier.padding(horizontal = 16.dp, vertical = 16.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.spacedBy(10.dp)
                     ) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
-                            Text(tithi.moonPhaseIcon, fontSize = 18.sp)
-                            Spacer(modifier = Modifier.width(6.dp))
+                            Text(tithi.moonPhaseIcon, fontSize = 34.sp)
+                            Spacer(modifier = Modifier.width(10.dp))
                             Text(
                                 text = "${tithi.nameBn} (${tithi.pakshaBn})",
-                                style = MaterialTheme.typography.bodyMedium,
-                                fontWeight = FontWeight.Medium
+                                fontSize = 25.sp,
+                                fontWeight = FontWeight.Bold,
+                                color = colors.textPrimary
                             )
                         }
-
                         Text(
-                            text = "🌅 ${sunTimes.sunriseTime} | 🌇 ${sunTimes.sunsetTime}",
-                            style = MaterialTheme.typography.bodyMedium,
-                            fontWeight = FontWeight.Medium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                    }
-
-                    // Vedic Panjika details: Tithi, Nakshatra, Jog, Koron
-                    Spacer(modifier = Modifier.height(12.dp))
-                    HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f))
-                    Spacer(modifier = Modifier.height(10.dp))
-
-                    Text(
-                        text = if (isBn) "বৈদিক পঞ্জিকা বিবরণ" else "Vedic Panjika Details",
-                        style = MaterialTheme.typography.titleSmall,
-                        fontWeight = FontWeight.Bold,
-                        color = primaryColor
-                    )
-                    Spacer(modifier = Modifier.height(6.dp))
-
-                    Text(
-                        text = "• তিথি: ${panjika.tithi.detailsBn}",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        lineHeight = 17.sp
-                    )
-                    Spacer(modifier = Modifier.height(4.dp))
-                    Text(
-                        text = "• নক্ষত্র: ${panjika.nakshatra.detailsBn}",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        lineHeight = 17.sp
-                    )
-                    Spacer(modifier = Modifier.height(4.dp))
-                    Text(
-                        text = "• যোগ: ${panjika.jog.detailsBn}",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        lineHeight = 17.sp
-                    )
-                    Spacer(modifier = Modifier.height(4.dp))
-                    Text(
-                        text = "• করণ: ${panjika.koron.detailsBn}",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        lineHeight = 17.sp
-                    )
-
-                    Spacer(modifier = Modifier.height(8.dp))
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.SpaceBetween
-                    ) {
-                        Text(
-                            text = if (isBn) "চন্দ্র রাশি: ${panjika.moonSignBn}" else "Moon sign: ${panjika.moonSignBn}",
-                            style = MaterialTheme.typography.bodySmall,
-                            fontWeight = FontWeight.SemiBold,
-                            color = primaryColor
-                        )
-                        Text(
-                            text = if (isBn) "সূর্য রাশি: ${panjika.sunSignBn}" else "Sun sign: ${panjika.sunSignBn}",
-                            style = MaterialTheme.typography.bodySmall,
-                            fontWeight = FontWeight.SemiBold,
+                            text = if (isBn)
+                                "🌅 ${sunTimes.sunriseTime}   |   🌇 ${sunTimes.sunsetTime}"
+                            else
+                                "🌅 ${sunTimes.sunriseEn}   |   🌇 ${sunTimes.sunsetEn}",
+                            fontSize = 21.sp,
+                            fontWeight = FontWeight.Bold,
                             color = primaryColor
                         )
                     }
+                }
+                Spacer(modifier = Modifier.height(12.dp))
+                Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    BigInfoTile("☀️", if (isBn) "দিবাভাগ" else "Day length",
+                        if (isBn) sunTimes.dayDurationBn else sunTimes.dayDurationEn, Modifier.weight(1f))
+                    BigInfoTile("🌙", if (isBn) "রাত্রিভাগ" else "Night length",
+                        if (isBn) sunTimes.nightDurationBn else sunTimes.nightDurationEn, Modifier.weight(1f))
+                }
+                Spacer(modifier = Modifier.height(12.dp))
+                Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    BigInfoTile("🌔", if (isBn) "চন্দ্রোদয় (আনুমানিক)" else "Moonrise (approx.)",
+                        moonTimes.first, Modifier.weight(1f))
+                    BigInfoTile("🌖", if (isBn) "চন্দ্রাস্ত (আনুমানিক)" else "Moonset (approx.)",
+                        moonTimes.second, Modifier.weight(1f))
+                }
+            }
 
-                    Spacer(modifier = Modifier.height(6.dp))
-                    Surface(
-                        shape = RoundedCornerShape(8.dp),
-                        color = primaryColor.copy(alpha = 0.08f),
-                        modifier = Modifier.fillMaxWidth()
-                    ) {
-                        Column(modifier = Modifier.padding(8.dp)) {
+            // Card 4: তিথি, নক্ষত্র, যোগ, করণ — প্রতিটা আলাদা বড় কার্ডে
+            DetailSectionCard(
+                title = if (isBn) "বৈদিক পঞ্জিকা বিবরণ" else "Vedic Panjika Details",
+                testTag = "card_date_detail_vedic"
+            ) {
+                PanjikaItemCard(tithi.moonPhaseIcon, if (isBn) "তিথি" else "Tithi",
+                    "${tithi.nameBn} (${tithi.pakshaBn})", panjika.tithi.detailsBn)
+                Spacer(modifier = Modifier.height(12.dp))
+                PanjikaItemCard("⭐", if (isBn) "নক্ষত্র" else "Nakshatra",
+                    panjika.nakshatra.nameBn, panjika.nakshatra.detailsBn)
+                Spacer(modifier = Modifier.height(12.dp))
+                PanjikaItemCard("🪐", if (isBn) "যোগ" else "Yoga",
+                    panjika.jog.nameBn, panjika.jog.detailsBn)
+                Spacer(modifier = Modifier.height(12.dp))
+                PanjikaItemCard("✨", if (isBn) "করণ" else "Karana",
+                    panjika.koron.nameBn, panjika.koron.detailsBn)
+                Spacer(modifier = Modifier.height(12.dp))
+                Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    BigInfoTile("🌙", if (isBn) "চন্দ্র রাশি" else "Moon sign",
+                        panjika.moonSignBn, Modifier.weight(1f))
+                    BigInfoTile("☀️", if (isBn) "সূর্য রাশি" else "Sun sign",
+                        panjika.sunSignBn, Modifier.weight(1f))
+                }
+            }
+
+            // Card 5: শুভ ও অশুভ সময় — বড় হাইলাইট কার্ড
+            DetailSectionCard(
+                title = if (isBn) "শুভ ও অশুভ সময়" else "Auspicious & Inauspicious Times",
+                testTag = "card_date_detail_muhurta"
+            ) {
+                Surface(
+                    shape = RoundedCornerShape(16.dp),
+                    color = primaryColor.copy(alpha = 0.10f),
+                    border = BorderStroke(1.dp, primaryColor.copy(alpha = 0.35f)),
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Box {
+                        Text(
+                            "✨",
+                            fontSize = 110.sp,
+                            color = primaryColor.copy(alpha = 0.10f),
+                            modifier = Modifier.align(Alignment.BottomEnd)
+                        )
+                        Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                             Text(
-                                text = "✨ শুভ মুহূর্ত: ${panjika.shubhTimeBn}",
-                                style = MaterialTheme.typography.bodySmall,
-                                fontWeight = FontWeight.Medium,
-                                color = primaryColor
+                                text = if (isBn) "✨ শুভ মুহূর্ত" else "✨ Auspicious time",
+                                fontSize = 25.sp, fontWeight = FontWeight.ExtraBold, color = primaryColor
                             )
-                            Spacer(modifier = Modifier.height(2.dp))
+                            Text(panjika.shubhTimeBn, fontSize = 20.sp, lineHeight = 30.sp,
+                                fontWeight = FontWeight.SemiBold, color = colors.textPrimary)
                             Text(
-                                text = "⚠️ অশুভ সময়: ${panjika.ashubhTimeBn}",
-                                style = MaterialTheme.typography.bodySmall,
-                                fontWeight = FontWeight.Medium,
+                                text = if (isBn) "অমৃত যোগ: ${dayWindows.amritaYoga}" else "Amrita Yoga: ${dayWindows.amritaYoga}",
+                                fontSize = 18.sp, color = colors.textSecondary
+                            )
+                            Text(
+                                text = if (isBn) "মাহেন্দ্র যোগ: ${dayWindows.mahendraYoga}" else "Mahendra Yoga: ${dayWindows.mahendraYoga}",
+                                fontSize = 18.sp, color = colors.textSecondary
+                            )
+                        }
+                    }
+                }
+                Spacer(modifier = Modifier.height(12.dp))
+                Surface(
+                    shape = RoundedCornerShape(16.dp),
+                    color = MaterialTheme.colorScheme.errorContainer.copy(alpha = 0.45f),
+                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.error.copy(alpha = 0.35f)),
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Box {
+                        Text(
+                            "⚠️",
+                            fontSize = 110.sp,
+                            color = MaterialTheme.colorScheme.error.copy(alpha = 0.10f),
+                            modifier = Modifier.align(Alignment.BottomEnd)
+                        )
+                        Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                            Text(
+                                text = if (isBn) "⚠️ অশুভ সময়" else "⚠️ Inauspicious time",
+                                fontSize = 25.sp, fontWeight = FontWeight.ExtraBold,
                                 color = MaterialTheme.colorScheme.error
                             )
+                            Text(panjika.ashubhTimeBn, fontSize = 20.sp, lineHeight = 30.sp,
+                                fontWeight = FontWeight.SemiBold, color = colors.textPrimary)
+                            Text(
+                                text = if (isBn) "বারবেলা: ${dayWindows.barBela}" else "Bar Bela: ${dayWindows.barBela}",
+                                fontSize = 18.sp, color = colors.textSecondary
+                            )
+                            Text(
+                                text = if (isBn) "কালবেলা: ${dayWindows.kalBela}" else "Kal Bela: ${dayWindows.kalBela}",
+                                fontSize = 18.sp, color = colors.textSecondary
+                            )
+                            Text(
+                                text = if (isBn) "কালরাত্রি: ${dayWindows.kalRatri}" else "Kal Ratri: ${dayWindows.kalRatri}",
+                                fontSize = 18.sp, color = colors.textSecondary
+                            )
                         }
                     }
+                }
+            }
 
-                    if (unified.holidays.isNotEmpty()) {
-                        Spacer(modifier = Modifier.height(12.dp))
-                        unified.holidays.forEach { h ->
-                            Surface(
-                                shape = RoundedCornerShape(8.dp),
-                                color = MaterialTheme.colorScheme.errorContainer.copy(alpha = 0.6f),
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .padding(vertical = 2.dp)
+            // Card 6: সামনের বিশেষ দিন — পূর্ণিমা/অমাবস্যা/একাদশী ও আসন্ন দিবস
+            DetailSectionCard(
+                title = if (isBn) "সামনে যা আসছে" else "Coming Up",
+                testTag = "card_date_detail_upcoming"
+            ) {
+                Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    val purnimaDays = PanjikaData.daysUntilNextTithi(selectedDate, "পূর্ণিমা")
+                    val amavasyaDays = PanjikaData.daysUntilNextTithi(selectedDate, "অমাবস্যা")
+                    val ekadashiDays = PanjikaData.daysUntilNextTithi(selectedDate, "একাদশী")
+                    BigInfoTile("🌕", if (isBn) "পূর্ণিমা" else "Purnima",
+                        if (isBn) "${NumberUtils.toBengaliDigits(purnimaDays)} দিন পর" else "in $purnimaDays days",
+                        Modifier.weight(1f))
+                    BigInfoTile("🌑", if (isBn) "অমাবস্যা" else "Amavasya",
+                        if (isBn) "${NumberUtils.toBengaliDigits(amavasyaDays)} দিন পর" else "in $amavasyaDays days",
+                        Modifier.weight(1f))
+                    BigInfoTile("🪷", if (isBn) "একাদশী" else "Ekadashi",
+                        if (isBn) "${NumberUtils.toBengaliDigits(ekadashiDays)} দিন পর" else "in $ekadashiDays days",
+                        Modifier.weight(1f))
+                }
+                if (upcomingFromDate.isNotEmpty()) {
+                    Spacer(modifier = Modifier.height(14.dp))
+                    upcomingFromDate.forEach { event ->
+                        val daysLeft = (event.date.toEpochDay() - selectedDate.toEpochDay()).toInt()
+                        Surface(
+                            shape = RoundedCornerShape(14.dp),
+                            color = colors.cardBg,
+                            border = BorderStroke(1.dp, colors.border),
+                            modifier = Modifier.fillMaxWidth().padding(vertical = 5.dp)
+                        ) {
+                            Row(
+                                Modifier.padding(horizontal = 16.dp, vertical = 14.dp),
+                                verticalAlignment = Alignment.CenterVertically
                             ) {
-                                Row(
-                                    modifier = Modifier.padding(8.dp),
-                                    verticalAlignment = Alignment.CenterVertically
-                                ) {
-                                    Icon(
-                                        imageVector = Icons.Default.Celebration,
-                                        contentDescription = null,
-                                        tint = MaterialTheme.colorScheme.error,
-                                        modifier = Modifier.size(16.dp)
-                                    )
-                                    Spacer(modifier = Modifier.width(6.dp))
+                                Column(Modifier.weight(1f)) {
                                     Text(
-                                        text = if (isBn) h.nameBn else h.nameEn.ifBlank { h.nameBn },
-                                        style = MaterialTheme.typography.bodySmall,
-                                        fontWeight = FontWeight.Bold,
-                                        color = MaterialTheme.colorScheme.onErrorContainer
+                                        text = if (isBn) event.titleBn else event.titleEn,
+                                        fontSize = 18.sp, fontWeight = FontWeight.Bold,
+                                        color = colors.textPrimary
+                                    )
+                                    Text(
+                                        text = if (isBn)
+                                            "${NumberUtils.toBengaliDigits(event.date.dayOfMonth)} ${CalendarConversionEngine.GREGORIAN_MONTHS_BN[event.date.monthValue - 1]} ${NumberUtils.toBengaliDigits(event.date.year)}"
+                                        else "${event.date.dayOfMonth} ${event.date.month} ${event.date.year}",
+                                        fontSize = 15.sp, color = colors.textSecondary
                                     )
                                 }
+                                HighlightPill(
+                                    when {
+                                        daysLeft == 0 -> if (isBn) "আজ" else "Today"
+                                        daysLeft == 1 -> if (isBn) "আগামীকাল" else "Tomorrow"
+                                        isBn -> "${NumberUtils.toBengaliDigits(daysLeft)} দিন পর"
+                                        else -> "in $daysLeft days"
+                                    }
+                                )
                             }
                         }
                     }
@@ -638,7 +740,7 @@ fun DateDetailScreen(
                             Spacer(modifier = Modifier.width(8.dp))
                             Text(
                                 text = if (isBn) "এই দিনের ইভেন্ট ও নোট" else "Events & Notes",
-                                style = MaterialTheme.typography.titleMedium,
+                                style = MaterialTheme.typography.titleLarge,
                                 fontWeight = FontWeight.Bold,
                                 color = primaryColor
                             )
@@ -707,7 +809,7 @@ fun DateDetailScreen(
                                             if (event.timeString.isNotBlank()) {
                                                 Spacer(modifier = Modifier.height(2.dp))
                                                 Text(
-                                                    text = "⏰ ${event.timeString}",
+                                                    text = "⏰ ${event.timeString}" + if (event.reminderMinutesBefore >= 0) "  🔔" else "",
                                                     style = MaterialTheme.typography.labelSmall,
                                                     color = primaryColor,
                                                     fontWeight = FontWeight.Medium
@@ -776,7 +878,7 @@ fun DateDetailScreen(
                     ) {
                         Text(
                             text = if (isBn) "✨ আজকের রাশিফল (১২ রাশি)" else "✨ Today's Horoscope (12 signs)",
-                            style = MaterialTheme.typography.titleMedium,
+                            style = MaterialTheme.typography.titleLarge,
                             fontWeight = FontWeight.Bold,
                             color = primaryColor
                         )
@@ -883,35 +985,157 @@ fun DateDetailScreen(
                 }
             }
 
-            // Card 6: Disclaimer & Legal notice (Exact text from screenshot)
-            Card(
-                shape = RoundedCornerShape(20.dp),
-                colors = CardDefaults.cardColors(
-                    containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.4f)
-                ),
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .testTag("card_date_detail_disclaimer")
-            ) {
-                Box(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(24.dp),
-                    contentAlignment = Alignment.Center
-                ) {
-                    Text(
-                        text = "Any unauthorized duplication, distribution, or reproduction of digital copies of this Application is strictly prohibited and is subject to legal action under the appropriate laws and regulations.",
-                        style = MaterialTheme.typography.bodyMedium.copy(
-                            fontSize = 14.sp,
-                            lineHeight = 22.sp
-                        ),
-                        color = primaryColor.copy(alpha = 0.85f),
-                        textAlign = TextAlign.Center
-                    )
-                }
-            }
-
             Spacer(modifier = Modifier.height(20.dp))
+        }
+    }
+}
+
+/** Big separated section card for the date-detail page (2026-12-18 redesign). */
+@Composable
+private fun DetailSectionCard(
+    title: String,
+    testTag: String,
+    content: @Composable ColumnScope.() -> Unit
+) {
+    val colors = rememberAppColors()
+    Card(
+        shape = RoundedCornerShape(20.dp),
+        colors = CardDefaults.cardColors(
+            containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.55f)
+        ),
+        border = BorderStroke(1.dp, colors.border),
+        modifier = Modifier.fillMaxWidth().testTag(testTag)
+    ) {
+        Column(
+            modifier = Modifier.fillMaxWidth().padding(vertical = 20.dp, horizontal = 18.dp)
+        ) {
+            Text(
+                text = title,
+                fontSize = 22.sp,
+                fontWeight = FontWeight.Bold,
+                color = colors.primary
+            )
+            Spacer(modifier = Modifier.height(14.dp))
+            content()
+        }
+    }
+}
+
+/** Highlight pill used for season / days-left / day-of-year chips. */
+@Composable
+private fun HighlightPill(text: String) {
+    val colors = rememberAppColors()
+    Surface(shape = CircleShape, color = colors.primary.copy(alpha = 0.14f)) {
+        Text(
+            text = text,
+            fontSize = 15.sp,
+            fontWeight = FontWeight.Bold,
+            color = colors.primary,
+            modifier = Modifier.padding(horizontal = 14.dp, vertical = 7.dp)
+        )
+    }
+}
+
+/** Big icon + label + value tile, two or three per row. */
+@Composable
+private fun BigInfoTile(icon: String, label: String, value: String, modifier: Modifier = Modifier) {
+    val colors = rememberAppColors()
+    Surface(
+        shape = RoundedCornerShape(16.dp),
+        color = colors.cardBg,
+        border = BorderStroke(1.dp, colors.border),
+        modifier = modifier
+    ) {
+        Box {
+            Text(
+                icon,
+                fontSize = 72.sp,
+                color = colors.primary.copy(alpha = 0.10f),
+                modifier = Modifier.align(Alignment.BottomEnd)
+            )
+            Column(
+                Modifier.padding(horizontal = 14.dp, vertical = 14.dp),
+                verticalArrangement = Arrangement.spacedBy(5.dp)
+            ) {
+                Text(icon, fontSize = 30.sp)
+                Text(label, fontSize = 16.sp, fontWeight = FontWeight.SemiBold, color = colors.textSecondary)
+                Text(
+                    value,
+                    fontSize = 21.sp,
+                    fontWeight = FontWeight.ExtraBold,
+                    color = colors.textPrimary,
+                    lineHeight = 27.sp
+                )
+            }
+        }
+    }
+}
+
+/** One panjika item (tithi/nakshatra/yoga/karana) as its own big highlighted
+ *  card: icon chip, big name, and a huge faint watermark icon behind. */
+@Composable
+private fun PanjikaItemCard(icon: String, label: String, name: String, details: String) {
+    val colors = rememberAppColors()
+    Surface(
+        shape = RoundedCornerShape(20.dp),
+        color = colors.cardBg,
+        border = BorderStroke(1.dp, colors.primary.copy(alpha = 0.30f)),
+        modifier = Modifier.fillMaxWidth()
+    ) {
+        Box {
+            // Huge faint watermark icon in the background corner.
+            Text(
+                icon,
+                fontSize = 96.sp,
+                color = colors.primary.copy(alpha = 0.10f),
+                modifier = Modifier
+                    .align(Alignment.BottomEnd)
+                    .padding(end = 2.dp, bottom = 0.dp)
+            )
+            Column(
+                Modifier.padding(18.dp),
+                verticalArrangement = Arrangement.spacedBy(10.dp)
+            ) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Surface(
+                        shape = CircleShape,
+                        color = colors.primary.copy(alpha = 0.12f),
+                        modifier = Modifier.size(58.dp)
+                    ) {
+                        Box(contentAlignment = Alignment.Center) {
+                            Text(icon, fontSize = 32.sp)
+                        }
+                    }
+                    Spacer(modifier = Modifier.width(14.dp))
+                    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                        Surface(
+                            shape = CircleShape,
+                            color = colors.primary.copy(alpha = 0.14f)
+                        ) {
+                            Text(
+                                label,
+                                fontSize = 15.sp,
+                                fontWeight = FontWeight.Bold,
+                                color = colors.primary,
+                                modifier = Modifier.padding(horizontal = 12.dp, vertical = 4.dp)
+                            )
+                        }
+                        Text(
+                            name,
+                            fontSize = 25.sp,
+                            fontWeight = FontWeight.ExtraBold,
+                            color = colors.textPrimary,
+                            lineHeight = 32.sp
+                        )
+                    }
+                }
+                Text(
+                    details,
+                    fontSize = 17.sp,
+                    lineHeight = 26.sp,
+                    color = colors.textSecondary
+                )
+            }
         }
     }
 }

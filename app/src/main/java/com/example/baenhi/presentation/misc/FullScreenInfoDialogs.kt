@@ -39,6 +39,9 @@ import com.example.baenhi.presentation.common.BottomSheetDialog
 import com.example.baenhi.presentation.common.ModalHeader
 import com.example.baenhi.ui.theme.Palette
 import com.example.baenhi.presentation.common.ModalBackHandler
+import com.example.baenhi.presentation.common.DistrictPicker
+import androidx.compose.ui.platform.LocalContext
+import kotlinx.coroutines.launch
 
 // =========================================================================
 // 1. জোয়ার ভাটা পূর্ণাঙ্গ ফুল-স্ক্রিন মডেল (Full Screen Tide Dialog)
@@ -167,17 +170,18 @@ fun FullScreenTideDialog(
 
     BottomSheetDialog(
         onDismissRequest = onDismiss,
-        properties = DialogProperties(usePlatformDefaultWidth = false)
+        properties = DialogProperties(usePlatformDefaultWidth = false),
+        heightFraction = 1f
     ) {
         ModalBackHandler(onDismiss)
         Surface(
             modifier = Modifier
-                .fillMaxSize()
+                .fillMaxWidth()
                 .statusBarsPadding()
                 .navigationBarsPadding(),
             color = colors.screenBg
         ) {
-            Column(modifier = Modifier.fillMaxSize()) {
+            Column(modifier = Modifier.fillMaxWidth()) {
                 ModalHeader(
                     title = "জোয়ার ভাটা সময়সূচি ও তথ্য",
                     subtitle = "উপকূল ও নদীবন্দরের জোয়ার-ভাটার আনুমানিক ধারণা (নমুনা সময়)",
@@ -188,7 +192,7 @@ fun FullScreenTideDialog(
                 LazyColumn(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .weight(1f)
+                        .weight(1f, fill = false)
                         .padding(horizontal = com.example.baenhi.ui.theme.percentWidth(0.045f).coerceIn(14.dp, 32.dp)),
                     contentPadding = PaddingValues(top = 12.dp, bottom = 16.dp),
                     verticalArrangement = Arrangement.spacedBy(14.dp)
@@ -229,7 +233,7 @@ fun FullScreenTideDialog(
                                     onClick = { selectedIndex = index },
                                     label = { Text(item.locationNameBn, fontSize = 13.sp) },
                                     colors = FilterChipDefaults.filterChipColors(
-                                        selectedContainerColor = colors.primary,
+                                        selectedContainerColor = Palette.Red800,
                                         selectedLabelColor = Palette.OnPrimary
                                     )
                                 )
@@ -556,17 +560,18 @@ fun FullScreenEclipseDialog(
 
     BottomSheetDialog(
         onDismissRequest = onDismiss,
-        properties = DialogProperties(usePlatformDefaultWidth = false)
+        properties = DialogProperties(usePlatformDefaultWidth = false),
+        heightFraction = 1f
     ) {
         ModalBackHandler(onDismiss)
         Surface(
             modifier = Modifier
-                .fillMaxSize()
+                .fillMaxWidth()
                 .statusBarsPadding()
                 .navigationBarsPadding(),
             color = colors.screenBg
         ) {
-            Column(modifier = Modifier.fillMaxSize()) {
+            Column(modifier = Modifier.fillMaxWidth()) {
                 ModalHeader(
                     title = "গ্রহণ বিবরণ ২০২৬ (সূর্য ও চন্দ্রগ্রহণ)",
                     subtitle = "২০২৬ সালের সকল মহাজাগতিক গ্রহণ, বাংলাদেশ সময়সূচি ও বৈজ্ঞানিক তথ্য",
@@ -577,7 +582,7 @@ fun FullScreenEclipseDialog(
                 LazyColumn(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .weight(1f)
+                        .weight(1f, fill = false)
                         .padding(horizontal = com.example.baenhi.ui.theme.percentWidth(0.045f).coerceIn(14.dp, 32.dp)),
                     contentPadding = PaddingValues(top = 12.dp, bottom = 16.dp),
                     verticalArrangement = Arrangement.spacedBy(14.dp)
@@ -747,6 +752,24 @@ fun FullScreenIftarDialog(
     val userSettings = LocalUserSettings.current
     val isBn = userSettings.appLanguage != "en"
     var selectedDistrict by remember { mutableStateOf(userSettings.district) }
+    var showDistrictPicker by remember { mutableStateOf(false) }
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    // Selecting a district saves it app-wide (default: Dhaka).
+    fun selectDistrict(district: String) {
+        selectedDistrict = district
+        scope.launch {
+            com.example.baenhi.data.repository.AppRepository(context).setDistrict(district)
+        }
+    }
+    if (showDistrictPicker) {
+        DistrictPicker(
+            selected = selectedDistrict,
+            bn = isBn,
+            onDismiss = { showDistrictPicker = false },
+            onSelect = { selectDistrict(it); showDistrictPicker = false }
+        )
+    }
 
     val todayCalc = remember(selectedDistrict, now) {
         PrayerTimesCalculator.calculate(selectedDistrict, now)
@@ -791,17 +814,18 @@ fun FullScreenIftarDialog(
 
     BottomSheetDialog(
         onDismissRequest = onDismiss,
-        properties = DialogProperties(usePlatformDefaultWidth = false)
+        properties = DialogProperties(usePlatformDefaultWidth = false),
+        heightFraction = 1f
     ) {
         ModalBackHandler(onDismiss)
         Surface(
             modifier = Modifier
-                .fillMaxSize()
+                .fillMaxWidth()
                 .statusBarsPadding()
                 .navigationBarsPadding(),
             color = colors.screenBg
         ) {
-            Column(modifier = Modifier.fillMaxSize()) {
+            Column(modifier = Modifier.fillMaxWidth()) {
                 ModalHeader(
                     title = if (isBn) "আজকের সেহরি ও ইফতারের সময়সূচি" else "Sehri & Iftar Times",
                     subtitle = if (isBn) "আজ $todayDateFormatted • জেলা: $selectedDistrict" else "Today $todayDateFormatted • District: $selectedDistrict",
@@ -812,7 +836,7 @@ fun FullScreenIftarDialog(
                 LazyColumn(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .weight(1f)
+                        .weight(1f, fill = false)
                         .padding(horizontal = com.example.baenhi.ui.theme.percentWidth(0.045f).coerceIn(14.dp, 32.dp)),
                     contentPadding = PaddingValues(top = 10.dp, bottom = 12.dp),
                     verticalArrangement = Arrangement.spacedBy(10.dp)
@@ -825,14 +849,25 @@ fun FullScreenIftarDialog(
                                 .horizontalScroll(rememberScrollState()),
                             horizontalArrangement = Arrangement.spacedBy(6.dp)
                         ) {
-                            listOf("ঢাকা", "সিরাজগঞ্জ", "চট্টগ্রাম", "সিলেট", "রাজশাহী", "খুলনা", "বরিশাল", "রংপুর", "ময়মনসিংহ").forEach { dist ->
-                                val isSel = selectedDistrict == dist
+                            FilterChip(
+                                selected = false,
+                                onClick = { showDistrictPicker = true },
+                                label = { Text(if (isBn) "🔍 সব জেলা" else "🔍 All districts", fontSize = 12.sp, fontWeight = FontWeight.Bold) },
+                                colors = FilterChipDefaults.filterChipColors(
+                                    selectedContainerColor = Palette.Red800,
+                                    selectedLabelColor = Palette.OnPrimary
+                                )
+                            )
+                            // All 64 districts of Bangladesh.
+                            BangladeshSunTithiCalculator.DISTRICTS.forEach { district ->
+                                val dist = if (isBn) district.nameBn else district.nameEn
+                                val isSel = selectedDistrict == district.nameBn
                                 FilterChip(
                                     selected = isSel,
-                                    onClick = { selectedDistrict = dist },
+                                    onClick = { selectDistrict(district.nameBn) },
                                     label = { Text(dist, fontSize = 12.sp) },
                                     colors = FilterChipDefaults.filterChipColors(
-                                        selectedContainerColor = colors.primary,
+                                        selectedContainerColor = Palette.Red800,
                                         selectedLabelColor = Palette.OnPrimary
                                     )
                                 )
@@ -861,11 +896,12 @@ fun FullScreenIftarDialog(
                                         Text(text = "🌙", fontSize = 18.sp)
                                         Spacer(modifier = Modifier.width(6.dp))
                                         Text(
-                                            text = if (isBn) "আজকের লাইভ আপডেট ($selectedDistrict)" else "Today\u2019s times ($selectedDistrict)",
-                                            fontSize = 15.sp,
+                                            text = if (isBn) "আজকের লাইভ আপডেট" else "Today\u2019s times",
+                                            fontSize = 14.sp,
                                             fontWeight = FontWeight.Bold,
                                             color = colors.primary,
-                                            softWrap = true
+                                            maxLines = 1,
+                                            softWrap = false
                                         )
                                     }
                                     Surface(

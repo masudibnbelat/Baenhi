@@ -62,17 +62,26 @@ fun Modifier.entrance(index: Int = 0): Modifier {
     }
 }
 
-/** Press feedback: scales to [pressedScale] while [interactionSource] is pressed. */
+/**
+ * Jelly press feedback (2026-12-18): squashes wider than tall while
+ * pressed, then springs back with a wobbly overshoot — like jelly.
+ */
 @Composable
 fun Modifier.pressScale(
     interactionSource: MutableInteractionSource,
     pressedScale: Float = 0.965f
 ): Modifier {
     val pressed by interactionSource.collectIsPressedAsState()
-    val scale by animateFloatAsState(
-        targetValue = if (pressed) pressedScale else 1f,
-        animationSpec = AppMotion.bounce(),
-        label = "pressScale"
+    val jellySpring = spring<Float>(dampingRatio = 0.32f, stiffness = Spring.StiffnessMedium)
+    val scaleX by animateFloatAsState(
+        targetValue = if (pressed) pressedScale - 0.045f else 1f,
+        animationSpec = jellySpring,
+        label = "jellyScaleX"
     )
-    return this.graphicsLayer { scaleX = scale; scaleY = scale }
+    val scaleY by animateFloatAsState(
+        targetValue = if (pressed) pressedScale - 0.085f else 1f,
+        animationSpec = jellySpring,
+        label = "jellyScaleY"
+    )
+    return this.graphicsLayer { this.scaleX = scaleX; this.scaleY = scaleY }
 }

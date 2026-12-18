@@ -1,7 +1,10 @@
 package com.example.baenhi.presentation.common
 
+import android.os.Build
+import android.view.WindowManager
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.MutableTransitionState
+import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -12,6 +15,8 @@ import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.detectVerticalDragGestures
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -24,6 +29,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
@@ -47,6 +53,12 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
@@ -56,13 +68,19 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
+import androidx.compose.ui.window.DialogWindowProvider
 import com.example.baenhi.ui.theme.AppShape
+import kotlinx.coroutines.launch
 import com.example.baenhi.ui.theme.AppTextStyles
 import com.example.baenhi.ui.theme.Palette
 import com.example.baenhi.ui.theme.percentHeight
@@ -114,7 +132,9 @@ fun AppDialog(
     transition.targetState = visible
     if (!transition.currentState && !transition.targetState) return
     val latestDismiss by rememberUpdatedState(onDismissRequest)
-    androidx.activity.compose.BackHandler(enabled = dismissible) { latestDismiss() }
+    var closeSignal by remember { mutableIntStateOf(0) }
+    val requestClose: () -> Unit = { if (dismissible) closeSignal++ }
+    androidx.activity.compose.BackHandler(enabled = dismissible) { requestClose() }
 
     BottomSheetDialog(
         onDismissRequest = { if (dismissible) latestDismiss() },
@@ -123,11 +143,13 @@ fun AppDialog(
             dismissOnBackPress = dismissible,
             dismissOnClickOutside = dismissible
         ),
-        heightFraction = if (style == AppDialogStyle.FullScreenPage) 0.96f else null
+        closeSignal = closeSignal,
+        // Data-heavy pages open full screen (2026-12-18).
+        heightFraction = if (style == AppDialogStyle.FullScreenPage) 1f else null
     ) {
         when (style) {
             AppDialogStyle.FullScreenPage -> AppDialogPage(
-                onDismiss = { latestDismiss() },
+                onDismiss = requestClose,
                 title = title,
                 subtitle = subtitle,
                 badge = badge,
@@ -140,7 +162,7 @@ fun AppDialog(
                 content = content
             )
             AppDialogStyle.Centered, AppDialogStyle.Alert -> AppDialogCard(
-                onDismiss = { latestDismiss() },
+                onDismiss = requestClose,
                 title = title,
                 subtitle = subtitle,
                 badge = badge,
@@ -189,7 +211,7 @@ fun SheetHandle(modifier: Modifier = Modifier) {
         modifier
             .fillMaxWidth()
             .background(colors.screenBg)
-            .padding(vertical = 8.dp),
+            .padding(vertical = 10.dp),
         contentAlignment = Alignment.Center
     ) {
         Box(
@@ -203,25 +225,48 @@ fun SheetHandle(modifier: Modifier = Modifier) {
 }
 
 /**
- * Reusable bottom-sheet modal shell: slides up from the bottom with a
- * smooth animation, rounded top corners and a drag handle. Height is
- * only as tall as the content needs, or [heightFraction] of the screen
- * when the modal needs (nearly) the full screen. Every modal in the app
- * goes through this shell or [AppDialog], so one design change here
- * changes them all.
+ * THE one reusable modal shell for the whole app (2026-12-18 redesign).
+ * Every modal — AppDialog and every custom dialog — goes through here, so
+ * they all behave the same:
+ * - slides up from the bottom, animated
+ * - height only as tall as the content needs (max 92% of screen), so
+ *   there is never a big empty area inside the sheet
+ * - drag the handle down to dismiss
+ * - tapping outside the sheet closes it
+ * - the background behind is NOT darkened; it is blurred instead
+ *   (Android 12+ blur-behind; older versions just get no dim)
  */
 @Composable
 fun BottomSheetDialog(
     onDismissRequest: () -> Unit,
     properties: DialogProperties = DialogProperties(usePlatformDefaultWidth = false),
-    heightFraction: Float? = 0.96f,
+    heightFraction: Float? = null,
+    closeSignal: Int = 0,
     content: @Composable () -> Unit
 ) {
     val colors = rememberAppColors()
+    val scope = rememberCoroutineScope()
+    val density = LocalDensity.current
+    val latestDismiss by rememberUpdatedState(onDismissRequest)
+    var closing by remember { mutableStateOf(false) }
     val transition = remember { MutableTransitionState(false) }
-    transition.targetState = true
+    transition.targetState = !closing
+    val dragOffset = remember { Animatable(0f) }
+
+    fun requestClose() {
+        if (closing) return
+        closing = true
+        scope.launch {
+            kotlinx.coroutines.delay(260)
+            latestDismiss()
+        }
+    }
+    LaunchedEffect(closeSignal) {
+        if (closeSignal > 0) requestClose()
+    }
+
     Dialog(
-        onDismissRequest = onDismissRequest,
+        onDismissRequest = { requestClose() },
         properties = DialogProperties(
             dismissOnBackPress = properties.dismissOnBackPress,
             dismissOnClickOutside = properties.dismissOnClickOutside,
@@ -229,7 +274,33 @@ fun BottomSheetDialog(
             decorFitsSystemWindows = false
         )
     ) {
-        Box(Modifier.fillMaxSize(), contentAlignment = Alignment.BottomCenter) {
+        // No dark dim behind the sheet — blur the background instead.
+        val view = LocalView.current
+        SideEffect {
+            val window = (view.parent as? DialogWindowProvider)?.window
+            if (window != null) {
+                window.setDimAmount(0f)
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                    window.addFlags(WindowManager.LayoutParams.FLAG_BLUR_BEHIND)
+                    val attrs = window.attributes
+                    attrs.blurBehindRadius = 20
+                    window.attributes = attrs
+                }
+            }
+        }
+        BoxWithConstraints(
+            Modifier
+                .fillMaxSize()
+                .clickable(
+                    interactionSource = remember { MutableInteractionSource() },
+                    indication = null
+                ) {
+                    if (properties.dismissOnClickOutside) requestClose()
+                },
+            contentAlignment = Alignment.BottomCenter
+        ) {
+            val fullScreen = (heightFraction ?: 0.92f) >= 1f
+            val maxSheetHeight = maxHeight * (heightFraction ?: 0.92f)
             AnimatedVisibility(
                 visibleState = transition,
                 enter = slideInVertically(
@@ -237,7 +308,8 @@ fun BottomSheetDialog(
                 ) { it } + fadeIn(tween(200)),
                 exit = slideOutVertically(tween(240)) { it } + fadeOut(tween(160))
             ) {
-                val sheetShape = RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp)
+                val sheetShape = if (fullScreen) RoundedCornerShape(0.dp)
+                    else RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp)
                 Surface(
                     shape = sheetShape,
                     color = colors.screenBg,
@@ -245,16 +317,56 @@ fun BottomSheetDialog(
                     modifier = Modifier
                         .fillMaxWidth()
                         .then(
-                            if (heightFraction != null) Modifier.fillMaxHeight(heightFraction)
-                            else Modifier
+                            if (fullScreen) Modifier.fillMaxHeight()
+                            else Modifier.heightIn(max = maxSheetHeight)
                         )
+                        .offset { androidx.compose.ui.unit.IntOffset(0, dragOffset.value.toInt()) }
+                        .clickable(
+                            interactionSource = remember { MutableInteractionSource() },
+                            indication = null
+                        ) { /* taps on the sheet itself never close it */ }
                 ) {
-                    Column(Modifier.clip(sheetShape)) {
-                        SheetHandle()
+                    Column(
+                        Modifier
+                            .clip(sheetShape)
+                            .then(if (fullScreen) Modifier.fillMaxHeight() else Modifier)
+                            .then(if (fullScreen) Modifier.statusBarsPadding() else Modifier)
+                    ) {
+                        SheetHandle(
+                            modifier = Modifier.pointerInput(Unit) {
+                                detectVerticalDragGestures(
+                                    onVerticalDrag = { change, dragAmount ->
+                                        change.consume()
+                                        scope.launch {
+                                            dragOffset.snapTo(
+                                                (dragOffset.value + dragAmount).coerceAtLeast(0f)
+                                            )
+                                        }
+                                    },
+                                    onDragEnd = {
+                                        val threshold = with(density) { 110.dp.toPx() }
+                                        scope.launch {
+                                            if (dragOffset.value > threshold) {
+                                                dragOffset.animateTo(
+                                                    dragOffset.value + with(density) { 600.dp.toPx() },
+                                                    tween(220)
+                                                )
+                                                latestDismiss()
+                                            } else {
+                                                dragOffset.animateTo(0f, tween(220))
+                                            }
+                                        }
+                                    },
+                                    onDragCancel = {
+                                        scope.launch { dragOffset.animateTo(0f, tween(220)) }
+                                    }
+                                )
+                            }
+                        )
                         Box(
-                            Modifier.then(
-                                if (heightFraction != null) Modifier.weight(1f) else Modifier
-                            )
+                            Modifier
+                                .fillMaxWidth()
+                                .then(if (fullScreen) Modifier.weight(1f) else Modifier)
                         ) { content() }
                     }
                 }
@@ -350,10 +462,21 @@ fun ModalHeader(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
+                    // Title shrinks instead of wrapping to a second line.
                     Text(
                         title,
-                        style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
+                        style = MaterialTheme.typography.titleMedium.copy(
+                            fontWeight = FontWeight.Bold,
+                            fontSize = when {
+                                title.length > 30 -> 13.sp
+                                title.length > 24 -> 14.5.sp
+                                title.length > 18 -> 15.5.sp
+                                else -> 16.sp
+                            }
+                        ),
                         color = colors.textPrimary,
+                        maxLines = 1,
+                        softWrap = false,
                         modifier = Modifier.weight(1f, fill = false)
                     )
                     if (badge != null) AppPill(badge)
@@ -429,13 +552,13 @@ private fun AppDialogPage(
     val dimens = rememberAppDimens()
     Surface(
         modifier = modifier
-            .fillMaxSize()
+            .fillMaxWidth()
             .then(if (testTag != null) Modifier.testTag(testTag) else Modifier),
         color = colors.screenBg
     ) {
         Column(
             Modifier
-                .fillMaxSize()
+                .fillMaxWidth()
                 .navigationBarsPadding()
                 .imePadding()
         ) {
@@ -455,8 +578,10 @@ private fun AppDialogPage(
                     modifier = Modifier
                         .widthIn(max = dimens.contentMaxWidth)
                         .fillMaxWidth()
-                        .fillMaxHeight()
-                        .then(if (scrollable) Modifier.verticalScroll(rememberScrollState()) else Modifier)
+                        .then(
+                            if (scrollable) Modifier.verticalScroll(rememberScrollState())
+                            else Modifier.fillMaxHeight()
+                        )
                         .padding(
                             horizontal = dimens.screenGutter,
                             vertical = percentHeight(0.018f).coerceIn(12.dp, 20.dp)
@@ -498,7 +623,7 @@ private fun AppDialogCard(
     val colors = rememberAppColors()
     val isBn = isBanglaUi()
     BoxWithConstraints(
-        Modifier.fillMaxSize().imePadding(),
+        Modifier.fillMaxWidth().imePadding(),
         contentAlignment = Alignment.BottomCenter
     ) {
         // Bottom sheet: full width (capped on tablets), height as needed.

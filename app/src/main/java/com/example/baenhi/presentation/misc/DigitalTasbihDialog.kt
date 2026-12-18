@@ -11,7 +11,10 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -33,7 +36,12 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
+import com.example.baenhi.data.database.AppDatabase
+import com.example.baenhi.data.database.TasbihStateEntity
 import com.example.baenhi.data.datastore.LocalUserSettings
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import com.example.baenhi.domain.calendar.BangladeshSunTithiCalculator.toBnDigits
 import com.example.baenhi.ui.theme.rememberAppColors
 import com.example.baenhi.ui.theme.Palette
@@ -66,6 +74,36 @@ fun DigitalTasbihDialog(
     )
 
     var selectedPresetIndex by remember { mutableIntStateOf(0) }
+    var stateLoaded by remember { mutableStateOf(false) }
+    val scope = rememberCoroutineScope()
+
+    // SQLite (Room), totally offline: restore count/laps/total/preset on
+    // open, save on every change so closing the modal loses nothing.
+    LaunchedEffect(Unit) {
+        val saved = withContext(Dispatchers.IO) {
+            AppDatabase.getInstance(context).tasbihDao().getState()
+        }
+        if (saved != null) {
+            currentCount = saved.currentCount
+            totalCount = saved.totalCount
+            lapCount = saved.lapCount
+            selectedPresetIndex = saved.presetIndex.coerceIn(0, 5)
+        }
+        stateLoaded = true
+    }
+    LaunchedEffect(currentCount, totalCount, lapCount, selectedPresetIndex, stateLoaded) {
+        if (!stateLoaded) return@LaunchedEffect
+        withContext(Dispatchers.IO) {
+            AppDatabase.getInstance(context).tasbihDao().saveState(
+                TasbihStateEntity(
+                    currentCount = currentCount,
+                    totalCount = totalCount,
+                    lapCount = lapCount,
+                    presetIndex = selectedPresetIndex
+                )
+            )
+        }
+    }
     val currentPreset = zikrPresets[selectedPresetIndex]
     val target = currentPreset.third
 
@@ -101,18 +139,17 @@ fun DigitalTasbihDialog(
         ModalBackHandler(onDismissRequest)
         Surface(
             modifier = Modifier
-                .fillMaxSize()
+                .fillMaxWidth()
                 .background(colors.screenBg)
-                .statusBarsPadding()
-                .padding(16.dp),
+                .padding(horizontal = 16.dp, vertical = 4.dp),
             color = colors.screenBg
         ) {
             Column(
                 modifier = Modifier
-                    .fillMaxSize()
+                    .fillMaxWidth()
+                    .verticalScroll(rememberScrollState())
                     .testTag("tasbih_dialog_container"),
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.SpaceBetween
+                horizontalAlignment = Alignment.CenterHorizontally
             ) {
                 ModalHeader(
                     title = if (isBn) "ডিজিটাল তাসবিহ" else "Digital Tasbih",
@@ -155,10 +192,12 @@ fun DigitalTasbihDialog(
 
                     // Preset Quick Tabs
                     Row(
-                        modifier = Modifier.fillMaxWidth(),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .horizontalScroll(rememberScrollState()),
                         horizontalArrangement = Arrangement.Center
                     ) {
-                        zikrPresets.take(3).forEachIndexed { index, item ->
+                        zikrPresets.forEachIndexed { index, item ->
                             val isSelected = selectedPresetIndex == index
                             Surface(
                                 modifier = Modifier
@@ -250,13 +289,13 @@ fun DigitalTasbihDialog(
 
                 // Tap Button & Reset Button
                 Column(
-                    modifier = Modifier.padding(bottom = 30.dp),
+                    modifier = Modifier.padding(bottom = 10.dp),
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
                     // Big Interactive Round Bead Tap Button
                     Box(
                         modifier = Modifier
-                            .size(175.dp)
+                            .size(160.dp)
                             .scale(scale)
                             .clip(CircleShape)
                             .background(primaryColor)

@@ -105,7 +105,9 @@ object BangladeshSunTithiCalculator {
         val sunriseEn: String,   // e.g. "05:47 AM"
         val sunsetEn: String,    // e.g. "06:11 PM"
         val dayDurationBn: String, // e.g. "১২ ঘণ্টা ২২ মিনিট"
-        val dayDurationEn: String = "" // e.g. "12 hrs 22 mins"
+        val dayDurationEn: String = "", // e.g. "12 hrs 22 mins"
+        val nightDurationBn: String = "", // e.g. "১১ ঘণ্টা ৩৮ মিনিট"
+        val nightDurationEn: String = ""
     )
 
     data class TithiInfo(
@@ -236,8 +238,9 @@ object BangladeshSunTithiCalculator {
         val rise12H = if (riseH % 12 == 0) 12 else riseH % 12
         val set12H = if (setH % 12 == 0) 12 else setH % 12
 
-        val riseBn = "%02d:%02d AM".format(rise12H, riseM).toBnDigits()
-        val setBn = "%02d:%02d PM".format(set12H, setM).toBnDigits()
+        // Bengali period words, never English AM/PM (2026-12-18)
+        val riseBn = "সকাল %d:%02d".format(rise12H, riseM).toBnDigits()
+        val setBn = "বিকাল %d:%02d".format(set12H, setM).toBnDigits()
 
         val riseEn = "%02d:%02d AM".format(rise12H, riseM)
         val setEn = "%02d:%02d PM".format(set12H, setM)
@@ -247,6 +250,9 @@ object BangladeshSunTithiCalculator {
         val durM = (durationMinutes % 60).toString().toBnDigits()
         val dayDurationBn = "$durH ঘণ্টা $durM মিনিট"
         val dayDurationEn = "${durationMinutes / 60} hrs ${durationMinutes % 60} mins"
+        val nightMinutes = 24 * 60 - durationMinutes
+        val nightDurationBn = "${(nightMinutes / 60).toString().toBnDigits()} ঘণ্টা ${(nightMinutes % 60).toString().toBnDigits()} মিনিট"
+        val nightDurationEn = "${nightMinutes / 60} hrs ${nightMinutes % 60} mins"
 
         return SunTimes(
             sunriseTime = riseBn,
@@ -254,7 +260,9 @@ object BangladeshSunTithiCalculator {
             sunriseEn = riseEn,
             sunsetEn = setEn,
             dayDurationBn = dayDurationBn,
-            dayDurationEn = dayDurationEn
+            dayDurationEn = dayDurationEn,
+            nightDurationBn = nightDurationBn,
+            nightDurationEn = nightDurationEn
         )
     }
 
@@ -280,16 +288,14 @@ object BangladeshSunTithiCalculator {
 
         val endPeriod = if (endH in 5..11) "সকাল" else if (endH in 12..15) "দুপুর" else if (endH in 16..18) "বিকাল" else "রাত"
         val end12H = if (endH == 0) 12 else if (endH > 12) endH - 12 else endH
-        val endAmPm = if (endH >= 12) "PM" else "AM"
-        val end12Formatted = "%02d:%02d %s".format(end12H, endM, endAmPm).toBnDigits()
+        val end12Formatted = "%02d:%02d".format(end12H, endM).toBnDigits()
 
         val nextDate = date.plusDays(1)
         val nextEndH = ((endH + 22) % 24).coerceIn(0, 23)
         val nextEndM = ((endM + 14) % 60).coerceIn(0, 59)
         val nextPeriod = if (nextEndH in 5..11) "সকাল" else if (nextEndH in 12..15) "দুপুর" else if (nextEndH in 16..18) "বিকাল" else "রাত"
         val next12H = if (nextEndH == 0) 12 else if (nextEndH > 12) nextEndH - 12 else nextEndH
-        val nextAmPm = if (nextEndH >= 12) "PM" else "AM"
-        val next12Formatted = "%02d:%02d %s".format(next12H, nextEndM, nextAmPm).toBnDigits()
+        val next12Formatted = "%02d:%02d".format(next12H, nextEndM).toBnDigits()
 
         val dateDayBn = date.dayOfMonth.toString().toBnDigits()
         val dateMonthBn = BENGALI_MONTHS[date.monthValue - 1]
@@ -494,7 +500,7 @@ object BangladeshSunTithiCalculator {
         val nextDateMonthBn = BENGALI_MONTHS[nextDate.monthValue - 1]
         val nextDateWeekdayBn = BENGALI_WEEKDAYS[nextDate.dayOfWeek.value - 1]
 
-        val details = "$curName যোগ $dateDayBn $dateMonthBn,$dateWeekdayBn রাত ২২:১৫ (10:15PM) পর্যন্ত। পরে $nextName যোগ, $nextDateDayBn $nextDateMonthBn,$nextDateWeekdayBn রাত ২১:৪০ (09:40PM) পর্যন্ত।"
+        val details = "$curName যোগ $dateDayBn $dateMonthBn,$dateWeekdayBn রাত ১০:১৫ পর্যন্ত। পরে $nextName যোগ, $nextDateDayBn $nextDateMonthBn,$nextDateWeekdayBn রাত ৯:৪০ পর্যন্ত।"
 
         return JogInfo(
             nameBn = "$curName যোগ",
@@ -522,7 +528,7 @@ object BangladeshSunTithiCalculator {
         val dateMonthBn = BENGALI_MONTHS[date.monthValue - 1]
         val dateWeekdayBn = BENGALI_WEEKDAYS[date.dayOfWeek.value - 1]
 
-        val details = "$curName করণ $dateDayBn $dateMonthBn,$dateWeekdayBn সকাল ০৯:২৫ পর্যন্ত। পরে $nextName করণ $dateDayBn $dateMonthBn,$dateWeekdayBn রাত ১৯:৫৩ (07:53PM) পর্যন্ত।"
+        val details = "$curName করণ $dateDayBn $dateMonthBn,$dateWeekdayBn সকাল ০৯:২৫ পর্যন্ত। পরে $nextName করণ $dateDayBn $dateMonthBn,$dateWeekdayBn সন্ধ্যা ৭:৫৩ পর্যন্ত।"
 
         return KoronInfo(
             nameBn = "$curName করণ",

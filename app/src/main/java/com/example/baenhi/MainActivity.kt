@@ -110,6 +110,11 @@ class MainActivity : ComponentActivity() {
         // only scheduled on BOOT_COMPLETED, so a fresh install never got alerts
         // until the phone rebooted.
         com.example.baenhi.notification.HolidayNotificationManager.scheduleDailyHolidayCheck(applicationContext)
+        // Event/task reminders: re-arm every future alarm on app open
+        // (covers reboot, app update and exact-alarm permission changes).
+        lifecycleScope.launch(Dispatchers.IO) {
+            com.example.baenhi.notification.EventReminderScheduler.rescheduleAll(applicationContext)
+        }
         requestNotificationPermissionOnce()
         if (intent?.getBooleanExtra("open_update_dialog", false) == true) {
             pendingOpenUpdateDialog = true

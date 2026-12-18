@@ -18,6 +18,7 @@ import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.animation.togetherWith
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -105,7 +106,8 @@ fun UniversalDateJumpDialog(
         onDismissRequest = onDismiss,
         title = if (isBn) "তারিখ নির্বাচন করুন" else "Select Date",
         subtitle = if (isBn) "যেকোনো দিনে লাফ দিন" else "Jump to any day",
-        style = AppDialogStyle.Centered,
+        style = AppDialogStyle.FullScreenPage,
+        scrollable = false,
         testTag = "dialog_universal_date_picker"
     ) {
         // 2. The 3 Options: বাংলা | ইংরেজি | হিজরি
@@ -123,7 +125,7 @@ fun UniversalDateJumpDialog(
                 val isSelected = selectedCalendar == index
                 Surface(
                     shape = RoundedCornerShape(10.dp),
-                    color = if (isSelected) colors.primary else Color.Transparent,
+                    color = if (isSelected) Palette.Red800 else Color.Transparent,
                     modifier = Modifier
                         .weight(1f)
                         .clickable {
@@ -272,6 +274,25 @@ fun UniversalDateJumpDialog(
                 else -> HijriCalendarEngine.MONTHS_BN
             }
 
+            androidx.compose.animation.AnimatedContent(
+                targetState = selectedCalendar,
+                transitionSpec = {
+                    (androidx.compose.animation.fadeIn(androidx.compose.animation.core.tween(280)) +
+                        androidx.compose.animation.slideInHorizontally(androidx.compose.animation.core.tween(280)) { it / 4 }) togetherWith
+                        (androidx.compose.animation.fadeOut(androidx.compose.animation.core.tween(280)) +
+                            androidx.compose.animation.slideOutHorizontally(androidx.compose.animation.core.tween(280)) { -it / 4 })
+                },
+                label = "calendarSwitch"
+            ) { calendar ->
+            val animatedMonths = when (calendar) {
+                0 -> BanglaCalendarEngine.MONTHS_BN
+                1 -> listOf(
+                    "জানুয়ারি", "ফেব্রুয়ারি", "মার্চ", "এপ্রিল",
+                    "মে", "জুন", "জুলাই", "আগস্ট",
+                    "সেপ্টেম্বর", "অক্টোবর", "নভেম্বর", "ডিসেম্বর"
+                )
+                else -> HijriCalendarEngine.MONTHS_BN
+            }
             Column(
                 modifier = Modifier.fillMaxWidth(),
                 verticalArrangement = Arrangement.spacedBy(8.dp)
@@ -283,13 +304,13 @@ fun UniversalDateJumpDialog(
                     ) {
                         for (col in 0 until 3) {
                             val monthIdx = row * 3 + col + 1
-                            val monthName = monthsList.getOrElse(monthIdx - 1) { "" }
+                            val monthName = animatedMonths.getOrElse(monthIdx - 1) { "" }
                             val isCurMonth = selectedMonth == monthIdx
 
                             Surface(
                                 shape = RoundedCornerShape(12.dp),
-                                color = if (isCurMonth) colors.primary else colors.screenBg,
-                                border = BorderStroke(1.dp, if (isCurMonth) colors.primary else colors.border),
+                                color = if (isCurMonth) Palette.Red800 else colors.cardBg,
+                                border = BorderStroke(1.dp, if (isCurMonth) Palette.Red800 else colors.border),
                                 modifier = Modifier
                                     .weight(1f)
                                     .clickable {
@@ -305,12 +326,13 @@ fun UniversalDateJumpDialog(
                                     textAlign = TextAlign.Center,
                                     maxLines = 1,
                                     overflow = TextOverflow.Ellipsis,
-                                    modifier = Modifier.padding(horizontal = 4.dp, vertical = 10.dp)
+                                    modifier = Modifier.padding(horizontal = 4.dp, vertical = 16.dp)
                                 )
                             }
                         }
                     }
                 }
+            }
             }
         }
     }
@@ -330,15 +352,12 @@ fun UniversalDateJumpDialog(
         }
         val gridState = rememberLazyGridState(initialFirstVisibleItemIndex = (initialScrollIndex - 6).coerceAtLeast(0))
 
-        BottomSheetDialog(onDismissRequest = { showYearGridDialog = false }, heightFraction = null) {
+        BottomSheetDialog(onDismissRequest = { showYearGridDialog = false }, heightFraction = 1f) {
             Surface(
                 shape = RoundedCornerShape(20.dp),
                 color = colors.cardBg,
                 border = BorderStroke(1.dp, colors.border),
-                modifier = Modifier
-                    .fillMaxWidth(0.88f)
-                    .height(380.dp)
-                    .padding(16.dp)
+                modifier = Modifier.fillMaxSize()
             ) {
                 Column(
                     modifier = Modifier
@@ -365,8 +384,8 @@ fun UniversalDateJumpDialog(
                             val isSelected = yearItem == curYear
                             Surface(
                                 shape = RoundedCornerShape(10.dp),
-                                color = if (isSelected) colors.primary else colors.screenBg,
-                                border = BorderStroke(1.dp, if (isSelected) colors.primary else colors.border),
+                                color = if (isSelected) Palette.Red800 else colors.cardBg,
+                                border = BorderStroke(1.dp, if (isSelected) Palette.Red800 else colors.border),
                                 modifier = Modifier.clickable {
                                     when (selectedCalendar) {
                                         0 -> banglaYear = yearItem
@@ -388,9 +407,6 @@ fun UniversalDateJumpDialog(
                         }
                     }
 
-                    TextButton(onClick = { showYearGridDialog = false }) {
-                        Text(if (isBn) "বাতিল" else "Cancel", color = colors.primary)
-                    }
                 }
             }
         }

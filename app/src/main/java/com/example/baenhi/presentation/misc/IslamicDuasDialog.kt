@@ -91,7 +91,8 @@ fun IslamicDuasDialog(
 
     BottomSheetDialog(
         onDismissRequest = onDismissRequest,
-        properties = DialogProperties(usePlatformDefaultWidth = false)
+        properties = DialogProperties(usePlatformDefaultWidth = false),
+        heightFraction = 1f
     ) {
         ModalBackHandler {
             if (currentTab == IslamicSectionTab.NIYATS && selectedNiyatId != null) {
@@ -105,8 +106,7 @@ fun IslamicDuasDialog(
         Surface(
             modifier = Modifier
                 .fillMaxSize()
-                .background(colors.screenBg)
-                .statusBarsPadding(),
+                .background(colors.screenBg),
             color = colors.screenBg
         ) {
             Column(
@@ -129,17 +129,6 @@ fun IslamicDuasDialog(
                             selectedDuaId = null
                         } else {
                             onDismissRequest()
-                        }
-                    },
-                    headerActions = {
-                        if ((currentTab == IslamicSectionTab.NIYATS && selectedNiyatId != null) ||
-                            (currentTab == IslamicSectionTab.DUAS && selectedDuaId != null)
-                        ) {
-                            ModalIconButton(
-                                icon = Icons.Default.Close,
-                                contentDescription = if (isBn) "বন্ধ করুন" else "Close",
-                                onClick = onDismissRequest
-                            )
                         }
                     }
                 )
@@ -722,19 +711,23 @@ private fun PrayerNiyatDetailView(
                 border = BorderStroke(1.dp, colors.divider)
             ) {
                 Column(modifier = Modifier.padding(16.dp)) {
+                    // Line 1: prayer name full width — never squeezed
+                    // into syllable-per-line wrapping (2026-12-18).
+                    Text(
+                        text = if (isBn) niyat.prayerNameBn else niyat.prayerNameEn,
+                        fontSize = 21.sp,
+                        lineHeight = 28.sp,
+                        fontWeight = FontWeight.ExtraBold,
+                        color = colors.textPrimary,
+                        modifier = Modifier.fillMaxWidth()
+                    )
+                    Spacer(modifier = Modifier.height(10.dp))
+                    // Line 2: rakah badge + English name.
                     Row(
                         modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(10.dp)
                     ) {
-                        Text(
-                            text = if (isBn) niyat.prayerNameBn else niyat.prayerNameEn,
-                            fontSize = 18.sp,
-                            fontWeight = FontWeight.Bold,
-                            color = colors.textPrimary,
-                            modifier = Modifier.weight(1f)
-                        )
-
                         Surface(
                             shape = RoundedCornerShape(8.dp),
                             color = primaryColor.copy(alpha = 0.15f),
@@ -742,20 +735,21 @@ private fun PrayerNiyatDetailView(
                         ) {
                             Text(
                                 text = if (isBn) niyat.rakatDescBn else niyat.categoryBn,
-                                fontSize = 12.sp,
+                                fontSize = 13.sp,
                                 fontWeight = FontWeight.Bold,
                                 color = primaryColor,
-                                modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
+                                maxLines = 1,
+                                softWrap = false,
+                                modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp)
                             )
                         }
+                        Text(
+                            text = if (isBn) niyat.prayerNameEn else niyat.prayerNameBn,
+                            fontSize = 14.sp,
+                            color = colors.textSecondary,
+                            modifier = Modifier.weight(1f)
+                        )
                     }
-
-                    Spacer(modifier = Modifier.height(4.dp))
-                    Text(
-                        text = if (isBn) niyat.prayerNameEn else niyat.prayerNameBn,
-                        fontSize = 13.sp,
-                        color = colors.textSecondary
-                    )
                 }
             }
         }
@@ -907,55 +901,58 @@ private fun PrayerNiyatDetailView(
             }
         }
 
-        // Bottom Previous / Next Prayer Navigation
+        // Bottom Previous / Next Prayer Navigation: full-width buttons
+        // with the full prayer name — never truncated (2026-12-18).
         item {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
+            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 if (currentIndex > 0) {
                     val prevPrayer = allNiyats[currentIndex - 1]
                     val prevName = if (isBn) prevPrayer.prayerNameBn else prevPrayer.prayerNameEn
                     OutlinedButton(
                         onClick = { onSelectPrayer(prevPrayer.id) },
-                        shape = RoundedCornerShape(10.dp),
-                        border = BorderStroke(1.dp, colors.divider)
+                        shape = RoundedCornerShape(14.dp),
+                        border = BorderStroke(1.dp, primaryColor.copy(alpha = 0.45f)),
+                        colors = ButtonDefaults.outlinedButtonColors(contentColor = primaryColor),
+                        modifier = Modifier.fillMaxWidth().heightIn(min = 54.dp)
                     ) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.ArrowBack,
                             contentDescription = null,
-                            modifier = Modifier.size(16.dp)
+                            modifier = Modifier.size(20.dp)
                         )
-                        Spacer(modifier = Modifier.width(4.dp))
+                        Spacer(modifier = Modifier.width(8.dp))
                         Text(
-                            text = prevName.take(12) + "...",
-                            fontSize = 12.sp,
-                            maxLines = 1
+                            text = if (isBn) "আগের নামাজ: $prevName" else "Previous: $prevName",
+                            fontSize = 15.sp,
+                            fontWeight = FontWeight.Bold,
+                            lineHeight = 21.sp
                         )
                     }
-                } else {
-                    Spacer(modifier = Modifier.width(8.dp))
                 }
 
                 if (currentIndex < allNiyats.size - 1) {
                     val nextPrayer = allNiyats[currentIndex + 1]
                     val nextName = if (isBn) nextPrayer.prayerNameBn else nextPrayer.prayerNameEn
-                    OutlinedButton(
+                    Button(
                         onClick = { onSelectPrayer(nextPrayer.id) },
-                        shape = RoundedCornerShape(10.dp),
-                        border = BorderStroke(1.dp, colors.divider)
+                        shape = RoundedCornerShape(14.dp),
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = primaryColor,
+                            contentColor = Palette.OnPrimary
+                        ),
+                        modifier = Modifier.fillMaxWidth().heightIn(min = 54.dp)
                     ) {
                         Text(
-                            text = nextName.take(12) + "...",
-                            fontSize = 12.sp,
-                            maxLines = 1
+                            text = if (isBn) "পরের নামাজ: $nextName" else "Next: $nextName",
+                            fontSize = 15.sp,
+                            fontWeight = FontWeight.Bold,
+                            lineHeight = 21.sp
                         )
-                        Spacer(modifier = Modifier.width(4.dp))
+                        Spacer(modifier = Modifier.width(8.dp))
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.ArrowForward,
                             contentDescription = null,
-                            modifier = Modifier.size(16.dp)
+                            modifier = Modifier.size(20.dp)
                         )
                     }
                 }

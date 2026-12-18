@@ -2,12 +2,19 @@ package com.example.baenhi.presentation.calendar
 
 import androidx.compose.animation.*
 import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.basicMarquee
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -49,7 +56,7 @@ import java.time.LocalDate
  * Bangla Calendar Screen (Matches Image 2)
  * Unified view showing Bangla, English, and Hijri dates together with no extra tabs.
  */
-@OptIn(ExperimentalMaterial3Api::class)
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalFoundationApi::class)
 @Composable
 fun BanglaCalendarScreen(
     viewModel: CalendarViewModel,
@@ -190,67 +197,42 @@ fun BanglaCalendarScreen(
 
                     Spacer(Modifier.height(14.dp))
 
-                    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                        // Segmented toggle: বাংলা / হিজরি / ইংরেজি
-                        Surface(shape = RoundedCornerShape(50), color = colors.headerBg) {
-                            Row(Modifier.padding(4.dp), horizontalArrangement = Arrangement.spacedBy(2.dp)) {
-                                CalendarTogglePill(
-                                    label = if (isBn) "বাংলা" else "Bangla", selected = showBangla,
-                                    testTag = "toggle_bangla_calendar"
-                                ) {
-                                    if (!(showBangla && !showEnglish && !showHijri)) showBangla = !showBangla
-                                }
-                                CalendarTogglePill(
-                                    label = if (isBn) "হিজরি" else "Hijri", selected = showHijri,
-                                    testTag = "toggle_hijri_calendar"
-                                ) {
-                                    if (!(showHijri && !showEnglish && !showBangla)) showHijri = !showHijri
-                                }
-                                CalendarTogglePill(
-                                    label = if (isBn) "ইংরেজি" else "English", selected = showEnglish,
-                                    testTag = "toggle_english_calendar"
-                                ) {
-                                    if (!(showEnglish && !showBangla && !showHijri)) showEnglish = !showEnglish
-                                }
-                            }
-                        }
-
-                        Spacer(Modifier.weight(1f))
-
-                        // Today + date jump in one pill button.
-                        Surface(
-                            shape = RoundedCornerShape(50),
-                            color = colors.primaryPillBg,
-                            border = BorderStroke(1.dp, colors.primary.copy(alpha = 0.45f)),
-                            modifier = Modifier
-                                .clickable { viewModel.goToToday() }
-                                .testTag("btn_calendar_today")
+                    // Four equal buttons: বাংলা / হিজরি / ইংরেজি / আজ.
+                    // The আজ button merges the old Today pill + calendar
+                    // picker into one icon with today's date inside it:
+                    // tap = go to today, long-press = pick any date.
+                    // All four jelly-bounce on press.
+                    Row(
+                        Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        CalendarTogglePill(
+                            label = if (isBn) "বাংলা" else "Bangla", selected = showBangla,
+                            testTag = "toggle_bangla_calendar",
+                            modifier = Modifier.weight(1f)
                         ) {
-                            Row(
-                                modifier = Modifier.padding(horizontal = 14.dp, vertical = 9.dp),
-                                verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.spacedBy(7.dp)
-                            ) {
-                                Icon(
-                                    imageVector = Icons.Filled.CalendarMonth,
-                                    contentDescription = null,
-                                    tint = colors.primary,
-                                    modifier = Modifier.size(18.dp)
-                                )
-                                Text(
-                                    text = if (isBn) "আজ" else "Today",
-                                    fontSize = 13.sp,
-                                    fontWeight = FontWeight.Bold,
-                                    color = colors.primary
-                                )
-                            }
+                            if (!(showBangla && !showEnglish && !showHijri)) showBangla = !showBangla
                         }
-                        Spacer(Modifier.width(8.dp))
-                        CalendarNavButton(
-                            icon = Icons.Filled.CalendarMonth,
-                            description = if (isBn) "তারিখ বাছুন" else "Pick Date",
-                            testTag = "btn_calendar_date_picker",
-                            onClick = { showDatePickerDialog = true }
+                        CalendarTogglePill(
+                            label = if (isBn) "হিজরি" else "Hijri", selected = showHijri,
+                            testTag = "toggle_hijri_calendar",
+                            modifier = Modifier.weight(1f)
+                        ) {
+                            if (!(showHijri && !showEnglish && !showBangla)) showHijri = !showHijri
+                        }
+                        CalendarTogglePill(
+                            label = if (isBn) "ইংরেজি" else "English", selected = showEnglish,
+                            testTag = "toggle_english_calendar",
+                            modifier = Modifier.weight(1f)
+                        ) {
+                            if (!(showEnglish && !showBangla && !showHijri)) showEnglish = !showEnglish
+                        }
+                        TodayCalendarButton(
+                            isBn = isBn,
+                            modifier = Modifier.weight(1f),
+                            onToday = { viewModel.goToToday() },
+                            onPickDate = { showDatePickerDialog = true }
                         )
                     }
                 }
@@ -519,7 +501,13 @@ fun BanglaCalendarScreen(
                                                             fontWeight = FontWeight.Bold,
                                                             color = if (cell.isHoliday) colors.fridayColor else colors.textSecondary,
                                                             maxLines = 1,
-                                                            softWrap = false
+                                                            softWrap = false,
+                                                            // Long occasion names marquee-scroll
+                                                            // instead of being cut off (2026-12-18).
+                                                            modifier = Modifier
+                                                                .fillMaxWidth()
+                                                                .padding(horizontal = 2.dp)
+                                                                .basicMarquee(iterations = Int.MAX_VALUE, initialDelayMillis = 1500)
                                                         )
                                                     }
                                                 }
@@ -624,31 +612,121 @@ fun BanglaCalendarScreen(
                         HorizontalDivider(color = colors.divider, thickness = 0.8.dp)
                         Spacer(modifier = Modifier.height(10.dp))
 
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.SpaceBetween
+                        // Two big modern lines (2026-12-18): sun times as
+                        // two tiles, then the tithi as one wide bar.
+                        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                            InsightTile(
+                                icon = "🌅",
+                                label = if (isBn) "সূর্যোদয়" else "Sunrise",
+                                value = if (isBn) sunTimes.sunriseTime else sunTimes.sunriseEn,
+                                modifier = Modifier.weight(1f)
+                            )
+                            InsightTile(
+                                icon = "🌇",
+                                label = if (isBn) "সূর্যাস্ত" else "Sunset",
+                                value = if (isBn) sunTimes.sunsetTime else sunTimes.sunsetEn,
+                                modifier = Modifier.weight(1f)
+                            )
+                        }
+                        Spacer(modifier = Modifier.height(10.dp))
+                        Surface(
+                            shape = RoundedCornerShape(16.dp),
+                            color = colors.primary.copy(alpha = 0.08f),
+                            border = BorderStroke(1.dp, colors.primary.copy(alpha = 0.30f)),
+                            modifier = Modifier.fillMaxWidth()
                         ) {
-                            Column {
-                                Text(if (isBn) "সূর্যোদয় ও সূর্যাস্ত" else "Sunrise & sunset", fontSize = 11.5.sp, color = colors.textSecondary)
+                            Box {
                                 Text(
-                                    if (isBn) "ভোর ${sunTimes.sunriseTime} - সন্ধ্যা ${sunTimes.sunsetTime}" else "${sunTimes.sunriseEn} - ${sunTimes.sunsetEn}",
-                                    fontSize = 13.sp,
-                                    fontWeight = FontWeight.SemiBold,
-                                    color = colors.textPrimary
+                                    tithiInfo.moonPhaseIcon,
+                                    fontSize = 64.sp,
+                                    color = colors.primary.copy(alpha = 0.10f),
+                                    modifier = Modifier.align(Alignment.CenterEnd)
                                 )
-                            }
-                            Column(horizontalAlignment = Alignment.End) {
-                                Text(if (isBn) "তিথি ও পক্ষ" else "Tithi & paksha", fontSize = 11.5.sp, color = colors.textSecondary)
-                                Text(
-                                    "${tithiInfo.nameBn} (${tithiInfo.pakshaBn})",
-                                    fontSize = 13.sp,
-                                    fontWeight = FontWeight.SemiBold,
-                                    color = colors.primary
-                                )
+                                Row(
+                                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 14.dp),
+                                    verticalAlignment = Alignment.CenterVertically
+                                ) {
+                                    Text(tithiInfo.moonPhaseIcon, fontSize = 32.sp)
+                                    Spacer(modifier = Modifier.width(12.dp))
+                                    Column {
+                                        Text(
+                                            if (isBn) "তিথি ও পক্ষ" else "Tithi & paksha",
+                                            fontSize = 13.sp,
+                                            fontWeight = FontWeight.SemiBold,
+                                            color = colors.textSecondary
+                                        )
+                                        Text(
+                                            "${tithiInfo.nameBn} (${tithiInfo.pakshaBn})",
+                                            fontSize = 20.sp,
+                                            fontWeight = FontWeight.ExtraBold,
+                                            color = colors.primary,
+                                            maxLines = 1
+                                        )
+                                    }
+                                    Spacer(modifier = Modifier.weight(1f))
+                                    Column(horizontalAlignment = Alignment.End) {
+                                        Text(
+                                            if (isBn) "দিবাভাগ" else "Day length",
+                                            fontSize = 13.sp,
+                                            fontWeight = FontWeight.SemiBold,
+                                            color = colors.textSecondary
+                                        )
+                                        Text(
+                                            if (isBn) sunTimes.dayDurationBn else sunTimes.dayDurationEn,
+                                            fontSize = 16.sp,
+                                            fontWeight = FontWeight.Bold,
+                                            color = colors.textPrimary,
+                                            maxLines = 1
+                                        )
+                                    }
+                                }
                             }
                         }
                     }
                 }
+            }
+        }
+    }
+}
+
+/** Big sun-time tile in the selected-date insight card. */
+@Composable
+private fun InsightTile(icon: String, label: String, value: String, modifier: Modifier = Modifier) {
+    val colors = rememberAppColors()
+    Surface(
+        shape = RoundedCornerShape(16.dp),
+        color = colors.cardBg,
+        border = BorderStroke(1.dp, colors.border),
+        modifier = modifier
+    ) {
+        Box {
+            Text(
+                icon,
+                fontSize = 56.sp,
+                color = colors.primary.copy(alpha = 0.10f),
+                modifier = Modifier.align(Alignment.BottomEnd)
+            )
+            Column(
+                Modifier.padding(horizontal = 14.dp, vertical = 12.dp),
+                verticalArrangement = Arrangement.spacedBy(3.dp)
+            ) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text(icon, fontSize = 22.sp)
+                    Spacer(modifier = Modifier.width(7.dp))
+                    Text(
+                        label,
+                        fontSize = 14.sp,
+                        fontWeight = FontWeight.SemiBold,
+                        color = colors.textSecondary
+                    )
+                }
+                Text(
+                    value,
+                    fontSize = 19.sp,
+                    fontWeight = FontWeight.ExtraBold,
+                    color = colors.textPrimary,
+                    maxLines = 1
+                )
             }
         }
     }
@@ -803,11 +881,12 @@ private fun CalendarTogglePill(
     label: String,
     selected: Boolean,
     testTag: String,
+    modifier: Modifier = Modifier,
     onClick: () -> Unit
 ) {
     val colors = rememberAppColors()
     val bg by animateColorAsState(
-        targetValue = if (selected) colors.primary else Color.Transparent,
+        targetValue = if (selected) colors.primary else colors.headerBg,
         animationSpec = tween(220),
         label = "toggleBg"
     )
@@ -816,20 +895,115 @@ private fun CalendarTogglePill(
         animationSpec = tween(220),
         label = "toggleFg"
     )
+    val interaction = remember { MutableInteractionSource() }
+    val pressed by interaction.collectIsPressedAsState()
+    val scale by animateFloatAsState(
+        targetValue = if (pressed) 0.88f else 1f,
+        animationSpec = spring(dampingRatio = 0.32f, stiffness = Spring.StiffnessMediumLow),
+        label = "jellyScale"
+    )
     Surface(
         shape = RoundedCornerShape(50),
         color = bg,
-        border = if (selected) BorderStroke(1.dp, colors.border) else null,
-        modifier = Modifier
-            .clickable(onClick = onClick)
+        border = BorderStroke(1.dp, colors.border),
+        modifier = modifier
+            .height(48.dp)
+            .graphicsLayer {
+                scaleX = scale
+                scaleY = if (pressed) 0.92f else scale
+            }
+            .clickable(interactionSource = interaction, indication = null, onClick = onClick)
             .testTag(testTag)
     ) {
-        Text(
-            text = label,
-            fontSize = 12.5.sp,
-            fontWeight = FontWeight.Bold,
-            color = fg,
-            modifier = Modifier.padding(horizontal = 15.dp, vertical = 9.dp)
-        )
+        Box(contentAlignment = Alignment.Center) {
+            Text(
+                text = label,
+                fontSize = 14.sp,
+                fontWeight = FontWeight.Bold,
+                color = fg,
+                maxLines = 1
+            )
+        }
+    }
+}
+
+/**
+ * Merged Today + date-picker button (2026-12-18): one calendar icon with
+ * today's date number inside it. Tap goes to today, long-press opens the
+ * date-jump picker. Jelly-bounces on press like the toggle pills.
+ */
+@OptIn(ExperimentalFoundationApi::class)
+@Composable
+private fun TodayCalendarButton(
+    isBn: Boolean,
+    modifier: Modifier = Modifier,
+    onToday: () -> Unit,
+    onPickDate: () -> Unit
+) {
+    val colors = rememberAppColors()
+    val today = LocalDate.now()
+    val interaction = remember { MutableInteractionSource() }
+    val pressed by interaction.collectIsPressedAsState()
+    val scale by animateFloatAsState(
+        targetValue = if (pressed) 0.88f else 1f,
+        animationSpec = spring(dampingRatio = 0.32f, stiffness = Spring.StiffnessMediumLow),
+        label = "jellyScaleToday"
+    )
+    Surface(
+        shape = RoundedCornerShape(50),
+        color = colors.primaryPillBg,
+        border = BorderStroke(1.dp, colors.primary.copy(alpha = 0.45f)),
+        modifier = modifier
+            .height(48.dp)
+            .graphicsLayer {
+                scaleX = scale
+                scaleY = if (pressed) 0.92f else scale
+            }
+            .combinedClickable(
+                interactionSource = interaction,
+                indication = null,
+                onClick = onToday,
+                onLongClick = onPickDate
+            )
+            .testTag("btn_calendar_today")
+    ) {
+        Row(
+            modifier = Modifier.fillMaxSize(),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.Center
+        ) {
+            // Calendar icon with today's date inside.
+            Surface(
+                shape = RoundedCornerShape(6.dp),
+                color = colors.cardBg,
+                border = BorderStroke(1.5.dp, colors.primary),
+                modifier = Modifier.size(27.dp)
+            ) {
+                Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                    Box(
+                        Modifier
+                            .fillMaxWidth()
+                            .height(7.dp)
+                            .background(colors.primary)
+                    )
+                    Text(
+                        text = NumberUtils.formatNumber(today.dayOfMonth, isBn),
+                        fontSize = 12.sp,
+                        lineHeight = 13.sp,
+                        fontWeight = FontWeight.ExtraBold,
+                        color = colors.primary,
+                        maxLines = 1
+                    )
+                }
+            }
+            Spacer(Modifier.width(7.dp))
+            Text(
+                text = if (isBn) "আজ" else "Today",
+                fontSize = 14.sp,
+                fontWeight = FontWeight.Bold,
+                color = colors.primary,
+                maxLines = 1
+            )
+        }
     }
 }

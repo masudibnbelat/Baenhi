@@ -10,6 +10,8 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.ui.draw.clip
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -128,8 +130,8 @@ fun FullScreenHolidaysDialog(
             OutlinedTextField(
                 value = searchQuery,
                 onValueChange = { searchQuery = it },
-                placeholder = { Text(if (isBn) "ছুটির নাম দিয়ে খুঁজুন..." else "Search holidays...", fontSize = 13.5.sp) },
-                leadingIcon = { Icon(Icons.Default.Search, contentDescription = null, tint = colors.textSecondary) },
+                placeholder = { Text(if (isBn) "ছুটির নাম দিয়ে খুঁজুন..." else "Search holidays...", fontSize = 13.sp) },
+                leadingIcon = { Icon(Icons.Default.Search, contentDescription = null, tint = colors.textSecondary, modifier = Modifier.size(20.dp)) },
                 trailingIcon = {
                     if (searchQuery.isNotEmpty()) {
                         IconButton(onClick = { searchQuery = "" }) {
@@ -145,10 +147,19 @@ fun FullScreenHolidaysDialog(
                     focusedContainerColor = colors.cardBg,
                     unfocusedContainerColor = colors.cardBg
                 ),
-                modifier = Modifier.fillMaxWidth()
+                modifier = Modifier.fillMaxWidth().height(48.dp)
             )
-            Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                listOf(2025, 2026, 2027).forEach { yr ->
+            // Years auto-generated: 5 years back to 100 years ahead,
+            // always relative to the current year (2026-12-18).
+            val currentYear = today.year
+            val years = remember(currentYear) { (currentYear - 5)..(currentYear + 100) }
+            LazyRow(
+                state = rememberLazyListState(
+                    initialFirstVisibleItemIndex = (selectedYear - years.first - 1).coerceAtLeast(0)
+                ),
+                horizontalArrangement = Arrangement.spacedBy(6.dp)
+            ) {
+                items(years.toList()) { yr ->
                     val isYrSelected = selectedYear == yr
                     Surface(
                         shape = RoundedCornerShape(10.dp),
@@ -360,7 +371,11 @@ fun FullScreenHolidaysDialog(
                                 Text(
                                     text = when {
                                         isCurrentDay -> if (isBn) "🎉 আজকের ছুটি!" else "🎉 Today!"
-                                        isPast -> if (isBn) "ছুটি শেষ (অতিক্রান্ত)" else "Past holiday"
+                                        isPast -> when (holiday.type) {
+                                            HolidayType.NATIONAL -> if (isBn) "জাতীয় দিবস" else "National day"
+                                            HolidayType.RELIGIOUS -> if (isBn) "ধর্মীয় উৎসব" else "Religious festival"
+                                            HolidayType.OBSERVANCE -> if (isBn) "বিশেষ পালনীয়" else "Observance"
+                                        }
                                         else -> if (isBn) "আসন্ন (আর ${num(daysRemaining.toInt())} দিন)" else "Upcoming (${daysRemaining.toInt()} days)"
                                     },
                                     fontSize = 11.5.sp,
@@ -466,17 +481,21 @@ fun FullScreenHolidaysDialog(
                                 color = colors.textSecondary,
                                 softWrap = true
                             )
-                            Text(
-                                text = when (holiday.type) {
-                                    HolidayType.NATIONAL -> if (isBn) "জাতীয় দিবস" else "National day"
-                                    HolidayType.RELIGIOUS -> if (isBn) "ধর্মীয় উৎসব" else "Religious festival"
-                                    HolidayType.OBSERVANCE -> if (isBn) "বিশেষ পালনীয়" else "Observance"
-                                },
-                                fontSize = 12.sp,
-                                fontWeight = FontWeight.SemiBold,
-                                color = accentColor,
-                                softWrap = true
-                            )
+                            // Type label moved into the top badge for past
+                            // holidays (2026-12-18), so it is not repeated here.
+                            if (!isPast) {
+                                Text(
+                                    text = when (holiday.type) {
+                                        HolidayType.NATIONAL -> if (isBn) "জাতীয় দিবস" else "National day"
+                                        HolidayType.RELIGIOUS -> if (isBn) "ধর্মীয় উৎসব" else "Religious festival"
+                                        HolidayType.OBSERVANCE -> if (isBn) "বিশেষ পালনীয়" else "Observance"
+                                    },
+                                    fontSize = 12.sp,
+                                    fontWeight = FontWeight.SemiBold,
+                                    color = accentColor,
+                                    softWrap = true
+                                )
+                            }
                         }
                     }
                 }

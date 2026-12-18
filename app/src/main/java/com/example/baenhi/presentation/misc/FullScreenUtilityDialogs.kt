@@ -121,17 +121,18 @@ fun FullScreenDateDiffDialog(
 
     BottomSheetDialog(
         onDismissRequest = onDismiss,
-        properties = DialogProperties(usePlatformDefaultWidth = false)
+        properties = DialogProperties(usePlatformDefaultWidth = false),
+        heightFraction = 1f
     ) {
         ModalBackHandler(onDismiss)
         Surface(
             modifier = Modifier
-                .fillMaxSize()
+                .fillMaxWidth()
                 .statusBarsPadding()
                 .navigationBarsPadding(),
             color = colors.screenBg
         ) {
-            Column(modifier = Modifier.fillMaxSize()) {
+            Column(modifier = Modifier.fillMaxWidth()) {
                 ModalHeader(
                     title = if (isBn) "তারিখ পার্থক্য ক্যালকুলেটর" else "Date Difference Calculator",
                     subtitle = if (isBn) "যেকোনো দুটি তারিখের মধ্যকার নিখুঁত ব্যবধান, দিন, সপ্তাহ ও কর্মদিবসের হিসাব" else "Accurate duration, breakdown, weeks and business days between dates",
@@ -142,7 +143,7 @@ fun FullScreenDateDiffDialog(
                 LazyColumn(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .weight(1f)
+                        .weight(1f, fill = false)
                         .padding(horizontal = com.example.baenhi.ui.theme.percentWidth(0.045f).coerceIn(14.dp, 32.dp)),
                     contentPadding = PaddingValues(top = 12.dp, bottom = 16.dp),
                     verticalArrangement = Arrangement.spacedBy(14.dp)
@@ -402,17 +403,18 @@ fun FullScreenZakatCalculatorDialog(
 
     BottomSheetDialog(
         onDismissRequest = onDismiss,
-        properties = DialogProperties(usePlatformDefaultWidth = false)
+        properties = DialogProperties(usePlatformDefaultWidth = false),
+        heightFraction = 1f
     ) {
         ModalBackHandler(onDismiss)
         Surface(
             modifier = Modifier
-                .fillMaxSize()
+                .fillMaxWidth()
                 .statusBarsPadding()
                 .navigationBarsPadding(),
             color = colors.screenBg
         ) {
-            Column(modifier = Modifier.fillMaxSize()) {
+            Column(modifier = Modifier.fillMaxWidth()) {
                 ModalHeader(
                     title = if (isBn) "যাকাত ক্যালকুলেটর" else "Zakat Calculator",
                     subtitle = if (isBn) "ইসলামি শরীয়ত মোতাবেক নিসাব ও ২.৫% প্রদেয় যাকাত হিসাব" else "Islamic Nisab assessment and 2.5% Zakat calculation",
@@ -423,7 +425,7 @@ fun FullScreenZakatCalculatorDialog(
                 LazyColumn(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .weight(1f)
+                        .weight(1f, fill = false)
                         .padding(horizontal = com.example.baenhi.ui.theme.percentWidth(0.045f).coerceIn(14.dp, 32.dp)),
                     contentPadding = PaddingValues(top = 12.dp, bottom = 16.dp),
                     verticalArrangement = Arrangement.spacedBy(14.dp)
@@ -733,17 +735,18 @@ fun FullScreenDayCountDialog(
 
     BottomSheetDialog(
         onDismissRequest = onDismiss,
-        properties = DialogProperties(usePlatformDefaultWidth = false)
+        properties = DialogProperties(usePlatformDefaultWidth = false),
+        heightFraction = 1f
     ) {
         ModalBackHandler(onDismiss)
         Surface(
             modifier = Modifier
-                .fillMaxSize()
+                .fillMaxWidth()
                 .statusBarsPadding()
                 .navigationBarsPadding(),
             color = colors.screenBg
         ) {
-            Column(modifier = Modifier.fillMaxSize()) {
+            Column(modifier = Modifier.fillMaxWidth()) {
                 ModalHeader(
                     title = if (isBn) "চলতি বছর ও দিন গণনা" else "Year Day Counter & Timeline",
                     subtitle = if (isBn) "বছরের অগ্রগতি, ঋতু পরিবর্তন এবং আসন্ন প্রধান উৎসবসমূহের কাউন্টডাউন" else "Year progress, season tracking, and festival countdowns",
@@ -754,7 +757,7 @@ fun FullScreenDayCountDialog(
                 LazyColumn(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .weight(1f)
+                        .weight(1f, fill = false)
                         .padding(horizontal = com.example.baenhi.ui.theme.percentWidth(0.045f).coerceIn(14.dp, 32.dp)),
                     contentPadding = PaddingValues(top = 12.dp, bottom = 16.dp),
                     verticalArrangement = Arrangement.spacedBy(14.dp)
@@ -1037,17 +1040,18 @@ fun FullScreenCompassDialog(
 
     BottomSheetDialog(
         onDismissRequest = onDismiss,
-        properties = DialogProperties(usePlatformDefaultWidth = false)
+        properties = DialogProperties(usePlatformDefaultWidth = false),
+        heightFraction = 1f
     ) {
         ModalBackHandler(onDismiss)
         Surface(
             modifier = Modifier
-                .fillMaxSize()
+                .fillMaxWidth()
                 .statusBarsPadding()
                 .navigationBarsPadding(),
             color = colors.screenBg
         ) {
-            Column(modifier = Modifier.fillMaxSize()) {
+            Column(modifier = Modifier.fillMaxWidth()) {
                 ModalHeader(
                     title = if (isBn) "ক্বিবলা ও ডিজিটাল দিক নির্ণয়" else "Qibla & Compass Direction",
                     subtitle = if (isBn) "বাংলাদেশ থেকে পবিত্র কাবা শরীফের সঠিক দিক ও ডিজিটাল কম্পাস" else "Live compass and accurate Qibla direction towards Holy Kaaba",
@@ -1058,7 +1062,7 @@ fun FullScreenCompassDialog(
                 LazyColumn(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .weight(1f)
+                        .weight(1f, fill = false)
                         .padding(horizontal = com.example.baenhi.ui.theme.percentWidth(0.045f).coerceIn(14.dp, 32.dp)),
                     contentPadding = PaddingValues(top = 16.dp, bottom = 16.dp),
                     horizontalAlignment = Alignment.CenterHorizontally,

@@ -127,18 +127,19 @@ fun FullScreenWorldClockDialog(
         properties = DialogProperties(
             usePlatformDefaultWidth = false,
             decorFitsSystemWindows = false
-        )
+        ),
+        heightFraction = 1f
     ) {
         ModalBackHandler(onDismiss)
         Surface(
             modifier = Modifier
-                .fillMaxSize()
+                .fillMaxWidth()
                 .testTag("full_screen_world_clock_dialog"),
             color = colors.screenBg
         ) {
             Column(
                 modifier = Modifier
-                    .fillMaxSize()
+                    .fillMaxWidth()
                     .statusBarsPadding()
                     .navigationBarsPadding()
             ) {
@@ -217,7 +218,7 @@ fun FullScreenWorldClockDialog(
                 LazyColumn(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .weight(1f)
+                        .weight(1f, fill = false)
                         .padding(horizontal = com.example.baenhi.ui.theme.percentWidth(0.045f).coerceIn(14.dp, 32.dp)),
                     verticalArrangement = Arrangement.spacedBy(10.dp),
                     contentPadding = PaddingValues(bottom = 20.dp)
@@ -282,7 +283,7 @@ fun FullScreenWorldClockDialog(
                     onValueChange = { searchQuery = it },
                     placeholder = { Text(if (isBn) "শহর বা দেশ খুঁজুন..." else "Search city or country...") },
                     leadingIcon = { Icon(Icons.Default.Search, contentDescription = null) },
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier.fillMaxWidth().height(48.dp),
                     singleLine = true,
                     shape = RoundedCornerShape(10.dp)
                 )

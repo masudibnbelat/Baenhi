@@ -263,7 +263,7 @@ fun MiscScreen(
                 )
                 OutlinedTextField(
                     value = query, onValueChange = { query = it }, singleLine = true,
-                    modifier = Modifier.fillMaxWidth().padding(horizontal = dimens.screenGutter).testTag("tool_search"),
+                    modifier = Modifier.fillMaxWidth().height(48.dp).padding(horizontal = dimens.screenGutter).testTag("tool_search"),
                     shape = AppShape.card,
                     placeholder = { Text(if (isBn) "টুল খুঁজুন" else "Search tools") },
                     leadingIcon = { Icon(Icons.Filled.Search, null) },

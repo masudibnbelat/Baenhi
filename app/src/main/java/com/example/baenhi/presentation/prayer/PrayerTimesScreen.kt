@@ -13,6 +13,7 @@ import androidx.compose.material.icons.filled.*
 import androidx.compose.material.icons.outlined.Notifications
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -111,11 +112,22 @@ fun PrayerTimesScreen(
     }
 
 
+    var prayerShown by remember { mutableStateOf(false) }
+    LaunchedEffect(Unit) { prayerShown = true }
+    val prayerProgress by androidx.compose.animation.core.animateFloatAsState(
+        targetValue = if (prayerShown) 1f else 0f,
+        animationSpec = androidx.compose.animation.core.tween(450),
+        label = "prayerEntrance"
+    )
     Column(
         modifier = modifier
             .fillMaxSize()
             .background(colors.screenBg)
             .statusBarsPadding()
+            .graphicsLayer {
+                alpha = prayerProgress
+                translationY = (1f - prayerProgress) * 36f
+            }
             .testTag("prayer_times_screen")
     ) {
         LazyColumn(

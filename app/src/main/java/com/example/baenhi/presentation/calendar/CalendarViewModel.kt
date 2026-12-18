@@ -306,7 +306,7 @@ class CalendarViewModel(private val repository: AppRepository) : ViewModel() {
         }
     }
 
-    fun addEvent(title: String, description: String, timeString: String) {
+    fun addEvent(title: String, description: String, timeString: String, reminderMinutesBefore: Int = 0) {
         viewModelScope.launch {
             val date = _selectedDate.value.toString()
             repository.insertEvent(
@@ -314,7 +314,8 @@ class CalendarViewModel(private val repository: AppRepository) : ViewModel() {
                     dateString = date,
                     title = title,
                     description = description,
-                    timeString = timeString
+                    timeString = timeString,
+                    reminderMinutesBefore = reminderMinutesBefore
                 )
             )
         }

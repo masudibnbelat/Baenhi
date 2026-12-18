@@ -1,16 +1,24 @@
 package com.example.baenhi.presentation.home
 
+import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
+import androidx.compose.foundation.basicMarquee
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -19,13 +27,16 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.example.baenhi.domain.calendar.BangladeshSunTithiCalculator
 import com.example.baenhi.domain.calendar.PanjikaData
 import com.example.baenhi.domain.calendar.UpcomingEvents
 import com.example.baenhi.presentation.common.SectionHeader
+import com.example.baenhi.ui.theme.AppShape
 import com.example.baenhi.ui.theme.rememberAppColors
 import com.example.baenhi.ui.theme.rememberAppDimens
 import com.example.baenhi.utils.NumberUtils
@@ -37,6 +48,7 @@ import java.time.temporal.ChronoUnit
  * today's tithi/nakshatra/yoga/karana cards, next Purnima/Amavasya/
  * Ekadashi/Eclipse pills, and upcoming puja/utsab/dibosh cards.
  */
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun HomePanjikaSections(
     isBn: Boolean,
@@ -48,9 +60,6 @@ fun HomePanjikaSections(
     val colors = rememberAppColors()
     val gutter = rememberAppDimens().screenGutter
     val today = remember { LocalDate.now() }
-    val daily = remember(today, district) {
-        BangladeshSunTithiCalculator.calculateDailyPanjika(today, district)
-    }
     val nextPills = remember(today) {
         listOf(
             Triple("🌕", if (isBn) "পূর্ণিমা" else "Purnima", PanjikaData.daysUntilNextTithi(today, "পূর্ণিমা")),
@@ -67,45 +76,9 @@ fun HomePanjikaSections(
         UpcomingEvents.build(today, hijriAdjustment, daysAhead = 120).take(10)
     }
 
-    SectionHeader(
-        title = if (isBn) "আজকের তিথি, নক্ষত্র, অন্যান্য" else "Today's Tithi & Nakshatra",
-        modifier = Modifier.padding(horizontal = gutter)
-    ) {
-        Text(
-            text = if (isBn) "আজকের পঞ্জিকা ›" else "Full Panjika ›",
-            color = colors.primary,
-            fontWeight = FontWeight.Bold,
-            modifier = Modifier.clickable { onOpenPanjika() }
-        )
-    }
-    val cards = listOf(
-        Triple(if (isBn) "তিথি" else "Tithi", daily.tithi.nameBn, daily.tithi.detailsBn),
-        Triple(if (isBn) "নক্ষত্র" else "Nakshatra", daily.nakshatra.nameBn, daily.nakshatra.detailsBn),
-        Triple(if (isBn) "যোগ" else "Yoga", daily.jog.nameBn, daily.jog.detailsBn),
-        Triple(if (isBn) "করণ" else "Karana", daily.koron.nameBn, daily.koron.detailsBn)
-    )
-    LazyRow(
-        modifier = Modifier.fillMaxWidth(),
-        contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = gutter),
-        horizontalArrangement = Arrangement.spacedBy(12.dp)
-    ) {
-        items(cards) { (label, name, detail) ->
-            Surface(
-                shape = com.example.baenhi.ui.theme.AppShape.card,
-                color = colors.cardBg,
-                modifier = Modifier.width(218.dp).clickable { onOpenPanjika() }
-            ) {
-                Column(Modifier.padding(14.dp)) {
-                    Text(label, color = colors.primary, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.labelLarge)
-                    Spacer(Modifier.height(6.dp))
-                    Text(name, color = colors.textPrimary, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleMedium)
-                    Spacer(Modifier.height(6.dp))
-                    Text(detail, color = colors.textSecondary, style = MaterialTheme.typography.bodySmall)
-                }
-            }
-        }
-    }
-
+    // Tithi/Nakshatra/Yoga/Karana cards removed from here (2026-12-18):
+    // the same four cards already live in the "এক নজরে" grid below,
+    // so showing them twice on Home was duplication.
     Spacer(Modifier.height(18.dp))
     SectionHeader(
         title = if (isBn) "এরপরের পূর্ণিমা, অমাবস্যা, একাদশী কবে?" else "Next Purnima, Amavasya, Ekadashi?",
@@ -119,30 +92,67 @@ fun HomePanjikaSections(
             Triple("🌑", if (isBn) "গ্রহণ" else "Eclipse", nextEclipseDays ?: -1)
         )
         allPills.chunked(2).forEach { row ->
-            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 row.forEach { (icon, name, days) ->
+                    // Big modern card (2026-12-18): large icon chip, name,
+                    // big days-left, and the same icon huge and faint as a
+                    // background watermark clipped by the card corners.
                     Surface(
-                        shape = RoundedCornerShape(50),
+                        shape = RoundedCornerShape(20.dp),
                         color = colors.cardBg,
-                        modifier = Modifier.weight(1f).clickable { onOpenList(com.example.baenhi.presentation.panjika.PanjikaListKind.TITHI_DAYS) }
+                        border = BorderStroke(1.dp, colors.border),
+                        modifier = Modifier
+                            .weight(1f)
+                            .height(108.dp)
+                            .clickable { onOpenList(com.example.baenhi.presentation.panjika.PanjikaListKind.TITHI_DAYS) }
                     ) {
-                        Row(
-                            Modifier.padding(horizontal = 12.dp, vertical = 10.dp),
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            Text(icon, fontSize = 18.sp)
-                            Spacer(Modifier.width(8.dp))
+                        Box(Modifier.clip(RoundedCornerShape(20.dp))) {
                             Text(
-                                text = when {
-                                    days < 0 -> name
-                                    days == 0 -> "$name: ${if (isBn) "আজ" else "today"}"
-                                    isBn -> "$name: ${NumberUtils.formatNumber(days, true)} দিন পর"
-                                    else -> "$name: in $days days"
-                                },
-                                color = colors.textPrimary,
-                                fontWeight = FontWeight.SemiBold,
-                                fontSize = 13.sp
+                                text = icon,
+                                fontSize = 84.sp,
+                                modifier = Modifier
+                                    .align(Alignment.BottomEnd)
+                                    .offset(x = 16.dp, y = 22.dp)
+                                    .alpha(0.13f)
                             )
+                            Column(
+                                Modifier.padding(14.dp),
+                                verticalArrangement = Arrangement.spacedBy(8.dp)
+                            ) {
+                                Row(verticalAlignment = Alignment.CenterVertically) {
+                                    Surface(
+                                        shape = CircleShape,
+                                        color = colors.primary.copy(alpha = 0.10f),
+                                        modifier = Modifier.size(42.dp)
+                                    ) {
+                                        Box(contentAlignment = Alignment.Center) {
+                                            Text(icon, fontSize = 24.sp)
+                                        }
+                                    }
+                                    Spacer(Modifier.width(9.dp))
+                                    Text(
+                                        text = name,
+                                        color = colors.textPrimary,
+                                        fontWeight = FontWeight.Bold,
+                                        fontSize = 16.sp,
+                                        maxLines = 1,
+                                        softWrap = false
+                                    )
+                                }
+                                Text(
+                                    text = when {
+                                        days < 0 -> if (isBn) "তথ্য নেই" else "No data"
+                                        days == 0 -> if (isBn) "আজ" else "Today"
+                                        isBn -> "${NumberUtils.formatNumber(days, true)} দিন পর"
+                                        else -> "in $days days"
+                                    },
+                                    color = colors.primary,
+                                    fontWeight = FontWeight.ExtraBold,
+                                    fontSize = 19.sp,
+                                    maxLines = 1,
+                                    softWrap = false
+                                )
+                            }
                         }
                     }
                 }
@@ -152,17 +162,36 @@ fun HomePanjikaSections(
     }
 
     Spacer(Modifier.height(18.dp))
-    SectionHeader(
-        title = if (isBn) "কবে কোন পূজা, উৎসব, দিবস" else "Upcoming Puja, Festivals & Days",
-        modifier = Modifier.padding(horizontal = gutter)
+    // Heading itself marquees too (2026-12-18): both the title and the
+    // "সম্পূর্ণ লিস্ট" link auto-scroll in their own slots.
+    Row(
+        modifier = Modifier.fillMaxWidth().padding(horizontal = gutter),
+        verticalAlignment = Alignment.CenterVertically
     ) {
-        Text(
+        Box(
+            Modifier
+                .width(3.dp)
+                .height(18.dp)
+                .clip(AppShape.pill)
+                .background(colors.primary)
+        )
+        Spacer(Modifier.width(9.dp))
+        MarqueeLink(
+            text = if (isBn) "কবে কোন পূজা, উৎসব, দিবস" else "Upcoming Puja, Festivals & Days",
+            color = colors.textPrimary,
+            fontSize = 16,
+            modifier = Modifier.weight(1f),
+            onClick = { onOpenList(com.example.baenhi.presentation.panjika.PanjikaListKind.PUJA_DIBOSH) }
+        )
+        Spacer(Modifier.width(8.dp))
+        MarqueeLink(
             text = if (isBn) "সম্পূর্ণ লিস্ট ›" else "Full list ›",
             color = colors.primary,
-            fontWeight = FontWeight.Bold,
-            modifier = Modifier.clickable { onOpenList(com.example.baenhi.presentation.panjika.PanjikaListKind.PUJA_DIBOSH) }
+            modifier = Modifier.width(118.dp),
+            onClick = { onOpenList(com.example.baenhi.presentation.panjika.PanjikaListKind.PUJA_DIBOSH) }
         )
     }
+    Spacer(Modifier.height(10.dp))
     LazyRow(
         modifier = Modifier.fillMaxWidth(),
         contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = gutter),
@@ -205,4 +234,31 @@ fun HomePanjikaSections(
         }
     }
     Spacer(Modifier.height(18.dp))
+}
+
+/**
+ * A link label that scrolls by itself (marquee), repeating so the
+ * motion is always visible even when the label would fit its slot.
+ * Tapping anywhere on the line opens the target.
+ */
+@OptIn(ExperimentalFoundationApi::class)
+@Composable
+private fun MarqueeLink(
+    text: String,
+    color: Color,
+    modifier: Modifier = Modifier,
+    fontSize: Int = 14,
+    onClick: () -> Unit
+) {
+    Text(
+        text = List(6) { text }.joinToString("      "),
+        color = color,
+        fontWeight = FontWeight.Bold,
+        fontSize = fontSize.sp,
+        maxLines = 1,
+        softWrap = false,
+        modifier = modifier
+            .clickable { onClick() }
+            .basicMarquee(iterations = Int.MAX_VALUE, velocity = 32.dp, initialDelayMillis = 1200)
+    )
 }

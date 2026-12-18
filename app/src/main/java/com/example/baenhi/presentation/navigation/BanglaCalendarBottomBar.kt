@@ -3,6 +3,7 @@ package com.example.baenhi.presentation.navigation
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
@@ -103,7 +104,7 @@ fun BanglaCalendarBottomBar(
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(62.dp)
+                    .height(56.dp)
                     .padding(horizontal = 6.dp, vertical = 6.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
@@ -144,6 +145,9 @@ fun BanglaCalendarBottomBar(
                             .testTag("nav_item_${tab.name.lowercase()}")
                             .semantics { selected = isSelected }
                             .clip(RoundedCornerShape(14.dp))
+                            // Whole tab area (icon + label) gets the bg,
+                            // not just the icon (2026-12-18).
+                            .background(indicator)
                             .clickable(
                                 interactionSource = interaction,
                                 indication = null,
@@ -158,34 +162,21 @@ fun BanglaCalendarBottomBar(
                         horizontalAlignment = Alignment.CenterHorizontally,
                         verticalArrangement = Arrangement.Center
                     ) {
-                        Surface(
-                            shape = RoundedCornerShape(10.dp),
-                            color = indicator,
-                            modifier = Modifier
+                        Box(
+                            Modifier
                                 .fillMaxWidth()
-                                .padding(horizontal = 8.dp)
-                                .height(30.dp)
+                                .height(30.dp),
+                            contentAlignment = Alignment.Center
                         ) {
-                            Box(contentAlignment = Alignment.Center) {
-                                Box(
-                                    Modifier.graphicsLayer {
-                                        scaleX = iconScale
-                                        scaleY = iconScale
-                                    }
-                                ) {
-                                    TabIcon(tab, isSelected, tint, userSettings.selectedReligion)
+                            Box(
+                                Modifier.graphicsLayer {
+                                    scaleX = iconScale
+                                    scaleY = iconScale
                                 }
+                            ) {
+                                TabIcon(tab, isSelected, tint, userSettings.selectedReligion)
                             }
                         }
-                        Spacer(Modifier.height(2.dp))
-                        Text(
-                            text = label,
-                            color = tint,
-                            fontSize = 11.sp,
-                            maxLines = 2,
-                            overflow = TextOverflow.Ellipsis,
-                            fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium
-                        )
                     }
                 }
             }
@@ -200,19 +191,19 @@ private fun TabIcon(tab: BottomTabType, isSelected: Boolean, tint: Color, religi
             imageVector = if (isSelected) Icons.Filled.Home else Icons.Outlined.Home,
             contentDescription = null,
             tint = tint,
-            modifier = Modifier.size(22.dp)
+            modifier = Modifier.size(26.dp)
         )
         BottomTabType.SETTINGS -> Icon(
             imageVector = if (isSelected) Icons.Filled.Settings else Icons.Outlined.Settings,
             contentDescription = null,
             tint = tint,
-            modifier = Modifier.size(21.dp)
+            modifier = Modifier.size(25.dp)
         )
         BottomTabType.MISC -> Icon(
             imageVector = if (isSelected) Icons.Filled.Build else Icons.Outlined.Build,
             contentDescription = null,
             tint = tint,
-            modifier = Modifier.size(20.dp)
+            modifier = Modifier.size(24.dp)
         )
         BottomTabType.PRAYER -> when (religion.lowercase()) {
             "hinduism" -> Text("🕉️", fontSize = 17.sp)
@@ -223,14 +214,14 @@ private fun TabIcon(tab: BottomTabType, isSelected: Boolean, tint: Color, religi
                 painter = painterResource(id = R.drawable.ic_mosque),
                 contentDescription = null,
                 tint = tint,
-                modifier = Modifier.size(21.dp)
+                modifier = Modifier.size(25.dp)
             )
         }
         BottomTabType.BANGLA -> Icon(
             painter = painterResource(id = R.drawable.ic_calendar),
             contentDescription = null,
             tint = tint,
-            modifier = Modifier.size(20.dp)
+            modifier = Modifier.size(24.dp)
         )
     }
 }

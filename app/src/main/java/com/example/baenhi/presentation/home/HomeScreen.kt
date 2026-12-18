@@ -31,6 +31,8 @@ import androidx.compose.material.icons.filled.*
 import androidx.compose.material.icons.outlined.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -255,12 +257,23 @@ fun HomeScreen(
     val districtDisplay = if (isBn) districtName else (currentDistrict?.nameEn ?: districtName)
 
     val scrollState = rememberScrollState()
+    var homeShown by remember { mutableStateOf(false) }
+    LaunchedEffect(Unit) { homeShown = true }
+    val homeProgress by androidx.compose.animation.core.animateFloatAsState(
+        targetValue = if (homeShown) 1f else 0f,
+        animationSpec = androidx.compose.animation.core.tween(450),
+        label = "homeEntrance"
+    )
     Box(modifier = modifier.fillMaxSize().background(colors.screenBg)) {
         Column(
             Modifier
                 .fillMaxSize()
                 .statusBarsPadding()
                 .verticalScroll(scrollState)
+                .graphicsLayer {
+                    alpha = homeProgress
+                    translationY = (1f - homeProgress) * 36f
+                }
                 .testTag("home_screen_container")
         ) {
             androidx.compose.foundation.layout.Box(
@@ -329,6 +342,39 @@ fun HomeScreen(
                     Modifier.fillMaxWidth().height(3.dp)
                         .background(Brush.horizontalGradient(colors.headerGradientColors))
                 )
+                // Big sun by day, big moon by night (2026-12-18), based on
+                // the district's actual sunrise/sunset, top-end of hero.
+                val isDaytime = run {
+                    fun toMinutes(t: String): Int {
+                        val parts = t.trim().split(" ")
+                        val hm = parts[0].split(":")
+                        var h = hm[0].toIntOrNull() ?: 6
+                        val m = hm.getOrNull(1)?.toIntOrNull() ?: 0
+                        if (parts.getOrNull(1) == "PM" && h != 12) h += 12
+                        if (parts.getOrNull(1) == "AM" && h == 12) h = 0
+                        return h * 60 + m
+                    }
+                    val nowMinutes = now.hour * 60 + now.minute
+                    nowMinutes in toMinutes(sunTimes.sunriseEn) until toMinutes(sunTimes.sunsetEn)
+                }
+                val floatTransition = androidx.compose.animation.core.rememberInfiniteTransition(label = "sunMoonFloat")
+                val floatOffset by floatTransition.animateFloat(
+                    initialValue = 0f,
+                    targetValue = 10f,
+                    animationSpec = androidx.compose.animation.core.infiniteRepeatable(
+                        animation = androidx.compose.animation.core.tween(2200, easing = androidx.compose.animation.core.FastOutSlowInEasing),
+                        repeatMode = androidx.compose.animation.core.RepeatMode.Reverse
+                    ),
+                    label = "floatOffset"
+                )
+                Text(
+                    text = if (isDaytime) "🌞" else "🌙",
+                    fontSize = 72.sp,
+                    modifier = Modifier
+                        .align(Alignment.TopEnd)
+                        .padding(top = 14.dp, end = 16.dp)
+                        .graphicsLayer { translationY = floatOffset }
+                )
                 Column(Modifier.fillMaxWidth().padding(18.dp)) {
                     Surface(shape = RoundedCornerShape(50), color = colors.primaryPillBg) {
                         Text(
@@ -352,7 +398,18 @@ fun HomeScreen(
                         color = colors.textSecondary
                     )
                     Spacer(Modifier.height(12.dp))
-                    Text(gregorianDisplay, color = colors.textPrimary, style = MaterialTheme.typography.titleMedium)
+                    Text(
+                        if (isBn) "$gDayBn $gMonthBn $gYearBn" else englishDateStr,
+                        color = colors.textPrimary,
+                        style = MaterialTheme.typography.titleMedium
+                    )
+                    // Weekday alone on its own line, very big (2026-12-18)
+                    Text(
+                        if (isBn) gWeekdayBn else englishWeekday,
+                        color = colors.primary,
+                        style = MaterialTheme.typography.headlineLarge,
+                        fontWeight = FontWeight.Bold
+                    )
                     Text(hijriDisplay, color = colors.textSecondary, style = MaterialTheme.typography.bodyMedium)
                     HorizontalDivider(Modifier.padding(vertical = 14.dp), color = colors.divider)
                     Row(Modifier.fillMaxWidth()) {
@@ -360,6 +417,9 @@ fun HomeScreen(
                         HeroMetric(if (isBn) "সূর্যাস্ত" else "Sunset", if (isBn) sunTimes.sunsetTime else sunTimes.sunsetEn) { RealisticSunsetIcon(size = 18.dp) }
                         HeroMetric(if (isBn) "দিবাভাগ" else "Day length", if (isBn) sunTimes.dayDurationBn else sunTimes.dayDurationEn) {
                             Icon(Icons.Outlined.Schedule, null, Modifier.size(16.dp), tint = colors.primary)
+                        }
+                        HeroMetric(if (isBn) "রাত্রিভাগ" else "Night length", if (isBn) sunTimes.nightDurationBn else sunTimes.nightDurationEn) {
+                            Icon(Icons.Outlined.NightsStay, null, Modifier.size(16.dp), tint = colors.primary)
                         }
                     }
                 }
@@ -706,9 +766,10 @@ fun HomeScreen(
                             "Sunrise: ${sunTimes.sunriseEn}\nSunset: ${sunTimes.sunsetEn}\nDistrict: $districtDisplay"
                         }
                         val sunMoonFullDetails = listOf(
-                            (if (isBn) "সূর্যোদয়" else "Sunrise") to sunTimes.sunriseTime,
-                            (if (isBn) "সূর্যাস্ত" else "Sunset") to sunTimes.sunsetTime,
-                            (if (isBn) "দিবাভাগ (দিনের মোট দৈর্ঘ্য)" else "Day Length") to sunTimes.dayDurationBn,
+                            (if (isBn) "সূর্যোদয়" else "Sunrise") to if (isBn) sunTimes.sunriseTime else sunTimes.sunriseEn,
+                            (if (isBn) "সূর্যাস্ত" else "Sunset") to if (isBn) sunTimes.sunsetTime else sunTimes.sunsetEn,
+                            (if (isBn) "দিবাভাগ (দিনের মোট দৈর্ঘ্য)" else "Day Length") to if (isBn) sunTimes.dayDurationBn else sunTimes.dayDurationEn,
+                            (if (isBn) "রাত্রিভাগ (রাতের মোট দৈর্ঘ্য)" else "Night Length") to if (isBn) sunTimes.nightDurationBn else sunTimes.nightDurationEn,
                             (if (isBn) "নির্বাচিত জেলা" else "Selected District") to districtDisplay
                         )
                         StatCard(
@@ -778,15 +839,9 @@ private fun CardDetailZoomModal(
         badge = data.extraTag.ifBlank { null },
         style = AppDialogStyle.FullScreenPage,
         leadingBack = true,
-        testTag = "full_screen_card_modal",
-        footer = {
-            DialogActions(
-                closeText = if (isBn) "বন্ধ করুন" else "Close",
-                primaryText = data.primaryActionText,
-                onClose = onDismiss,
-                onPrimary = data.onPrimaryAction?.let { action -> { onDismiss(); action() } }
-            )
-        }
+        testTag = "full_screen_card_modal"
+        // No bottom buttons (2026-12-18): X, back, outside tap and
+        // drag-down already close this modal.
     ) {
         Text(
             text = data.title,

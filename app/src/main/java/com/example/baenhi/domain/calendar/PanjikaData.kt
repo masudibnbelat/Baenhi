@@ -91,8 +91,17 @@ object PanjikaData {
     private fun fmt(minutes: Int): String {
         val h24 = ((minutes / 60) % 24 + 24) % 24
         val m = ((minutes % 60) + 60) % 60
-        val amPm = if (h24 < 12) "AM" else "PM"
+        val period = when (h24) {
+            in 4..5 -> "ভোর"
+            in 6..11 -> "সকাল"
+            in 12..15 -> "দুপুর"
+            in 16..17 -> "বিকাল"
+            in 18..19 -> "সন্ধ্যা"
+            else -> "রাত"
+        }
         val h12 = if (h24 % 12 == 0) 12 else h24 % 12
-        return "%d:%02d %s".format(h12, m, amPm)
+        val digits = mapOf('0' to '০', '1' to '১', '2' to '২', '3' to '৩', '4' to '৪',
+            '5' to '৫', '6' to '৬', '7' to '৭', '8' to '৮', '9' to '৯')
+        return "$period " + "%d:%02d".format(h12, m).map { digits[it] ?: it }.joinToString("")
     }
 }

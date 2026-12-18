@@ -32,7 +32,7 @@ data class UserSettings(
     val widgetShowHijri: Boolean = true,
     val widgetShowGregorian: Boolean = true,
     val widgetShowSeconds: Boolean = true,
-    val district: String = "সিরাজগঞ্জ",
+    val district: String = "ঢাকা",
     val appLanguage: String = "bn", // "bn" (Bangla), "en" (English)
     val appFont: String = "default", // "default", "serif", "sans", "monospace"
     val selectedReligion: String = "islam", // "islam", "hinduism", "buddhism", "christianity", "judaism"
@@ -86,7 +86,7 @@ class AppPreferences(private val context: Context) {
             widgetShowHijri = preferences[PreferencesKeys.WIDGET_SHOW_HIJRI] ?: true,
             widgetShowGregorian = preferences[PreferencesKeys.WIDGET_SHOW_GREGORIAN] ?: true,
             widgetShowSeconds = preferences[PreferencesKeys.WIDGET_SHOW_SECONDS] ?: true,
-            district = preferences[PreferencesKeys.DISTRICT]?.takeIf { it.isNotBlank() } ?: "সিরাজগঞ্জ",
+            district = preferences[PreferencesKeys.DISTRICT]?.takeIf { it.isNotBlank() } ?: "ঢাকা",
             appLanguage = preferences[PreferencesKeys.APP_LANGUAGE] ?: "bn",
             appFont = preferences[PreferencesKeys.APP_FONT] ?: "default",
             selectedReligion = preferences[PreferencesKeys.SELECTED_RELIGION] ?: "islam",

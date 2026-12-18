@@ -20,6 +20,15 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.height
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -51,15 +60,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.baenhi.R
 import com.example.baenhi.data.update.UpdateManager
@@ -124,36 +127,50 @@ fun SettingsScreen(
             .background(colors.screenBg)
             .statusBarsPadding()
     ) {
-        Column(
+            var settingsShown by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(false) }
+    androidx.compose.runtime.LaunchedEffect(Unit) { settingsShown = true }
+    val settingsProgress by androidx.compose.animation.core.animateFloatAsState(
+        targetValue = if (settingsShown) 1f else 0f,
+        animationSpec = androidx.compose.animation.core.tween(450),
+        label = "settingsEntrance"
+    )
+    Column(
             modifier = Modifier
                 .fillMaxSize()
                 .widthIn(max = dimens.contentMaxWidth)
                 .verticalScroll(rememberScrollState())
+                .graphicsLayer {
+                    alpha = settingsProgress
+                    translationY = (1f - settingsProgress) * 36f
+                }
                 .padding(horizontal = dimens.screenGutter, vertical = 16.dp)
                 .testTag("settings_scroll_view")
                 .align(Alignment.TopCenter),
             verticalArrangement = Arrangement.spacedBy(14.dp)
         ) {
-            // Header: logo tile + title
-            Row(
+            // Header: centred logo, app name, version (2026-12-18).
+            Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .testTag("settings_title"),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(12.dp)
+                    .testTag("settings_title")
+                    .padding(top = 6.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(6.dp)
             ) {
-                LogoTile(size = 52.dp)
-                Column {
+                LogoTile(size = 76.dp)
+                Text(
+                    text = if (isBn) "বায়েনহি" else "Baenhi",
+                    fontSize = 28.sp,
+                    fontWeight = FontWeight.ExtraBold,
+                    color = colors.textPrimary
+                )
+                Surface(shape = RoundedCornerShape(50), color = colors.primaryPillBg) {
                     Text(
-                        text = if (isBn) "সেটিংস" else "Settings",
-                        style = MaterialTheme.typography.headlineMedium,
+                        text = if (isBn) "ভার্সন v$installedVersion" else "Version v$installedVersion",
+                        fontSize = 12.5.sp,
                         fontWeight = FontWeight.Bold,
-                        color = colors.textPrimary
-                    )
-                    Text(
-                        text = if (isBn) "অ্যাপ ব্যক্তিগতকরণ ও পছন্দসমূহ" else "Personalise your experience",
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = colors.textSecondary
+                        color = colors.primary,
+                        modifier = Modifier.padding(horizontal = 14.dp, vertical = 5.dp)
                     )
                 }
             }
@@ -175,24 +192,22 @@ fun SettingsScreen(
                         verticalArrangement = Arrangement.spacedBy(12.dp)
                     ) {
                         Row(
+                            Modifier.fillMaxWidth(),
                             verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(12.dp)
+                            horizontalArrangement = Arrangement.SpaceBetween
                         ) {
-                            LogoTile(size = 46.dp)
-                            Column(Modifier.weight(1f)) {
-                                Text(
-                                    text = if (isBn) "অ্যাপ আপডেট" else "App update",
-                                    style = MaterialTheme.typography.titleMedium,
-                                    fontWeight = FontWeight.Bold,
-                                    color = colors.textPrimary
-                                )
-                                Text(
-                                    text = if (isBn) "ভার্সন v$installedVersion • অটো আপডেট চালু"
-                                    else "Version v$installedVersion • Auto-update on",
-                                    style = MaterialTheme.typography.bodySmall,
-                                    color = colors.textSecondary
-                                )
-                            }
+                            Text(
+                                text = if (isBn) "অ্যাপ আপডেট" else "App update",
+                                style = MaterialTheme.typography.titleMedium,
+                                fontWeight = FontWeight.Bold,
+                                color = colors.textPrimary
+                            )
+                            Text(
+                                text = if (isBn) "অটো আপডেট চালু" else "Auto-update on",
+                                fontSize = 12.sp,
+                                fontWeight = FontWeight.SemiBold,
+                                color = colors.primary
+                            )
                         }
                         UpdateStatusBadge(updateState)
                         if (updateState.phase == UpdateManager.Phase.Downloading) {
@@ -237,14 +252,6 @@ fun SettingsScreen(
                                 fontWeight = FontWeight.Bold
                             )
                         }
-                        Text(
-                            text = if (isBn)
-                                "নতুন ভার্সন এলে নিজে নিজে ডাউনলোড হয়ে ইনস্টলের অপশন আসবে।"
-                            else
-                                "New versions download automatically; you only tap Install.",
-                            style = MaterialTheme.typography.bodySmall,
-                            color = colors.textSecondary
-                        )
                         if (updateState.phase == UpdateManager.Phase.Error) {
                             Text(
                                 text = (if (isBn) "আপডেট চেক ব্যর্থ: " else "Update check failed: ") +
@@ -362,81 +369,52 @@ fun SettingsScreen(
                     testTag = "setting_widget_show_seconds",
                     switchColors = switchColors
                 )
-                RowDivider()
-                SettingsRow(
-                    icon = Icons.Filled.Widgets,
+                // Widget previews: tap a preview to add that widget.
+                WidgetPreviewCard(
                     title = if (isBn) "স্বচ্ছ ক্যালেন্ডার উইজেট" else "Transparent calendar widget",
                     subtitle = if (isBn) "৪×২ • ঘড়ি ও পূর্ণাঙ্গ দিনপঞ্জি" else "4×2 • clock & full calendar",
                     testTag = "setting_pin_widget_1",
                     onClick = {
                         CalendarAppWidgetProvider.requestPinWidget(context)
-                        Toast.makeText(
-                            context,
-                            if (isBn) "উইজেট রিকোয়েস্ট পাঠানো হয়েছে" else "Widget pin request sent",
-                            Toast.LENGTH_SHORT
-                        ).show()
+                        Toast.makeText(context, if (isBn) "উইজেট রিকোয়েস্ট পাঠানো হয়েছে" else "Widget pin request sent", Toast.LENGTH_SHORT).show()
                     }
-                ) { PinBadge() }
-                RowDivider()
-                SettingsRow(
-                    icon = Icons.Filled.Schedule,
+                ) { CalendarWidgetPreview(isBn) }
+                WidgetPreviewCard(
                     title = if (isBn) "মিনিমাল নামাজ উইজেট" else "Minimal prayer widget",
                     subtitle = if (isBn) "ঘড়ি, ওয়াক্ত ও ইফতারের সময়" else "Clock, waqt & iftar time",
                     testTag = "setting_pin_widget_2",
                     onClick = {
                         MinimalTransparentWidgetProvider.requestPinWidget(context)
-                        Toast.makeText(
-                            context,
-                            if (isBn) "উইজেট রিকোয়েস্ট পাঠানো হয়েছে" else "Widget pin request sent",
-                            Toast.LENGTH_SHORT
-                        ).show()
+                        Toast.makeText(context, if (isBn) "উইজেট রিকোয়েস্ট পাঠানো হয়েছে" else "Widget pin request sent", Toast.LENGTH_SHORT).show()
                     }
-                ) { PinBadge() }
-                RowDivider()
-                SettingsRow(
-                    icon = Icons.Filled.Schedule,
+                ) { MinimalWidgetPreview(isBn) }
+                WidgetPreviewCard(
                     title = if (isBn) "পরবর্তী নামাজ উইজেট" else "Next prayer widget",
                     subtitle = if (isBn) "৪×২ • পরবর্তী ওয়াক্ত ও বাকি সময়" else "4×2 • next waqt & countdown",
                     testTag = "setting_pin_widget_3",
                     onClick = {
                         com.example.baenhi.widget.NextPrayerWidgetProvider.requestPinWidget(context)
-                        Toast.makeText(
-                            context,
-                            if (isBn) "উইজেট রিকোয়েস্ট পাঠানো হয়েছে" else "Widget pin request sent",
-                            Toast.LENGTH_SHORT
-                        ).show()
+                        Toast.makeText(context, if (isBn) "উইজেট রিকোয়েস্ট পাঠানো হয়েছে" else "Widget pin request sent", Toast.LENGTH_SHORT).show()
                     }
-                ) { PinBadge() }
-                RowDivider()
-                SettingsRow(
-                    icon = Icons.Filled.Widgets,
+                ) { NextPrayerWidgetPreview(isBn) }
+                WidgetPreviewCard(
                     title = if (isBn) "বাংলা তারিখ উইজেট" else "Bangla date widget",
                     subtitle = if (isBn) "২×২ • বাংলা, ইংরেজি ও হিজরি তারিখ" else "2×2 • Bangla, English & Hijri date",
                     testTag = "setting_pin_widget_4",
                     onClick = {
                         com.example.baenhi.widget.BanglaDateWidgetProvider.requestPinWidget(context)
-                        Toast.makeText(
-                            context,
-                            if (isBn) "উইজেট রিকোয়েস্ট পাঠানো হয়েছে" else "Widget pin request sent",
-                            Toast.LENGTH_SHORT
-                        ).show()
+                        Toast.makeText(context, if (isBn) "উইজেট রিকোয়েস্ট পাঠানো হয়েছে" else "Widget pin request sent", Toast.LENGTH_SHORT).show()
                     }
-                ) { PinBadge() }
-                RowDivider()
-                SettingsRow(
-                    icon = Icons.Filled.Timer,
+                ) { BanglaDateWidgetPreview(isBn) }
+                WidgetPreviewCard(
                     title = if (isBn) "সেহরি ও ইফতার উইজেট" else "Sehri & Iftar widget",
                     subtitle = if (isBn) "৪×১ • আজকের সেহরি শেষ ও ইফতার" else "4×1 • today's sehri end & iftar",
                     testTag = "setting_pin_widget_5",
                     onClick = {
                         com.example.baenhi.widget.SehriIftarWidgetProvider.requestPinWidget(context)
-                        Toast.makeText(
-                            context,
-                            if (isBn) "উইজেট রিকোয়েস্ট পাঠানো হয়েছে" else "Widget pin request sent",
-                            Toast.LENGTH_SHORT
-                        ).show()
+                        Toast.makeText(context, if (isBn) "উইজেট রিকোয়েস্ট পাঠানো হয়েছে" else "Widget pin request sent", Toast.LENGTH_SHORT).show()
                     }
-                ) { PinBadge() }
+                ) { SehriIftarWidgetPreview(isBn) }
             }
 
             // --- About ---
@@ -751,4 +729,136 @@ private fun applyLogoVariant(context: Context, variant: String) {
         android.content.pm.PackageManager.COMPONENT_ENABLED_STATE_DISABLED,
         android.content.pm.PackageManager.DONT_KILL_APP
     )
+}
+
+// ---------------------------------------------------------------------
+// Widget previews (2026-12-18): each preview looks like the real widget
+// on a home-screen wallpaper; tapping it adds that widget.
+// ---------------------------------------------------------------------
+@androidx.compose.runtime.Composable
+private fun WidgetPreviewCard(
+    title: String,
+    subtitle: String,
+    testTag: String,
+    onClick: () -> Unit,
+    preview: @androidx.compose.runtime.Composable () -> Unit
+) {
+    val colors = com.example.baenhi.ui.theme.rememberAppColors()
+    Column(
+        Modifier
+            .fillMaxWidth()
+            .clickable { onClick() }
+            .testTag(testTag)
+            .padding(horizontal = 14.dp, vertical = 12.dp)
+    ) {
+        // Wallpaper-like backdrop so the transparent widget reads clearly
+        Box(
+            Modifier
+                .fillMaxWidth()
+                .clip(RoundedCornerShape(18.dp))
+                .background(
+                    Brush.linearGradient(
+                        listOf(Color(0xFF2B1055), Color(0xFF7597DE))
+                    )
+                )
+                .padding(14.dp)
+        ) {
+            preview()
+        }
+        Spacer(Modifier.height(10.dp))
+        Row(
+            Modifier.fillMaxWidth(),
+            verticalAlignment = androidx.compose.ui.Alignment.CenterVertically
+        ) {
+            Column(Modifier.weight(1f)) {
+                androidx.compose.material3.Text(
+                    title,
+                    fontSize = 15.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = colors.textPrimary,
+                    softWrap = true
+                )
+                androidx.compose.material3.Text(
+                    subtitle,
+                    fontSize = 12.5.sp,
+                    color = colors.textSecondary,
+                    softWrap = true
+                )
+            }
+            PinBadge()
+        }
+    }
+}
+
+@androidx.compose.runtime.Composable
+private fun PreviewText(text: String, size: Int, bold: Boolean = false, color: Color = Color.White) {
+    androidx.compose.material3.Text(
+        text,
+        fontSize = size.sp,
+        fontWeight = if (bold) FontWeight.Bold else FontWeight.Normal,
+        color = color,
+        maxLines = 1,
+        softWrap = false
+    )
+}
+
+@androidx.compose.runtime.Composable
+private fun CalendarWidgetPreview(isBn: Boolean) {
+    Column {
+        PreviewText(if (isBn) "শুক্রবার, ১৮ ডিসেম্বর ২০২৬" else "Friday, 18 December 2026", 13, color = Color.White.copy(alpha = 0.85f))
+        PreviewText(if (isBn) "রাত ১০:০৩" else "10:03 PM", 34, bold = true)
+        Spacer(Modifier.height(4.dp))
+        Box(Modifier.fillMaxWidth().height(2.dp).background(Color(0xFFE5484D)))
+        Spacer(Modifier.height(6.dp))
+        PreviewText(if (isBn) "৩ পৌষ ১৪৩৩ বঙ্গাব্দ · ২৭ জমাদিউস সানি ১৪৪৮ হিজরি" else "3 Poush 1433 · 27 Jumada al-Akhirah 1448", 12)
+        PreviewText(if (isBn) "নামাজ: এশা | ইফতার ও সেহরি" else "Prayer: Isha | Iftar & Sehri", 12, color = Color(0xFFFFB3B8))
+    }
+}
+
+@androidx.compose.runtime.Composable
+private fun MinimalWidgetPreview(isBn: Boolean) {
+    Column {
+        PreviewText(if (isBn) "রাত ১০:০৩" else "10:03 PM", 30, bold = true)
+        PreviewText(if (isBn) "চলমান: এশা · ইফতার বিকাল ৫:১৮" else "Now: Isha · Iftar 5:18 PM", 12, color = Color.White.copy(alpha = 0.9f))
+    }
+}
+
+@androidx.compose.runtime.Composable
+private fun NextPrayerWidgetPreview(isBn: Boolean) {
+    Column {
+        PreviewText(if (isBn) "পরবর্তী: ফজর" else "Next: Fajr", 20, bold = true)
+        PreviewText(if (isBn) "ভোর ৫:১৯ · বাকি ৭ ঘণ্টা ১৬ মিনিট" else "5:19 AM · in 7h 16m", 13, color = Color(0xFFFFE5E7))
+        Spacer(Modifier.height(4.dp))
+        Box(Modifier.fillMaxWidth().height(2.dp).background(Color(0xFFE5484D)))
+        Spacer(Modifier.height(6.dp))
+        PreviewText(if (isBn) "শুক্রবার • ১৮ ডিসেম্বর ২০২৬" else "Friday • 18 December 2026", 12, color = Color.White.copy(alpha = 0.85f))
+    }
+}
+
+@androidx.compose.runtime.Composable
+private fun BanglaDateWidgetPreview(isBn: Boolean) {
+    Column {
+        PreviewText(if (isBn) "৩" else "3", 40, bold = true)
+        PreviewText(if (isBn) "পৌষ ১৪৩৩" else "Poush 1433", 15, bold = true)
+        PreviewText(if (isBn) "১৮ ডিসেম্বর ২০২৬" else "18 December 2026", 12, color = Color.White.copy(alpha = 0.85f))
+        PreviewText(if (isBn) "২৭ জমাদিউস সানি ১৪৪৮ হিজরি" else "27 Jumada al-Akhirah 1448", 12, color = Color(0xFFFFB3B8))
+    }
+}
+
+@androidx.compose.runtime.Composable
+private fun SehriIftarWidgetPreview(isBn: Boolean) {
+    Column {
+        PreviewText(if (isBn) "আজকের সেহরি ও ইফতার" else "Today's Sehri & Iftar", 13, bold = true)
+        Spacer(Modifier.height(6.dp))
+        Row(Modifier.fillMaxWidth()) {
+            Column(Modifier.weight(1f)) {
+                PreviewText(if (isBn) "সেহরি শেষ" else "Sehri ends", 12, color = Color.White.copy(alpha = 0.85f))
+                PreviewText(if (isBn) "ভোর ৫:১২" else "5:12 AM", 18, bold = true)
+            }
+            Column(Modifier.weight(1f)) {
+                PreviewText(if (isBn) "ইফতার" else "Iftar", 12, color = Color.White.copy(alpha = 0.85f))
+                PreviewText(if (isBn) "বিকাল ৫:১৮" else "5:18 PM", 18, bold = true)
+            }
+        }
+    }
 }

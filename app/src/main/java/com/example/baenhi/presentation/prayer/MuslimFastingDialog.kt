@@ -21,6 +21,7 @@ import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.*
 import androidx.compose.material3.TabRowDefaults.tabIndicatorOffset
 import androidx.compose.runtime.*
+import androidx.compose.animation.togetherWith
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -63,7 +64,8 @@ fun MuslimFastingDialog(
 
     BottomSheetDialog(
         onDismissRequest = onDismissRequest,
-        properties = DialogProperties(usePlatformDefaultWidth = false)
+        properties = DialogProperties(usePlatformDefaultWidth = false),
+        heightFraction = 1f
     ) {
         ModalBackHandler(onDismissRequest)
         Scaffold(
@@ -73,15 +75,7 @@ fun MuslimFastingDialog(
                         title = "কবে রোজা রাখতে হবে ও ফজিলত",
                         subtitle = "পবিত্র হাদিস ও সুন্নাহ মোতাবেক রোজার বিধান",
                         onDismiss = onDismissRequest,
-                        leadingBack = false,
-                        headerActions = {
-                            ModalIconButton(
-                                icon = Icons.Default.Close,
-                                contentDescription = "বন্ধ করুন",
-                                onClick = onDismissRequest,
-                                modifier = Modifier.testTag("close_fasting_dialog_button")
-                            )
-                        }
+                        leadingBack = false
                     )
                 }
             },
@@ -126,7 +120,17 @@ fun MuslimFastingDialog(
                 // Tab Content (weight so lists get the space below the tab row,
                 // not the full column height — the last item was clipped)
                 Box(Modifier.weight(1f).fillMaxWidth()) {
-                when (selectedTab) {
+                androidx.compose.animation.AnimatedContent(
+                    targetState = selectedTab,
+                    transitionSpec = {
+                        (androidx.compose.animation.fadeIn(androidx.compose.animation.core.tween(260)) +
+                            androidx.compose.animation.slideInHorizontally(androidx.compose.animation.core.tween(260)) { it / 4 }) togetherWith
+                            (androidx.compose.animation.fadeOut(androidx.compose.animation.core.tween(260)) +
+                                androidx.compose.animation.slideOutHorizontally(androidx.compose.animation.core.tween(260)) { -it / 4 })
+                    },
+                    label = "fastingTab"
+                ) { tab ->
+                when (tab) {
                     0 -> TodayFastingTabContent(
                         todayStatus = todayStatus,
                         prayerResult = prayerResult,
@@ -136,6 +140,7 @@ fun MuslimFastingDialog(
                     1 -> AllFastingRulesTabContent(context = context)
                     2 -> ForbiddenDaysTabContent(context = context)
                     3 -> FastingDuasTabContent(context = context)
+                }
                 }
                 }
             }
@@ -162,15 +167,11 @@ private fun TodayFastingTabContent(
         item {
             Surface(
                 shape = RoundedCornerShape(16.dp),
-                color = if (todayStatus.isFastingForbidden) {
-                    if (colors.isDark) Palette.ErrorOnContainer else Palette.ErrorContainer
-                } else if (todayStatus.isFastingRecommended) {
-                    if (colors.isDark) Palette.Red900 else Palette.Red50
-                } else {
-                    if (colors.isDark) Palette.DarkSurface300 else Palette.Neutral100
-                },
+                // High-contrast card (2026-12-18): plain card background,
+                // strong coloured border — text stays easy to read.
+                color = colors.cardBg,
                 border = BorderStroke(
-                    1.5.dp,
+                    2.dp,
                     if (todayStatus.isFastingForbidden) Palette.ErrorRed
                     else if (todayStatus.isFastingRecommended) Palette.Red500
                     else colors.divider
@@ -185,33 +186,40 @@ private fun TodayFastingTabContent(
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
-                        Text(
-                            text = if (todayStatus.isFastingForbidden) "⚠️" else if (todayStatus.isFastingRecommended) "✨" else "ℹ️",
-                            fontSize = 20.sp
-                        )
+                        Surface(
+                            shape = CircleShape,
+                            color = colors.primaryPillBg,
+                            modifier = Modifier.size(48.dp)
+                        ) {
+                            Box(contentAlignment = Alignment.Center) {
+                                Text(
+                                    text = if (todayStatus.isFastingForbidden) "⚠️" else if (todayStatus.isFastingRecommended) "✨" else "ℹ️",
+                                    fontSize = 24.sp
+                                )
+                            }
+                        }
                         Column(modifier = Modifier.weight(1f)) {
                             Text(
                                 text = todayStatus.titleBn,
-                                fontSize = 16.sp,
-                                fontWeight = FontWeight.Bold,
-                                color = if (todayStatus.isFastingForbidden) Palette.ErrorRed
-                                else if (todayStatus.isFastingRecommended) Palette.Red500
-                                else colors.textPrimary,
+                                fontSize = 19.sp,
+                                fontWeight = FontWeight.ExtraBold,
+                                color = colors.textPrimary,
                                 softWrap = true
                             )
                             Text(
                                 text = todayStatus.subtitleBn,
-                                fontSize = 12.sp,
-                                color = colors.textSecondary
+                                fontSize = 13.5.sp,
+                                fontWeight = FontWeight.SemiBold,
+                                color = colors.primary
                             )
                         }
                     }
 
                     Text(
                         text = todayStatus.descriptionBn,
-                        fontSize = 13.5.sp,
+                        fontSize = 15.sp,
                         color = colors.textPrimary,
-                        lineHeight = 20.sp,
+                        lineHeight = 23.sp,
                         softWrap = true
                     )
 
@@ -224,29 +232,29 @@ private fun TodayFastingTabContent(
                         Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                             Text(
                                 text = "কেন রাখা হয়:",
-                                fontSize = 12.sp,
+                                fontSize = 14.sp,
                                 fontWeight = FontWeight.Bold,
                                 color = colors.primary
                             )
                             Text(
                                 text = todayStatus.reasonBn,
-                                fontSize = 12.5.sp,
+                                fontSize = 14.sp,
                                 color = colors.textPrimary,
-                                lineHeight = 18.sp,
+                                lineHeight = 21.sp,
                                 softWrap = true
                             )
                             HorizontalDivider(color = colors.divider, thickness = 0.8.dp)
                             Text(
                                 text = "হাদিসের ফজিলত:",
-                                fontSize = 12.sp,
+                                fontSize = 14.sp,
                                 fontWeight = FontWeight.Bold,
                                 color = colors.primary
                             )
                             Text(
                                 text = todayStatus.virtueBn,
-                                fontSize = 12.5.sp,
-                                color = colors.textSecondary,
-                                lineHeight = 18.sp,
+                                fontSize = 14.sp,
+                                color = colors.textPrimary,
+                                lineHeight = 21.sp,
                                 softWrap = true
                             )
                         }
@@ -265,7 +273,7 @@ private fun TodayFastingTabContent(
             ) {
                 Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     Text(
-                        text = "আজকের সেহরি ও ইফতার সময় (${prayerResult.districtNameBn} জেলা)",
+                        text = "🌙 আজকের সেহরি ও ইফতার",
                         fontSize = 14.5.sp,
                         fontWeight = FontWeight.Bold,
                         color = colors.textPrimary
