@@ -72,6 +72,7 @@ fun MuslimFastingDialog(
             topBar = {
                 Column(Modifier.statusBarsPadding()) {
                     ModalHeader(
+                        showClose = false,
                         title = "কবে রোজা রাখতে হবে ও ফজিলত",
                         subtitle = "পবিত্র হাদিস ও সুন্নাহ মোতাবেক রোজার বিধান",
                         onDismiss = onDismissRequest,

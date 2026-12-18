@@ -182,9 +182,10 @@ class MainActivity : ComponentActivity() {
                         val dismissedTag = remember(updateState.release?.tag) {
                             com.example.baenhi.data.update.UpdateManager.dismissedTag(updateContext)
                         }
+                        // Download happens silently (progress in Settings);
+                        // only a small install modal once ready (2026-12-19).
                         val showUpdateDialog = updateState.release != null &&
-                            (updateState.phase == com.example.baenhi.data.update.UpdateManager.Phase.Ready ||
-                                updateState.phase == com.example.baenhi.data.update.UpdateManager.Phase.Downloading) &&
+                            updateState.phase == com.example.baenhi.data.update.UpdateManager.Phase.Ready &&
                             updateState.release!!.tag != dismissedTag &&
                             (pendingOpenUpdateDialog || dialogOpenedTag != updateState.release!!.tag)
 

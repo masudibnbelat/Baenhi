@@ -133,6 +133,7 @@ fun FullScreenDateDiffDialog(
         ) {
             Column(modifier = Modifier.fillMaxWidth()) {
                 ModalHeader(
+                    showClose = false,
                     title = if (isBn) "তারিখ পার্থক্য ক্যালকুলেটর" else "Date Difference Calculator",
                     subtitle = if (isBn) "যেকোনো দুটি তারিখের মধ্যকার নিখুঁত ব্যবধান, দিন, সপ্তাহ ও কর্মদিবসের হিসাব" else "Accurate duration, breakdown, weeks and business days between dates",
                     onDismiss = onDismiss
@@ -414,6 +415,7 @@ fun FullScreenZakatCalculatorDialog(
         ) {
             Column(modifier = Modifier.fillMaxWidth()) {
                 ModalHeader(
+                    showClose = false,
                     title = if (isBn) "যাকাত ক্যালকুলেটর" else "Zakat Calculator",
                     subtitle = if (isBn) "ইসলামি শরীয়ত মোতাবেক নিসাব ও ২.৫% প্রদেয় যাকাত হিসাব" else "Islamic Nisab assessment and 2.5% Zakat calculation",
                     onDismiss = onDismiss
@@ -745,6 +747,7 @@ fun FullScreenDayCountDialog(
         ) {
             Column(modifier = Modifier.fillMaxWidth()) {
                 ModalHeader(
+                    showClose = false,
                     title = if (isBn) "চলতি বছর ও দিন গণনা" else "Year Day Counter & Timeline",
                     subtitle = if (isBn) "বছরের অগ্রগতি, ঋতু পরিবর্তন এবং আসন্ন প্রধান উৎসবসমূহের কাউন্টডাউন" else "Year progress, season tracking, and festival countdowns",
                     onDismiss = onDismiss
@@ -1049,6 +1052,7 @@ fun FullScreenCompassDialog(
         ) {
             Column(modifier = Modifier.fillMaxWidth()) {
                 ModalHeader(
+                    showClose = false,
                     title = if (isBn) "ক্বিবলা ও ডিজিটাল দিক নির্ণয়" else "Qibla & Compass Direction",
                     subtitle = if (isBn) "বাংলাদেশ থেকে পবিত্র কাবা শরীফের সঠিক দিক ও ডিজিটাল কম্পাস" else "Live compass and accurate Qibla direction towards Holy Kaaba",
                     onDismiss = onDismiss

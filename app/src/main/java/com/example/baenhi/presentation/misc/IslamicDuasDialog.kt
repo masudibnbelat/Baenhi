@@ -115,6 +115,7 @@ fun IslamicDuasDialog(
                     .testTag("islamic_duas_dialog")
             ) {
                 ModalHeader(
+                    showClose = false,
                     title = when {
                         currentTab == IslamicSectionTab.NIYATS && selectedNiyatId != null -> if (isBn) "নামাজের নিয়ত ও বিবরণ" else "Prayer Intention & Details"
                         currentTab == IslamicSectionTab.NIYATS -> if (isBn) "সকল নামাজের নিয়ত" else "All Prayer Intentions"

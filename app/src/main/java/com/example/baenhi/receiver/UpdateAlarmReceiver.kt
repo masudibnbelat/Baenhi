@@ -19,6 +19,22 @@ class UpdateAlarmReceiver : BroadcastReceiver() {
     }
 
     override fun onReceive(context: Context, intent: Intent?) {
+        if (intent?.action == "com.example.baenhi.ACTION_INSTALL_STATUS") {
+            val status = intent.getIntExtra(
+                android.content.pm.PackageInstaller.EXTRA_STATUS, -1
+            )
+            if (status == android.content.pm.PackageInstaller.STATUS_PENDING_USER_ACTION) {
+                val confirm = if (android.os.Build.VERSION.SDK_INT >= 33) {
+                    intent.getParcelableExtra(Intent.EXTRA_INTENT, Intent::class.java)
+                } else {
+                    @Suppress("DEPRECATION")
+                    intent.getParcelableExtra(Intent.EXTRA_INTENT) as? Intent
+                }
+                confirm?.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                if (confirm != null) runCatching { context.startActivity(confirm) }
+            }
+            return
+        }
         // Alarms are cleared on reboot, so both paths re-arm + check now.
         UpdateManager.scheduleBackgroundChecks(context)
         if (!UpdateManager.isAutoUpdateEnabled(context)) return

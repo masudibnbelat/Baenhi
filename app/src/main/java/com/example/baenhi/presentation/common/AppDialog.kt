@@ -279,9 +279,25 @@ fun BottomSheetDialog(
         // the sheet, only the sheet shadow falls on it (2026-12-18).
         val view = LocalView.current
         SideEffect {
-            val window = (view.parent as? DialogWindowProvider)?.window
+            // Walk up: LocalView's direct parent is not always the
+            // DialogWindowProvider, which left the window opaque white.
+            var parentView: android.view.ViewParent? = view.parent
+            var window: android.view.Window? =
+                (view as? DialogWindowProvider)?.window
+            while (window == null && parentView != null) {
+                if (parentView is DialogWindowProvider) {
+                    window = parentView.window
+                    break
+                }
+                parentView = (parentView as? android.view.View)?.parent
+            }
             if (window != null) {
                 window.setDimAmount(0f)
+                // Fully transparent outside the sheet: the app screen
+                // behind must be visible, only the sheet shadow shows.
+                window.setBackgroundDrawableResource(android.R.color.transparent)
+                window.decorView.setBackgroundColor(android.graphics.Color.TRANSPARENT)
+                window.clearFlags(WindowManager.LayoutParams.FLAG_DIM_BEHIND)
                 // Status-bar icons must stay visible over the sheet:
                 // dark icons in light mode, light icons in dark mode.
                 val insetsController = androidx.core.view.WindowInsetsControllerCompat(window, view)
@@ -435,6 +451,7 @@ fun ModalHeader(
     subtitle: String? = null,
     badge: String? = null,
     leadingBack: Boolean = true,
+    showClose: Boolean = true,
     headerActions: (@Composable () -> Unit)? = null
 ) {
     val colors = rememberAppColors()
@@ -488,8 +505,8 @@ fun ModalHeader(
             }
             if (headerActions != null) {
                 headerActions()
-                RedCloseButton(onClick = onDismiss)
-            } else {
+            }
+            if (showClose) {
                 RedCloseButton(onClick = onDismiss)
             }
         }
@@ -560,6 +577,7 @@ private fun AppDialogPage(
         Column(
             Modifier
                 .fillMaxWidth()
+                .statusBarsPadding()
                 .navigationBarsPadding()
                 .imePadding()
         ) {
@@ -567,7 +585,9 @@ private fun AppDialogPage(
                 title = title,
                 subtitle = subtitle,
                 badge = badge,
-                leadingBack = leadingBack,
+                // Full-screen data pages: back button top-left, no X.
+                leadingBack = true,
+                showClose = false,
                 onDismiss = onDismiss,
                 headerActions = headerActions
             )

@@ -64,7 +64,7 @@ fun UpdateInstallDialog(
         title = if (isBn) "নতুন আপডেট প্রস্তুত" else "Update ready",
         subtitle = "Baenhi ${release.versionLabel}",
         badge = if (isBn) "🎉 GitHub রিলিজ" else "🎉 GitHub release",
-        style = AppDialogStyle.FullScreenPage,
+        style = AppDialogStyle.Centered,
         scrollable = false,
         testTag = "update_install_dialog",
         footer = {

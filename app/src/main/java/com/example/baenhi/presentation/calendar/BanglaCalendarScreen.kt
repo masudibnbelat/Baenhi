@@ -287,6 +287,18 @@ fun BanglaCalendarScreen(
                         border = BorderStroke(1.dp, colors.border),
                         elevation = CardDefaults.cardElevation(defaultElevation = 0.dp)
                     ) {
+                      Box(Modifier.fillMaxWidth()) {
+                        // App logo watermark behind the calendar grid.
+                        androidx.compose.foundation.Image(
+                            painter = androidx.compose.ui.res.painterResource(
+                                id = com.example.baenhi.R.drawable.ic_app_logo
+                            ),
+                            contentDescription = null,
+                            alpha = 0.06f,
+                            modifier = Modifier
+                                .size(260.dp)
+                                .align(Alignment.Center)
+                        )
                         Column(modifier = Modifier.fillMaxWidth()) {
                             // Column Headers: শুক্র, শনি, রবি, সোম, মঙ্গল, বুধ, বৃহঃ
                             val headerDays = if (isBn) listOf(
@@ -523,10 +535,11 @@ fun BanglaCalendarScreen(
                                 }
                             }
                         }
+                        }
+                      }
                     }
                 }
             }
-        }
 
         // Selected Date Insight Card
         item {
@@ -892,7 +905,7 @@ private fun CalendarTogglePill(
 ) {
     val colors = rememberAppColors()
     val bg by animateColorAsState(
-        targetValue = if (selected) colors.primary else colors.headerBg,
+        targetValue = if (selected) Palette.Red800.copy(alpha = 0.82f) else colors.headerBg,
         animationSpec = tween(220),
         label = "toggleBg"
     )
@@ -909,7 +922,7 @@ private fun CalendarTogglePill(
         label = "jellyScale"
     )
     Surface(
-        shape = RoundedCornerShape(50),
+        shape = RoundedCornerShape(14.dp),
         color = bg,
         border = BorderStroke(1.dp, colors.border),
         modifier = modifier
@@ -956,7 +969,7 @@ private fun TodayCalendarButton(
         label = "jellyScaleToday"
     )
     Surface(
-        shape = RoundedCornerShape(50),
+        shape = RoundedCornerShape(14.dp),
         color = colors.primaryPillBg,
         border = BorderStroke(1.dp, colors.primary.copy(alpha = 0.45f)),
         modifier = modifier
@@ -1004,8 +1017,6 @@ private fun TodayCalendarButton(
                     )
                 }
             }
-            Spacer(Modifier.width(7.dp))
-            Text("📆", fontSize = 20.sp)
         }
     }
 }

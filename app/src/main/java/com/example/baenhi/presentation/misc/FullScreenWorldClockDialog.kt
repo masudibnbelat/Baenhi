@@ -144,6 +144,7 @@ fun FullScreenWorldClockDialog(
                     .navigationBarsPadding()
             ) {
                 ModalHeader(
+                    showClose = false,
                     title = if (isBn) "লাইভ বিশ্ব ঘড়ি ও সময় মণ্ডল" else "Live World Clock & Time Zones",
                     subtitle = if (isBn) "১২ ঘণ্টার ফরম্যাট • সেকেন্ডে সেকেন্ডে লাইভ পরিবর্তন" else "12-Hour Format • Real-time live seconds",
                     onDismiss = onDismiss,

@@ -367,11 +367,14 @@ fun HomeScreen(
                 )
                 Text(
                     text = if (isDaytime) "🌞" else "🌙",
-                    fontSize = 72.sp,
+                    fontSize = 130.sp,
                     modifier = Modifier
                         .align(Alignment.TopEnd)
-                        .padding(top = 14.dp, end = 16.dp)
-                        .graphicsLayer { translationY = floatOffset }
+                        .padding(top = 8.dp, end = 10.dp)
+                        .graphicsLayer {
+                            translationY = floatOffset
+                            alpha = 0.45f
+                        }
                 )
                 Column(Modifier.fillMaxWidth().padding(18.dp)) {
                     Surface(shape = RoundedCornerShape(50), color = colors.primaryPillBg) {

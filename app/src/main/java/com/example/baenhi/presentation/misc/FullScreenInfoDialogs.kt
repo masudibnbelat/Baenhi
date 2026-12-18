@@ -182,6 +182,7 @@ fun FullScreenTideDialog(
         ) {
             Column(modifier = Modifier.fillMaxWidth()) {
                 ModalHeader(
+                    showClose = false,
                     title = "জোয়ার ভাটা সময়সূচি ও তথ্য",
                     subtitle = "উপকূল ও নদীবন্দরের জোয়ার-ভাটার আনুমানিক ধারণা (নমুনা সময়)",
                     onDismiss = onDismiss
@@ -571,6 +572,7 @@ fun FullScreenEclipseDialog(
         ) {
             Column(modifier = Modifier.fillMaxWidth()) {
                 ModalHeader(
+                    showClose = false,
                     title = "গ্রহণ বিবরণ ২০২৬ (সূর্য ও চন্দ্রগ্রহণ)",
                     subtitle = "২০২৬ সালের সকল মহাজাগতিক গ্রহণ, বাংলাদেশ সময়সূচি ও বৈজ্ঞানিক তথ্য",
                     onDismiss = onDismiss
@@ -824,6 +826,7 @@ fun FullScreenIftarDialog(
         ) {
             Column(modifier = Modifier.fillMaxWidth()) {
                 ModalHeader(
+                    showClose = false,
                     title = if (isBn) "আজকের সেহরি ও ইফতারের সময়সূচি" else "Sehri & Iftar Times",
                     subtitle = if (isBn) "আজ $todayDateFormatted • জেলা: $selectedDistrict" else "Today $todayDateFormatted • District: $selectedDistrict",
                     onDismiss = onDismiss

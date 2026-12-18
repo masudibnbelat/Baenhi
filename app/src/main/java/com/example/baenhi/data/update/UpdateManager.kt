@@ -244,20 +244,31 @@ object UpdateManager {
         val apk = _state.value.apkFile ?: return false
         if (!apk.exists()) return false
         if (!isAutoInstallAllowed(context)) return false
-        val uri: Uri = try {
-            FileProvider.getUriForFile(context, "${context.packageName}.fileprovider", apk)
-        } catch (_: Exception) {
-            Uri.fromFile(apk)
-        }
-        val intent = Intent(Intent.ACTION_VIEW).apply {
-            setDataAndType(uri, "application/vnd.android.package-archive")
-            addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_ACTIVITY_NEW_TASK)
-        }
         return try {
-            context.startActivity(intent)
+            val installer = context.packageManager.packageInstaller
+            val params = android.content.pm.PackageInstaller.SessionParams(
+                android.content.pm.PackageInstaller.SessionParams.MODE_FULL_INSTALL
+            )
+            val sessionId = installer.createSession(params)
+            installer.openSession(sessionId).use { session ->
+                apk.inputStream().use { input ->
+                    session.openWrite("baenhi-update", 0, apk.length()).use { output ->
+                        input.copyTo(output)
+                        session.fsync(output)
+                    }
+                }
+                val statusIntent = Intent(context, com.example.baenhi.receiver.UpdateAlarmReceiver::class.java)
+                    .setAction("com.example.baenhi.ACTION_INSTALL_STATUS")
+                val pending = PendingIntent.getBroadcast(
+                    context, sessionId, statusIntent,
+                    PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_MUTABLE
+                )
+                session.commit(pending.intentSender)
+            }
             _state.update { it.copy(phase = Phase.Installing) }
             true
-        } catch (_: Exception) {
+        } catch (e: Exception) {
+            _state.update { it.copy(phase = Phase.Error, error = e.message) }
             false
         }
     }
