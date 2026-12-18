@@ -309,3 +309,95 @@ private fun PanjikaRowItem(label: String, value: String) {
         }
     }
 }
+
+@Composable
+private fun PanjikaSection(
+    title: String,
+    watermark: String,
+    content: @Composable ColumnScope.() -> Unit
+) {
+    val colors = rememberAppColors()
+    Surface(
+        shape = RoundedCornerShape(22.dp),
+        color = colors.cardBg,
+        border = androidx.compose.foundation.BorderStroke(1.dp, colors.border),
+        modifier = Modifier.fillMaxWidth()
+    ) {
+        Box(Modifier.fillMaxWidth().clip(RoundedCornerShape(22.dp))) {
+            Text(
+                text = watermark,
+                fontSize = 120.sp,
+                color = colors.textPrimary.copy(alpha = 0.08f),
+                modifier = Modifier.align(Alignment.BottomEnd).offset(x = 24.dp, y = 28.dp)
+            )
+            Column(
+                modifier = Modifier.fillMaxWidth().padding(18.dp),
+                verticalArrangement = Arrangement.spacedBy(10.dp)
+            ) {
+                Text(
+                    text = title,
+                    fontSize = 19.sp,
+                    fontWeight = FontWeight.ExtraBold,
+                    color = colors.primary
+                )
+                content()
+            }
+        }
+    }
+}
+
+
+private data class PanjikaExtra(
+    val first: String, val second: String, val third: String,
+    val fourth: String, val fifth: String
+)
+
+/**
+ * Muhurta windows computed from the district sunrise/sunset, the way a
+ * printed panjika derives them: daylight split into 8 parts; Rahu Kalam,
+ * Gulika and Yamaganda each take one part depending on the weekday.
+ */
+private fun panjikaExtraTimes(sunriseEn: String, sunsetEn: String, date: LocalDate): PanjikaExtra {
+    fun parse(s: String): Int {
+        val parts = s.trim().split(" ")
+        val hm = parts[0].split(":")
+        var h = hm[0].toIntOrNull() ?: 6
+        val m = hm.getOrNull(1)?.toIntOrNull() ?: 0
+        if (parts.getOrNull(1)?.uppercase() == "PM" && h != 12) h += 12
+        if (parts.getOrNull(1)?.uppercase() == "AM" && h == 12) h = 0
+        return h * 60 + m
+    }
+    fun fmt(minutes: Int): String {
+        val h24 = ((minutes / 60) % 24 + 24) % 24
+        val m = ((minutes % 60) + 60) % 60
+        val period = when (h24) {
+            in 4..5 -> "ভোর"
+            in 6..11 -> "সকাল"
+            in 12..15 -> "দুপুর"
+            in 16..17 -> "বিকাল"
+            in 18..19 -> "সন্ধ্যা"
+            else -> "রাত"
+        }
+        val h12 = if (h24 % 12 == 0) 12 else h24 % 12
+        val digits = mapOf('0' to '০', '1' to '১', '2' to '২', '3' to '৩', '4' to '৪',
+            '5' to '৫', '6' to '৬', '7' to '৭', '8' to '৮', '9' to '৯')
+        return "$period " + "%d:%02d".format(h12, m).map { digits[it] ?: it }.joinToString("")
+    }
+    val rise = parse(sunriseEn)
+    val set = parse(sunsetEn)
+    val part = (set - rise) / 8
+    // Weekday segment tables (1-based part of daylight), Sunday first.
+    val rahuPart = listOf(8, 2, 7, 5, 6, 4, 3)
+    val gulikaPart = listOf(7, 6, 5, 4, 3, 2, 1)
+    val yamaPart = listOf(5, 4, 3, 2, 1, 7, 6)
+    val idx = date.dayOfWeek.value % 7 // Sunday=0
+    fun window(p: Int) = "${fmt(rise + (p - 1) * part)} – ${fmt(rise + p * part)}"
+    val midday = (rise + set) / 2
+    return PanjikaExtra(
+        first = "${fmt(rise - 96)} – ${fmt(rise - 48)}",
+        second = "${fmt(midday - 24)} – ${fmt(midday + 24)}",
+        third = window(rahuPart[idx]),
+        fourth = window(gulikaPart[idx]),
+        fifth = window(yamaPart[idx])
+    )
+}
