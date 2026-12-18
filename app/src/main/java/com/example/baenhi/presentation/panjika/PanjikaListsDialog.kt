@@ -62,8 +62,7 @@ fun PanjikaListsDialog(
         subtitle = if (isBn) "সূর্য-চাঁদের হিসাব থেকে গণনা করা" else "Computed from sun & moon positions",
         // Eclipse list is short: bottom sheet sized to data, no empty
         // bottom (2026-12-18). Long lists stay full screen.
-        style = if (kind == PanjikaListKind.ECLIPSES) AppDialogStyle.Centered
-                else AppDialogStyle.FullScreenPage,
+        style = AppDialogStyle.FullScreenPage,
         testTag = "panjika_list_dialog"
     ) {
         when (kind) {

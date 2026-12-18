@@ -285,7 +285,7 @@ fun FullScreenBmiDialog(onDismiss: () -> Unit, isBn: Boolean = true) {
         title = if (isBn) "বিএমআই ক্যালকুলেটর" else "BMI calculator",
         subtitle = if (isBn) "উচ্চতা ও ওজন দিয়ে শরীরের অবস্থা" else "Body mass index from height and weight",
         badge = "⚖️",
-        style = AppDialogStyle.Centered,
+        style = AppDialogStyle.FullScreenPage,
     ) {
         // Height unit toggle: feet/inch (default) or centimetres
         Row(
@@ -499,7 +499,7 @@ fun FullScreenLoanDialog(onDismiss: () -> Unit, isBn: Boolean = true) {
         title = if (isBn) "ঋণ ও কিস্তি হিসাব" else "Loan & EMI",
         subtitle = if (isBn) "ব্যাংক/সেসিপি কিস্তি আগেই জেনে নিন" else "Know your monthly instalment up front",
         badge = "🏦",
-        style = AppDialogStyle.Centered,
+        style = AppDialogStyle.FullScreenPage,
     ) {
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             OutlinedTextField(

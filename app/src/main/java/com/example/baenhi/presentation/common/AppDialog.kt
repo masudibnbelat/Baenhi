@@ -266,45 +266,24 @@ fun BottomSheetDialog(
         if (closeSignal > 0) requestClose()
     }
 
-    Dialog(
+    // Popup in the SAME window, not a Dialog: a Dialog window kept
+    // painting opaque white/black outside the sheet on the user's phone
+    // despite transparent-background attempts. A popup has no window
+    // background at all, so the app screen behind is always visible
+    // and only the sheet shadow falls on it (2026-12-19).
+    if (properties.dismissOnBackPress) {
+        androidx.activity.compose.BackHandler { requestClose() }
+    }
+    androidx.compose.ui.window.Popup(
+        alignment = Alignment.TopStart,
         onDismissRequest = { requestClose() },
-        properties = DialogProperties(
-            dismissOnBackPress = properties.dismissOnBackPress,
-            dismissOnClickOutside = properties.dismissOnClickOutside,
-            usePlatformDefaultWidth = false,
-            decorFitsSystemWindows = false
+        properties = androidx.compose.ui.window.PopupProperties(
+            focusable = true,
+            dismissOnBackPress = false,
+            dismissOnClickOutside = false,
+            usePlatformDefaultWidth = false
         )
     ) {
-        // No dim, no tint, no blur: app screen stays visible behind
-        // the sheet, only the sheet shadow falls on it (2026-12-18).
-        val view = LocalView.current
-        SideEffect {
-            // Walk up: LocalView's direct parent is not always the
-            // DialogWindowProvider, which left the window opaque white.
-            var parentView: android.view.ViewParent? = view.parent
-            var window: android.view.Window? =
-                (view as? DialogWindowProvider)?.window
-            while (window == null && parentView != null) {
-                if (parentView is DialogWindowProvider) {
-                    window = parentView.window
-                    break
-                }
-                parentView = (parentView as? android.view.View)?.parent
-            }
-            if (window != null) {
-                window.setDimAmount(0f)
-                // Fully transparent outside the sheet: the app screen
-                // behind must be visible, only the sheet shadow shows.
-                window.setBackgroundDrawableResource(android.R.color.transparent)
-                window.decorView.setBackgroundColor(android.graphics.Color.TRANSPARENT)
-                window.clearFlags(WindowManager.LayoutParams.FLAG_DIM_BEHIND)
-                // Status-bar icons must stay visible over the sheet:
-                // dark icons in light mode, light icons in dark mode.
-                val insetsController = androidx.core.view.WindowInsetsControllerCompat(window, view)
-                insetsController.isAppearanceLightStatusBars = !colors.isDark
-                insetsController.isAppearanceLightNavigationBars = !colors.isDark
-            }
-        }
         BoxWithConstraints(
             Modifier
                 .fillMaxSize()
@@ -316,8 +295,12 @@ fun BottomSheetDialog(
                 },
             contentAlignment = Alignment.BottomCenter
         ) {
-            val fullScreen = (heightFraction ?: 0.92f) >= 1f
+            // Rule (2026-12-19): data taller than the page = full screen,
+            // automatically. Small data stays a bottom sheet.
+            var autoFull by remember { mutableStateOf(false) }
+            val fullScreen = (heightFraction ?: 0.92f) >= 1f || autoFull
             val maxSheetHeight = maxHeight * (heightFraction ?: 0.92f)
+            val maxSheetHeightPx = with(density) { maxSheetHeight.toPx() }
             AnimatedVisibility(
                 visibleState = transition,
                 enter = slideInVertically(
@@ -342,6 +325,11 @@ fun BottomSheetDialog(
                             interactionSource = remember { MutableInteractionSource() },
                             indication = null
                         ) { /* taps on the sheet itself never close it */ }
+                        .androidx.compose.ui.layout.onSizeChanged { size ->
+                            if (!autoFull && heightFraction == null &&
+                                size.height >= maxSheetHeightPx - 2f
+                            ) autoFull = true
+                        }
                 ) {
                     Column(
                         Modifier

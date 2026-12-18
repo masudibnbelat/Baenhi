@@ -137,7 +137,7 @@ fun NotificationCenterDialog(
         onDismissRequest = onDismiss,
         title = if (isBn) "নোটিফিকেশন" else "Notifications",
         subtitle = if (isBn) "আজকের নোটিশ — প্রতিদিন নতুন, ২৪ ঘণ্টা পর চলে যায়" else "Today's notices — fresh daily, gone after 24 hours",
-        style = AppDialogStyle.Centered,
+        style = AppDialogStyle.FullScreenPage,
         testTag = "notification_center"
     ) {
         // Sehri / iftar countdown card

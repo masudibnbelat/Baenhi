@@ -294,9 +294,9 @@ fun BanglaCalendarScreen(
                                 id = com.example.baenhi.R.drawable.ic_app_logo
                             ),
                             contentDescription = null,
-                            alpha = 0.06f,
+                            alpha = 0.14f,
                             modifier = Modifier
-                                .size(260.dp)
+                                .size(300.dp)
                                 .align(Alignment.Center)
                         )
                         Column(modifier = Modifier.fillMaxWidth()) {
