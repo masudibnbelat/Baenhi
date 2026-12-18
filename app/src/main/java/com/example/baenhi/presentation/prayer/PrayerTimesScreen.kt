@@ -76,7 +76,14 @@ fun PrayerTimesScreen(
     // Calculation boundaries are whole minutes. Only the countdown needs seconds.
     val liveDateTime by com.example.baenhi.presentation.common.visibleClock()
     val todayDate = liveDateTime.toLocalDate()
-    val prayerResult = remember(districtName, liveDateTime) {
+    // Auto-sync correct times from the internet once per district/day;
+    // offline calculation shows until (or unless) it arrives.
+    var onlineSynced by remember(districtName, todayDate) { mutableStateOf(false) }
+    LaunchedEffect(districtName, todayDate) {
+        onlineSynced = com.example.baenhi.domain.prayer.OnlinePrayerTimesRepository
+            .sync(districtName, todayDate)
+    }
+    val prayerResult = remember(districtName, liveDateTime, onlineSynced) {
         PrayerTimesCalculator.calculate(districtName, liveDateTime)
     }
 

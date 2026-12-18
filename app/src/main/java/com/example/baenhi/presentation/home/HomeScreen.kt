@@ -145,6 +145,10 @@ fun HomeScreen(
     }
     val now by com.example.baenhi.presentation.common.visibleClock()
     LaunchedEffect(now.toLocalDate()) { viewModel.refreshToday() }
+    // Internet prayer-time auto-sync (once per district/day).
+    LaunchedEffect(districtName, todayDate) {
+        com.example.baenhi.domain.prayer.OnlinePrayerTimesRepository.sync(districtName, todayDate)
+    }
 
     var showDistrictDialog by remember { mutableStateOf(false) }
     var showAboutDialog by remember { mutableStateOf(false) }
@@ -192,13 +196,7 @@ fun HomeScreen(
         title = if (isBn) "বাংলা ক্যালেন্ডার" else "Baenhi Calendar",
         subtitle = "Baenhi v${com.example.baenhi.BuildConfig.VERSION_NAME}",
         badge = if (isBn) "অ্যাপ সম্পর্কে" else "About",
-        style = AppDialogStyle.Alert,
-        footer = {
-            DialogActions(
-                closeText = if (isBn) "ঠিক আছে" else "OK",
-                onClose = { showAboutDialog = false }
-            )
-        }
+        style = AppDialogStyle.Alert
     ) {
         Text(
             if (isBn) "নির্ভুল ও পূর্ণাঙ্গ বাংলা পঞ্জিকা, বঙ্গাব্দ, হিজরি সন, সরকারি ছুটির তালিকা, তিথি, নক্ষত্র এবং সূর্যোদয়-সূর্যাস্তের সময়সূচি।"
@@ -412,14 +410,18 @@ fun HomeScreen(
                     )
                     Text(hijriDisplay, color = colors.textSecondary, style = MaterialTheme.typography.bodyMedium)
                     HorizontalDivider(Modifier.padding(vertical = 14.dp), color = colors.divider)
+                    // Two per row so fonts fit properly (2026-12-18).
                     Row(Modifier.fillMaxWidth()) {
-                        HeroMetric(if (isBn) "সূর্যোদয়" else "Sunrise", if (isBn) sunTimes.sunriseTime else sunTimes.sunriseEn) { RealisticSunriseIcon(size = 18.dp) }
-                        HeroMetric(if (isBn) "সূর্যাস্ত" else "Sunset", if (isBn) sunTimes.sunsetTime else sunTimes.sunsetEn) { RealisticSunsetIcon(size = 18.dp) }
+                        HeroMetric(if (isBn) "সূর্যোদয়" else "Sunrise", if (isBn) sunTimes.sunriseTime else sunTimes.sunriseEn) { RealisticSunriseIcon(size = 20.dp) }
+                        HeroMetric(if (isBn) "সূর্যাস্ত" else "Sunset", if (isBn) sunTimes.sunsetTime else sunTimes.sunsetEn) { RealisticSunsetIcon(size = 20.dp) }
+                    }
+                    Spacer(Modifier.height(14.dp))
+                    Row(Modifier.fillMaxWidth()) {
                         HeroMetric(if (isBn) "দিবাভাগ" else "Day length", if (isBn) sunTimes.dayDurationBn else sunTimes.dayDurationEn) {
-                            Icon(Icons.Outlined.Schedule, null, Modifier.size(16.dp), tint = colors.primary)
+                            Icon(Icons.Outlined.Schedule, null, Modifier.size(18.dp), tint = colors.primary)
                         }
                         HeroMetric(if (isBn) "রাত্রিভাগ" else "Night length", if (isBn) sunTimes.nightDurationBn else sunTimes.nightDurationEn) {
-                            Icon(Icons.Outlined.NightsStay, null, Modifier.size(16.dp), tint = colors.primary)
+                            Icon(Icons.Outlined.NightsStay, null, Modifier.size(18.dp), tint = colors.primary)
                         }
                     }
                 }
@@ -837,7 +839,9 @@ private fun CardDetailZoomModal(
         title = data.header,
         subtitle = data.title,
         badge = data.extraTag.ifBlank { null },
-        style = AppDialogStyle.FullScreenPage,
+        // Bottom sheet sized to its data — rises from below,
+        // no empty space (2026-12-18).
+        style = AppDialogStyle.Centered,
         leadingBack = true,
         testTag = "full_screen_card_modal"
         // No bottom buttons (2026-12-18): X, back, outside tap and

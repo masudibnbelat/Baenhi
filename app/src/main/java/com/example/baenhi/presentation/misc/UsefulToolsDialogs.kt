@@ -31,6 +31,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.foundation.text.KeyboardOptions
 import com.example.baenhi.presentation.common.AppDialog
+import com.example.baenhi.presentation.common.pressScale
 import com.example.baenhi.presentation.common.AppDialogStyle
 import com.example.baenhi.presentation.common.DialogActions
 import com.example.baenhi.ui.theme.AppShape
@@ -134,7 +135,6 @@ fun FullScreenUnitConverterDialog(onDismiss: () -> Unit, isBn: Boolean = true) {
         subtitle = if (isBn) "অফলাইনেই সব একক রূপান্তর" else "Convert every unit offline",
         badge = "🔁",
         style = AppDialogStyle.FullScreenPage,
-        footer = { DialogActions(closeText = if (isBn) "বন্ধ করুন" else "Close", onClose = onDismiss) }
     ) {
         // Category chips
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -286,7 +286,6 @@ fun FullScreenBmiDialog(onDismiss: () -> Unit, isBn: Boolean = true) {
         subtitle = if (isBn) "উচ্চতা ও ওজন দিয়ে শরীরের অবস্থা" else "Body mass index from height and weight",
         badge = "⚖️",
         style = AppDialogStyle.Centered,
-        footer = { DialogActions(closeText = if (isBn) "ঠিক আছে" else "OK", onClose = onDismiss) }
     ) {
         // Height unit toggle: feet/inch (default) or centimetres
         Row(
@@ -298,12 +297,20 @@ fun FullScreenBmiDialog(onDismiss: () -> Unit, isBn: Boolean = true) {
             listOf(true to (if (isBn) "ফুট / ইঞ্চি" else "Feet / inch"),
                    false to (if (isBn) "সেন্টিমিটার" else "Centimetre")).forEach { (feetMode, label) ->
                 val selected = useFeetInch == feetMode
+                val toggleInteraction = androidx.compose.runtime.remember {
+                    androidx.compose.foundation.interaction.MutableInteractionSource()
+                }
+                val toggleColor by androidx.compose.animation.animateColorAsState(
+                    if (selected) colors.cardBg else androidx.compose.ui.graphics.Color.Transparent,
+                    label = "bmiToggle"
+                )
                 Surface(
                     shape = RoundedCornerShape(10.dp),
-                    color = if (selected) colors.cardBg else androidx.compose.ui.graphics.Color.Transparent,
+                    color = toggleColor,
                     border = if (selected) BorderStroke(1.dp, colors.border) else null,
                     modifier = Modifier.weight(1f)
-                        .clickable { useFeetInch = feetMode }
+                        .pressScale(toggleInteraction, pressedScale = 0.94f)
+                        .clickable(interactionSource = toggleInteraction, indication = null) { useFeetInch = feetMode }
                 ) {
                     Text(
                         label,
@@ -493,7 +500,6 @@ fun FullScreenLoanDialog(onDismiss: () -> Unit, isBn: Boolean = true) {
         subtitle = if (isBn) "ব্যাংক/সেসিপি কিস্তি আগেই জেনে নিন" else "Know your monthly instalment up front",
         badge = "🏦",
         style = AppDialogStyle.Centered,
-        footer = { DialogActions(closeText = if (isBn) "ঠিক আছে" else "OK", onClose = onDismiss) }
     ) {
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             OutlinedTextField(

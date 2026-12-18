@@ -173,6 +173,7 @@ fun OnlineBibleView(
                                 verses.forEach { v ->
                                     appendLine("[${v.reference}]")
                                     appendLine("মূল পাঠ: ${v.textOriginal}")
+                                    if (v.textBangla.isNotBlank()) appendLine("বাংলা: ${v.textBangla}")
                                                                         appendLine("English: ${v.textEnglish}")
                                     appendLine("──────────────────────────────")
                                 }
@@ -476,7 +477,7 @@ private fun BibleVerseCard(verse: ParallelBibleVerse) {
                 IconButton(
                     onClick = {
                         val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
-                        val copyText = "${verse.reference}\nমূল পাঠ: ${verse.textOriginal}\nEnglish: ${verse.textEnglish}"
+                        val copyText = "${verse.reference}\nমূল পাঠ: ${verse.textOriginal}\nবাংলা: ${verse.textBangla}\nEnglish: ${verse.textEnglish}"
                         val clip = ClipData.newPlainText(verse.reference, copyText)
                         clipboard.setPrimaryClip(clip)
                         Toast.makeText(context, "${verse.reference} কপি হয়েছে! 📋", Toast.LENGTH_SHORT).show()
@@ -513,6 +514,26 @@ private fun BibleVerseCard(verse: ParallelBibleVerse) {
                         color = colors.textPrimary,
                         softWrap = true,
                         textAlign = if (verse.textOriginal.any { it in '\u0590'..'\u05FF' }) TextAlign.End else TextAlign.Start
+                    )
+                }
+            }
+
+            // Bengali meaning (full online Bengali Bible)
+            if (verse.textBangla.isNotBlank()) {
+                Column {
+                    Text(
+                        text = "বাংলা অর্থ:",
+                        fontSize = 11.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = colors.primary
+                    )
+                    Spacer(modifier = Modifier.height(1.dp))
+                    Text(
+                        text = verse.textBangla,
+                        fontSize = 15.sp,
+                        lineHeight = 22.sp,
+                        color = colors.textPrimary,
+                        softWrap = true
                     )
                 }
             }

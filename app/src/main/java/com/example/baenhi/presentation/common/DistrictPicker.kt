@@ -92,9 +92,9 @@ fun DistrictPicker(
                     value = term,
                     onValueChange = { term = it },
                     singleLine = true,
-                    modifier = Modifier.fillMaxWidth().height(42.dp).testTag("district_search"),
+                    modifier = Modifier.fillMaxWidth().height(54.dp).testTag("district_search"),
                     shape = RoundedCornerShape(16.dp),
-                    placeholder = { Text(if (bn) "জেলা খুঁজুন" else "Search districts") },
+                    placeholder = { Text(if (bn) "জেলা খুঁজুন" else "Search districts", maxLines = 1) },
                     leadingIcon = { Icon(Icons.Filled.Search, null) },
                     trailingIcon = {
                         if (term.isNotEmpty()) IconButton(onClick = { term = "" }) {

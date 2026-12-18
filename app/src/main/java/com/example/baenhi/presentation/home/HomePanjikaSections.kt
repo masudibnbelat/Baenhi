@@ -25,6 +25,12 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.foundation.gestures.scrollBy
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
@@ -162,10 +168,14 @@ fun HomePanjikaSections(
     }
 
     Spacer(Modifier.height(18.dp))
-    // Heading itself marquees too (2026-12-18): both the title and the
-    // "সম্পূর্ণ লিস্ট" link auto-scroll in their own slots.
+    // Static heading (2026-12-18 correction): the CARDS row marquees,
+    // not the title. No "সম্পূর্ণ লিস্ট" label — tapping the heading
+    // opens the full list.
     Row(
-        modifier = Modifier.fillMaxWidth().padding(horizontal = gutter),
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = gutter)
+            .clickable { onOpenList(com.example.baenhi.presentation.panjika.PanjikaListKind.PUJA_DIBOSH) },
         verticalAlignment = Alignment.CenterVertically
     ) {
         Box(
@@ -176,33 +186,47 @@ fun HomePanjikaSections(
                 .background(colors.primary)
         )
         Spacer(Modifier.width(9.dp))
-        MarqueeLink(
+        Text(
             text = if (isBn) "কবে কোন পূজা, উৎসব, দিবস" else "Upcoming Puja, Festivals & Days",
             color = colors.textPrimary,
-            fontSize = 16,
-            modifier = Modifier.weight(1f),
-            onClick = { onOpenList(com.example.baenhi.presentation.panjika.PanjikaListKind.PUJA_DIBOSH) }
+            fontWeight = FontWeight.Bold,
+            fontSize = 16.sp,
+            maxLines = 1,
+            softWrap = false,
+            modifier = Modifier.weight(1f)
         )
-        Spacer(Modifier.width(8.dp))
-        MarqueeLink(
-            text = if (isBn) "সম্পূর্ণ লিস্ট ›" else "Full list ›",
-            color = colors.primary,
-            modifier = Modifier.width(118.dp),
-            onClick = { onOpenList(com.example.baenhi.presentation.panjika.PanjikaListKind.PUJA_DIBOSH) }
-        )
+        Text("›", color = colors.primary, fontWeight = FontWeight.Bold, fontSize = 20.sp)
     }
     Spacer(Modifier.height(10.dp))
+    // Card row auto-scrolls like a marquee; tapping a card pauses it,
+    // tapping again resumes.
+    val rowState = rememberLazyListState()
+    var paused by remember { mutableStateOf(false) }
+    LaunchedEffect(paused, upcoming.size) {
+        if (upcoming.isEmpty()) return@LaunchedEffect
+        while (!paused) {
+            rowState.scrollBy(0.7f)
+            // Loop back to the start near the end of the duplicated list.
+            val lastVisible = rowState.layoutInfo.visibleItemsInfo.lastOrNull()?.index ?: 0
+            if (lastVisible >= upcoming.size * 2) {
+                rowState.scrollToItem(0)
+            }
+            kotlinx.coroutines.delay(16)
+        }
+    }
     LazyRow(
+        state = rowState,
         modifier = Modifier.fillMaxWidth(),
         contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = gutter),
-        horizontalArrangement = Arrangement.spacedBy(12.dp)
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        userScrollEnabled = false
     ) {
-        items(upcoming) { event ->
+        items(upcoming + upcoming + upcoming) { event ->
             val days = ChronoUnit.DAYS.between(today, event.date).toInt()
             Surface(
                 shape = com.example.baenhi.ui.theme.AppShape.card,
                 color = colors.cardBg,
-                modifier = Modifier.width(200.dp).clickable { onOpenList(com.example.baenhi.presentation.panjika.PanjikaListKind.PUJA_DIBOSH) }
+                modifier = Modifier.width(200.dp).clickable { paused = !paused }
             ) {
                 Column(Modifier.padding(14.dp)) {
                     Text(

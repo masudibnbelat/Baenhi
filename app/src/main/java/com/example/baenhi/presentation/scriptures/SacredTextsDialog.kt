@@ -833,7 +833,7 @@ private fun ScriptureChapterDetailView(
                         modifier = Modifier.size(15.dp)
                     )
                     Spacer(modifier = Modifier.width(5.dp))
-                    Text("সম্পূর্ণ কপি", fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                    Text("কপি", fontSize = 12.sp, fontWeight = FontWeight.Bold)
                 }
             }
         }
@@ -843,7 +843,7 @@ private fun ScriptureChapterDetailView(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(horizontal = 14.dp),
-            contentPadding = PaddingValues(vertical = 14.dp),
+            contentPadding = PaddingValues(top = 10.dp, bottom = 6.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             // Surah Audio Header Banner

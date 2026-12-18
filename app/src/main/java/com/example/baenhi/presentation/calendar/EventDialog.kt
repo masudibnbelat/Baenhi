@@ -75,13 +75,13 @@ fun EventDialog(
     AppDialog(
         visible = true,
         onDismissRequest = onDismiss,
-        title = if (initialEvent == null) stringResource(R.string.add_event) else stringResource(R.string.edit_event),
+        title = if (initialEvent == null) (if (isBn) "নতুন ইভেন্ট" else "Add Event") else (if (isBn) "ইভেন্ট বদলান" else "Edit Event"),
         style = AppDialogStyle.Centered,
         testTag = "event_dialog",
         footer = {
             DialogActions(
-                closeText = stringResource(R.string.cancel),
-                primaryText = stringResource(R.string.save),
+                closeText = if (isBn) "বাতিল" else "Cancel",
+                primaryText = if (isBn) "সেভ করুন" else "Save",
                 onClose = onDismiss,
                 onPrimary = {
                     if (title.isBlank()) {
@@ -104,7 +104,8 @@ fun EventDialog(
                     title = it
                     if (it.isNotBlank()) isTitleError = false
                 },
-                label = { Text(stringResource(R.string.event_title)) },
+                label = { Text(if (isBn) "ইভেন্টের শিরোনাম" else "Event Title") },
+                shape = androidx.compose.foundation.shape.RoundedCornerShape(16.dp),
                 leadingIcon = {
                     Icon(imageVector = Icons.Default.Title, contentDescription = null)
                 },
@@ -133,8 +134,9 @@ fun EventDialog(
                 Icon(Icons.Default.AccessTime, contentDescription = null)
                 Spacer(modifier = Modifier.width(10.dp))
                 Text(
+                    maxLines = 1, softWrap = false,
                     text = pickedTime?.let { timeLabel(it) }
-                        ?: if (isBn) "সময় বেছে নিন (notification-এর জন্য)" else "Pick a time (for notification)",
+                        ?: if (isBn) "🕐 সময় বেছে নিন" else "🕐 Pick a time",
                     fontSize = 17.sp,
                     fontWeight = FontWeight.Bold
                 )
@@ -162,17 +164,22 @@ fun EventDialog(
                     fontWeight = FontWeight.Bold
                 )
             }
-            FlowRow(
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                verticalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
-                reminderOptions.forEach { (minutes, label) ->
-                    FilterChip(
-                        selected = reminderMinutes == minutes,
-                        onClick = { reminderMinutes = minutes },
-                        label = { Text(label) },
-                        enabled = pickedTime != null
-                    )
+            reminderOptions.chunked(3).forEach { rowOptions ->
+                Row(
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    rowOptions.forEach { (minutes, label) ->
+                        FilterChip(
+                            selected = reminderMinutes == minutes,
+                            onClick = { reminderMinutes = minutes },
+                            label = {
+                                Text(label, fontSize = 13.sp, maxLines = 1, softWrap = false)
+                            },
+                            enabled = pickedTime != null,
+                            modifier = Modifier.weight(1f)
+                        )
+                    }
                 }
             }
             Text(
@@ -194,11 +201,12 @@ fun EventDialog(
             OutlinedTextField(
                 value = description,
                 onValueChange = { description = it },
-                label = { Text(stringResource(R.string.event_description)) },
+                label = { Text(if (isBn) "বিবরণ (ঐচ্ছিক)" else "Description (optional)") },
+                shape = androidx.compose.foundation.shape.RoundedCornerShape(16.dp),
                 leadingIcon = {
                     Icon(imageVector = Icons.Default.Description, contentDescription = null)
                 },
-                minLines = 3,
+                minLines = 2,
                 maxLines = 5,
                 modifier = Modifier.fillMaxWidth().testTag("input_event_description")
             )

@@ -4,11 +4,13 @@ import android.content.Context
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import org.json.JSONArray
+import org.json.JSONObject
 import java.net.HttpURLConnection
 import java.net.URL
 import java.util.concurrent.ConcurrentHashMap
 
 enum class BibleVersion(val code: String, val displayNameBn: String, val displayNameEn: String) {
+    BANGLA("BEN_OCV", "বাংলা (সমকালীন সংস্করণ)", "Bengali (Open Contemporary Version)"),
     ORIGINAL("ORIGINAL", "মূল গ্রীক / হিব্রু পাঠ", "Original Language (Greek/Hebrew)"),
     KJV("KJV", "King James Version (KJV)", "King James Version"),
     WEB("WEB", "World English Bible (WEB)", "World English Bible"),
@@ -128,6 +130,12 @@ object OnlineBibleRepository {
                 BibleVersion.KJV -> "KJV"
                 BibleVersion.WEB -> "WEB"
                 BibleVersion.YLT -> "YLT"
+                BibleVersion.BANGLA -> "BEN_OCV"
+            }
+            if (version == BibleVersion.BANGLA) {
+                val bangla = fetchBanglaChapter(book.id, chapter)
+                if (bangla.isNotEmpty()) chapterCache[cacheKey] = bangla
+                return@withContext bangla
             }
 
             try {
@@ -170,11 +178,69 @@ object OnlineBibleRepository {
             emptyList()
         }
 
+
+    // Full Bengali Bible (Open Bengali Contemporary Version, 66 books)
+    // from the free HelloAO API — online only (2026-12-18).
+    private val bookCodes = listOf(
+        "GEN","EXO","LEV","NUM","DEU","JOS","JDG","RUT","1SA","2SA","1KI","2KI",
+        "1CH","2CH","EZR","NEH","EST","JOB","PSA","PRO","ECC","SNG","ISA","JER",
+        "LAM","EZK","DAN","HOS","JOL","AMO","OBA","JON","MIC","NAM","HAB","ZEP",
+        "HAG","ZEC","MAL","MAT","MRK","LUK","JHN","ACT","ROM","1CO","2CO","GAL",
+        "EPH","PHP","COL","1TH","2TH","1TI","2TI","TIT","PHM","HEB","JAS","1PE",
+        "2PE","1JN","2JN","3JN","JUD","REV"
+    )
+
+    private fun fetchBanglaChapter(bookId: Int, chapter: Int): List<BibleVerse> {
+        val code = bookCodes.getOrNull(bookId - 1) ?: return emptyList()
+        val book = allBooks.firstOrNull { it.id == bookId }
+        return try {
+            val url = URL("https://bible.helloao.org/api/ben_ocv/$code/$chapter.json")
+            val connection = (url.openConnection() as HttpURLConnection).apply {
+                connectTimeout = 10000
+                readTimeout = 10000
+                setRequestProperty("User-Agent", "Mozilla/5.0")
+            }
+            if (connection.responseCode != 200) return emptyList()
+            val json = connection.inputStream.bufferedReader().use { it.readText() }
+            val content = JSONObject(json).getJSONObject("chapter").getJSONArray("content")
+            val result = mutableListOf<BibleVerse>()
+            for (i in 0 until content.length()) {
+                val item = content.getJSONObject(i)
+                if (item.optString("type") != "verse") continue
+                val verseNum = item.optInt("number", result.size + 1)
+                val parts = item.optJSONArray("content") ?: continue
+                val text = buildString {
+                    for (j in 0 until parts.length()) {
+                        when (val part = parts.get(j)) {
+                            is String -> append(part)
+                            is JSONObject -> append(part.optString("text"))
+                        }
+                        append(" ")
+                    }
+                }.trim()
+                if (text.isNotBlank()) {
+                    result.add(
+                        BibleVerse(
+                            verseNumber = verseNum,
+                            reference = "${book?.nameBn ?: code} $chapter:$verseNum",
+                            text = text
+                        )
+                    )
+                }
+            }
+            result
+        } catch (e: Exception) {
+            e.printStackTrace()
+            emptyList()
+        }
+    }
+
     suspend fun getParallelChapter(book: BibleBook, chapter: Int): List<ParallelBibleVerse> =
         withContext(Dispatchers.IO) {
             val originalVerses = getChapterVerses(book, chapter, BibleVersion.ORIGINAL)
+            val banglaVerses = getChapterVerses(book, chapter, BibleVersion.BANGLA)
             val englishVerses = getChapterVerses(book, chapter, BibleVersion.KJV)
-            val maxCount = maxOf(originalVerses.size, englishVerses.size, 1)
+            val maxCount = maxOf(originalVerses.size, banglaVerses.size, englishVerses.size, 1)
 
             val list = mutableListOf<ParallelBibleVerse>()
             for (i in 1..maxCount) {
@@ -188,7 +254,7 @@ object OnlineBibleRepository {
                         verseNumber = i,
                         reference = "${book.nameBn} $chapter:$i",
                         textOriginal = orig,
-                        textBangla = "", // no complete Bengali text in the source; never fabricate one
+                        textBangla = banglaVerses.firstOrNull { it.verseNumber == i }?.text ?: "",
                         textEnglish = eng
                     )
                 )

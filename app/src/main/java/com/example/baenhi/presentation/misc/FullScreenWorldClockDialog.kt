@@ -99,12 +99,12 @@ fun FullScreenWorldClockDialog(
     val colors = rememberAppColors()
     val isDark = colors.isDark
 
-    // Live clock ticker state: updates every 1 second
+    // Live clock ticker: smooth real-time sweep (2026-12-18)
     var currentInstant by remember { mutableStateOf(Instant.now()) }
     LaunchedEffect(Unit) {
         while (isActive) {
             currentInstant = Instant.now()
-            delay(1000L)
+            delay(50L)
         }
     }
 
@@ -265,13 +265,7 @@ fun FullScreenWorldClockDialog(
             style = AppDialogStyle.Centered,
             // The city list scrolls itself; the dialog must not add a second vertical scroll
             // (nested scrollables crash Compose with an infinite-height measurement error).
-            scrollable = false,
-            footer = {
-                DialogActions(
-                    closeText = if (isBn) "সম্পন্ন" else "Done",
-                    onClose = { showAddCitySheet = false }
-                )
-            }
+            scrollable = false
         ) {
             Column(
                 modifier = Modifier
@@ -394,11 +388,11 @@ private fun LiveCityClockCard(
 
     val hour24 = zonedDateTime.hour
     val minute = zonedDateTime.minute
-    val second = zonedDateTime.second
+    val second = zonedDateTime.second + zonedDateTime.nano / 1_000_000_000f
 
     val hour12 = if (hour24 % 12 == 0) 12 else hour24 % 12
     val amPm = if (hour24 < 12) "AM" else "PM"
-    val timeFormatted = "%02d:%02d:%02d %s".format(hour12, minute, second, amPm).toBnDigits()
+    val timeFormatted = "%02d:%02d:%02d %s".format(hour12, minute, zonedDateTime.second, amPm).toBnDigits()
 
     val isDaylight = hour24 in 6..17
     val dayNightIcon = if (isDaylight) "☀️" else "🌙"
@@ -436,30 +430,31 @@ private fun LiveCityClockCard(
         border = BorderStroke(1.dp, colors.divider),
         modifier = Modifier.fillMaxWidth()
     ) {
+        // New 3-line layout (2026-12-18): nothing wraps or breaks.
         Row(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(14.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.SpaceBetween
+            verticalAlignment = Alignment.CenterVertically
         ) {
-            // Left: Analog Watch Face
             MiniAnalogClockFace(
                 hour = hour12,
                 minute = minute,
                 second = second,
                 accentColor = colors.primary,
                 isDark = isDark,
-                modifier = Modifier.size(54.dp)
+                modifier = Modifier.size(52.dp)
             )
-
-            Spacer(modifier = Modifier.width(14.dp))
-
-            // Middle: City Name, Country & Timezone Offset
+            Spacer(modifier = Modifier.width(12.dp))
             Column(
-                modifier = Modifier.weight(1f)
+                modifier = Modifier.weight(1f),
+                verticalArrangement = Arrangement.spacedBy(4.dp)
             ) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
+                // Line 1: flag + city ......... time
+                Row(
+                    Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
                     Text(city.flagEmoji, fontSize = 17.sp)
                     Spacer(modifier = Modifier.width(6.dp))
                     Text(
@@ -467,66 +462,53 @@ private fun LiveCityClockCard(
                         fontSize = 16.sp,
                         fontWeight = FontWeight.Bold,
                         color = colors.textPrimary,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis
+                        maxLines = 1, softWrap = false,
+                        modifier = Modifier.weight(1f)
+                    )
+                    Text(dayNightIcon, fontSize = 13.sp)
+                    Spacer(modifier = Modifier.width(4.dp))
+                    Text(
+                        text = timeFormatted,
+                        fontSize = 14.sp,
+                        fontWeight = FontWeight.Bold,
+                        maxLines = 1, softWrap = false,
+                        color = colors.primary
                     )
                 }
-
-                Spacer(modifier = Modifier.height(2.dp))
-
-                Row(verticalAlignment = Alignment.CenterVertically) {
+                // Line 2: country • GMT ......... date
+                Row(
+                    Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
                     Text(
-                        text = if (isBn) city.countryBn else city.countryEn,
+                        text = (if (isBn) city.countryBn else city.countryEn) + " • GMT " + gmtOffsetStr,
                         fontSize = 12.sp,
-                        color = colors.textSecondary
+                        color = colors.textSecondary,
+                        maxLines = 1, softWrap = false,
+                        modifier = Modifier.weight(1f)
                     )
-                    Text(" • ", fontSize = 11.sp, color = colors.textSecondary)
+                    val dateStr = zonedDateTime.format(DateTimeFormatter.ofPattern("d MMM", Locale("bn", "BD")))
                     Text(
-                        text = "GMT $gmtOffsetStr",
-                        fontSize = 11.5.sp,
-                        color = colors.textSecondary
+                        text = dateStr,
+                        fontSize = 12.sp,
+                        color = colors.textSecondary,
+                        maxLines = 1, softWrap = false
                     )
                 }
-
-                Spacer(modifier = Modifier.height(2.dp))
-
+                // Line 3: difference pill
                 Surface(
-                    shape = RoundedCornerShape(4.dp),
+                    shape = RoundedCornerShape(50),
                     color = if (offsetDiffSeconds == 0) colors.primary.copy(alpha = 0.15f) else Palette.RedAccent.copy(alpha = 0.12f)
                 ) {
                     Text(
                         text = if (isBn) "ঢাকার চেয়ে $diffTextBn" else diffTextEn,
                         fontSize = 11.sp,
+                        maxLines = 1, softWrap = false,
                         fontWeight = FontWeight.Medium,
                         color = if (offsetDiffSeconds == 0) colors.primary else Palette.RedAccent,
-                        modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
+                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
                     )
                 }
-            }
-
-            // Right: Digital 12-Hour Time & Day/Night Indicator
-            Column(
-                horizontalAlignment = Alignment.End
-            ) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(dayNightIcon, fontSize = 14.sp)
-                    Spacer(modifier = Modifier.width(4.dp))
-                    Text(
-                        text = timeFormatted,
-                        fontSize = 15.sp,
-                        fontWeight = FontWeight.Bold,
-                        color = colors.primary
-                    )
-                }
-
-                Spacer(modifier = Modifier.height(4.dp))
-
-                val dateStr = zonedDateTime.format(DateTimeFormatter.ofPattern("d MMM", Locale("bn", "BD")))
-                Text(
-                    text = dateStr,
-                    fontSize = 12.sp,
-                    color = colors.textSecondary
-                )
             }
         }
     }
@@ -539,7 +521,7 @@ private fun LiveCityClockCard(
 private fun MiniAnalogClockFace(
     hour: Int,
     minute: Int,
-    second: Int,
+    second: Float,
     accentColor: Color,
     isDark: Boolean,
     modifier: Modifier = Modifier

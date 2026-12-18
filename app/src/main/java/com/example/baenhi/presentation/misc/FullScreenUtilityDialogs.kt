@@ -47,7 +47,6 @@ import java.time.LocalDate
 import java.time.Period
 import java.time.temporal.ChronoUnit
 import kotlin.math.abs
-import com.example.baenhi.presentation.common.ModalCloseFooter
 import com.example.baenhi.presentation.common.BottomSheetDialog
 import com.example.baenhi.presentation.common.ModalHeader
 import com.example.baenhi.ui.theme.Palette
@@ -362,7 +361,6 @@ fun FullScreenDateDiffDialog(
                     }
                 }
 
-                ModalCloseFooter(onDismiss = onDismiss)
             }
         }
     }
@@ -571,7 +569,6 @@ fun FullScreenZakatCalculatorDialog(
                     }
                 }
 
-                ModalCloseFooter(onDismiss = onDismiss)
             }
         }
     }
@@ -964,7 +961,6 @@ fun FullScreenDayCountDialog(
                     }
                 }
 
-                ModalCloseFooter(onDismiss = onDismiss)
             }
         }
     }
@@ -1170,7 +1166,7 @@ fun FullScreenCompassDialog(
                         ) {
                             Column(modifier = Modifier.padding(16.dp)) {
                                 Text(
-                                    text = "📍 বিভাগভিত্তিক ক্বিবলার নিখুঁত কোণ (Degree):",
+                                    text = "📍 বিভাগভিত্তিক ক্বিবলার নিখুঁত কোণ:",
                                     fontSize = 15.sp,
                                     fontWeight = FontWeight.Bold,
                                     color = colors.primary
@@ -1221,7 +1217,6 @@ fun FullScreenCompassDialog(
                     }
                 }
 
-                ModalCloseFooter(onDismiss = onDismiss)
             }
         }
     }

@@ -61,7 +61,27 @@ data class PrayerTimesResult(
     val prayerList: List<PrayerTimeItem>
 )
 
+data class OnlinePrayerTimes(
+    val fajr: LocalTime,
+    val sunrise: LocalTime,
+    val dhuhr: LocalTime,
+    val asr: LocalTime,
+    val maghrib: LocalTime,
+    val isha: LocalTime
+)
+
 object PrayerTimesCalculator {
+
+    // Internet-synced times (Aladhan, Karachi/Hanafi) override the
+    // offline calculation when available for that district+date.
+    private val onlineTimes = java.util.concurrent.ConcurrentHashMap<String, OnlinePrayerTimes>()
+
+    fun setOnlineTimes(districtNameBn: String, date: LocalDate, times: OnlinePrayerTimes) {
+        onlineTimes["$districtNameBn|$date"] = times
+    }
+
+    fun hasOnlineTimes(districtNameBn: String, date: LocalDate): Boolean =
+        onlineTimes.containsKey("$districtNameBn|$date")
 
     internal fun roundedClockTime(hours: Double): LocalTime {
         val minute = Math.floorMod((hours * 60).roundToInt(), 1440)
@@ -126,13 +146,14 @@ object PrayerTimesCalculator {
 
         fun toTime(decimalHours: Double): LocalTime = roundedClockTime(decimalHours)
 
-        val fajrStart = toTime(fajrHours)
-        val sunriseTime = toTime(sunriseHours)
-        val sunsetTime = toTime(sunsetHours)
-        val dhuhrStart = toTime(dhuhrHours)
-        val asrStart = toTime(asrHours)
-        val maghribStart = toTime(maghribHours)
-        val ishaStart = toTime(ishaHours)
+        val online = onlineTimes["$districtNameBn|$today"]
+        val fajrStart = online?.fajr ?: toTime(fajrHours)
+        val sunriseTime = online?.sunrise ?: toTime(sunriseHours)
+        val sunsetTime = online?.maghrib ?: toTime(sunsetHours)
+        val dhuhrStart = online?.dhuhr ?: toTime(dhuhrHours)
+        val asrStart = online?.asr ?: toTime(asrHours)
+        val maghribStart = online?.maghrib ?: toTime(maghribHours)
+        val ishaStart = online?.isha ?: toTime(ishaHours)
 
         // End times
         val fajrEnd = sunriseTime.minusMinutes(2)

@@ -86,7 +86,8 @@ private fun AnimatedNumber(value: Long, useBengali: Boolean): String {
 @Composable
 fun AgeCalculatorScreen(
     viewModel: AgeCalculatorViewModel,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    onBack: () -> Unit = {}
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val context = LocalContext.current
@@ -136,6 +137,14 @@ fun AgeCalculatorScreen(
     Scaffold(
         topBar = {
             TopAppBar(
+                navigationIcon = {
+                    androidx.compose.material3.IconButton(onClick = onBack) {
+                        androidx.compose.material3.Icon(
+                            imageVector = androidx.compose.material.icons.Icons.AutoMirrored.Filled.ArrowBack,
+                            contentDescription = if (isBn) "ফিরে যান" else "Back"
+                        )
+                    }
+                },
                 title = {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         androidx.compose.foundation.Image(
@@ -213,7 +222,7 @@ fun AgeCalculatorScreen(
                                 .clip(RoundedCornerShape(24.dp))
                                 .background(
                                     Brush.linearGradient(
-                                        listOf(Palette.Red800, Palette.Red900)
+                                        listOf(Palette.Red800.copy(alpha = 0.72f), Palette.Red900.copy(alpha = 0.78f))
                                     )
                                 )
                                 .testTag("card_primary_age")
@@ -421,7 +430,7 @@ private fun DateInputRow(
     val colors = rememberAppColors()
     val unified = CalendarConversionEngine.getUnifiedDate(date)
     val day = NumberUtils.formatNumber(date.dayOfMonth, useBengali)
-    val year = NumberUtils.formatNumber(date.year, useBengali)
+    val year = if (useBengali) NumberUtils.toBengaliDigits(date.year) else date.year.toString()
     Surface(
         shape = RoundedCornerShape(16.dp),
         color = colors.screenBg,

@@ -132,6 +132,12 @@ fun BanglaCalendarScreen(
             .background(colors.screenBg)
             .statusBarsPadding()
     ) {
+        Text(
+            text = "📆",
+            fontSize = 280.sp,
+            color = colors.textPrimary.copy(alpha = 0.05f),
+            modifier = Modifier.align(Alignment.BottomEnd).offset(x = 60.dp, y = 60.dp)
+        )
         LazyColumn(
             modifier = Modifier
                 .fillMaxSize()
@@ -962,8 +968,10 @@ private fun TodayCalendarButton(
             .combinedClickable(
                 interactionSource = interaction,
                 indication = null,
-                onClick = onToday,
-                onLongClick = onPickDate
+                // Tap opens the date picker; "আজ" lives inside that
+                // modal now (2026-12-18).
+                onClick = onPickDate,
+                onLongClick = onToday
             )
             .testTag("btn_calendar_today")
     ) {
@@ -997,13 +1005,7 @@ private fun TodayCalendarButton(
                 }
             }
             Spacer(Modifier.width(7.dp))
-            Text(
-                text = if (isBn) "আজ" else "Today",
-                fontSize = 14.sp,
-                fontWeight = FontWeight.Bold,
-                color = colors.primary,
-                maxLines = 1
-            )
+            Text("📆", fontSize = 20.sp)
         }
     }
 }

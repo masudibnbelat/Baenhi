@@ -34,7 +34,6 @@ import com.example.baenhi.domain.prayer.PrayerTimesCalculator
 import com.example.baenhi.domain.calendar.HijriCalendarEngine
 import com.example.baenhi.data.datastore.LocalUserSettings
 import com.example.baenhi.domain.calendar.BangladeshSunTithiCalculator
-import com.example.baenhi.presentation.common.ModalCloseFooter
 import com.example.baenhi.presentation.common.BottomSheetDialog
 import com.example.baenhi.presentation.common.ModalHeader
 import com.example.baenhi.ui.theme.Palette
@@ -411,7 +410,6 @@ fun FullScreenTideDialog(
                     }
                 }
 
-                ModalCloseFooter(onDismiss = onDismiss)
             }
         }
     }
@@ -720,7 +718,6 @@ fun FullScreenEclipseDialog(
                     }
                 }
 
-                ModalCloseFooter(onDismiss = onDismiss)
             }
         }
     }
@@ -1178,7 +1175,6 @@ fun FullScreenIftarDialog(
                     }
                 }
 
-                ModalCloseFooter(onDismiss = onDismiss)
             }
         }
     }

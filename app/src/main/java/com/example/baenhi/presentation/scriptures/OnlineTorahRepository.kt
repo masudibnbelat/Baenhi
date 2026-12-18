@@ -78,6 +78,14 @@ object OnlineTorahRepository {
 
             var hebrewVerses = fetchVersesFromBolls("WLCa", book.id, chapter)
             var englishVerses = fetchVersesFromBolls("KJV", book.id, chapter)
+            val banglaVerses = OnlineBibleRepository
+                .getChapterVerses(
+                    OnlineBibleRepository.allBooks.first { it.id == book.id },
+                    chapter,
+                    BibleVersion.BANGLA
+                )
+                .sortedBy { it.verseNumber }
+                .map { it.text }
             val fetchedRealText = hebrewVerses.isNotEmpty() && englishVerses.isNotEmpty()
 
             // No fabricated fallback: empty means "could not load, retry".
@@ -85,7 +93,7 @@ object OnlineTorahRepository {
                 return@withContext emptyList()
             }
 
-            val maxCount = maxOf(hebrewVerses.size, englishVerses.size, 1)
+            val maxCount = maxOf(hebrewVerses.size, englishVerses.size, banglaVerses.size, 1)
             val list = mutableListOf<TorahVerse>()
 
             for (i in 1..maxCount) {
@@ -97,7 +105,7 @@ object OnlineTorahRepository {
                         verseNumber = i,
                         reference = "${book.nameBn.split(' ')[0]} $chapter:$i",
                         textHebrew = heb,
-                        textBangla = "", // no complete Bengali text in the source; never fabricate one
+                        textBangla = banglaVerses.getOrNull(i - 1) ?: "",
                         textEnglish = eng
                     )
                 )

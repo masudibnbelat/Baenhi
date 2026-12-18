@@ -261,7 +261,7 @@ fun AppNavigation(
 
             // Age Calculator
             composable(NavRoutes.AGE_CALCULATOR) {
-                AgeCalculatorScreen(viewModel = ageCalculatorViewModel)
+                AgeCalculatorScreen(viewModel = ageCalculatorViewModel, onBack = { navController.popBackStack() })
             }
 
             // Settings

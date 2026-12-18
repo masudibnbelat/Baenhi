@@ -28,6 +28,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.example.baenhi.data.datastore.LocalUserSettings
 import com.example.baenhi.data.update.UpdateManager
 import com.example.baenhi.data.update.UpdateManager.UpdateState
@@ -63,7 +64,8 @@ fun UpdateInstallDialog(
         title = if (isBn) "নতুন আপডেট প্রস্তুত" else "Update ready",
         subtitle = "Baenhi ${release.versionLabel}",
         badge = if (isBn) "🎉 GitHub রিলিজ" else "🎉 GitHub release",
-        style = AppDialogStyle.Centered,
+        style = AppDialogStyle.FullScreenPage,
+        scrollable = false,
         testTag = "update_install_dialog",
         footer = {
             Row(
@@ -89,6 +91,27 @@ fun UpdateInstallDialog(
             }
         }
     ) {
+        // Hero fills the page — no big empty area above (2026-12-18).
+        Box(
+            Modifier.fillMaxWidth().weight(1f),
+            contentAlignment = Alignment.Center
+        ) {
+            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                Text("🎉", fontSize = 84.sp)
+                Spacer(Modifier.size(10.dp))
+                Text(
+                    if (isBn) "নতুন ভার্সন এসেছে!" else "A new version is here!",
+                    fontSize = 24.sp,
+                    fontWeight = FontWeight.ExtraBold,
+                    color = colors.textPrimary
+                )
+                Text(
+                    "Baenhi ${release.versionLabel}",
+                    fontSize = 15.sp,
+                    color = colors.textSecondary
+                )
+            }
+        }
         // Version transition row
         Row(
             modifier = Modifier

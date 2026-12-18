@@ -132,6 +132,7 @@ fun OnlineTorahView(
                                 verses.forEach { v ->
                                     appendLine("[${v.reference}]")
                                     appendLine("עברית: ${v.textHebrew}")
+                                    if (v.textBangla.isNotBlank()) appendLine("বাংলা: ${v.textBangla}")
                                                                         appendLine("English: ${v.textEnglish}")
                                     appendLine("──────────────────────────────")
                                 }
@@ -352,6 +353,26 @@ fun OnlineTorahView(
                                         textAlign = TextAlign.End,
                                         softWrap = true,
                                         modifier = Modifier.fillMaxWidth()
+                                    )
+                                }
+                            }
+
+                            // Bengali meaning
+                            if (v.textBangla.isNotBlank()) {
+                                Column {
+                                    Text(
+                                        text = "বাংলা অর্থ:",
+                                        fontSize = 11.sp,
+                                        fontWeight = FontWeight.Bold,
+                                        color = colors.primary
+                                    )
+                                    Spacer(modifier = Modifier.height(1.dp))
+                                    Text(
+                                        text = v.textBangla,
+                                        fontSize = 15.sp,
+                                        lineHeight = 22.sp,
+                                        color = colors.textPrimary,
+                                        softWrap = true
                                     )
                                 }
                             }

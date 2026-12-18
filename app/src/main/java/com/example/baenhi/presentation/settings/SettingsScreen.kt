@@ -159,7 +159,7 @@ fun SettingsScreen(
             ) {
                 LogoTile(size = 76.dp)
                 Text(
-                    text = if (isBn) "বায়েনহি" else "Baenhi",
+                    text = "Baenhi", // app name always English (2026-12-18)
                     fontSize = 28.sp,
                     fontWeight = FontWeight.ExtraBold,
                     color = colors.textPrimary
@@ -764,6 +764,14 @@ private fun WidgetPreviewCard(
                 .padding(14.dp)
         ) {
             preview()
+            // The gradient is only a mock wallpaper in the preview; the
+            // real widget is transparent (2026-12-18).
+            androidx.compose.material3.Text(
+                text = "ওয়ালপেপার (প্রিভিউ)",
+                fontSize = 10.sp,
+                color = Color.White.copy(alpha = 0.75f),
+                modifier = Modifier.align(androidx.compose.ui.Alignment.TopEnd)
+            )
         }
         Spacer(Modifier.height(10.dp))
         Row(

@@ -228,7 +228,7 @@ fun MiscScreen(
             onClick = { panjikaListKind = com.example.baenhi.presentation.panjika.PanjikaListKind.ECLIPSES }
         ),
         ShelfTool(3,
-            "কোন দিনে কি পূজা, দিবস", "Puja & Special Days",
+            "কোন দিন কি দিবস", "Puja & Special Days",
             emoji = "🪔",
             testTag = "btn_panjika_puja_dibosh",
             onClick = { panjikaListKind = com.example.baenhi.presentation.panjika.PanjikaListKind.PUJA_DIBOSH }
@@ -326,6 +326,26 @@ fun MiscScreen(
                             .offset(y = offsetY),
                         contentPadding = 12.dp
                     ) {
+                      Box(Modifier.fillMaxWidth()) {
+                        // Huge faint watermark icon behind every tool card
+                        // (2026-12-18 request).
+                        if (tool.icon != null) {
+                            Icon(
+                                tool.icon, null,
+                                tint = colors.textPrimary.copy(alpha = 0.08f),
+                                modifier = Modifier.size(96.dp).align(Alignment.BottomEnd)
+                                    .offset(x = 18.dp, y = 18.dp)
+                            )
+                        } else {
+                            Text(
+                                tool.emoji.orEmpty(),
+                                fontSize = 84.sp,
+                                color = colors.textPrimary.copy(alpha = 0.10f),
+                                modifier = Modifier.align(Alignment.BottomEnd)
+                                    .offset(x = 16.dp, y = 20.dp)
+                            )
+                        }
+                        Column {
                         Row(Modifier.fillMaxWidth(),
                             horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
                             Surface(shape = CircleShape, color = colors.primaryPillBg) {
@@ -345,6 +365,8 @@ fun MiscScreen(
                         }
                         Text(name, minLines = 2, style = MaterialTheme.typography.titleSmall,
                             color = colors.textPrimary, fontWeight = FontWeight.SemiBold)
+                        }
+                      }
                     }
                 }
             }

@@ -110,6 +110,23 @@ fun UniversalDateJumpDialog(
         scrollable = false,
         testTag = "dialog_universal_date_picker"
     ) {
+        // আজ button inside the modal (moved from calendar page).
+        androidx.compose.material3.Button(
+            onClick = {
+                onDateSelected(LocalDate.now())
+                onDismiss()
+            },
+            colors = androidx.compose.material3.ButtonDefaults.buttonColors(containerColor = colors.primary),
+            shape = RoundedCornerShape(50),
+            modifier = Modifier.fillMaxWidth().height(48.dp)
+        ) {
+            Text(
+                text = if (isBn) "📆 আজকের তারিখে যান" else "📆 Go to today",
+                fontSize = 15.sp,
+                fontWeight = FontWeight.Bold
+            )
+        }
+        Spacer(Modifier.height(12.dp))
         // 2. The 3 Options: বাংলা | ইংরেজি | হিজরি
         Row(
             modifier = Modifier

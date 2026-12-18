@@ -3,6 +3,7 @@ package com.example.baenhi.presentation.calendar
 import android.app.DatePickerDialog
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
@@ -368,7 +369,7 @@ fun DateDetailScreen(
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
                     Text(
-                        text = if (isBn) "তারিখ" else "Date",
+                        text = if (isToday) (if (isBn) "আজ" else "Today") else (if (isBn) "তারিখ" else "Date"),
                         style = MaterialTheme.typography.titleLarge.copy(fontSize = 24.sp),
                         fontWeight = FontWeight.Bold,
                         color = primaryColor
@@ -395,34 +396,25 @@ fun DateDetailScreen(
 
                     Spacer(modifier = Modifier.height(14.dp))
 
-                    Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    Row(
+                        horizontalArrangement = Arrangement.spacedBy(10.dp),
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
                         val dayOfYear = selectedDate.dayOfYear
                         val daysLeftInYear = selectedDate.lengthOfYear() - dayOfYear
                         HighlightPill(
                             if (isBn) "বছরের ${NumberUtils.toBengaliDigits(dayOfYear)}তম দিন"
-                            else "Day $dayOfYear of the year"
+                            else "Day $dayOfYear of the year",
+                            modifier = Modifier.weight(1f)
                         )
+                        // Deliberate two lines so it never breaks mid-line.
                         HighlightPill(
-                            if (isBn) "বছর শেষ হতে বাকি ${NumberUtils.toBengaliDigits(daysLeftInYear)} দিন"
-                            else "$daysLeftInYear days left in the year"
+                            if (isBn) "বছর শেষ হতে\nবাকি ${NumberUtils.toBengaliDigits(daysLeftInYear)} দিন"
+                            else "$daysLeftInYear days left\nin the year",
+                            modifier = Modifier.weight(1f)
                         )
                     }
 
-                    if (isToday) {
-                        Spacer(modifier = Modifier.height(10.dp))
-                        Surface(
-                            shape = CircleShape,
-                            color = primaryColor.copy(alpha = 0.15f)
-                        ) {
-                            Text(
-                                text = if (isBn) "আজ" else "Today",
-                                style = MaterialTheme.typography.labelMedium,
-                                fontWeight = FontWeight.Bold,
-                                color = primaryColor,
-                                modifier = Modifier.padding(horizontal = 12.dp, vertical = 4.dp)
-                            )
-                        }
-                    }
                 }
             }
 
@@ -473,7 +465,7 @@ fun DateDetailScreen(
 
             // Card 3: বাংলা তারিখ + সূর্য-চন্দ্রের বড় টাইল (আলাদা আলাদা, বড় ফন্ট)
             DetailSectionCard(
-                title = if (isBn) "বাংলা পঞ্জিকা ও ঋতু" else "Bangla Panjika & Season",
+                title = "",
                 testTag = "card_date_detail_bangla"
             ) {
                 // Season huge (2026-12-18): no Bangla date line here,
@@ -525,9 +517,11 @@ fun DateDetailScreen(
                         }
                         Text(
                             text = if (isBn)
-                                "🌅 ${sunTimes.sunriseTime}   |   🌇 ${sunTimes.sunsetTime}"
+                                "🌅 ${sunTimes.sunriseTime}\n🌇 ${sunTimes.sunsetTime}"
                             else
-                                "🌅 ${sunTimes.sunriseEn}   |   🌇 ${sunTimes.sunsetEn}",
+                                "🌅 ${sunTimes.sunriseEn}\n🌇 ${sunTimes.sunsetEn}",
+                            textAlign = TextAlign.Center,
+                            lineHeight = 30.sp,
                             fontSize = 21.sp,
                             fontWeight = FontWeight.Bold,
                             color = primaryColor
@@ -730,30 +724,46 @@ fun DateDetailScreen(
                         horizontalArrangement = Arrangement.SpaceBetween,
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            Icon(
-                                imageVector = Icons.Default.Event,
-                                contentDescription = null,
-                                tint = primaryColor,
-                                modifier = Modifier.size(20.dp)
-                            )
-                            Spacer(modifier = Modifier.width(8.dp))
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            modifier = Modifier.weight(1f)
+                        ) {
+                            Surface(shape = CircleShape, color = primaryColor.copy(alpha = 0.14f)) {
+                                Box(Modifier.size(42.dp), contentAlignment = Alignment.Center) {
+                                    Icon(
+                                        imageVector = Icons.Default.Event,
+                                        contentDescription = null,
+                                        tint = primaryColor,
+                                        modifier = Modifier.size(22.dp)
+                                    )
+                                }
+                            }
+                            Spacer(modifier = Modifier.width(10.dp))
                             Text(
                                 text = if (isBn) "এই দিনের ইভেন্ট ও নোট" else "Events & Notes",
-                                style = MaterialTheme.typography.titleLarge,
-                                fontWeight = FontWeight.Bold,
-                                color = primaryColor
+                                fontSize = 19.sp,
+                                fontWeight = FontWeight.ExtraBold,
+                                color = primaryColor,
+                                maxLines = 1, softWrap = false
                             )
                         }
-
-                        FilledTonalButton(
-                            onClick = { showAddEventDialog = true },
-                            contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp),
-                            modifier = Modifier.testTag("btn_date_detail_add_event")
+                        Spacer(modifier = Modifier.width(10.dp))
+                        // Round red + button, fixed size (was stretching).
+                        Surface(
+                            shape = CircleShape,
+                            color = primaryColor,
+                            modifier = Modifier.size(44.dp)
+                                .clickable { showAddEventDialog = true }
+                                .testTag("btn_date_detail_add_event")
                         ) {
-                            Icon(Icons.Default.Add, contentDescription = null, modifier = Modifier.size(16.dp))
-                            Spacer(modifier = Modifier.width(4.dp))
-                            Text("যোগ করুন", style = MaterialTheme.typography.labelMedium)
+                            Box(contentAlignment = Alignment.Center) {
+                                Icon(
+                                    Icons.Default.Add,
+                                    contentDescription = if (isBn) "যোগ করুন" else "Add",
+                                    tint = Color.White,
+                                    modifier = Modifier.size(24.dp)
+                                )
+                            }
                         }
                     }
 
@@ -771,15 +781,27 @@ fun DateDetailScreen(
                                     .padding(16.dp),
                                 horizontalAlignment = Alignment.CenterHorizontally
                             ) {
+                                Text("🗓️", fontSize = 40.sp)
+                                Spacer(modifier = Modifier.height(8.dp))
                                 Text(
                                     text = if (isBn) "এই তারিখে কোনো ইভেন্ট বা নোট নেই।" else "No events or notes on this date.",
-                                    style = MaterialTheme.typography.bodyMedium,
+                                    fontSize = 15.sp,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                                     textAlign = TextAlign.Center
                                 )
-                                Spacer(modifier = Modifier.height(6.dp))
-                                TextButton(onClick = { showAddEventDialog = true }) {
-                                    Text("+ নতুন ইভেন্ট বা স্মারক লিখুন", color = primaryColor, fontWeight = FontWeight.Bold)
+                                Spacer(modifier = Modifier.height(12.dp))
+                                Button(
+                                    onClick = { showAddEventDialog = true },
+                                    colors = ButtonDefaults.buttonColors(containerColor = primaryColor),
+                                    shape = RoundedCornerShape(50),
+                                    modifier = Modifier.height(46.dp)
+                                ) {
+                                    Icon(Icons.Default.Add, contentDescription = null, modifier = Modifier.size(18.dp))
+                                    Spacer(modifier = Modifier.width(6.dp))
+                                    Text(
+                                        if (isBn) "নতুন ইভেন্ট বা স্মারক লিখুন" else "Add event or reminder",
+                                        fontWeight = FontWeight.Bold, fontSize = 14.sp
+                                    )
                                 }
                             }
                         }
@@ -1009,13 +1031,15 @@ private fun DetailSectionCard(
         Column(
             modifier = Modifier.fillMaxWidth().padding(vertical = 20.dp, horizontal = 18.dp)
         ) {
-            Text(
-                text = title,
-                fontSize = 22.sp,
-                fontWeight = FontWeight.Bold,
-                color = colors.primary
-            )
-            Spacer(modifier = Modifier.height(14.dp))
+            if (title.isNotBlank()) {
+                Text(
+                    text = title,
+                    fontSize = 22.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = colors.primary
+                )
+                Spacer(modifier = Modifier.height(14.dp))
+            }
             content()
         }
     }
@@ -1023,14 +1047,19 @@ private fun DetailSectionCard(
 
 /** Highlight pill used for season / days-left / day-of-year chips. */
 @Composable
-private fun HighlightPill(text: String) {
+private fun HighlightPill(text: String, modifier: Modifier = Modifier) {
     val colors = rememberAppColors()
-    Surface(shape = CircleShape, color = colors.primary.copy(alpha = 0.14f)) {
+    Surface(
+        shape = RoundedCornerShape(50),
+        color = colors.primary.copy(alpha = 0.14f),
+        modifier = modifier
+    ) {
         Text(
             text = text,
             fontSize = 15.sp,
             fontWeight = FontWeight.Bold,
             color = colors.primary,
+            textAlign = TextAlign.Center,
             modifier = Modifier.padding(horizontal = 14.dp, vertical = 7.dp)
         )
     }
@@ -1054,17 +1083,22 @@ private fun BigInfoTile(icon: String, label: String, value: String, modifier: Mo
                 modifier = Modifier.align(Alignment.BottomEnd)
             )
             Column(
-                Modifier.padding(horizontal = 14.dp, vertical = 14.dp),
-                verticalArrangement = Arrangement.spacedBy(5.dp)
+                Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 14.dp),
+                verticalArrangement = Arrangement.spacedBy(5.dp),
+                horizontalAlignment = Alignment.CenterHorizontally
             ) {
-                Text(icon, fontSize = 30.sp)
-                Text(label, fontSize = 16.sp, fontWeight = FontWeight.SemiBold, color = colors.textSecondary)
+                Text(icon, fontSize = 30.sp, textAlign = TextAlign.Center)
+                Text(label, fontSize = 14.sp, fontWeight = FontWeight.SemiBold,
+                    color = colors.textSecondary, textAlign = TextAlign.Center,
+                    maxLines = 1, softWrap = false)
                 Text(
                     value,
-                    fontSize = 21.sp,
+                    fontSize = if (value.length > 9) 16.sp else 20.sp,
+                    maxLines = 1, softWrap = false,
                     fontWeight = FontWeight.ExtraBold,
                     color = colors.textPrimary,
-                    lineHeight = 27.sp
+                    lineHeight = 27.sp,
+                    textAlign = TextAlign.Center
                 )
             }
         }
@@ -1107,25 +1141,27 @@ private fun PanjikaItemCard(icon: String, label: String, name: String, details: 
                         }
                     }
                     Spacer(modifier = Modifier.width(14.dp))
-                    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                        Surface(
-                            shape = CircleShape,
-                            color = colors.primary.copy(alpha = 0.14f)
-                        ) {
-                            Text(
-                                label,
-                                fontSize = 15.sp,
-                                fontWeight = FontWeight.Bold,
-                                color = colors.primary,
-                                modifier = Modifier.padding(horizontal = 12.dp, vertical = 4.dp)
-                            )
-                        }
+                    Text(
+                        name,
+                        fontSize = 25.sp,
+                        fontWeight = FontWeight.ExtraBold,
+                        color = colors.textPrimary,
+                        lineHeight = 32.sp,
+                        modifier = Modifier.weight(1f)
+                    )
+                    // Tag pill at top-right (2026-12-18).
+                    Surface(
+                        shape = CircleShape,
+                        color = colors.primary.copy(alpha = 0.14f),
+                        modifier = Modifier.align(Alignment.Top)
+                    ) {
                         Text(
-                            name,
-                            fontSize = 25.sp,
-                            fontWeight = FontWeight.ExtraBold,
-                            color = colors.textPrimary,
-                            lineHeight = 32.sp
+                            label,
+                            fontSize = 15.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = colors.primary,
+                            maxLines = 1, softWrap = false,
+                            modifier = Modifier.padding(horizontal = 12.dp, vertical = 4.dp)
                         )
                     }
                 }

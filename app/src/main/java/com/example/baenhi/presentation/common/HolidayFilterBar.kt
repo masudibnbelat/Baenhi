@@ -4,6 +4,8 @@ import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.ui.unit.sp
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FilterChipDefaults
@@ -30,7 +32,8 @@ fun <T> AppFilterChips(
             FilterChip(
                 selected = value == selected,
                 onClick = { onSelect(value) },
-                label = { Text(label) },
+                label = { Text(label, fontSize = 13.sp) },
+                modifier = Modifier.height(34.dp),
                 colors = FilterChipDefaults.filterChipColors(
                     selectedContainerColor = colors.primary,
                     selectedLabelColor = colors.onHeaderPrimary

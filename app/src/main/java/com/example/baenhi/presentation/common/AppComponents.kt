@@ -6,6 +6,8 @@ import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.ui.unit.sp
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
@@ -16,7 +18,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.background
 import androidx.compose.foundation.shape.CircleShape
@@ -161,6 +162,20 @@ fun StatCard(
         onClick = onClick,
         contentPadding = rememberAppDimens().cardPaddingCompact
     ) {
+        Box(Modifier.fillMaxWidth()) {
+            // Big faint watermark icon in every card background
+            // (2026-12-18) — none left out.
+            if (!extraTag.isNullOrEmpty()) {
+                Text(
+                    text = extraTag,
+                    fontSize = 92.sp,
+                    color = colors.textPrimary.copy(alpha = 0.10f),
+                    modifier = Modifier
+                        .align(Alignment.BottomEnd)
+                        .offset(x = 18.dp, y = 22.dp)
+                )
+            }
+            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.SpaceBetween,
@@ -182,6 +197,8 @@ fun StatCard(
             style = AppTextStyles.cardBody(),
             color = colors.textSecondary
         )
+            }
+        }
     }
 }
 

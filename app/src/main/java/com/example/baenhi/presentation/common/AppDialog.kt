@@ -162,6 +162,7 @@ fun AppDialog(
                 content = content
             )
             AppDialogStyle.Centered, AppDialogStyle.Alert -> AppDialogCard(
+                leadingBack = leadingBack,
                 onDismiss = requestClose,
                 title = title,
                 subtitle = subtitle,
@@ -211,7 +212,7 @@ fun SheetHandle(modifier: Modifier = Modifier) {
         modifier
             .fillMaxWidth()
             .background(colors.screenBg)
-            .padding(vertical = 10.dp),
+            .padding(vertical = 16.dp),
         contentAlignment = Alignment.Center
     ) {
         Box(
@@ -280,10 +281,15 @@ fun BottomSheetDialog(
             val window = (view.parent as? DialogWindowProvider)?.window
             if (window != null) {
                 window.setDimAmount(0f)
+                // Status-bar icons must stay visible over the sheet:
+                // dark icons in light mode, light icons in dark mode.
+                val insetsController = androidx.core.view.WindowInsetsControllerCompat(window, view)
+                insetsController.isAppearanceLightStatusBars = !colors.isDark
+                insetsController.isAppearanceLightNavigationBars = !colors.isDark
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
                     window.addFlags(WindowManager.LayoutParams.FLAG_BLUR_BEHIND)
                     val attrs = window.attributes
-                    attrs.blurBehindRadius = 20
+                    attrs.blurBehindRadius = 36
                     window.attributes = attrs
                 }
             }
@@ -291,6 +297,8 @@ fun BottomSheetDialog(
         BoxWithConstraints(
             Modifier
                 .fillMaxSize()
+                // Blue tint outside the modal (2026-12-18).
+                .background(androidx.compose.ui.graphics.Color(0xFF1565C0).copy(alpha = 0.18f))
                 .clickable(
                     interactionSource = remember { MutableInteractionSource() },
                     indication = null
@@ -313,7 +321,7 @@ fun BottomSheetDialog(
                 Surface(
                     shape = sheetShape,
                     color = colors.screenBg,
-                    shadowElevation = 12.dp,
+                    shadowElevation = 24.dp,
                     modifier = Modifier
                         .fillMaxWidth()
                         .then(
@@ -344,7 +352,7 @@ fun BottomSheetDialog(
                                         }
                                     },
                                     onDragEnd = {
-                                        val threshold = with(density) { 110.dp.toPx() }
+                                        val threshold = with(density) { 70.dp.toPx() }
                                         scope.launch {
                                             if (dragOffset.value > threshold) {
                                                 dragOffset.animateTo(
@@ -608,6 +616,7 @@ private fun AppDialogPage(
 
 @Composable
 private fun AppDialogCard(
+    leadingBack: Boolean = false,
     onDismiss: () -> Unit,
     title: String,
     subtitle: String?,
@@ -648,6 +657,24 @@ private fun AppDialogCard(
                     verticalAlignment = Alignment.Top,
                     horizontalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
+                    if (leadingBack) {
+                        Surface(
+                            onClick = onDismiss,
+                            shape = CircleShape,
+                            color = colors.cardBg,
+                            border = BorderStroke(1.dp, colors.border),
+                            modifier = Modifier.size(44.dp)
+                        ) {
+                            Box(contentAlignment = Alignment.Center) {
+                                Icon(
+                                    imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                                    contentDescription = if (isBn) "ফিরে যান" else "Back",
+                                    tint = colors.textPrimary,
+                                    modifier = Modifier.size(20.dp)
+                                )
+                            }
+                        }
+                    }
                     Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                         Row(
                             verticalAlignment = Alignment.CenterVertically,

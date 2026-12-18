@@ -117,16 +117,13 @@ fun FullScreenHolidaysDialog(
         visible = true,
         onDismissRequest = onDismiss,
         title = if (isBn) "সরকারি ছুটি" else "Public Holidays",
-        subtitle = if (isBn) "${num(selectedYear)} সালের ছুটি" else "Holidays of ${num(selectedYear)}",
+        subtitle = if (isBn) "${NumberUtils.toBengaliDigits(selectedYear)} সালের ছুটি" else "Holidays of $selectedYear",
         style = AppDialogStyle.FullScreenPage,
         leadingBack = true,
         scrollable = false,
-        testTag = "full_screen_holidays_dialog",
-        footer = {
-            DialogActions(closeText = if (isBn) "বন্ধ করুন" else "Close", onClose = onDismiss)
-        }
+        testTag = "full_screen_holidays_dialog"
     ) {
-        Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             OutlinedTextField(
                 value = searchQuery,
                 onValueChange = { searchQuery = it },
@@ -147,7 +144,7 @@ fun FullScreenHolidaysDialog(
                     focusedContainerColor = colors.cardBg,
                     unfocusedContainerColor = colors.cardBg
                 ),
-                modifier = Modifier.fillMaxWidth().height(48.dp)
+                modifier = Modifier.fillMaxWidth().height(42.dp)
             )
             // Years auto-generated: 5 years back to 100 years ahead,
             // always relative to the current year (2026-12-18).
@@ -167,11 +164,11 @@ fun FullScreenHolidaysDialog(
                         modifier = Modifier.clickable { selectedYear = yr }
                     ) {
                         Text(
-                            text = num(yr),
+                            text = if (isBn) NumberUtils.toBengaliDigits(yr) else yr.toString(),
                             fontSize = 12.sp,
                             fontWeight = if (isYrSelected) FontWeight.Bold else FontWeight.Normal,
                             color = if (isYrSelected) colors.onHeaderPrimary else colors.textPrimary,
-                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp)
+                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
                         )
                     }
                 }

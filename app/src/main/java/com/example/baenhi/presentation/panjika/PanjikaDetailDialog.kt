@@ -189,85 +189,37 @@ fun PanjikaDetailDialog(
                         }
                     }
 
-                    // Card 1: তিথি ও নক্ষত্র
-                    Surface(
-                        shape = RoundedCornerShape(16.dp),
-                        color = colors.cardBg,
-                        modifier = Modifier.fillMaxWidth()
+                    PanjikaSection(
+                        title = if (isBn) "তিথি, পক্ষ ও নক্ষত্র বিবরণ" else "Tithi, Paksha & Nakshatra",
+                        watermark = "🌕"
                     ) {
-                        Column(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(horizontal = com.example.baenhi.ui.theme.percentWidth(0.045f).coerceIn(14.dp, 32.dp), vertical = 14.dp),
-                            verticalArrangement = Arrangement.spacedBy(10.dp)
-                        ) {
-                            Text(
-                                text = if (isBn) "তিথি, পক্ষ ও নক্ষত্র বিবরণ" else "Tithi, Paksha & Nakshatra",
-                                fontSize = 16.sp,
-                                fontWeight = FontWeight.Bold,
-                                color = colors.primary
-                            )
-                            HorizontalDivider(color = colors.divider, thickness = 0.8.dp)
 
                             PanjikaRowItem(if (isBn) "তিথি" else "Tithi", "${panjika.tithiBn} (${panjika.tithiPakshaBn})")
                             PanjikaRowItem(if (isBn) "নক্ষত্র" else "Nakshatra", panjika.nakshatraBn)
                             PanjikaRowItem(if (isBn) "যোগ" else "Yoga", panjika.yogaBn)
                             PanjikaRowItem(if (isBn) "করণ" else "Karana", panjika.karanaBn)
                             PanjikaRowItem(if (isBn) "ঋতু" else "Season", "${bangla.seasonBn} কাল")
-                        }
                     }
 
-                    // Card 2: গ্রহ ও সময়সূচি
-                    Surface(
-                        shape = RoundedCornerShape(16.dp),
-                        color = colors.cardBg,
-                        modifier = Modifier.fillMaxWidth()
+                    PanjikaSection(
+                        title = if (isBn) "সূর্যোদয়, সূর্যাস্ত ও রাশি" else "Sunrise, Sunset & Signs",
+                        watermark = "🌅"
                     ) {
-                        Column(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(horizontal = com.example.baenhi.ui.theme.percentWidth(0.045f).coerceIn(14.dp, 32.dp), vertical = 14.dp),
-                            verticalArrangement = Arrangement.spacedBy(10.dp)
-                        ) {
-                            Text(
-                                text = if (isBn) "সূর্যোদয়, সূর্যাস্ত ও রাশি" else "Sunrise, Sunset & Signs",
-                                fontSize = 16.sp,
-                                fontWeight = FontWeight.Bold,
-                                color = colors.primary
-                            )
-                            HorizontalDivider(color = colors.divider, thickness = 0.8.dp)
 
                             PanjikaRowItem(if (isBn) "সূর্যোদয়" else "Sunrise", panjika.sunriseTime)
                             PanjikaRowItem(if (isBn) "সূর্যাস্ত" else "Sunset", panjika.sunsetTime)
                             PanjikaRowItem(if (isBn) "সূর্য রাশি" else "Sun sign", panjika.sunSignBn)
                             PanjikaRowItem(if (isBn) "চন্দ্র রাশি" else "Moon sign", panjika.moonSignBn)
-                        }
                     }
 
-                    // Card 3: শুভাশুভ মুহূর্ত
-                    Surface(
-                        shape = RoundedCornerShape(16.dp),
-                        color = colors.cardBg,
-                        modifier = Modifier.fillMaxWidth()
+                    PanjikaSection(
+                        title = if (isBn) "শুভ মুহূর্ত ও বর্জনীয় কাল" else "Auspicious & Avoid Times",
+                        watermark = "✨"
                     ) {
-                        Column(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(horizontal = com.example.baenhi.ui.theme.percentWidth(0.045f).coerceIn(14.dp, 32.dp), vertical = 14.dp),
-                            verticalArrangement = Arrangement.spacedBy(10.dp)
-                        ) {
-                            Text(
-                                text = if (isBn) "শুভ মুহূর্ত ও বর্জনীয় কাল" else "Auspicious & Avoid Times",
-                                fontSize = 16.sp,
-                                fontWeight = FontWeight.Bold,
-                                color = colors.primary
-                            )
-                            HorizontalDivider(color = colors.divider, thickness = 0.8.dp)
 
                             PanjikaRowItem(if (isBn) "✨ অমৃতযোগ/শুভ সময়" else "✨ Amrita Yoga (auspicious)", panjika.amritaYogaBn)
                             PanjikaRowItem(if (isBn) "⚠️ রাহুকাল (বর্জনীয়)" else "⚠️ Rahu Kalam (avoid)", panjika.rahuKalamBn)
                             PanjikaRowItem(if (isBn) "🧭 দিকশূল" else "🧭 Dikshul", panjika.dikShulBn)
-                        }
                     }
 
                     // Card 4: আরও তথ্য — মুহূর্ত, দিনের দৈর্ঘ্য, আসন্ন পার্বণ
@@ -279,24 +231,10 @@ fun PanjikaDetailDialog(
                         val upcoming = remember(date) {
                             com.example.baenhi.domain.calendar.UpcomingEvents.build(date, 0, daysAhead = 365)
                         }
-                        Surface(
-                            shape = RoundedCornerShape(16.dp),
-                            color = colors.cardBg,
-                            modifier = Modifier.fillMaxWidth()
+                        PanjikaSection(
+                            title = if (isBn) "আরও পঞ্জিকা তথ্য" else "More Panjika Info",
+                            watermark = "🔮"
                         ) {
-                            Column(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .padding(horizontal = com.example.baenhi.ui.theme.percentWidth(0.045f).coerceIn(14.dp, 32.dp), vertical = 14.dp),
-                                verticalArrangement = Arrangement.spacedBy(10.dp)
-                            ) {
-                                Text(
-                                    text = if (isBn) "আরও পঞ্জিকা তথ্য" else "More Panjika Info",
-                                    fontSize = 16.sp,
-                                    fontWeight = FontWeight.Bold,
-                                    color = colors.primary
-                                )
-                                HorizontalDivider(color = colors.divider, thickness = 0.8.dp)
                                 PanjikaRowItem(if (isBn) "দিনের দৈর্ঘ্য" else "Day length",
                                     if (isBn) daily.sunTimes.dayDurationBn else daily.sunTimes.dayDurationEn)
                                 PanjikaRowItem(if (isBn) "চাঁদের অবস্থা" else "Moon phase",
@@ -331,7 +269,6 @@ fun PanjikaDetailDialog(
                                     PanjikaRowItem(if (isBn) "এরপরের গ্রহণ" else "Next eclipse",
                                         "${if (isBn) eclipse.titleBn else eclipse.titleEn} — ${eclipse.date.dayOfMonth}/${eclipse.date.monthValue}/${eclipse.date.year} (${if (isBn) eclipse.detailBn else eclipse.detailEn})")
                                 }
-                            }
                         }
                     }
                 }
@@ -343,22 +280,67 @@ fun PanjikaDetailDialog(
 @Composable
 private fun PanjikaRowItem(label: String, value: String) {
     val colors = rememberAppColors()
-    Row(
-        modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.SpaceBetween,
-        verticalAlignment = Alignment.CenterVertically
+    Surface(
+        shape = RoundedCornerShape(14.dp),
+        color = colors.primaryPillBg.copy(alpha = 0.55f),
+        modifier = Modifier.fillMaxWidth()
     ) {
-        Text(
-            text = label,
-            fontSize = 14.sp,
-            color = colors.textSecondary
-        )
-        Text(
-            text = value,
-            fontSize = 14.5.sp,
-            fontWeight = FontWeight.SemiBold,
-            color = colors.textPrimary
-        )
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 11.dp),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Text(
+                text = label,
+                fontSize = 15.sp,
+                fontWeight = FontWeight.Medium,
+                color = colors.textSecondary,
+                modifier = Modifier.weight(1f)
+            )
+            Text(
+                text = value,
+                fontSize = 16.sp,
+                fontWeight = FontWeight.Bold,
+                color = colors.textPrimary
+            )
+        }
+    }
+}
+
+/** Modern section card: big title + huge faint watermark icon. */
+@Composable
+private fun PanjikaSection(
+    title: String,
+    watermark: String,
+    content: @Composable ColumnScope.() -> Unit
+) {
+    val colors = rememberAppColors()
+    Surface(
+        shape = RoundedCornerShape(22.dp),
+        color = colors.cardBg,
+        border = androidx.compose.foundation.BorderStroke(1.dp, colors.border),
+        modifier = Modifier.fillMaxWidth()
+    ) {
+        Box(Modifier.fillMaxWidth().clip(RoundedCornerShape(22.dp))) {
+            Text(
+                text = watermark,
+                fontSize = 120.sp,
+                color = colors.textPrimary.copy(alpha = 0.08f),
+                modifier = Modifier.align(Alignment.BottomEnd).offset(x = 24.dp, y = 28.dp)
+            )
+            Column(
+                modifier = Modifier.fillMaxWidth().padding(18.dp),
+                verticalArrangement = Arrangement.spacedBy(10.dp)
+            ) {
+                Text(
+                    text = title,
+                    fontSize = 19.sp,
+                    fontWeight = FontWeight.ExtraBold,
+                    color = colors.primary
+                )
+                content()
+            }
+        }
     }
 }
 

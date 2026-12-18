@@ -201,7 +201,7 @@ fun SurahAudioHeaderBanner(
     Surface(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = 14.dp, vertical = 6.dp)
+            .padding(vertical = 6.dp)
             .testTag("surah_audio_banner"),
         shape = RoundedCornerShape(12.dp),
         color = if (isDark) Palette.DarkSurface200 else Palette.Red50,
@@ -235,12 +235,14 @@ fun SurahAudioHeaderBanner(
                     text = "অনলাইন অডিও তেলাওয়াত",
                     fontSize = 12.5.sp,
                     fontWeight = FontWeight.Bold,
-                    color = colors.primary
+                    color = colors.primary,
+                    maxLines = 1, softWrap = false
                 )
                 Text(
                     text = "ক্বারী মিশারী রশিদ আল-আফাসী",
                     fontSize = 11.sp,
-                    color = colors.textSecondary
+                    color = colors.textSecondary,
+                    maxLines = 1, softWrap = false
                 )
             }
 
@@ -267,7 +269,7 @@ fun SurahAudioHeaderBanner(
                     )
                     Spacer(modifier = Modifier.width(4.dp))
                     Text(
-                        text = if (isPlayingThis) "বিরতি" else "তেলাওয়াত শুনুন",
+                        text = if (isPlayingThis) "বিরতি" else "শুনুন",
                         fontSize = 11.5.sp,
                         fontWeight = FontWeight.Bold
                     )
