@@ -15,8 +15,16 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-KEYSTORE="${BAENHI_KEYSTORE:-$ROOT/baenhi-release.jks}"
-PROPS="$ROOT/signing.properties"
+# Signing lives OUTSIDE the project (~/.config/baenhi) so re-extracting a
+# project zip or re-cloning never loses it — set up once, never copy again.
+SIGN_DIR="${BAENHI_SIGN_DIR:-$HOME/.config/baenhi}"
+mkdir -p "$SIGN_DIR"
+chmod 700 "$SIGN_DIR" 2>/dev/null || true
+KEYSTORE="${BAENHI_KEYSTORE:-$SIGN_DIR/baenhi-release.jks}"
+PROPS="$SIGN_DIR/signing.properties"
+# Migrate a legacy in-project key/props once, if present.
+[[ ! -f "$KEYSTORE" && -f "$ROOT/baenhi-release.jks" ]] && cp "$ROOT/baenhi-release.jks" "$KEYSTORE" && echo "Migrated keystore to $KEYSTORE"
+[[ ! -f "$PROPS" && -f "$ROOT/signing.properties" ]] && cp "$ROOT/signing.properties" "$PROPS" && echo "Migrated signing.properties to $PROPS"
 ALIAS="baenhi"
 DNAME="CN=Baenhi, OU=Android, O=Baenhi, L=Dhaka, ST=Dhaka, C=BD"
 
@@ -48,6 +56,8 @@ else
   echo "Key already exists: $KEYSTORE"
   [[ -f "$PROPS" ]] || echo "WARNING: $PROPS missing — add storePassword/keyPassword manually."
 fi
+
+chmod 600 "$KEYSTORE" "$PROPS" 2>/dev/null || true
 
 echo
 echo "Next:"

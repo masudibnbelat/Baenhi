@@ -191,22 +191,106 @@ fun SettingsScreen(
                         Row(
                             Modifier.fillMaxWidth(),
                             verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.SpaceBetween
+                            horizontalArrangement = Arrangement.spacedBy(12.dp)
                         ) {
-                            Text(
-                                text = if (isBn) "অ্যাপ আপডেট" else "App update",
-                                style = MaterialTheme.typography.titleMedium,
-                                fontWeight = FontWeight.Bold,
-                                color = colors.textPrimary
-                            )
-                            Text(
-                                text = if (isBn) "অটো আপডেট চালু" else "Auto-update on",
-                                fontSize = 12.sp,
-                                fontWeight = FontWeight.SemiBold,
-                                color = colors.primary
+                            Box(
+                                modifier = Modifier
+                                    .size(44.dp)
+                                    .clip(RoundedCornerShape(14.dp))
+                                    .background(
+                                        Brush.linearGradient(colors.heroGradientColors)
+                                    ),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                Icon(
+                                    Icons.Filled.SystemUpdateAlt, null,
+                                    tint = colors.onHeroPrimary,
+                                    modifier = Modifier.size(23.dp)
+                                )
+                            }
+                            Column(Modifier.weight(1f)) {
+                                Text(
+                                    text = if (isBn) "অ্যাপ আপডেট" else "App update",
+                                    style = MaterialTheme.typography.titleMedium,
+                                    fontWeight = FontWeight.Bold,
+                                    color = colors.textPrimary
+                                )
+                                Text(
+                                    text = "Baenhi v$installedVersion",
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = colors.textSecondary
+                                )
+                            }
+                            Surface(shape = RoundedCornerShape(50), color = colors.primaryPillBg) {
+                                Text(
+                                    text = "v$installedVersion",
+                                    fontSize = 12.sp,
+                                    fontWeight = FontWeight.Bold,
+                                    color = colors.primary,
+                                    modifier = Modifier.padding(horizontal = 11.dp, vertical = 4.dp)
+                                )
+                            }
+                        }
+                        // Status banner: colour + icon per state.
+                        val statusBg = when (updateState.phase) {
+                            UpdateManager.Phase.Error ->
+                                colors.fridayColor.copy(alpha = if (colors.isDark) 0.16f else 0.08f)
+                            UpdateManager.Phase.Ready, UpdateManager.Phase.Available,
+                            UpdateManager.Phase.Downloading -> colors.accentPale
+                            else -> colors.headerBg
+                        }
+                        Surface(
+                            shape = RoundedCornerShape(14.dp),
+                            color = statusBg,
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
+                            Column(
+                                Modifier.padding(horizontal = 14.dp, vertical = 11.dp),
+                                verticalArrangement = Arrangement.spacedBy(4.dp)
+                            ) {
+                                UpdateStatusBadge(updateState)
+                                if (updateState.phase == UpdateManager.Phase.Error &&
+                                    !updateState.error.isNullOrBlank()
+                                ) {
+                                    Text(
+                                        updateState.error ?: "",
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = colors.textSecondary
+                                    )
+                                }
+                            }
+                        }
+                        // Auto-update toggle (actually wired).
+                        var autoUpdate by remember {
+                            mutableStateOf(updateVm.isAutoUpdateEnabled())
+                        }
+                        Row(
+                            Modifier.fillMaxWidth(),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(12.dp)
+                        ) {
+                            Column(Modifier.weight(1f)) {
+                                Text(
+                                    if (isBn) "অটো আপডেট" else "Auto-update",
+                                    fontWeight = FontWeight.SemiBold,
+                                    color = colors.textPrimary
+                                )
+                                Text(
+                                    if (isBn) "নতুন সংস্করণ এলে নিজে নিজে ডাউনলোড হবে"
+                                    else "Download new versions automatically",
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = colors.textSecondary
+                                )
+                            }
+                            Switch(
+                                checked = autoUpdate,
+                                onCheckedChange = {
+                                    autoUpdate = it
+                                    updateVm.setAutoUpdateEnabled(it)
+                                },
+                                colors = switchColors
                             )
                         }
-                        UpdateStatusBadge(updateState)
                         if (updateState.phase == UpdateManager.Phase.Downloading) {
                             androidx.compose.material3.LinearProgressIndicator(
                                 progress = { (updateState.progress / 100f).coerceIn(0f, 1f) },
@@ -227,7 +311,10 @@ fun SettingsScreen(
                                 .fillMaxWidth()
                                 .testTag("update_check_button"),
                             shape = RoundedCornerShape(14.dp),
-                            colors = ButtonDefaults.buttonColors(containerColor = colors.primary)
+                            colors = ButtonDefaults.buttonColors(
+                                containerColor = colors.primary,
+                                contentColor = colors.onPrimary
+                            )
                         ) {
                             Icon(
                                 imageVector = Icons.Filled.SystemUpdateAlt,
@@ -249,24 +336,25 @@ fun SettingsScreen(
                                 fontWeight = FontWeight.Bold
                             )
                         }
-                        if (updateState.phase == UpdateManager.Phase.Error) {
-                            Text(
-                                text = (if (isBn) "আপডেট চেক ব্যর্থ: " else "Update check failed: ") +
-                                    (updateState.error ?: ""),
-                                style = MaterialTheme.typography.bodySmall,
-                                color = colors.primary,
-                                fontWeight = FontWeight.Bold
-                            )
-                        }
                         val lastCheck = updateVm.lastCheckMs()
                         if (lastCheck > 0L) {
-                            Text(
-                                text = (if (isBn) "শেষ চেক: " else "Last checked: ") +
-                                    java.text.SimpleDateFormat("d MMM, h:mm:ss a", java.util.Locale.ENGLISH)
-                                        .format(java.util.Date(lastCheck)),
-                                style = MaterialTheme.typography.bodySmall,
-                                color = colors.textSecondary
-                            )
+                            Row(
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(6.dp)
+                            ) {
+                                Icon(
+                                    Icons.Filled.Schedule, null,
+                                    tint = colors.textSecondary,
+                                    modifier = Modifier.size(15.dp)
+                                )
+                                Text(
+                                    text = (if (isBn) "শেষ চেক: " else "Last checked: ") +
+                                        java.text.SimpleDateFormat("d MMM, h:mm a", java.util.Locale.ENGLISH)
+                                            .format(java.util.Date(lastCheck)),
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = colors.textSecondary
+                                )
+                            }
                         }
                     }
                 }

@@ -212,7 +212,7 @@ object UpdateManager {
             }
         }.onFailure { error ->
             prefs(context).edit().remove("github_release_etag").apply()
-            _state.update { it.copy(phase = Phase.Error, error = error.message ?: "Download failed") }
+            _state.update { it.copy(phase = Phase.Error, error = error.message ?: "আপডেট ডাউনলোড ব্যর্থ হয়েছে — আবার চেষ্টা করুন।") }
         }
     }
 

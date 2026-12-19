@@ -1,5 +1,17 @@
-# Copy to signing.properties (git-ignored) or run ./scripts/setup-signing.sh
-# Relative paths are resolved against the project root.
+# ONE-TIME setup — signing lives OUTSIDE the project so it is never
+# lost when the project folder is replaced by a new zip/clone:
+#
+#   mkdir -p ~/.config/baenhi
+#   cp signing.properties.example ~/.config/baenhi/signing.properties
+#   # put baenhi-release.jks in ~/.config/baenhi/ too, fill passwords below
+#
+# Or simply run ./scripts/setup-signing.sh once (creates key + this file
+# in ~/.config/baenhi). Relative storeFile resolves against the folder
+# containing signing.properties. Never commit the real file.
+#
+# NOTE: if signing.properties + the .jks already exist in the project
+# root, you do not need to copy anything — Gradle auto-migrates both to
+# ~/.config/baenhi/ on the next build configure.
 storeFile=baenhi-release.jks
 storePassword=CHANGE_ME
 keyAlias=baenhi

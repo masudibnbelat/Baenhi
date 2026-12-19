@@ -131,7 +131,7 @@ class UpdateRepository(private val context: Context) {
             val code = connection.responseCode
             if (code == 304) return UpdateCheckResult.Unchanged
             if (code == 404) return UpdateCheckResult.NoRelease
-            if (code !in 200..299) return UpdateCheckResult.Error("GitHub returned HTTP $code")
+            if (code !in 200..299) return UpdateCheckResult.Error("GitHub থেকে আপডেটের তথ্য পাওয়া যায়নি (HTTP $code) — ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।")
             connection.getHeaderField("ETag")?.let {
                 etagPrefs().edit().putString(ETAG_KEY, it).apply()
             }
@@ -168,7 +168,7 @@ class UpdateRepository(private val context: Context) {
                 UpdateCheckResult.Available(release)
             }
         } catch (e: Exception) {
-            return UpdateCheckResult.Error(e.message ?: "Network error")
+            return UpdateCheckResult.Error("আপডেট চেক করা যায়নি — ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন। (${e.message ?: "Network error"})")
         } finally {
             connection.disconnect()
         }
@@ -238,7 +238,7 @@ class UpdateRepository(private val context: Context) {
             }
             try {
                 if (connection.responseCode !in 200..299) {
-                    return@withContext Result.failure(IllegalStateException("Download failed (HTTP ${connection.responseCode})"))
+                    return@withContext Result.failure(IllegalStateException("আপডেট ডাউনলোড ব্যর্থ হয়েছে (HTTP ${connection.responseCode}) — আবার চেষ্টা করুন।"))
                 }
                 val total = release.downloadSize.takeIf { it > 0 } ?: connection.contentLengthLong
                 var copied = 0L
@@ -266,14 +266,12 @@ class UpdateRepository(private val context: Context) {
                 if (total > 0 && copied != total) {
                     temp.delete()
                     return@withContext Result.failure(
-                        IllegalStateException("Download incomplete ($copied of $total bytes)")
+                        IllegalStateException("ডাউনলোড অসম্পূর্ণ হয়েছে ($copied / $total bytes) — ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।")
                     )
                 }
-                if (!isDownloadedApkNewer(temp)) {
+                downloadedApkError(temp)?.let { reason ->
                     temp.delete()
-                    return@withContext Result.failure(
-                        IllegalStateException("Downloaded file is not a valid newer APK")
-                    )
+                    return@withContext Result.failure(IllegalStateException(reason))
                 }
                 // Verified: only now replace the old APK and clean up stale files.
                 targetDir.listFiles()?.forEach { if (it != temp) it.delete() }
@@ -293,7 +291,22 @@ class UpdateRepository(private val context: Context) {
     }
 
     /** True when the downloaded file really is a newer APK than what is installed. */
-    fun isDownloadedApkNewer(file: File): Boolean {
+    fun isDownloadedApkNewer(file: File): Boolean = downloadedApkError(file) == null
+
+    /**
+     * Why [file] cannot be offered as an update, or null when it can.
+     *
+     * A release counts as newer when EITHER its versionCode or its
+     * versionName is higher than the installed build. Requiring a higher
+     * versionCode alone broke auto-update completely: the release script
+     * bumped only versionName (2.7.3 → 2.7.5 → 2.7.7) while versionCode
+     * stayed 18, so every downloaded APK was rejected as "not a valid
+     * newer APK" even though it was a genuine newer release. Android
+     * happily installs an APK with the same versionCode over the old one
+     * (same signature), so equal code + higher name is a valid update.
+     * A LOWER versionCode is still rejected: Android refuses downgrades.
+     */
+    fun downloadedApkError(file: File): String? {
         val packageInfo = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             context.packageManager.getPackageArchiveInfo(
                 file.absolutePath,
@@ -302,13 +315,56 @@ class UpdateRepository(private val context: Context) {
         } else {
             @Suppress("DEPRECATION")
             context.packageManager.getPackageArchiveInfo(file.absolutePath, 0)
-        } ?: return false
+        } ?: return "ডাউনলোড করা ফাইলটি বৈধ APK নয় — ফাইলটি নষ্ট বা অসম্পূর্ণ হতে পারে, আবার চেষ্টা করুন।"
+
+        if (packageInfo.packageName != context.packageName) {
+            return "ডাউনলোড করা APK-টি Baenhi-র নয় (${packageInfo.packageName}) — ইনস্টল করা যাবে না।"
+        }
+        if (!signaturesMatch(file)) {
+            return "ডাউনলোড করা APK-র signature ইনস্টল করা অ্যাপের সাথে মেলে না — এই ফাইল দিয়ে আপডেট করা যাবে না।"
+        }
+
         val apkVersionCode = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
             packageInfo.longVersionCode.toInt()
         } else {
             @Suppress("DEPRECATION") packageInfo.versionCode
         }
-        return apkVersionCode > installedVersionCode()
+        val apkVersionName = packageInfo.versionName ?: "0"
+        val currentCode = installedVersionCode()
+        val currentName = installedVersionName()
+
+        if (apkVersionCode < currentCode) {
+            return "ডাউনলোড করা সংস্করণটি পুরনো (v$apkVersionName) — ইনস্টল করা v$currentName-এর উপর বসানো যাবে না।"
+        }
+        val newer = apkVersionCode > currentCode ||
+            compareVersions(apkVersionName, currentName) > 0
+        if (!newer) {
+            return "নতুন আপডেট নেই — ডাউনলোড করা সংস্করণ (v$apkVersionName) ইনস্টল করা সংস্করণের (v$currentName) চেয়ে নতুন নয়।"
+        }
+        return null
+    }
+
+    /**
+     * True when the APK on disk is signed with the same key as the installed
+     * app (Android rejects the install otherwise). Unknown/unreadable
+     * signatures count as a match so a parsing quirk never blocks a genuine
+     * update — the system installer remains the final authority.
+     */
+    private fun signaturesMatch(file: File): Boolean {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.P) return true
+        return try {
+            val flags = PackageManager.GET_SIGNING_CERTIFICATES
+            val archive = context.packageManager.getPackageArchiveInfo(file.absolutePath, flags)
+            val installed = context.packageManager.getPackageInfo(context.packageName, flags)
+            val archiveCerts = archive?.signingInfo?.apkContentsSigners
+                ?.map { it.toByteArray().contentHashCode() }?.toSet()
+            val installedCerts = installed.signingInfo?.apkContentsSigners
+                ?.map { it.toByteArray().contentHashCode() }?.toSet()
+            if (archiveCerts.isNullOrEmpty() || installedCerts.isNullOrEmpty()) true
+            else archiveCerts == installedCerts
+        } catch (_: Exception) {
+            true
+        }
     }
 
     fun installedVersion(): String = installedVersionName()
