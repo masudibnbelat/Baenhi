@@ -1,24 +1,17 @@
 package com.example.baenhi.presentation.panjika
 
-import android.content.ClipData
-import android.content.ClipboardManager
-import android.content.Context
-import android.content.Intent
-import android.widget.Toast
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ContentCopy
-import androidx.compose.material.icons.filled.Share
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -50,7 +43,6 @@ fun PanjikaDetailDialog(
     districtName: String = "ঢাকা",
     onDismiss: () -> Unit
 ) {
-    val context = LocalContext.current
     val isBn = com.example.baenhi.data.datastore.LocalUserSettings.current.appLanguage != "en"
     val colors = rememberAppColors()
     val calc = BangladeshSunTithiCalculator
@@ -222,17 +214,6 @@ fun PanjikaDetailDialog(
         )
     }
 
-    val formattedPanjikaText = remember(sections, bangla, date, districtName) {
-        buildString {
-            appendLine("═════════════════════════════")
-            appendLine("📜 বিশুদ্ধ বাংলা পঞ্জিকা")
-            appendLine("═════════════════════════════")
-            appendLine("${PanjikaData.formatBanglaDateOrdinal(date)} • $districtName")
-            sections.forEach { (title, _, rows) ->
-                appendLine()
-                appendLine("— $title —")
-                rows.forEach { (label, value) -> appendLine("$label: $value") }
-            }
             appendLine()
             appendLine("বাংলা ক্যালেন্ডার অ্যাপ থেকে সংগৃহীত")
         }
@@ -278,59 +259,19 @@ fun PanjikaDetailDialog(
                         .fillMaxWidth()
                         .weight(1f, fill = false)
                         .verticalScroll(rememberScrollState())
-                        .padding(horizontal = com.example.baenhi.ui.theme.percentWidth(0.045f).coerceIn(14.dp, 32.dp), vertical = 14.dp),
-                    verticalArrangement = Arrangement.spacedBy(14.dp)
+                        .padding(horizontal = com.example.baenhi.ui.theme.percentWidth(0.045f).coerceIn(12.dp, 28.dp), vertical = 10.dp),
+                    verticalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
                     Text(
                         text = "তিথি, নক্ষত্র, যোগ ও করণ প্রতিদিন সূর্য-চন্দ্রের অবস্থান থেকে জ্যোতির্বিজ্ঞান গণনায় (বিশুদ্ধ সিদ্ধান্ত পদ্ধতি) জেলার সূর্যোদয় অনুযায়ী হিসাব করা হয় — তাই প্রতিদিন নিজে নিজে হালনাগাদ হয়, পুরনো ছাপা পঞ্জিকার মতো মেয়াদ শেষ হয় না।",
-                        style = MaterialTheme.typography.bodySmall,
+                        fontSize = 12.sp,
+                        lineHeight = 17.sp,
                         color = colors.textSecondary,
                         softWrap = true
                     )
 
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(10.dp)
-                    ) {
-                        Button(
-                            onClick = {
-                                val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
-                                clipboard.setPrimaryClip(ClipData.newPlainText("Panjika Details", formattedPanjikaText))
-                                Toast.makeText(context, "সম্পূর্ণ পঞ্জিকা কপি করা হয়েছে! 📋", Toast.LENGTH_SHORT).show()
-                            },
-                            colors = ButtonDefaults.buttonColors(
-                                containerColor = colors.primary,
-                                contentColor = colors.onPrimary
-                            ),
-                            shape = RoundedCornerShape(12.dp),
-                            modifier = Modifier.weight(1f).height(48.dp).testTag("btn_copy_panjika")
-                        ) {
-                            Icon(Icons.Default.ContentCopy, contentDescription = null, modifier = Modifier.size(18.dp))
-                            Spacer(Modifier.width(8.dp))
-                            Text(if (isBn) "পঞ্জিকা কপি করুন" else "Copy Panjika", fontSize = 14.5.sp, fontWeight = FontWeight.Bold)
-                        }
-                        OutlinedButton(
-                            onClick = {
-                                val intent = Intent(Intent.ACTION_SEND).apply {
-                                    type = "text/plain"
-                                    putExtra(Intent.EXTRA_SUBJECT, "বিশুদ্ধ বাংলা পঞ্জিকা")
-                                    putExtra(Intent.EXTRA_TEXT, formattedPanjikaText)
-                                }
-                                context.startActivity(Intent.createChooser(intent, if (isBn) "পঞ্জিকা শেয়ার করুন" else "Share Panjika"))
-                            },
-                            shape = RoundedCornerShape(12.dp),
-                            modifier = Modifier.height(48.dp).testTag("btn_share_panjika")
-                        ) {
-                            Icon(Icons.Default.Share, contentDescription = null, modifier = Modifier.size(18.dp))
-                            Spacer(Modifier.width(6.dp))
-                            Text(if (isBn) "শেয়ার" else "Share", fontSize = 14.5.sp, fontWeight = FontWeight.Bold)
-                        }
-                    }
-
                     sections.forEach { (title, watermark, rows) ->
-                        PanjikaSection(title = title, watermark = watermark) {
-                            rows.forEach { (label, value) -> PanjikaRowItem(label, value) }
-                        }
+                        PanjikaSection(title = title, watermark = watermark, rows = rows)
                     }
 
                     // বিয়ে সম্পর্কীয়: আইবুড়ো ভাত, গায়ে হলুদ, শুভ বিবাহের
@@ -343,28 +284,29 @@ fun PanjikaDetailDialog(
 }
 
 @Composable
-private fun PanjikaRowItem(label: String, value: String) {
+private fun PanjikaTile(label: String, value: String, modifier: Modifier = Modifier) {
     val colors = rememberAppColors()
     Surface(
-        shape = RoundedCornerShape(14.dp),
-        color = colors.primaryPillBg.copy(alpha = 0.55f),
-        modifier = Modifier.fillMaxWidth()
+        shape = RoundedCornerShape(12.dp),
+        color = colors.primaryPillBg.copy(alpha = 0.45f),
+        modifier = modifier
     ) {
         Column(
-            modifier = Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 10.dp),
-            verticalArrangement = Arrangement.spacedBy(2.dp)
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 10.dp, vertical = 8.dp),
+            verticalArrangement = Arrangement.spacedBy(1.dp)
         ) {
             Text(
                 text = label,
-                fontSize = 13.sp,
+                fontSize = 12.sp,
+                lineHeight = 15.sp,
                 fontWeight = FontWeight.SemiBold,
                 color = colors.primary,
                 softWrap = true
             )
             Text(
                 text = value,
-                fontSize = 15.sp,
-                lineHeight = 22.sp,
+                fontSize = 14.sp,
+                lineHeight = 19.sp,
                 fontWeight = FontWeight.SemiBold,
                 color = colors.textPrimary,
                 softWrap = true
@@ -377,34 +319,87 @@ private fun PanjikaRowItem(label: String, value: String) {
 private fun PanjikaSection(
     title: String,
     watermark: String,
-    content: @Composable ColumnScope.() -> Unit
+    rows: List<Pair<String, String>>
 ) {
     val colors = rememberAppColors()
+    val fontScale = LocalDensity.current.fontScale
     Surface(
-        shape = RoundedCornerShape(22.dp),
+        shape = RoundedCornerShape(20.dp),
         color = colors.cardBg,
         border = androidx.compose.foundation.BorderStroke(1.dp, colors.border),
         modifier = Modifier.fillMaxWidth()
     ) {
-        Box(Modifier.fillMaxWidth().clip(RoundedCornerShape(22.dp))) {
+        Box(Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp))) {
             Text(
                 text = watermark,
-                fontSize = 120.sp,
-                color = colors.textPrimary.copy(alpha = 0.08f),
-                modifier = Modifier.align(Alignment.BottomEnd).offset(x = 24.dp, y = 28.dp)
+                fontSize = 110.sp,
+                color = colors.textPrimary.copy(alpha = 0.07f),
+                modifier = Modifier.align(Alignment.BottomEnd).offset(x = 22.dp, y = 26.dp)
             )
             Column(
-                modifier = Modifier.fillMaxWidth().padding(18.dp),
-                verticalArrangement = Arrangement.spacedBy(10.dp)
+                modifier = Modifier.fillMaxWidth().padding(14.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                Text(
-                    text = title,
-                    fontSize = 19.sp,
-                    fontWeight = FontWeight.ExtraBold,
-                    color = colors.primary,
-                    softWrap = true
-                )
-                content()
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    Box(
+                        Modifier
+                            .width(4.dp)
+                            .height(20.dp)
+                            .clip(RoundedCornerShape(2.dp))
+                            .background(colors.primary)
+                    )
+                    Text(
+                        text = title,
+                        fontSize = 17.sp,
+                        lineHeight = 21.sp,
+                        fontWeight = FontWeight.ExtraBold,
+                        color = colors.primary,
+                        softWrap = true
+                    )
+                }
+                BoxWithConstraints(Modifier.fillMaxWidth()) {
+                    val columns = when {
+                        maxWidth < 340.dp || fontScale > 1.3f -> 1
+                        maxWidth < 640.dp -> 2
+                        else -> 3
+                    }
+                    // Short label-value pairs share a grid row; long values
+                    // (start/end blocks, observances) stay full width.
+                    // Order is preserved and no information is dropped.
+                    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        var index = 0
+                        while (index < rows.size) {
+                            val (label, value) = rows[index]
+                            val isShort = !value.contains('\n') && value.length <= 34
+                            if (!isShort || columns == 1) {
+                                PanjikaTile(label, value, Modifier.fillMaxWidth())
+                                index++
+                            } else {
+                                val chunk = mutableListOf<Pair<String, String>>()
+                                while (index < rows.size && chunk.size < columns) {
+                                    val next = rows[index]
+                                    if (next.second.contains('\n') || next.second.length > 34) break
+                                    chunk += next
+                                    index++
+                                }
+                                Row(
+                                    modifier = Modifier.fillMaxWidth(),
+                                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                                ) {
+                                    chunk.forEach { (l, v) ->
+                                        PanjikaTile(l, v, Modifier.weight(1f))
+                                    }
+                                    repeat(columns - chunk.size) {
+                                        Spacer(Modifier.weight(1f))
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
             }
         }
     }

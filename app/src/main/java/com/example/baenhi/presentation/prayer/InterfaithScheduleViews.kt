@@ -21,6 +21,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
@@ -246,19 +247,35 @@ fun InterfaithTwinHighlightCards(
             border = BorderStroke(1.dp, if (colors.isDark) card1Color.copy(alpha = 0.35f) else colors.divider),
             modifier = Modifier.weight(1f)
         ) {
-            Row(
-                modifier = Modifier.padding(horizontal = 12.dp, vertical = 11.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
-                Text(card1Icon, fontSize = 20.sp)
-                Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            // No side emoji squeezing the narrow card: the icon sits big
+            // and faint in the background, bottom-right clipped, and the
+            // title/time use the full card width.
+            Box(modifier = Modifier.clip(RoundedCornerShape(18.dp))) {
+                // matchParentSize: background must not size the card
+                Box(modifier = Modifier.matchParentSize()) {
+                    Text(
+                        text = card1Icon,
+                        fontSize = 120.sp,
+                        lineHeight = 120.sp,
+                        modifier = Modifier
+                            .align(Alignment.BottomEnd)
+                            .offset(x = 24.dp, y = 24.dp)
+                            .alpha(0.08f)
+                    )
+                }
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 12.dp, vertical = 11.dp),
+                    verticalArrangement = Arrangement.spacedBy(2.dp)
+                ) {
                     Text(
                         text = card1Title,
                         fontSize = 11.5.sp,
                         fontWeight = FontWeight.Medium,
                         color = colors.textSecondary,
-                        maxLines = 1
+                        modifier = Modifier.fillMaxWidth(),
+                        softWrap = true
                     )
                     Text(
                         text = card1Time,
@@ -279,19 +296,31 @@ fun InterfaithTwinHighlightCards(
             border = BorderStroke(1.dp, if (colors.isDark) card2Color.copy(alpha = 0.35f) else colors.divider),
             modifier = Modifier.weight(1f)
         ) {
-            Row(
-                modifier = Modifier.padding(horizontal = 12.dp, vertical = 11.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
-                Text(card2Icon, fontSize = 20.sp)
-                Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Box(modifier = Modifier.clip(RoundedCornerShape(18.dp))) {
+                Box(modifier = Modifier.matchParentSize()) {
+                    Text(
+                        text = card2Icon,
+                        fontSize = 120.sp,
+                        lineHeight = 120.sp,
+                        modifier = Modifier
+                            .align(Alignment.BottomEnd)
+                            .offset(x = 24.dp, y = 24.dp)
+                            .alpha(0.08f)
+                    )
+                }
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 12.dp, vertical = 11.dp),
+                    verticalArrangement = Arrangement.spacedBy(2.dp)
+                ) {
                     Text(
                         text = card2Title,
                         fontSize = 11.5.sp,
                         fontWeight = FontWeight.Medium,
                         color = colors.textSecondary,
-                        maxLines = 1
+                        modifier = Modifier.fillMaxWidth(),
+                        softWrap = true
                     )
                     Text(
                         text = card2Time,

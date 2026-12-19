@@ -32,8 +32,8 @@ fun <T> AppFilterChips(
             FilterChip(
                 selected = value == selected,
                 onClick = { onSelect(value) },
-                label = { Text(label, fontSize = 13.sp) },
-                modifier = Modifier.height(34.dp),
+                label = { Text(label, fontSize = 13.sp, lineHeight = 18.sp) },
+                modifier = Modifier.height(38.dp),
                 colors = FilterChipDefaults.filterChipColors(
                     selectedContainerColor = colors.primary,
                     selectedLabelColor = colors.onPrimary

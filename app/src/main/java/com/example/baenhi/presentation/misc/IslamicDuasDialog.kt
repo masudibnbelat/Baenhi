@@ -967,63 +967,61 @@ private fun DuaTitleCardItem(
         color = colors.cardBg,
         border = BorderStroke(1.dp, colors.divider)
     ) {
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 14.dp, vertical = 12.dp),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            // Icon badge
-            Surface(
-                shape = RoundedCornerShape(8.dp),
-                color = primaryColor.copy(alpha = 0.12f),
-                border = BorderStroke(1.dp, primaryColor.copy(alpha = 0.3f)),
-                modifier = Modifier.size(38.dp)
+        // No side icon badge squeezing the text: the category icon sits
+        // big and faint in the background, bottom-right clipped, and the
+        // title/reference use the full card width (chevron stays).
+        Box(modifier = Modifier.clip(RoundedCornerShape(14.dp))) {
+            // matchParentSize: background must not size the card
+            Box(modifier = Modifier.matchParentSize()) {
+                Icon(
+                    imageVector = when (dua.category) {
+                        "quranic" -> Icons.Default.AutoStories
+                        "essential" -> Icons.Default.Star
+                        else -> Icons.Default.MenuBook
+                    },
+                    contentDescription = null,
+                    tint = primaryColor.copy(alpha = 0.08f),
+                    modifier = Modifier
+                        .align(Alignment.BottomEnd)
+                        .offset(x = 30.dp, y = 30.dp)
+                        .size(130.dp)
+                )
+            }
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 14.dp, vertical = 12.dp),
+                verticalAlignment = Alignment.CenterVertically
             ) {
-                Box(contentAlignment = Alignment.Center) {
-                    Icon(
-                        imageVector = when (dua.category) {
-                            "quranic" -> Icons.Default.AutoStories
-                            "essential" -> Icons.Default.Star
-                            else -> Icons.Default.MenuBook
-                        },
-                        contentDescription = null,
-                        tint = primaryColor,
-                        modifier = Modifier.size(20.dp)
+                // Title & Reference
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        text = if (isBn) dua.titleBn else dua.titleEn,
+                        fontSize = 15.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = colors.textPrimary,
+                        modifier = Modifier.fillMaxWidth(),
+                        softWrap = true
+                    )
+                    Spacer(modifier = Modifier.height(2.dp))
+                    Text(
+                        text = if (isBn) "${dua.reference} • ${dua.titleEn}" else "${dua.reference} • ${dua.titleBn}",
+                        fontSize = 12.sp,
+                        color = colors.textSecondary,
+                        modifier = Modifier.fillMaxWidth(),
+                        softWrap = true
                     )
                 }
-            }
 
-            Spacer(modifier = Modifier.width(12.dp))
+                Spacer(modifier = Modifier.width(8.dp))
 
-            // Title & Reference
-            Column(modifier = Modifier.weight(1f)) {
-                Text(
-                    text = if (isBn) dua.titleBn else dua.titleEn,
-                    fontSize = 15.sp,
-                    fontWeight = FontWeight.Bold,
-                    color = colors.textPrimary,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis
-                )
-                Spacer(modifier = Modifier.height(2.dp))
-                Text(
-                    text = if (isBn) "${dua.reference} • ${dua.titleEn}" else "${dua.reference} • ${dua.titleBn}",
-                    fontSize = 12.sp,
-                    color = colors.textSecondary,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis
+                Icon(
+                    imageVector = Icons.Default.ChevronRight,
+                    contentDescription = "View Details",
+                    tint = primaryColor,
+                    modifier = Modifier.size(20.dp)
                 )
             }
-
-            Spacer(modifier = Modifier.width(8.dp))
-
-            Icon(
-                imageVector = Icons.Default.ChevronRight,
-                contentDescription = "View Details",
-                tint = primaryColor,
-                modifier = Modifier.size(20.dp)
-            )
         }
     }
 }

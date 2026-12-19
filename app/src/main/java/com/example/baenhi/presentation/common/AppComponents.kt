@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.background
@@ -163,15 +164,18 @@ fun StatCard(
         contentPadding = rememberAppDimens().cardPaddingCompact
     ) {
         Box(Modifier.fillMaxWidth()) {
-            // Big faint watermark icon in every card background
-            // (2026-12-18) — none left out.
+            // The emoji lives only as a big faint watermark in the
+            // card background, clipped at the bottom-right corner —
+            // no side circle/small duplicate squeezing the text, so
+            // title and body keep the full card width.
             if (!extraTag.isNullOrEmpty()) {
                 Text(
                     text = extraTag,
-                    fontSize = 92.sp,
-                    color = colors.textPrimary.copy(alpha = 0.10f),
+                    fontSize = 130.sp,
+                    color = colors.textPrimary.copy(alpha = 0.08f),
                     modifier = Modifier
-                        .align(Alignment.BottomEnd)
+                        .matchParentSize()
+                        .wrapContentSize(Alignment.BottomEnd, unbounded = true)
                         .offset(x = 18.dp, y = 22.dp)
                 )
             }
@@ -182,8 +186,9 @@ fun StatCard(
             verticalAlignment = Alignment.CenterVertically
         ) {
             AppPill(header)
+            // Caller-supplied artwork (e.g. a drawn badge) still shows;
+            // a plain emoji extraTag is background-only, above.
             if (artwork != null) artwork()
-            else if (!extraTag.isNullOrEmpty()) Text(extraTag, style = MaterialTheme.typography.titleMedium)
         }
         Spacer(Modifier.height(2.dp))
         // Title and body wrap fully — text is never cut off.

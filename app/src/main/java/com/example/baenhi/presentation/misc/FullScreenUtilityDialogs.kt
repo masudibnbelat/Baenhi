@@ -24,6 +24,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.geometry.Offset
@@ -365,244 +366,6 @@ fun FullScreenDateDiffDialog(
         }
     }
 }
-
-// =========================================================================
-// 4. যাকাত পূর্ণাঙ্গ ক্যালকুলেটর (Full Screen Zakat Calculator Dialog)
-// =========================================================================
-
-@Composable
-fun FullScreenZakatCalculatorDialog(
-    onDismiss: () -> Unit,
-    isBn: Boolean = true
-) {
-    val colors = rememberAppColors()
-
-    var cashInput by remember { mutableStateOf("") }
-    var goldInput by remember { mutableStateOf("") }
-    var silverInput by remember { mutableStateOf("") }
-    var businessInput by remember { mutableStateOf("") }
-    var otherInput by remember { mutableStateOf("") }
-    var debtInput by remember { mutableStateOf("") }
-
-    val cash = cashInput.toDoubleOrNull() ?: 0.0
-    val gold = goldInput.toDoubleOrNull() ?: 0.0
-    val silver = silverInput.toDoubleOrNull() ?: 0.0
-    val business = businessInput.toDoubleOrNull() ?: 0.0
-    val other = otherInput.toDoubleOrNull() ?: 0.0
-    val debts = debtInput.toDoubleOrNull() ?: 0.0
-
-    val grossWealth = cash + gold + silver + business + other
-    val netWealth = (grossWealth - debts).coerceAtLeast(0.0)
-
-    // Silver Nisab benchmark: 52.5 tola silver (~612.36g) approx BDT ~65,000 - 75,000
-    val nisabThreshold = 70000.0
-    val isNisabReached = netWealth >= nisabThreshold
-    val zakatPayable = if (isNisabReached) netWealth * 0.025 else 0.0
-
-    BottomSheetDialog(
-        onDismissRequest = onDismiss,
-        properties = DialogProperties(usePlatformDefaultWidth = false),
-        heightFraction = 1f
-    ) {
-        // BottomSheetDialog's own BackHandler handles system back (animated).
-        Surface(
-            modifier = Modifier
-                .fillMaxWidth()
-                .statusBarsPadding()
-                .navigationBarsPadding(),
-            color = colors.screenBg
-        ) {
-            Column(modifier = Modifier.fillMaxWidth()) {
-                ModalHeader(
-                    showClose = false,
-                    title = if (isBn) "যাকাত ক্যালকুলেটর" else "Zakat Calculator",
-                    subtitle = if (isBn) "ইসলামি শরীয়ত মোতাবেক নিসাব ও ২.৫% প্রদেয় যাকাত হিসাব" else "Islamic Nisab assessment and 2.5% Zakat calculation",
-                    onDismiss = onDismiss
-                )
-
-                // Scrollable content
-                LazyColumn(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .weight(1f, fill = false)
-                        .padding(horizontal = com.example.baenhi.ui.theme.percentWidth(0.045f).coerceIn(14.dp, 32.dp)),
-                    contentPadding = PaddingValues(top = 12.dp, bottom = 16.dp),
-                    verticalArrangement = Arrangement.spacedBy(14.dp)
-                ) {
-                    // Result Overview Card
-                    item {
-                        Card(
-                            shape = RoundedCornerShape(16.dp),
-                            colors = CardDefaults.cardColors(containerColor = colors.cardBg),
-                            border = BorderStroke(1.5.dp, colors.primary.copy(alpha = 0.6f)),
-                            modifier = Modifier.fillMaxWidth()
-                        ) {
-                            Column(modifier = Modifier.padding(16.dp)) {
-                                Text(
-                                    text = if (isBn) "💰 প্রদেয় যাকাতের পরিমাণ (২.৫%):" else "Payable Zakat (2.5%):",
-                                    fontSize = 14.sp,
-                                    fontWeight = FontWeight.Medium,
-                                    color = colors.textSecondary
-                                )
-                                Spacer(modifier = Modifier.height(4.dp))
-                                Text(
-                                    text = "৳ ${NumberUtils.formatNumber(zakatPayable.toLong(), isBn)}",
-                                    fontSize = 28.sp,
-                                    fontWeight = FontWeight.Bold,
-                                    color = colors.primary
-                                )
-                                Spacer(modifier = Modifier.height(6.dp))
-                                Surface(
-                                    shape = RoundedCornerShape(8.dp),
-                                    color = if (isNisabReached) colors.primaryPillBg else colors.primary.copy(alpha = 0.15f)
-                                ) {
-                                    Text(
-                                        text = if (isNisabReached) "✓ সম্পদ নিসাব পরিমাণ অতিক্রম করেছে (যাকাত ফরজ)"
-                                        else "সম্পদ রৌপ্য নিসাব (প্রায় ৳৭০,০০০) অতিক্রম না করায় যাকাত ওয়াজিব নয়",
-                                        fontSize = 12.sp,
-                                        fontWeight = FontWeight.Medium,
-                                        color = colors.primary,
-                                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp)
-                                    )
-                                }
-                            }
-                        }
-                    }
-
-                    // Wealth input breakdown
-                    item {
-                        Card(
-                            shape = RoundedCornerShape(16.dp),
-                            colors = CardDefaults.cardColors(containerColor = colors.cardBg),
-                            border = BorderStroke(1.dp, colors.border),
-                            modifier = Modifier.fillMaxWidth()
-                        ) {
-                            Column(
-                                modifier = Modifier.padding(16.dp),
-                                verticalArrangement = Arrangement.spacedBy(10.dp)
-                            ) {
-                                Text(
-                                    text = "সম্পদ ও সঞ্চয়ের বিবরণ (টাকায়):",
-                                    fontSize = 15.sp,
-                                    fontWeight = FontWeight.Bold,
-                                    color = colors.textPrimary
-                                )
-
-                                ZakatInputField(
-                                    label = "১. নগদ টাকা ও ব্যাংক ব্যালেন্স",
-                                    value = cashInput,
-                                    onValueChange = { cashInput = it }
-                                )
-                                ZakatInputField(
-                                    label = "২. সোনা ও সোনার অলঙ্কারের বর্তমান বাজারমূল্য",
-                                    value = goldInput,
-                                    onValueChange = { goldInput = it }
-                                )
-                                ZakatInputField(
-                                    label = "৩. রূপা ও রূপার সামগ্রীর বাজারমূল্য",
-                                    value = silverInput,
-                                    onValueChange = { silverInput = it }
-                                )
-                                ZakatInputField(
-                                    label = "৪. ব্যবসায়ের পণ্য, স্টক ও নগদ চলতি মূলধন",
-                                    value = businessInput,
-                                    onValueChange = { businessInput = it }
-                                )
-                                ZakatInputField(
-                                    label = "৫. অন্যান্য যাকাতযোগ্য সঞ্চয় / বন্ড / শেয়ার",
-                                    value = otherInput,
-                                    onValueChange = { otherInput = it }
-                                )
-
-                                Spacer(modifier = Modifier.height(4.dp))
-                                HorizontalDivider(color = colors.divider, thickness = 1.dp)
-                                Spacer(modifier = Modifier.height(4.dp))
-
-                                ZakatInputField(
-                                    label = "৬. তাৎক্ষণিক পরিশোধযোগ্য ঋণ ও দেনা (বাদ যাবে)",
-                                    value = debtInput,
-                                    onValueChange = { debtInput = it }
-                                )
-
-                                Spacer(modifier = Modifier.height(6.dp))
-                                Row(
-                                    modifier = Modifier.fillMaxWidth(),
-                                    horizontalArrangement = Arrangement.SpaceBetween
-                                ) {
-                                    Text("মোট নিট যাকাতযোগ্য সম্পদ:", fontSize = 13.5.sp, fontWeight = FontWeight.Bold, color = colors.textPrimary)
-                                    Text("৳ ${NumberUtils.formatNumber(netWealth.toLong(), isBn)}", fontSize = 14.sp, fontWeight = FontWeight.Bold, color = colors.primary)
-                                }
-                            }
-                        }
-                    }
-
-                    // Quran & Rules
-                    item {
-                        Card(
-                            shape = RoundedCornerShape(16.dp),
-                            colors = CardDefaults.cardColors(containerColor = colors.cardBg),
-                            border = BorderStroke(1.dp, colors.border),
-                            modifier = Modifier.fillMaxWidth()
-                        ) {
-                            Column(modifier = Modifier.padding(16.dp)) {
-                                Text(
-                                    text = "📖 যাকাত সম্পর্কিত জরুরি জ্ঞাতব্য:",
-                                    fontSize = 14.5.sp,
-                                    fontWeight = FontWeight.Bold,
-                                    color = colors.primary
-                                )
-                                Spacer(modifier = Modifier.height(8.dp))
-                                Text(
-                                    text = "• নিসাবের মানদণ্ড: ৭.৫ তোলা সোনা অথবা ৫২.৫ তোলা রূপা বা তার সমমূল্যের সম্পদ এক চান্দ্র বছর পূর্ণ হলে ২.৫% (৪০ ভাগের ১ ভাগ) যাকাত দেওয়া ফরজ।",
-                                    fontSize = 12.5.sp,
-                                    color = colors.textPrimary,
-                                    lineHeight = 18.sp
-                                )
-                                Spacer(modifier = Modifier.height(6.dp))
-                                Text(
-                                    text = "• সূরা আত-তাওবাহ (আয়াত ৬০): যাকাতের ৮টি খাত—ফকির, মিসকিন, যাকাত কর্মকর্তা, নওমুসলিম, দাসমুক্তি, ঋণগ্রস্ত, আল্লাহর পথ এবং মুসাফির।",
-                                    fontSize = 12.sp,
-                                    color = colors.textSecondary,
-                                    lineHeight = 17.sp
-                                )
-                            }
-                        }
-                    }
-                }
-
-            }
-        }
-    }
-}
-
-@Composable
-private fun ZakatInputField(
-    label: String,
-    value: String,
-    onValueChange: (String) -> Unit
-) {
-    val colors = rememberAppColors()
-    Column {
-        Text(text = label, fontSize = 12.sp, color = colors.textSecondary)
-        Spacer(modifier = Modifier.height(3.dp))
-        OutlinedTextField(
-            value = value,
-            onValueChange = onValueChange,
-            placeholder = { Text("০", fontSize = 13.sp) },
-            singleLine = true,
-            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-            shape = RoundedCornerShape(10.dp),
-            colors = OutlinedTextFieldDefaults.colors(
-                focusedTextColor = colors.textPrimary,
-                unfocusedTextColor = colors.textPrimary,
-                focusedBorderColor = colors.primary,
-                unfocusedBorderColor = colors.border
-            ),
-            modifier = Modifier.fillMaxWidth()
-        )
-    }
-}
-
 
 @Composable
 private fun DateNumberField(
@@ -1129,30 +892,43 @@ fun FullScreenCompassDialog(
                             border = BorderStroke(1.dp, if (isAlignedWithQibla) colors.primary else colors.border),
                             modifier = Modifier.fillMaxWidth()
                         ) {
-                            Row(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .padding(14.dp),
-                                verticalAlignment = Alignment.CenterVertically
-                            ) {
-                                Text(
-                                    text = if (isAlignedWithQibla) "🕋" else "🧭",
-                                    fontSize = 26.sp
-                                )
-                                Spacer(modifier = Modifier.width(12.dp))
-                                Column {
+                            // No side emoji squeezing the text: the icon sits
+                            // big and faint in the background, bottom-right
+                            // clipped, and the text uses the full card width.
+                            Box(modifier = Modifier.clip(RoundedCornerShape(12.dp))) {
+                                // matchParentSize: background must not size the card
+                                Box(modifier = Modifier.matchParentSize()) {
+                                    Text(
+                                        text = if (isAlignedWithQibla) "🕋" else "🧭",
+                                        fontSize = 130.sp,
+                                        lineHeight = 130.sp,
+                                        modifier = Modifier
+                                            .align(Alignment.BottomEnd)
+                                            .offset(x = 28.dp, y = 28.dp)
+                                            .alpha(0.08f)
+                                    )
+                                }
+                                Column(
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .padding(14.dp)
+                                ) {
                                     Text(
                                         text = if (isAlignedWithQibla) "আলহামদুলিল্লাহ! আপনি সঠিক ক্বিবলামুখী আছেন"
                                         else "ক্বিবলার দিক: পশ্চিম-দক্ষিণ-পশ্চিম (প্রায় ২৭৮°)",
                                         fontSize = 14.5.sp,
                                         fontWeight = FontWeight.Bold,
-                                        color = if (isAlignedWithQibla) colors.primary else colors.textPrimary
+                                        color = if (isAlignedWithQibla) colors.primary else colors.textPrimary,
+                                        modifier = Modifier.fillMaxWidth(),
+                                        softWrap = true
                                     )
                                     Text(
                                         text = if (isAlignedWithQibla) "ফোনের মুখ যেদিকে আছে সেদিকে সালাত আদায় করতে পারেন।"
                                         else "ডিভাইসটি সোজা সমান্তরালে ধরে ক্বিবলার তীরচিহ্নের সাথে মেলান।",
                                         fontSize = 12.sp,
-                                        color = colors.textSecondary
+                                        color = colors.textSecondary,
+                                        modifier = Modifier.fillMaxWidth(),
+                                        softWrap = true
                                     )
                                 }
                             }

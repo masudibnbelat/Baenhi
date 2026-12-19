@@ -20,7 +20,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -143,9 +142,10 @@ fun HomePanjikaSections(
         allPills.chunked(pillColumns).forEach { row ->
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 row.forEach { (icon, name, days, detail) ->
-                    // Big modern card (2026-12-18): large icon chip, name,
-                    // big days-left, and the same icon huge and faint as a
-                    // background watermark clipped by the card corners.
+                    // Big modern card: no side icon circle (it squeezed
+                    // the name); the icon lives only as a huge faint
+                    // background watermark clipped by the card corners,
+                    // so the text gets the full card width.
                     Surface(
                         shape = RoundedCornerShape(20.dp),
                         color = colors.cardBg,
@@ -173,35 +173,25 @@ fun HomePanjikaSections(
                         Box(Modifier.clip(RoundedCornerShape(20.dp))) {
                             Text(
                                 text = icon,
-                                fontSize = 84.sp,
+                                fontSize = 120.sp,
+                                color = colors.textPrimary.copy(alpha = 0.08f),
                                 modifier = Modifier
                                     .align(Alignment.BottomEnd)
-                                    .offset(x = 16.dp, y = 22.dp)
-                                    .alpha(0.13f)
+                                    .offset(x = 20.dp, y = 28.dp)
+                                    .alpha(0.08f)
                             )
                             Column(
                                 Modifier.padding(14.dp),
                                 verticalArrangement = Arrangement.spacedBy(8.dp)
                             ) {
-                                Row(verticalAlignment = Alignment.CenterVertically) {
-                                    Surface(
-                                        shape = CircleShape,
-                                        color = colors.primary.copy(alpha = 0.10f),
-                                        modifier = Modifier.size(42.dp)
-                                    ) {
-                                        Box(contentAlignment = Alignment.Center) {
-                                            Text(icon, fontSize = 24.sp)
-                                        }
-                                    }
-                                    Spacer(Modifier.width(9.dp))
-                                    Text(
-                                        text = name,
-                                        color = colors.textPrimary,
-                                        fontWeight = FontWeight.Bold,
-                                        fontSize = 16.sp,
-                                        modifier = Modifier.weight(1f)
-                                    )
-                                }
+                                Text(
+                                    text = name,
+                                    color = colors.textPrimary,
+                                    fontWeight = FontWeight.Bold,
+                                    fontSize = 16.sp,
+                                    softWrap = true,
+                                    modifier = Modifier.fillMaxWidth()
+                                )
                                 Text(
                                     text = when {
                                         days < 0 -> if (isBn) "তথ্য নেই" else "No data"

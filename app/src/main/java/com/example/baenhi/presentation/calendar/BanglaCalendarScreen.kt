@@ -784,13 +784,20 @@ fun BanglaCalendarScreen(
                             color = colors.primary.copy(alpha = 0.08f),
                             border = BorderStroke(1.dp, colors.primary.copy(alpha = 0.30f)),
                             modifier = Modifier.fillMaxWidth()
+                                .clip(RoundedCornerShape(16.dp))
                         ) {
                             Box {
+                                // Moon emoji only as a big faint background
+                                // watermark, clipped at the bottom-right —
+                                // no side icon squeezing the tithi name.
                                 Text(
                                     tithiInfo.moonPhaseIcon,
-                                    fontSize = 64.sp,
-                                    color = colors.primary.copy(alpha = 0.06f),
-                                    modifier = Modifier.align(Alignment.BottomEnd)
+                                    fontSize = 130.sp,
+                                    color = colors.primary.copy(alpha = 0.08f),
+                                    modifier = Modifier
+                                        .matchParentSize()
+                                        .wrapContentSize(Alignment.BottomEnd, unbounded = true)
+                                        .offset(x = 18.dp, y = 22.dp)
                                 )
                                 // Stacked layout (no side-by-side columns):
                                 // the tithi name gets the full width and
@@ -804,32 +811,21 @@ fun BanglaCalendarScreen(
                                         .padding(horizontal = 16.dp, vertical = 14.dp),
                                     verticalArrangement = Arrangement.spacedBy(8.dp)
                                 ) {
-                                    Row(
-                                        modifier = Modifier.fillMaxWidth(),
-                                        verticalAlignment = Alignment.CenterVertically
-                                    ) {
+                                    Column(modifier = Modifier.fillMaxWidth()) {
                                         Text(
-                                            tithiInfo.moonPhaseIcon,
-                                            fontSize = 32.sp,
-                                            maxLines = 1,
-                                            softWrap = false
+                                            if (isBn) "তিথি ও পক্ষ" else "Tithi & paksha",
+                                            fontSize = 13.sp,
+                                            fontWeight = FontWeight.SemiBold,
+                                            color = colors.textSecondary
                                         )
-                                        Spacer(modifier = Modifier.width(12.dp))
-                                        Column(modifier = Modifier.weight(1f)) {
-                                            Text(
-                                                if (isBn) "তিথি ও পক্ষ" else "Tithi & paksha",
-                                                fontSize = 13.sp,
-                                                fontWeight = FontWeight.SemiBold,
-                                                color = colors.textSecondary
-                                            )
-                                            Text(
-                                                "${tithiInfo.nameBn} (${tithiInfo.pakshaBn})",
-                                                fontSize = 20.sp,
-                                                lineHeight = 24.sp,
-                                                fontWeight = FontWeight.ExtraBold,
-                                                color = colors.primary
-                                            )
-                                        }
+                                        Text(
+                                            "${tithiInfo.nameBn} (${tithiInfo.pakshaBn})",
+                                            fontSize = 20.sp,
+                                            lineHeight = 24.sp,
+                                            fontWeight = FontWeight.ExtraBold,
+                                            color = colors.primary,
+                                            modifier = Modifier.fillMaxWidth()
+                                        )
                                     }
                                     val tithiDetails = if (isBn) {
                                         tithiInfo.detailsBn

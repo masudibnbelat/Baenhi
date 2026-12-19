@@ -200,7 +200,7 @@ private fun TithiSection(marker: String, icon: String, today: LocalDate, isBn: B
         DetailCard(
             icon = icon,
             index = index,
-            title = "$icon ${obs.titleBn}",
+            title = obs.titleBn,
             subtitle = block.lineSequence().drop(1).joinToString("\n") + "\n" + extra,
             days = ChronoUnit.DAYS.between(today, day.date).toInt(),
             isBn = isBn,
@@ -260,7 +260,7 @@ private fun EclipseSection(today: LocalDate, isBn: Boolean) {
         DetailCard(
             icon = icon,
             index = index,
-            title = "$icon ${if (isBn) e.titleBn else e.titleEn}",
+            title = if (isBn) e.titleBn else e.titleEn,
             subtitle = subtitle,
             days = ChronoUnit.DAYS.between(today, e.date).toInt(),
             isBn = isBn,
@@ -285,10 +285,12 @@ private fun DetailCard(
             .padding(bottom = 10.dp).entrance(index % 8)
     ) {
         Box(Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp))) {
+            // Big low-opacity watermark icon in the card background;
+            // no side icon, so the text gets the full card width.
             Text(
-                text = icon, fontSize = 84.sp,
-                color = colors.textPrimary.copy(alpha = 0.10f),
-                modifier = Modifier.align(Alignment.BottomEnd).offset(x = 16.dp, y = 20.dp)
+                text = icon, fontSize = 150.sp,
+                color = colors.textPrimary.copy(alpha = 0.08f),
+                modifier = Modifier.align(Alignment.BottomEnd).offset(x = 24.dp, y = 32.dp)
             )
             BoxWithConstraints(Modifier.fillMaxWidth()) {
                 val stacked = maxWidth < 380.dp || LocalDensity.current.fontScale > 1.3f
@@ -337,15 +339,6 @@ private fun DetailCard(
                     Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 14.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Surface(
-                        shape = RoundedCornerShape(50), color = colors.primaryPillBg,
-                        modifier = Modifier.size(46.dp)
-                    ) {
-                        Box(contentAlignment = Alignment.Center) {
-                            Text(icon, fontSize = 22.sp)
-                        }
-                    }
-                    Spacer(Modifier.width(12.dp))
                     Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                         Text(
                             title,

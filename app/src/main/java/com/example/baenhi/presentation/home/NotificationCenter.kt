@@ -52,9 +52,13 @@ import java.time.LocalDateTime
 import java.time.temporal.ChronoUnit
 import kotlinx.coroutines.delay
 
-/** Bell with a pulsing badge counting events in the next 7 days. */
+/**
+ * Bell with a pulsing badge counting events in the next 7 days.
+ * [onHero] renders it for the gradient hero header: translucent
+ * on-hero circle with an on-hero icon instead of the pill colours.
+ */
 @Composable
-fun NotificationBell(badgeCount: Int, onClick: () -> Unit) {
+fun NotificationBell(badgeCount: Int, onHero: Boolean = false, onClick: () -> Unit) {
     val colors = rememberAppColors()
     val transition = rememberInfiniteTransition(label = "bellPulse")
     val scale by transition.animateFloat(
@@ -73,7 +77,10 @@ fun NotificationBell(badgeCount: Int, onClick: () -> Unit) {
         modifier = Modifier
             .size(48.dp)
             .clip(CircleShape)
-            .background(colors.primaryPillBg)
+            .background(
+                if (onHero) colors.onHeroPrimary.copy(alpha = 0.22f)
+                else colors.primaryPillBg
+            )
             .clickable { onClick() }
             .testTag("btn_notifications"),
         contentAlignment = Alignment.Center
@@ -81,7 +88,7 @@ fun NotificationBell(badgeCount: Int, onClick: () -> Unit) {
         Icon(
             imageVector = Icons.Filled.Notifications,
             contentDescription = "Notifications",
-            tint = colors.primary,
+            tint = if (onHero) colors.onHeroPrimary else colors.primary,
             modifier = Modifier
                 .size(22.dp)
                 .graphicsLayer { rotationZ = if (badgeCount > 0) swing else 0f }
@@ -94,12 +101,12 @@ fun NotificationBell(badgeCount: Int, onClick: () -> Unit) {
                     .graphicsLayer { scaleX = scale; scaleY = scale }
                     .size(18.dp)
                     .clip(CircleShape)
-                    .background(colors.primary),
+                    .background(if (onHero) colors.onHeroPrimary else colors.primary),
                 contentAlignment = Alignment.Center
             ) {
                 Text(
                     text = badgeCount.coerceAtMost(9).toString(),
-                    color = colors.onPrimary,
+                    color = if (onHero) colors.accentDeep else colors.onPrimary,
                     fontSize = 10.sp,
                     fontWeight = FontWeight.Bold
                 )

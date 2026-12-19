@@ -178,11 +178,13 @@ private fun ListRow(
         modifier = Modifier.widthIn(max = 720.dp).fillMaxWidth().padding(bottom = 10.dp).entrance(index % 8)
     ) {
         Box(Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp))) {
+            // Big low-opacity watermark icon in the card background;
+            // no side icon, so the text gets the full card width.
             Text(
                 text = icon,
-                fontSize = 84.sp,
-                color = colors.textPrimary.copy(alpha = 0.10f),
-                modifier = Modifier.align(Alignment.BottomEnd).offset(x = 16.dp, y = 20.dp)
+                fontSize = 150.sp,
+                color = colors.textPrimary.copy(alpha = 0.08f),
+                modifier = Modifier.align(Alignment.BottomEnd).offset(x = 24.dp, y = 32.dp)
             )
             // Responsive: on narrow screens / large font scale the
             // days-left pill stacks under the text instead of squeezing it.
@@ -208,16 +210,6 @@ private fun ListRow(
                     Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 14.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Surface(
-                        shape = RoundedCornerShape(50),
-                        color = colors.primaryPillBg,
-                        modifier = Modifier.size(46.dp)
-                    ) {
-                        Box(contentAlignment = Alignment.Center) {
-                            Text(icon, fontSize = 22.sp)
-                        }
-                    }
-                    Spacer(Modifier.width(12.dp))
                     Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                         Text(title, color = colors.textPrimary, fontWeight = FontWeight.ExtraBold, fontSize = 17.sp, softWrap = true)
                         Text(subtitle, color = colors.textSecondary, fontSize = 13.5.sp, lineHeight = 20.sp, softWrap = true)

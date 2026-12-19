@@ -14,6 +14,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDecoration
@@ -97,14 +98,20 @@ fun WeddingSection(today: LocalDate = LocalDate.now(), districtName: String = "à
                 border = BorderStroke(1.dp, colors.border),
                 modifier = Modifier.fillMaxWidth().clickable { page = WeddingPage.Category(category) }
             ) {
+                Box(Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp))) {
+                    // Big low-opacity watermark icon in the background;
+                    // no side icon, text gets the full card width.
+                    Text(
+                        category.icon, fontSize = 120.sp,
+                        color = colors.textPrimary.copy(alpha = 0.08f),
+                        modifier = Modifier.align(Alignment.BottomEnd)
+                            .offset(x = 20.dp, y = 28.dp)
+                    )
                 Row(
                     Modifier.fillMaxWidth().padding(16.dp),
                     horizontalArrangement = Arrangement.spacedBy(14.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Surface(shape = RoundedCornerShape(50), color = colors.primaryPillBg) {
-                        Text(category.icon, fontSize = 28.sp, modifier = Modifier.padding(14.dp))
-                    }
                     Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                         Text(
                             category.titleBn, fontSize = 18.sp,
@@ -116,6 +123,7 @@ fun WeddingSection(today: LocalDate = LocalDate.now(), districtName: String = "à
                         )
                     }
                     Text("â€º", fontSize = 24.sp, color = colors.textSecondary)
+                }
                 }
             }
         }

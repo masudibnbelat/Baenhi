@@ -70,16 +70,20 @@ fun MiscScreen(
     var showDateDiffDialog by remember { mutableStateOf(false) }
     var showWorldClockDialog by remember { mutableStateOf(false) }
     var showCompassDialog by remember { mutableStateOf(false) }
-    var showZakatDialog by remember { mutableStateOf(false) }
-    var showBmiDialog by remember { mutableStateOf(false) }
-    var showLoanDialog by remember { mutableStateOf(false) }
     var showTasbihDialog by remember { mutableStateOf(false) }
     var showIslamicDuasDialog by remember { mutableStateOf(false) }
     var islamicInitialTab by remember { mutableStateOf(IslamicSectionTab.DUAS) }
 
     val context = LocalContext.current
     val prefs = remember(context) { context.getSharedPreferences("tool_shelf", 0) }
-    var pins by remember { mutableStateOf(prefs.getStringSet("pins", emptySet())?.toSet().orEmpty()) }
+    // Filter out pins for removed tools (zakat/BMI/loan, removed 2026-12-19)
+    // so stale favorites never resurrect or linger in storage.
+    var pins by remember {
+        val saved = prefs.getStringSet("pins", emptySet())?.toSet().orEmpty()
+        val cleaned = saved - setOf("btn_util_zakat", "btn_util_bmi", "btn_util_loan")
+        if (cleaned != saved) prefs.edit().putStringSet("pins", cleaned).apply()
+        mutableStateOf(cleaned)
+    }
     var query by rememberSaveable { mutableStateOf("") }
     var favorites by rememberSaveable { mutableStateOf(false) }
     val sections = if (isBn) listOf("ইসলামিক আমল", "তথ্য", "দৈনন্দিন কাজ", "ধর্মগ্রন্থ ও পঞ্জিকা")
@@ -158,24 +162,6 @@ fun MiscScreen(
             icon = Icons.Filled.Explore,
             testTag = "btn_util_compass",
             onClick = { showCompassDialog = true }
-        ),
-        ShelfTool(2,
-            "যাকাত গণনা", "Zakat Calculator",
-            icon = Icons.Filled.Savings,
-            testTag = "btn_util_zakat",
-            onClick = { showZakatDialog = true }
-        ),
-        ShelfTool(2,
-            "বিএমআই (BMI)", "BMI Calculator",
-            icon = Icons.Filled.MonitorWeight,
-            testTag = "btn_util_bmi",
-            onClick = { showBmiDialog = true }
-        ),
-        ShelfTool(2,
-            "ঋণ ও কিস্তি", "Loan & EMI",
-            icon = Icons.Filled.AccountBalance,
-            testTag = "btn_util_loan",
-            onClick = { showLoanDialog = true }
         ),
         ShelfTool(3,
             "পবিত্র কুরআন", "Holy Quran",
@@ -447,20 +433,6 @@ fun MiscScreen(
     if (showCompassDialog) {
         FullScreenCompassDialog(
             onDismiss = { showCompassDialog = false },
-            isBn = isBn
-        )
-    }
-
-    // 8.1 যাকাত পূর্ণাঙ্গ ক্যালকুলেটর ডায়ালগ
-    if (showBmiDialog) {
-        FullScreenBmiDialog(onDismiss = { showBmiDialog = false }, isBn = isBn)
-    }
-    if (showLoanDialog) {
-        FullScreenLoanDialog(onDismiss = { showLoanDialog = false }, isBn = isBn)
-    }
-    if (showZakatDialog) {
-        FullScreenZakatCalculatorDialog(
-            onDismiss = { showZakatDialog = false },
             isBn = isBn
         )
     }

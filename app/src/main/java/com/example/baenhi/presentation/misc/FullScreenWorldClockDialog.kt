@@ -24,6 +24,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -118,7 +119,9 @@ fun FullScreenWorldClockDialog(
     var searchQuery by remember { mutableStateOf("") }
 
     val activeCities = remember(pinnedCityIds) {
-        AVAILABLE_WORLD_CITIES.filter { pinnedCityIds.contains(it.id) }
+        AVAILABLE_WORLD_CITIES
+            .filter { pinnedCityIds.contains(it.id) }
+            .distinctBy { it.id }
     }
 
     BottomSheetDialog(
@@ -276,12 +279,15 @@ fun FullScreenWorldClockDialog(
                                 ) {
                                     Text(city.flagEmoji, fontSize = 22.sp)
                                     Spacer(modifier = Modifier.width(10.dp))
-                                    Column {
+                                    Column(modifier = Modifier.weight(1f)) {
                                         Text(
                                             text = if (isBn) city.cityNameBn else city.cityNameEn,
                                             fontSize = 14.5.sp,
+                                            lineHeight = 19.sp,
                                             fontWeight = FontWeight.SemiBold,
-                                            color = colors.textPrimary
+                                            color = colors.textPrimary,
+                                            maxLines = 2,
+                                            overflow = TextOverflow.Ellipsis
                                         )
                                         Text(
                                             text = if (isBn) city.countryBn else city.countryEn,
@@ -370,88 +376,100 @@ private fun LiveCityClockCard(
 
     val gmtOffsetStr = zonedDateTime.offset.id.replace("Z", "+00:00")
 
+    val dateStr = zonedDateTime
+        .format(DateTimeFormatter.ofPattern("d MMMM", Locale("bn", "BD")))
+        .let { if (isBn) it.toBnDigits() else it }
+    val gmtText = if (isBn) gmtOffsetStr.toBnDigits() else gmtOffsetStr
+
     Surface(
         shape = RoundedCornerShape(16.dp),
         color = colors.cardBg,
         border = BorderStroke(1.dp, colors.divider),
         modifier = Modifier.fillMaxWidth()
     ) {
-        // New 3-line layout (2026-12-18): nothing wraps or breaks.
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(14.dp),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            MiniAnalogClockFace(
-                hour = hour12,
-                minute = minute,
-                second = second,
-                accentColor = colors.primary,
-                modifier = Modifier.size(76.dp)
-            )
-            Spacer(modifier = Modifier.width(12.dp))
+        // Google-Clock style: city info left (wraps, never clips),
+        // big digital time in a fixed-width right column, pill on its
+        // own row below so nothing can overlap.
+        BoxWithConstraints(modifier = Modifier.fillMaxWidth()) {
+            val showAnalog = maxWidth >= 340.dp
             Column(
-                modifier = Modifier.weight(1f),
-                verticalArrangement = Arrangement.spacedBy(4.dp)
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 14.dp, vertical = 12.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                // Line 1: flag + city ......... time
                 Row(
-                    Modifier.fillMaxWidth(),
+                    modifier = Modifier.fillMaxWidth(),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Text(city.flagEmoji, fontSize = 22.sp)
-                    Spacer(modifier = Modifier.width(6.dp))
-                    Text(
-                        text = if (isBn) city.cityNameBn else city.cityNameEn,
-                        fontSize = 20.sp,
-                        fontWeight = FontWeight.Bold,
-                        color = colors.textPrimary,
-                        maxLines = 1, softWrap = false,
-                        modifier = Modifier.weight(1f)
-                    )
-                    Text(dayNightIcon, fontSize = 13.sp)
-                    Spacer(modifier = Modifier.width(4.dp))
-                    Text(
-                        text = timeFormatted,
-                        fontSize = 18.sp,
-                        fontWeight = FontWeight.Bold,
-                        maxLines = 1, softWrap = false,
-                        color = colors.primary
-                    )
+                    if (showAnalog) {
+                        MiniAnalogClockFace(
+                            hour = hour12,
+                            minute = minute,
+                            second = second,
+                            accentColor = colors.primary,
+                            modifier = Modifier.size(56.dp)
+                        )
+                        Spacer(modifier = Modifier.width(10.dp))
+                    }
+                    Column(
+                        modifier = Modifier.weight(1f),
+                        verticalArrangement = Arrangement.spacedBy(2.dp)
+                    ) {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Text(city.flagEmoji, fontSize = 20.sp)
+                            Spacer(modifier = Modifier.width(6.dp))
+                            Text(
+                                text = if (isBn) city.cityNameBn else city.cityNameEn,
+                                fontSize = 18.sp,
+                                lineHeight = 23.sp,
+                                fontWeight = FontWeight.Bold,
+                                color = colors.textPrimary,
+                                maxLines = 2,
+                                overflow = TextOverflow.Ellipsis,
+                                modifier = Modifier.weight(1f)
+                            )
+                        }
+                        Text(
+                            text = (if (isBn) city.countryBn else city.countryEn) +
+                                " • GMT " + gmtText + " • " + dateStr,
+                            fontSize = 13.sp,
+                            lineHeight = 17.sp,
+                            color = colors.textSecondary,
+                            maxLines = 2,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                    }
+                    Spacer(modifier = Modifier.width(8.dp))
+                    Column(
+                        modifier = Modifier.widthIn(min = 104.dp),
+                        horizontalAlignment = Alignment.End,
+                        verticalArrangement = Arrangement.spacedBy(2.dp)
+                    ) {
+                        Text(dayNightIcon, fontSize = 13.sp)
+                        Text(
+                            text = timeFormatted,
+                            fontSize = 17.sp,
+                            fontWeight = FontWeight.Bold,
+                            maxLines = 1,
+                            softWrap = false,
+                            textAlign = TextAlign.End,
+                            color = colors.primary
+                        )
+                    }
                 }
-                // Line 2: country • GMT ......... date
-                Row(
-                    Modifier.fillMaxWidth(),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Text(
-                        text = (if (isBn) city.countryBn else city.countryEn) + " • GMT " + gmtOffsetStr,
-                        fontSize = 14.sp,
-                        color = colors.textSecondary,
-                        maxLines = 1, softWrap = false,
-                        modifier = Modifier.weight(1f)
-                    )
-                    val dateStr = zonedDateTime.format(DateTimeFormatter.ofPattern("d MMM", Locale("bn", "BD")))
-                    Text(
-                        text = dateStr,
-                        fontSize = 14.sp,
-                        color = colors.textSecondary,
-                        maxLines = 1, softWrap = false
-                    )
-                }
-                // Line 3: difference pill
                 Surface(
                     shape = RoundedCornerShape(50),
-                    color = colors.primary.copy(alpha = if (offsetDiffSeconds == 0) 0.15f else 0.12f)
+                    color = colors.primary.copy(alpha = if (offsetDiffSeconds == 0) 0.15f else 0.12f),
+                    modifier = Modifier.padding(start = if (showAnalog) 66.dp else 0.dp)
                 ) {
                     Text(
                         text = if (isBn) "ঢাকার চেয়ে $diffTextBn" else diffTextEn,
                         fontSize = 13.sp,
-                        maxLines = 1, softWrap = false,
+                        lineHeight = 17.sp,
                         fontWeight = FontWeight.Medium,
                         color = colors.primary,
-                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
+                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 3.dp)
                     )
                 }
             }

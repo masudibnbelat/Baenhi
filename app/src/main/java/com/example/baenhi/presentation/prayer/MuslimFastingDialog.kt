@@ -10,7 +10,6 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Close
@@ -24,6 +23,7 @@ import androidx.compose.runtime.*
 import androidx.compose.animation.togetherWith
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
@@ -181,42 +181,44 @@ private fun TodayFastingTabContent(
                 ),
                 modifier = Modifier.fillMaxWidth()
             ) {
-                Column(
-                    modifier = Modifier.padding(16.dp),
-                    verticalArrangement = Arrangement.spacedBy(8.dp)
-                ) {
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                // No left circle emoji squeezing the title: the icon sits
+                // big and faint in the background, bottom-right clipped,
+                // and all text uses the full card width.
+                Box(modifier = Modifier.clip(RoundedCornerShape(16.dp))) {
+                    // matchParentSize: background must not size the card
+                    Box(modifier = Modifier.matchParentSize()) {
+                        Text(
+                            text = if (todayStatus.isFastingForbidden) "⚠️" else if (todayStatus.isFastingRecommended) "✨" else "ℹ️",
+                            fontSize = 140.sp,
+                            lineHeight = 140.sp,
+                            modifier = Modifier
+                                .align(Alignment.BottomEnd)
+                                .offset(x = 30.dp, y = 30.dp)
+                                .alpha(0.08f)
+                        )
+                    }
+                    Column(
+                        modifier = Modifier.padding(16.dp),
+                        verticalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
-                        Surface(
-                            shape = CircleShape,
-                            color = colors.primaryPillBg,
-                            modifier = Modifier.size(48.dp)
-                        ) {
-                            Box(contentAlignment = Alignment.Center) {
-                                Text(
-                                    text = if (todayStatus.isFastingForbidden) "⚠️" else if (todayStatus.isFastingRecommended) "✨" else "ℹ️",
-                                    fontSize = 24.sp
-                                )
-                            }
-                        }
-                        Column(modifier = Modifier.weight(1f)) {
+                        Column(modifier = Modifier.fillMaxWidth()) {
                             Text(
                                 text = todayStatus.titleBn,
                                 fontSize = 19.sp,
                                 fontWeight = FontWeight.ExtraBold,
                                 color = colors.textPrimary,
+                                modifier = Modifier.fillMaxWidth(),
                                 softWrap = true
                             )
                             Text(
                                 text = todayStatus.subtitleBn,
                                 fontSize = 13.5.sp,
                                 fontWeight = FontWeight.SemiBold,
-                                color = colors.primary
+                                color = colors.primary,
+                                modifier = Modifier.fillMaxWidth(),
+                                softWrap = true
                             )
                         }
-                    }
 
                     Text(
                         text = todayStatus.descriptionBn,
@@ -261,6 +263,7 @@ private fun TodayFastingTabContent(
                                 softWrap = true
                             )
                         }
+                    }
                     }
                 }
             }
@@ -369,17 +372,28 @@ private fun AllFastingRulesTabContent(context: Context) {
                 border = BorderStroke(1.dp, colors.divider),
                 modifier = Modifier.fillMaxWidth()
             ) {
-                Row(
-                    modifier = Modifier.padding(12.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(8.dp)
-                ) {
-                    Text("📖", fontSize = 18.sp)
+                // Background icon instead of a side emoji squeezing the text.
+                Box(modifier = Modifier.clip(RoundedCornerShape(12.dp))) {
+                    Box(modifier = Modifier.matchParentSize()) {
+                        Text(
+                            text = "📖",
+                            fontSize = 120.sp,
+                            lineHeight = 120.sp,
+                            modifier = Modifier
+                                .align(Alignment.BottomEnd)
+                                .offset(x = 24.dp, y = 24.dp)
+                                .alpha(0.08f)
+                        )
+                    }
                     Text(
                         text = "রাসূলুল্লাহ (সা.) নির্দেশিত সুন্নত ও নফল রোজাসমূহ",
                         fontSize = 13.sp,
                         fontWeight = FontWeight.Bold,
-                        color = colors.textPrimary
+                        color = colors.textPrimary,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(12.dp),
+                        softWrap = true
                     )
                 }
             }

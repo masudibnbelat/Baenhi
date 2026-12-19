@@ -41,6 +41,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -101,8 +102,8 @@ data class CardModalData(
  * ছুটি ও দিবস): no modal/page, no
  * ripple/press-scale and no chevron/expand affordance, exactly like the
  * সূর্য ও চন্দ্র card. Layout, pill, artwork/watermark and typography match
- * StatCard so the grid looks unchanged; title/body wrap fully so nothing
- * clips on narrow screens or at large font scales.
+ * StatCard; cards stack in a single full-width column, and title/body
+ * wrap fully so nothing clips on narrow screens or at large font scales.
  */
 @Composable
 private fun InfoStatCard(
@@ -119,13 +120,17 @@ private fun InfoStatCard(
         contentPadding = rememberAppDimens().cardPaddingCompact
     ) {
         Box(Modifier.fillMaxWidth()) {
+            // Emoji only as a big faint background watermark, clipped
+            // at the bottom-right — no small side duplicate, so the
+            // text keeps the full card width.
             if (!extraTag.isNullOrEmpty()) {
                 Text(
                     text = extraTag,
-                    fontSize = 92.sp,
-                    color = colors.textPrimary.copy(alpha = 0.10f),
+                    fontSize = 130.sp,
+                    color = colors.textPrimary.copy(alpha = 0.08f),
                     modifier = Modifier
-                        .align(Alignment.BottomEnd)
+                        .matchParentSize()
+                        .wrapContentSize(Alignment.BottomEnd, unbounded = true)
                         .offset(x = 18.dp, y = 22.dp)
                 )
             }
@@ -136,9 +141,6 @@ private fun InfoStatCard(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     AppPill(header)
-                    if (!extraTag.isNullOrEmpty()) {
-                        Text(extraTag, style = MaterialTheme.typography.titleMedium)
-                    }
                 }
                 Spacer(Modifier.height(2.dp))
                 Text(
@@ -149,7 +151,9 @@ private fun InfoStatCard(
                 )
                 Text(
                     text = body,
-                    style = AppTextStyles.cardBody(),
+                    // Wider line spacing for the full-width single-column
+                    // cards, where detail lines run long.
+                    style = AppTextStyles.cardBody().copy(lineHeight = 22.sp),
                     color = colors.textSecondary,
                     softWrap = true
                 )
@@ -355,11 +359,37 @@ fun HomeScreen(
         animationSpec = androidx.compose.animation.core.tween(450),
         label = "homeEntrance"
     )
+    // The hero gradient runs edge-to-edge behind the status bar, so
+    // while it is at the top the status icons must be light; once the
+    // user scrolls past it they return to the theme's normal polarity.
+    val heroAtTop = scrollState.value < 320
+    val homeView = LocalView.current
+    if (!homeView.isInEditMode) {
+        SideEffect {
+            val window = (homeView.context as? android.app.Activity)?.window
+            if (window != null) {
+                androidx.core.view.WindowCompat.getInsetsController(window, homeView)
+                    .isAppearanceLightStatusBars = if (heroAtTop) false else !colors.isDark
+            }
+        }
+        DisposableEffect(colors.isDark) {
+            onDispose {
+                val window = (homeView.context as? android.app.Activity)?.window
+                if (window != null) {
+                    androidx.core.view.WindowCompat.getInsetsController(window, homeView)
+                        .isAppearanceLightStatusBars = !colors.isDark
+                }
+            }
+        }
+    }
     Box(modifier = modifier.fillMaxSize().background(colors.screenBg)) {
         Column(
             Modifier
                 .fillMaxSize()
-                .statusBarsPadding()
+                // No statusBarsPadding here: the gradient hero section
+                // below starts at the very top of the screen (behind
+                // the status bar) and applies the inset itself, so no
+                // white/screenBg strip sits above it.
                 .verticalScroll(scrollState)
                 .graphicsLayer {
                     alpha = homeProgress
@@ -367,14 +397,30 @@ fun HomeScreen(
                 }
                 .testTag("home_screen_container")
         ) {
-            androidx.compose.foundation.layout.Box(
-                Modifier.fillMaxWidth(), contentAlignment = Alignment.TopCenter
+            // Hero section: ONE full-width gradient from the very top of
+            // the screen (behind the status bar and the header row) down
+            // through the hero content to the big layered wave. The
+            // background is full-bleed; the content column inside keeps
+            // the tablet width cap and applies the status-bar inset.
+            Box(
+                Modifier.fillMaxWidth()
+                    .background(Brush.verticalGradient(colors.heroGradientColors)),
+                contentAlignment = Alignment.TopCenter
             ) {
-                Column(Modifier.widthIn(max = rememberAppDimens().contentMaxWidth).fillMaxWidth()) {
-            // Header: logo tile + title/date, district pill on the right.
+                // Full width so the wave spans the whole gradient even
+                // on tablets; header/hero content cap themselves below.
+                Column(
+                    Modifier.fillMaxWidth()
+                        .statusBarsPadding()
+                ) {
+            // Header on the gradient: logo tile + title/date in on-hero
+            // colours, bell in a translucent circle.
             // (The old share button beside the location is gone.)
             Row(
-                Modifier.fillMaxWidth().padding(horizontal = rememberAppDimens().screenGutter, vertical = 10.dp),
+                Modifier.align(Alignment.CenterHorizontally)
+                    .widthIn(max = rememberAppDimens().contentMaxWidth)
+                    .fillMaxWidth()
+                    .padding(horizontal = rememberAppDimens().screenGutter, vertical = 10.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Surface(
@@ -394,14 +440,14 @@ fun HomeScreen(
                 Column(Modifier.weight(1f).clickable { showAboutDialog = true }) {
                     Text(
                         if (isBn) "বাংলা ক্যালেন্ডার" else "Baenhi",
-                        color = colors.textPrimary,
+                        color = colors.onHeroPrimary,
                         style = MaterialTheme.typography.titleLarge,
                         fontWeight = FontWeight.Bold,
                         maxLines = 2
                     )
                     Text(
                         gregorianDisplay,
-                        color = colors.textSecondary,
+                        color = colors.onHeroSecondary,
                         style = MaterialTheme.typography.bodySmall,
                         maxLines = 2
                     )
@@ -411,28 +457,32 @@ fun HomeScreen(
                     com.example.baenhi.domain.calendar.UpcomingEvents
                         .build(today, uiState.settings.hijriAdjustment, daysAhead = 0).count { it.date == today }
                 }
-                NotificationBell(badgeCount = badgeCount) { showNotifications = true }
+                NotificationBell(badgeCount = badgeCount, onHero = true) { showNotifications = true }
             }
-            // Hero: no card — a full-width gradient background (deep at the
-            // top, lightening downwards, all colours from theme variables)
-            // ending in a two-layer wave, with the season pill, big Bangla
-            // date and sunrise/sunset/day-length metrics on top of it.
-            // Width is capped/centred by the parent content column on
-            // tablets; the wave height adapts to the available width.
+            // Hero content on the section gradient above (deep at the
+            // top, lightening downwards, all colours from theme
+            // variables), ending in a big three-layer wave, with the
+            // season pill, big Bangla date and sunrise/sunset/day-length
+            // metrics on top of it. Content width is capped/centred by
+            // the parent column on tablets; the wave height adapts to
+            // the available width.
             BoxWithConstraints(
                 Modifier.entrance(0).fillMaxWidth()
-                    .background(Brush.verticalGradient(colors.heroGradientColors))
                     .clickable { onNavigateToDateDetail(todayDate) }
             ) {
                 val heroDimens = rememberAppDimens()
+                // Big, pronounced waves by request (আরও বেশি ঢেউ, বড়):
+                // much taller than the old 44–72dp single swell.
                 val waveHeight = when {
-                    maxWidth < 360.dp -> 44.dp
-                    maxWidth > 600.dp -> 72.dp
-                    else -> 56.dp
+                    maxWidth < 360.dp -> 78.dp
+                    maxWidth > 600.dp -> 118.dp
+                    else -> 96.dp
                 }
-                // Two-layer wave along the bottom edge: a translucent
-                // on-hero wave above a screen-background wave, so the
-                // gradient melts into the page below like the reference.
+                // Three layered waves along the bottom edge, each with
+                // two crests and smooth S-curve beziers, phase-shifted
+                // against each other: two translucent on-hero layers
+                // above a screen-background front wave, so the gradient
+                // melts into the page below in deep rolling swells.
                 Canvas(
                     Modifier.align(Alignment.BottomCenter)
                         .fillMaxWidth()
@@ -440,24 +490,52 @@ fun HomeScreen(
                 ) {
                     val w = size.width
                     val h = size.height
-                    val backWave = Path().apply {
-                        moveTo(0f, h * 0.55f)
-                        cubicTo(w * 0.25f, h * 0.05f, w * 0.45f, h * 0.95f, w * 0.70f, h * 0.55f)
-                        cubicTo(w * 0.85f, h * 0.30f, w * 0.95f, h * 0.35f, w, h * 0.45f)
+                    // One smooth wave through crest/trough points
+                    // (x, y as fractions of width/height); horizontal
+                    // control points at each segment midpoint keep the
+                    // joins tangent-smooth with no kinks.
+                    fun wavePath(points: List<Pair<Float, Float>>): Path = Path().apply {
+                        moveTo(points.first().first * w, points.first().second * h)
+                        for (i in 1 until points.size) {
+                            val (x1, y1) = points[i - 1]
+                            val (x2, y2) = points[i]
+                            val midX = (x1 + x2) / 2f * w
+                            cubicTo(midX, y1 * h, midX, y2 * h, x2 * w, y2 * h)
+                        }
                         lineTo(w, h)
                         lineTo(0f, h)
                         close()
                     }
-                    drawPath(backWave, color = colors.onHeroPrimary.copy(alpha = 0.18f))
-                    val frontWave = Path().apply {
-                        moveTo(0f, h * 0.80f)
-                        cubicTo(w * 0.30f, h * 0.35f, w * 0.55f, h * 1.05f, w * 0.78f, h * 0.70f)
-                        cubicTo(w * 0.90f, h * 0.50f, w * 0.97f, h * 0.55f, w, h * 0.62f)
-                        lineTo(w, h)
-                        lineTo(0f, h)
-                        close()
-                    }
-                    drawPath(frontWave, color = colors.screenBg)
+                    // Back swell: highest crests, faintest.
+                    drawPath(
+                        wavePath(
+                            listOf(
+                                0f to 0.52f, 0.20f to 0.10f, 0.42f to 0.58f,
+                                0.64f to 0.16f, 0.84f to 0.54f, 1f to 0.34f
+                            )
+                        ),
+                        color = colors.onHeroPrimary.copy(alpha = 0.14f)
+                    )
+                    // Middle swell: phase-shifted, a little stronger.
+                    drawPath(
+                        wavePath(
+                            listOf(
+                                0f to 0.70f, 0.24f to 0.34f, 0.48f to 0.78f,
+                                0.72f to 0.40f, 0.90f to 0.72f, 1f to 0.56f
+                            )
+                        ),
+                        color = colors.onHeroPrimary.copy(alpha = 0.24f)
+                    )
+                    // Front wave in the page background colour.
+                    drawPath(
+                        wavePath(
+                            listOf(
+                                0f to 0.88f, 0.26f to 0.54f, 0.52f to 0.94f,
+                                0.76f to 0.60f, 0.92f to 0.86f, 1f to 0.74f
+                            )
+                        ),
+                        color = colors.screenBg
+                    )
                 }
                 // Big sun by day, big moon by night (2026-12-18), based on
                 // the district's actual sunrise/sunset, top-end of hero.
@@ -496,12 +574,16 @@ fun HomeScreen(
                         }
                 )
                 Column(
-                    Modifier.fillMaxWidth().padding(
+                    Modifier.align(Alignment.CenterHorizontally)
+                        .widthIn(max = heroDimens.contentMaxWidth)
+                        .fillMaxWidth().padding(
                         start = heroDimens.screenGutter,
                         end = heroDimens.screenGutter,
-                        top = 18.dp,
-                        // Clear the wave so the metrics never sit under it.
-                        bottom = waveHeight + 16.dp
+                        top = 14.dp,
+                        // Keep the metrics clear of the front wave's
+                        // crests (they peak at ~46% of the wave height)
+                        // without leaving a tall empty gradient band.
+                        bottom = waveHeight * 0.82f + 12.dp
                     )
                 ) {
                     Surface(
@@ -593,6 +675,14 @@ fun HomeScreen(
                     }
                 }
             }
+                } // capped content column inside the gradient
+            } // full-width gradient hero section
+            // Everything below the wave: normal page background, same
+            // tablet width cap as before.
+            Box(
+                Modifier.fillMaxWidth(), contentAlignment = Alignment.TopCenter
+            ) {
+                Column(Modifier.widthIn(max = rememberAppDimens().contentMaxWidth).fillMaxWidth()) {
             // Quick-action row (বয়স গণনা / আজ / নামাজ / বিবিধ) removed
             // by request; those destinations live in the bottom bar/tools.
             Spacer(Modifier.height(8.dp))
@@ -641,7 +731,8 @@ fun HomeScreen(
             }
             Box(Modifier.entrance(3).padding(bottom = 22.dp)) {
                 Column {
-                // PAIRED CARDS SECTION (জোড়া জোড়া করে কার্ড নিচে নিচে সাজানো)
+                // SINGLE-COLUMN CARDS (এক কলামে পুরো প্রস্থের কার্ড নিচে নিচে;
+                // tablet width is capped by the parent content column)
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -653,12 +744,10 @@ fun HomeScreen(
                         PrayerTimesCalculator.calculate(districtName, now)
                     }
 
-                    // Row 1: নামাজের সময়সূচি + তিথি
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .height(IntrinsicSize.Min),
-                        horizontalArrangement = Arrangement.spacedBy(rememberAppDimens().cardGap)
+                    // নামাজের সময়সূচি, তারপর তিথি (এক কলাম)
+                    Column(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalArrangement = Arrangement.spacedBy(rememberAppDimens().cardGap)
                     ) {
                         val prayerHeader = if (isBn) "নামাজের সময়সূচি" else "Prayer Times"
                         val prayerTitle = if (isBn) {
@@ -675,9 +764,7 @@ fun HomeScreen(
                         // enough (full schedule lives in the navbar
                         // prayer tab).
                         InfoStatCard(
-                            modifier = Modifier
-                                .weight(1f)
-                                .fillMaxHeight(),
+                            modifier = Modifier.fillMaxWidth(),
                             header = prayerHeader,
                             title = prayerTitle,
                             body = prayerBody,
@@ -691,9 +778,7 @@ fun HomeScreen(
                         // enough; body carries detailsBn with the
                         // start/end date, weekday and time.
                         InfoStatCard(
-                            modifier = Modifier
-                                .weight(1f)
-                                .fillMaxHeight(),
+                            modifier = Modifier.fillMaxWidth(),
                             header = tithiHeader,
                             title = tithiTitle,
                             body = tithiBody,
@@ -701,21 +786,17 @@ fun HomeScreen(
                         )
                     }
 
-                    // Row 2: নক্ষত্র + যোগ
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .height(IntrinsicSize.Min),
-                        horizontalArrangement = Arrangement.spacedBy(rememberAppDimens().cardGap)
+                    // নক্ষত্র, তারপর যোগ (এক কলাম)
+                    Column(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalArrangement = Arrangement.spacedBy(rememberAppDimens().cardGap)
                     ) {
                         val nakshatraHeader = if (isBn) "নক্ষত্র" else "Nakshatra"
                         val nakshatraTitle = if (isBn) nakshatraInfo.nameBn else nakshatraInfo.nameEn
                         val nakshatraBody = if (isBn) nakshatraInfo.detailsBn else "${nakshatraInfo.nameEn} Nakshatra"
                         // No modal by request — the card itself is enough.
                         InfoStatCard(
-                            modifier = Modifier
-                                .weight(1f)
-                                .fillMaxHeight(),
+                            modifier = Modifier.fillMaxWidth(),
                             header = nakshatraHeader,
                             title = nakshatraTitle,
                             body = nakshatraBody,
@@ -727,9 +808,7 @@ fun HomeScreen(
                         val jogBody = if (isBn) jogInfo.detailsBn else "${jogInfo.nameEn} Yoga"
                         // No modal by request — the card itself is enough.
                         InfoStatCard(
-                            modifier = Modifier
-                                .weight(1f)
-                                .fillMaxHeight(),
+                            modifier = Modifier.fillMaxWidth(),
                             header = jogHeader,
                             title = jogTitle,
                             body = jogBody,
@@ -737,21 +816,17 @@ fun HomeScreen(
                         )
                     }
 
-                    // Row 3: করণ + ছুটি ও দিবস
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .height(IntrinsicSize.Min),
-                        horizontalArrangement = Arrangement.spacedBy(rememberAppDimens().cardGap)
+                    // করণ, তারপর ছুটি ও দিবস (এক কলাম)
+                    Column(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalArrangement = Arrangement.spacedBy(rememberAppDimens().cardGap)
                     ) {
                         val koronHeader = if (isBn) "করণ" else "Karana"
                         val koronTitle = if (isBn) koronInfo.nameBn else koronInfo.nameEn
                         val koronBody = if (isBn) koronInfo.detailsBn else "${koronInfo.nameEn} Karana"
                         // No modal by request — the card itself is enough.
                         InfoStatCard(
-                            modifier = Modifier
-                                .weight(1f)
-                                .fillMaxHeight(),
+                            modifier = Modifier.fillMaxWidth(),
                             header = koronHeader,
                             title = koronTitle,
                             body = koronBody,
@@ -781,9 +856,7 @@ fun HomeScreen(
                         }
                         // No modal by request — the card itself is enough.
                         InfoStatCard(
-                            modifier = Modifier
-                                .weight(1f)
-                                .fillMaxHeight(),
+                            modifier = Modifier.fillMaxWidth(),
                             header = holidayHeader,
                             title = holidayTitle,
                             body = holidayBody,
@@ -791,12 +864,10 @@ fun HomeScreen(
                         )
                     }
 
-                    // Row 4: রাশিফল + সূর্য ও চন্দ্র
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .height(IntrinsicSize.Min),
-                        horizontalArrangement = Arrangement.spacedBy(rememberAppDimens().cardGap)
+                    // রাশিফল, তারপর সূর্য ও চন্দ্র (এক কলাম)
+                    Column(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalArrangement = Arrangement.spacedBy(rememberAppDimens().cardGap)
                     ) {
                         val firstRashi = horoscopes.firstOrNull()
                         val rashiSummary = if (isBn) {
@@ -812,9 +883,7 @@ fun HomeScreen(
                             "${h.signBn} (${h.symbol})" to "${h.predictionBn}\nশুভ সংখ্যা: ${h.luckyNumberBn} | শুভ রং: ${h.luckyColor}"
                         }
                         StatCard(
-                            modifier = Modifier
-                                .weight(1f)
-                                .fillMaxHeight(),
+                            modifier = Modifier.fillMaxWidth(),
                             header = if (isBn) "রাশিফল" else "Horoscope",
                             title = if (isBn) "১২ রাশিফল" else "12 Horoscopes",
                             body = rashiSummary,
@@ -838,9 +907,9 @@ fun HomeScreen(
                         // is deliberately non-clickable. Built on AppCard
                         // with onClick = null (StatCard is always
                         // clickable) and no chevron/expand affordance.
-                        // Body text wraps and the row height adapts, so
-                        // the extra lines never clip on narrow screens
-                        // or at large font scales.
+                        // Full-width single-column card; body text wraps
+                        // and the card height adapts, so the extra lines
+                        // never clip on narrow screens or at large fonts.
                         val sunMoonTitle = if (isBn) "দিবাভাগ: ${sunTimes.dayDurationBn}" else "Day Length: ${sunTimes.dayDurationEn}"
                         val sunMoonBody = if (isBn) {
                             "সূর্যোদয়: ${sunTimes.sunriseTime}\n" +
@@ -856,9 +925,7 @@ fun HomeScreen(
                                 "District: $districtDisplay"
                         }
                         AppCard(
-                            modifier = Modifier
-                                .weight(1f)
-                                .fillMaxHeight(),
+                            modifier = Modifier.fillMaxWidth(),
                             onClick = null,
                             contentPadding = rememberAppDimens().cardPaddingCompact
                         ) {
@@ -880,7 +947,7 @@ fun HomeScreen(
                             )
                             Text(
                                 text = sunMoonBody,
-                                style = MaterialTheme.typography.bodyMedium,
+                                style = MaterialTheme.typography.bodyMedium.copy(lineHeight = 22.sp),
                                 color = colors.textSecondary,
                                 softWrap = true
                             )

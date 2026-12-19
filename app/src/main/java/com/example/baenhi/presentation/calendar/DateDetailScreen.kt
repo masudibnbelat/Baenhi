@@ -1057,7 +1057,9 @@ private fun BigInfoTile(icon: String, label: String, value: String, modifier: Mo
 }
 
 /** One panjika item (tithi/nakshatra/yoga/karana) as its own big highlighted
- *  card: icon chip, big name, and a huge faint watermark icon behind. */
+ *  card: label pill, big name and details at full card width, with the
+ *  emoji only as a huge faint watermark behind (no left circle icon
+ *  squeezing the name). */
 @Composable
 private fun PanjikaItemCard(icon: String, label: String, name: String, details: String) {
     val colors = rememberAppColors()
@@ -1066,56 +1068,46 @@ private fun PanjikaItemCard(icon: String, label: String, name: String, details: 
         color = colors.cardBg,
         border = BorderStroke(1.dp, colors.primary.copy(alpha = 0.30f)),
         modifier = Modifier.fillMaxWidth()
+            .androidx.compose.ui.draw.clip(RoundedCornerShape(20.dp))
     ) {
         Box {
-            // Huge faint watermark icon in the background corner.
+            // Huge faint watermark icon, clipped at the bottom-right.
             Text(
                 icon,
-                fontSize = 96.sp,
-                color = colors.primary.copy(alpha = 0.10f),
+                fontSize = 130.sp,
+                color = colors.primary.copy(alpha = 0.08f),
                 modifier = Modifier
-                    .align(Alignment.BottomEnd)
-                    .padding(end = 2.dp, bottom = 0.dp)
+                    .matchParentSize()
+                    .wrapContentSize(Alignment.BottomEnd, unbounded = true)
+                    .offset(x = 18.dp, y = 22.dp)
             )
             Column(
-                Modifier.padding(18.dp),
+                Modifier.fillMaxWidth().padding(18.dp),
                 verticalArrangement = Arrangement.spacedBy(10.dp)
             ) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Surface(
-                        shape = CircleShape,
-                        color = colors.primary.copy(alpha = 0.12f),
-                        modifier = Modifier.size(58.dp)
-                    ) {
-                        Box(contentAlignment = Alignment.Center) {
-                            Text(icon, fontSize = 32.sp)
-                        }
-                    }
-                    Spacer(modifier = Modifier.width(14.dp))
+                // Tag pill on its own line so the name below it gets
+                // the full card width.
+                Surface(
+                    shape = CircleShape,
+                    color = colors.primary.copy(alpha = 0.14f)
+                ) {
                     Text(
-                        name,
-                        fontSize = 25.sp,
-                        fontWeight = FontWeight.ExtraBold,
-                        color = colors.textPrimary,
-                        lineHeight = 32.sp,
-                        modifier = Modifier.weight(1f)
+                        label,
+                        fontSize = 15.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = colors.primary,
+                        maxLines = 1, softWrap = false,
+                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 4.dp)
                     )
-                    // Tag pill at top-right (2026-12-18).
-                    Surface(
-                        shape = CircleShape,
-                        color = colors.primary.copy(alpha = 0.14f),
-                        modifier = Modifier.align(Alignment.Top)
-                    ) {
-                        Text(
-                            label,
-                            fontSize = 15.sp,
-                            fontWeight = FontWeight.Bold,
-                            color = colors.primary,
-                            maxLines = 1, softWrap = false,
-                            modifier = Modifier.padding(horizontal = 12.dp, vertical = 4.dp)
-                        )
-                    }
                 }
+                Text(
+                    name,
+                    fontSize = 25.sp,
+                    fontWeight = FontWeight.ExtraBold,
+                    color = colors.textPrimary,
+                    lineHeight = 32.sp,
+                    modifier = Modifier.fillMaxWidth()
+                )
                 Text(
                     details,
                     fontSize = 17.sp,
