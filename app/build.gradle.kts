@@ -136,8 +136,8 @@ android {
     // (versionCode previously stayed 18 across v2.7.3–v2.7.7 because the
     // zip overwrote this file each time, resetting the script's bump —
     // which made the in-app updater reject APKs as "not newer".)
-    versionName = "2.8.0"
-    versionCode = 20
+    versionName = "2.8.1"
+    versionCode = 21
 
     testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
