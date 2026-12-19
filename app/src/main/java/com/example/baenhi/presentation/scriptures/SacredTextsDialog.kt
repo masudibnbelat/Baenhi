@@ -903,7 +903,7 @@ private fun ScriptureChapterDetailView(
                             )
                             Surface(
                                 shape = RoundedCornerShape(6.dp),
-                                color = colors.primary.copy(alpha = if (isDark) 0.25f else 0.12f)
+                                color = colors.primary.copy(alpha = if (colors.isDark) 0.25f else 0.12f)
                             ) {
                                 Text(
                                     text = "${NumberUtils.toBengaliDigits(chapter.verseCount)} ${scriptureType.verseUnitBn}",
@@ -1022,7 +1022,7 @@ private fun VerseDetailCard(
             ) {
                 Surface(
                     shape = RoundedCornerShape(8.dp),
-                    color = colors.primary.copy(alpha = if (isDark) 0.25f else 0.12f)
+                    color = colors.primary.copy(alpha = if (colors.isDark) 0.25f else 0.12f)
                 ) {
                     Text(
                         text = verse.reference,
