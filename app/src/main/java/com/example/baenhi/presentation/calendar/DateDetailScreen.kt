@@ -27,6 +27,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
@@ -1068,7 +1069,7 @@ private fun PanjikaItemCard(icon: String, label: String, name: String, details: 
         color = colors.cardBg,
         border = BorderStroke(1.dp, colors.primary.copy(alpha = 0.30f)),
         modifier = Modifier.fillMaxWidth()
-            .androidx.compose.ui.draw.clip(RoundedCornerShape(20.dp))
+            .clip(RoundedCornerShape(20.dp))
     ) {
         Box {
             // Huge faint watermark icon, clipped at the bottom-right.

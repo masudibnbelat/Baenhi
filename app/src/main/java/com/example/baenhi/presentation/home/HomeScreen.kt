@@ -574,7 +574,7 @@ fun HomeScreen(
                         }
                 )
                 Column(
-                    Modifier.align(Alignment.CenterHorizontally)
+                    Modifier.align(Alignment.TopCenter)
                         .widthIn(max = heroDimens.contentMaxWidth)
                         .fillMaxWidth().padding(
                         start = heroDimens.screenGutter,

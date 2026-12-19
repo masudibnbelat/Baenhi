@@ -214,11 +214,6 @@ fun PanjikaDetailDialog(
         )
     }
 
-            appendLine()
-            appendLine("বাংলা ক্যালেন্ডার অ্যাপ থেকে সংগৃহীত")
-        }
-    }
-
     // Back fallback, registered BEFORE the sheet (and before any nested
     // wedding page) so dispatcher LIFO order stays: wedding page first,
     // then this sheet's own animated close, then this. The old
