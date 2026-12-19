@@ -47,7 +47,6 @@ import com.example.baenhi.presentation.common.DialogActions
 import com.example.baenhi.presentation.common.ModalHeader
 import com.example.baenhi.presentation.common.ModalIconButton
 import com.example.baenhi.ui.theme.Palette
-import com.example.baenhi.presentation.common.ModalBackHandler
 
 data class WorldCityClock(
     val id: String,
@@ -130,7 +129,9 @@ fun FullScreenWorldClockDialog(
         ),
         heightFraction = 1f
     ) {
-        ModalBackHandler(onDismiss)
+        // BottomSheetDialog's own BackHandler handles system back; the
+        // add-city AppDialog below is composed after this sheet, so its
+        // handler registers later and back closes it first (LIFO).
         Surface(
             modifier = Modifier
                 .fillMaxWidth()
@@ -152,7 +153,7 @@ fun FullScreenWorldClockDialog(
                         ModalIconButton(
                             icon = Icons.Default.Add,
                             contentDescription = if (isBn) "ঘড়ি যোগ করুন" else "Add Clock",
-                            onClick = { showAddCitySheet = true }
+                            onClick = { searchQuery = ""; showAddCitySheet = true }
                         )
                     }
                 )
@@ -182,9 +183,10 @@ fun FullScreenWorldClockDialog(
 
                     item {
                         OutlinedButton(
-                            onClick = { showAddCitySheet = true },
+                            onClick = { searchQuery = ""; showAddCitySheet = true },
                             modifier = Modifier
                                 .fillMaxWidth()
+                                .heightIn(min = 48.dp)
                                 .padding(vertical = 8.dp),
                             shape = RoundedCornerShape(12.dp)
                         ) {
@@ -202,7 +204,8 @@ fun FullScreenWorldClockDialog(
     if (showAddCitySheet) {
         AppDialog(
             visible = true,
-            onDismissRequest = { showAddCitySheet = false },
+            // Reset search so reopening the sheet shows all cities again.
+            onDismissRequest = { showAddCitySheet = false; searchQuery = "" },
             title = if (isBn) "ঘড়ি নির্বাচন করুন" else "Select Clocks",
             subtitle = if (isBn) "বিশ্ব ঘড়িতে দেখানোর শহর বেছে নিন" else "Choose cities shown on the world clock",
             style = AppDialogStyle.Centered,
@@ -220,7 +223,7 @@ fun FullScreenWorldClockDialog(
                     onValueChange = { searchQuery = it },
                     placeholder = { Text(if (isBn) "শহর বা দেশ খুঁজুন..." else "Search city or country...") },
                     leadingIcon = { Icon(Icons.Default.Search, contentDescription = null) },
-                    modifier = Modifier.fillMaxWidth().height(48.dp),
+                    modifier = Modifier.fillMaxWidth().height(56.dp),
                     singleLine = true,
                     shape = RoundedCornerShape(10.dp)
                 )
@@ -385,7 +388,6 @@ private fun LiveCityClockCard(
                 minute = minute,
                 second = second,
                 accentColor = colors.primary,
-                isDark = isDark,
                 modifier = Modifier.size(76.dp)
             )
             Spacer(modifier = Modifier.width(12.dp))
@@ -441,14 +443,14 @@ private fun LiveCityClockCard(
                 // Line 3: difference pill
                 Surface(
                     shape = RoundedCornerShape(50),
-                    color = if (offsetDiffSeconds == 0) colors.primary.copy(alpha = 0.15f) else Palette.RedAccent.copy(alpha = 0.12f)
+                    color = colors.primary.copy(alpha = if (offsetDiffSeconds == 0) 0.15f else 0.12f)
                 ) {
                     Text(
                         text = if (isBn) "ঢাকার চেয়ে $diffTextBn" else diffTextEn,
                         fontSize = 13.sp,
                         maxLines = 1, softWrap = false,
                         fontWeight = FontWeight.Medium,
-                        color = if (offsetDiffSeconds == 0) colors.primary else Palette.RedAccent,
+                        color = colors.primary,
                         modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
                     )
                 }
@@ -466,11 +468,11 @@ private fun MiniAnalogClockFace(
     minute: Int,
     second: Float,
     accentColor: Color,
-    isDark: Boolean,
     modifier: Modifier = Modifier
 ) {
-    val dialBg = if (isDark) Palette.DarkSurface300 else Palette.Neutral100
-    val hourHandColor = if (isDark) Palette.OnPrimary else Palette.DarkSurface300
+    val colors = rememberAppColors()
+    val dialBg = colors.headerBg
+    val hourHandColor = colors.textPrimary
     val secondHandColor = Palette.ErrorRed
 
     Canvas(modifier = modifier) {

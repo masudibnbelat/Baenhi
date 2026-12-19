@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Button
@@ -16,6 +17,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import com.example.baenhi.ui.theme.rememberAppColors
@@ -51,14 +53,21 @@ fun ConfirmDialog(
             horizontalArrangement = Arrangement.spacedBy(10.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            OutlinedButton(onClick = onDismiss, modifier = Modifier.weight(1f)) { Text(dismissText) }
+            OutlinedButton(
+                onClick = onDismiss,
+                modifier = Modifier.weight(1f).heightIn(min = 48.dp)
+            ) { Text(dismissText) }
             Button(
                 onClick = onConfirm,
                 modifier = Modifier
                     .weight(1f)
+                    .heightIn(min = 48.dp)
                     .then(if (confirmTestTag != null) Modifier.testTag(confirmTestTag) else Modifier),
                 colors = ButtonDefaults.buttonColors(
-                    containerColor = if (destructive) colors.fridayColor else colors.primary
+                    containerColor = if (destructive) colors.fridayColor else colors.primary,
+                    // Destructive stays semantic red with white text;
+                    // otherwise text follows the filled accent.
+                    contentColor = if (destructive) Color.White else colors.onPrimary
                 )
             ) { Text(confirmText) }
         }
@@ -80,6 +89,7 @@ fun TextInputDialog(
     onConfirm: () -> Unit,
     onDismiss: () -> Unit
 ) {
+    val colors = rememberAppColors()
     AppDialog(
         visible = visible,
         onDismissRequest = onDismiss,
@@ -87,8 +97,18 @@ fun TextInputDialog(
         style = AppDialogStyle.Centered,
         footer = {
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.fillMaxWidth()) {
-                TextButton(onClick = onDismiss, modifier = Modifier.weight(1f)) { Text(dismissText) }
-                Button(onClick = onConfirm, modifier = Modifier.weight(1f)) { Text(confirmText) }
+                TextButton(
+                    onClick = onDismiss,
+                    modifier = Modifier.weight(1f).heightIn(min = 48.dp)
+                ) { Text(dismissText) }
+                Button(
+                    onClick = onConfirm,
+                    modifier = Modifier.weight(1f).heightIn(min = 48.dp),
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = colors.primary,
+                        contentColor = colors.onPrimary
+                    )
+                ) { Text(confirmText) }
             }
         }
     ) {

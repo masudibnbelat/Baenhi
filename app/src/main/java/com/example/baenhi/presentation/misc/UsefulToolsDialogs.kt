@@ -149,10 +149,10 @@ fun FullScreenUnitConverterDialog(onDismiss: () -> Unit, isBn: Boolean = true) {
                 ) {
                     Text(
                         text = if (isBn) c.bn else c.en,
-                        modifier = Modifier.padding(vertical = 8.dp),
+                        modifier = Modifier.padding(vertical = 15.dp),
                         textAlign = TextAlign.Center,
                         fontSize = 12.sp,
-                        color = if (active) colors.onHeaderPrimary else colors.textSecondary
+                        color = if (active) colors.onPrimary else colors.textSecondary
                     )
                 }
             }
@@ -185,7 +185,7 @@ fun FullScreenUnitConverterDialog(onDismiss: () -> Unit, isBn: Boolean = true) {
                             text = if (isBn) u.bn else u.en,
                             fontSize = 11.sp,
                             color = if (active) colors.primary else colors.textSecondary,
-                            modifier = Modifier.padding(horizontal = 8.dp, vertical = 5.dp)
+                            modifier = Modifier.padding(horizontal = 8.dp, vertical = 15.dp)
                         )
                     }
                 }
@@ -314,7 +314,7 @@ fun FullScreenBmiDialog(onDismiss: () -> Unit, isBn: Boolean = true) {
                 ) {
                     Text(
                         label,
-                        modifier = Modifier.fillMaxWidth().padding(vertical = 9.dp),
+                        modifier = Modifier.fillMaxWidth().padding(vertical = 15.dp),
                         textAlign = TextAlign.Center,
                         fontWeight = if (selected) FontWeight.Bold else FontWeight.Normal,
                         color = if (selected) colors.primary else colors.textSecondary,

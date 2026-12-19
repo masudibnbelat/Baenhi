@@ -14,10 +14,13 @@ import kotlinx.coroutines.flow.map
 val Context.dataStore: DataStore<Preferences> by preferencesDataStore(name = "baenhi_settings")
 
 data class UserSettings(
-    // Appearance: "light" (light red) or "dark" (dark red). "system" is the
-    // untouched default and follows the device until the user picks one in
-    // Settings; older multi-colour values still resolve by light/dark part.
+    // Appearance: mode is "light" or "dark" ("system" is the untouched
+    // default and follows the device until the user taps the toggle).
+    // The accent colour is independent and applies on top of either mode;
+    // "red" is the original look. Older values that encoded the colour in
+    // the mode string ("violet:dark") migrate via accentIdFromThemeMode.
     val themeMode: String = "system",
+    val themeAccent: String = "red",
     val bengaliNumerals: Boolean = true,
     val firstDayOfWeek: String = "sunday", // "sunday", "saturday", "monday"
     val hijriAdjustment: Int = 0, // -2 to +2
@@ -47,6 +50,7 @@ class AppPreferences(private val context: Context) {
 
     private object PreferencesKeys {
         val THEME_MODE = stringPreferencesKey("theme_mode")
+        val THEME_ACCENT = stringPreferencesKey("theme_accent")
         val OFFLINE_MODE = booleanPreferencesKey("offline_mode")
         val BENGALI_NUMERALS = booleanPreferencesKey("bengali_numerals")
         val FIRST_DAY_OF_WEEK = stringPreferencesKey("first_day_of_week")
@@ -72,6 +76,12 @@ class AppPreferences(private val context: Context) {
     val userSettingsFlow: Flow<UserSettings> = context.dataStore.data.map { preferences ->
         UserSettings(
             themeMode = preferences[PreferencesKeys.THEME_MODE] ?: "system",
+            // No stored accent yet: migrate from an old "colour:mode"
+            // value if there is one, otherwise the default red.
+            themeAccent = preferences[PreferencesKeys.THEME_ACCENT]
+                ?: com.example.baenhi.ui.theme.accentIdFromThemeMode(
+                    preferences[PreferencesKeys.THEME_MODE] ?: "system"
+                ),
             bengaliNumerals = preferences[PreferencesKeys.BENGALI_NUMERALS] ?: true,
             firstDayOfWeek = preferences[PreferencesKeys.FIRST_DAY_OF_WEEK] ?: "sunday",
             hijriAdjustment = (preferences[PreferencesKeys.HIJRI_ADJUSTMENT] ?: 0).coerceIn(-2, 2),
@@ -109,6 +119,10 @@ class AppPreferences(private val context: Context) {
 
     suspend fun setThemeMode(mode: String) {
         context.dataStore.edit { it[PreferencesKeys.THEME_MODE] = mode }
+    }
+
+    suspend fun setThemeAccent(accent: String) {
+        context.dataStore.edit { it[PreferencesKeys.THEME_ACCENT] = accent }
     }
 
     suspend fun setBengaliNumerals(enabled: Boolean) {

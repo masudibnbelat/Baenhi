@@ -44,7 +44,6 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.baenhi.R
 import com.example.baenhi.domain.calendar.CalendarConversionEngine
-import com.example.baenhi.ui.theme.Palette
 import com.example.baenhi.ui.theme.rememberAppColors
 import com.example.baenhi.utils.NumberUtils
 import kotlinx.coroutines.delay
@@ -223,16 +222,14 @@ fun AgeCalculatorScreen(
                                 .fillMaxWidth()
                                 .clip(RoundedCornerShape(24.dp))
                                 .background(
-                                    Brush.linearGradient(
-                                        listOf(Palette.Red800.copy(alpha = 0.72f), Palette.Red900.copy(alpha = 0.78f))
-                                    )
+                                    Brush.linearGradient(colors.heroGradientColors)
                                 )
                                 .testTag("card_primary_age")
                         ) {
                             Text(
                                 "🎂",
                                 fontSize = 110.sp,
-                                color = Color.White.copy(alpha = 0.10f),
+                                color = colors.onHeroPrimary.copy(alpha = 0.10f),
                                 modifier = Modifier.align(Alignment.BottomEnd).offset(x = 18.dp, y = 24.dp)
                             )
                             Column(
@@ -243,7 +240,7 @@ fun AgeCalculatorScreen(
                                     if (isBn) "বর্তমান বয়স" else "Current Age",
                                     fontSize = 14.sp,
                                     fontWeight = FontWeight.SemiBold,
-                                    color = Color.White.copy(alpha = 0.85f)
+                                    color = colors.onHeroSecondary
                                 )
                                 Row(
                                     verticalAlignment = Alignment.Bottom,
@@ -253,7 +250,7 @@ fun AgeCalculatorScreen(
                                         AnimatedNumber(result.years.toLong(), useBengali),
                                         fontSize = 64.sp,
                                         fontWeight = FontWeight.ExtraBold,
-                                        color = Color.White,
+                                        color = colors.onHeroPrimary,
                                         maxLines = 1
                                     )
                                     Spacer(Modifier.width(6.dp))
@@ -261,7 +258,7 @@ fun AgeCalculatorScreen(
                                         if (isBn) "বছর" else "years",
                                         fontSize = 18.sp,
                                         fontWeight = FontWeight.Bold,
-                                        color = Color.White.copy(alpha = 0.9f),
+                                        color = colors.onHeroPrimary.copy(alpha = 0.9f),
                                         modifier = Modifier.padding(bottom = 12.dp)
                                     )
                                 }
@@ -285,7 +282,7 @@ fun AgeCalculatorScreen(
                                 Text(
                                     if (isBn) "জন্মবার: ${result.birthDayOfWeekBn}" else "Born on ${result.birthDayOfWeekEn}",
                                     fontSize = 13.sp,
-                                    color = Color.White.copy(alpha = 0.85f)
+                                    color = colors.onHeroSecondary
                                 )
                             }
                         }
@@ -472,17 +469,18 @@ private fun DateInputRow(
 
 @Composable
 private fun HeroChip(value: String, unit: String, modifier: Modifier = Modifier) {
+    val colors = rememberAppColors()
     Surface(
         shape = RoundedCornerShape(16.dp),
-        color = Color.White.copy(alpha = 0.14f),
+        color = colors.onHeroPrimary.copy(alpha = 0.14f),
         modifier = modifier
     ) {
         Column(
             Modifier.padding(vertical = 10.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            Text(value, fontSize = 26.sp, fontWeight = FontWeight.ExtraBold, color = Color.White, maxLines = 1)
-            Text(unit, fontSize = 12.sp, color = Color.White.copy(alpha = 0.85f))
+            Text(value, fontSize = 26.sp, fontWeight = FontWeight.ExtraBold, color = colors.onHeroPrimary, maxLines = 1)
+            Text(unit, fontSize = 12.sp, color = colors.onHeroSecondary)
         }
     }
 }
@@ -539,6 +537,13 @@ private fun BaenhiDatePicker(
     fun num(value: Int) = NumberUtils.formatNumber(value, useBengali)
 
     BottomSheetDialog(onDismissRequest = onDismiss) {
+        // System back from the month/year sub-lists returns to the day
+        // grid first; only back from the day grid closes the picker.
+        // Registered after BottomSheetDialog's own handler, so it wins
+        // while enabled.
+        androidx.activity.compose.BackHandler(enabled = mode != PickerMode.DAYS) {
+            mode = PickerMode.DAYS
+        }
         Column(Modifier.fillMaxWidth().padding(horizontal = 18.dp, vertical = 6.dp)) {
             // Header: title + big selected date
             Text(title, fontSize = 13.sp, fontWeight = FontWeight.Bold, color = colors.primary)
@@ -578,13 +583,13 @@ private fun BaenhiDatePicker(
                             months[visibleMonth.monthValue - 1],
                             fontSize = 15.sp,
                             fontWeight = FontWeight.Bold,
-                            color = if (mode == PickerMode.MONTHS) Palette.OnPrimary else colors.primary,
+                            color = if (mode == PickerMode.MONTHS) colors.onPrimary else colors.primary,
                             maxLines = 1, softWrap = false
                         )
                         Icon(
                             Icons.Default.ArrowDropDown,
                             contentDescription = null,
-                            tint = if (mode == PickerMode.MONTHS) Palette.OnPrimary else colors.primary,
+                            tint = if (mode == PickerMode.MONTHS) colors.onPrimary else colors.primary,
                             modifier = Modifier.size(20.dp)
                         )
                     }
@@ -605,13 +610,13 @@ private fun BaenhiDatePicker(
                             num(visibleMonth.year),
                             fontSize = 15.sp,
                             fontWeight = FontWeight.Bold,
-                            color = if (mode == PickerMode.YEARS) Palette.OnPrimary else colors.primary,
+                            color = if (mode == PickerMode.YEARS) colors.onPrimary else colors.primary,
                             maxLines = 1, softWrap = false
                         )
                         Icon(
                             Icons.Default.ArrowDropDown,
                             contentDescription = null,
-                            tint = if (mode == PickerMode.YEARS) Palette.OnPrimary else colors.primary,
+                            tint = if (mode == PickerMode.YEARS) colors.onPrimary else colors.primary,
                             modifier = Modifier.size(20.dp)
                         )
                     }
@@ -662,7 +667,7 @@ private fun BaenhiDatePicker(
                                         months[index],
                                         fontSize = 14.sp,
                                         fontWeight = FontWeight.Bold,
-                                        color = if (isSel) Palette.OnPrimary else colors.textPrimary,
+                                        color = if (isSel) colors.onPrimary else colors.textPrimary,
                                         maxLines = 1, softWrap = false,
                                         modifier = Modifier.padding(vertical = 16.dp, horizontal = 4.dp),
                                         textAlign = androidx.compose.ui.text.style.TextAlign.Center
@@ -699,7 +704,7 @@ private fun BaenhiDatePicker(
                                         num(year),
                                         fontSize = 15.sp,
                                         fontWeight = FontWeight.Bold,
-                                        color = if (isSel) Palette.OnPrimary else colors.textPrimary,
+                                        color = if (isSel) colors.onPrimary else colors.textPrimary,
                                         maxLines = 1, softWrap = false,
                                         modifier = Modifier.padding(vertical = 14.dp, horizontal = 2.dp),
                                         textAlign = androidx.compose.ui.text.style.TextAlign.Center
@@ -765,7 +770,7 @@ private fun BaenhiDatePicker(
                                                                 num(dayNumber),
                                                                 fontSize = 15.sp,
                                                                 fontWeight = if (isSel || isToday) FontWeight.Bold else FontWeight.Normal,
-                                                                color = if (isSel) Palette.OnPrimary else colors.textPrimary
+                                                                color = if (isSel) colors.onPrimary else colors.textPrimary
                                                             )
                                                         }
                                                     }
@@ -806,7 +811,7 @@ private fun BaenhiDatePicker(
                 Button(
                     onClick = { onConfirm(selected) },
                     shape = RoundedCornerShape(14.dp),
-                    colors = ButtonDefaults.buttonColors(containerColor = colors.primary)
+                    colors = ButtonDefaults.buttonColors(containerColor = colors.primary, contentColor = colors.onPrimary)
                 ) {
                     Text(if (isBn) "ঠিক আছে" else "OK", fontWeight = FontWeight.Bold)
                 }
@@ -927,6 +932,22 @@ private fun ZodiacDetailSheet(
             contentPadding = PaddingValues(top = 6.dp, bottom = 24.dp)
         ) {
             item {
+                // Full-screen sheet: UI back at the top, not only the
+                // Close button at the bottom of the scroll.
+                Row(Modifier.fillMaxWidth()) {
+                    IconButton(
+                        onClick = onDismiss,
+                        modifier = Modifier.size(48.dp).testTag("btn_zodiac_back")
+                    ) {
+                        Icon(
+                            imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                            contentDescription = if (isBn) "ফিরে যান" else "Back",
+                            tint = colors.primary
+                        )
+                    }
+                }
+            }
+            item {
                 Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.fillMaxWidth()) {
                     Text(symbol, fontSize = 64.sp)
                     Text(
@@ -983,7 +1004,7 @@ private fun ZodiacDetailSheet(
                 Button(
                     onClick = onDismiss,
                     shape = RoundedCornerShape(14.dp),
-                    colors = ButtonDefaults.buttonColors(containerColor = colors.primary),
+                    colors = ButtonDefaults.buttonColors(containerColor = colors.primary, contentColor = colors.onPrimary),
                     modifier = Modifier.fillMaxWidth().height(50.dp)
                 ) {
                     Text(if (isBn) "বন্ধ করুন" else "Close", fontWeight = FontWeight.Bold, fontSize = 15.sp)

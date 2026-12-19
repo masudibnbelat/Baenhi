@@ -49,7 +49,16 @@ object HijriCalendarEngine {
     }
 
     fun fromLocalDate(date: LocalDate, adjustmentDays: Int = 0): HijriDate {
-        val jd = gregorianToJulianDay(date.year, date.monthValue, date.dayOfMonth) + adjustmentDays
+        // gregorianToJulianDay returns the Julian Day at midnight starting the
+        // civil date (fraction .5); the Kuwaiti tabular algorithm below expects
+        // the integer Julian Day Number, hence the +0.5. Without it every Hijri
+        // date came out one day early (e.g. 19 Dec 2026 showed ৮ রজব ১৪৪৮
+        // instead of the Bangladesh sighting date ৯ রজব ১৪৪৮).
+        // adjustmentDays is the user's moon-sighting correction on top of the
+        // tabular calendar: -1 when Bangladesh starts a month a day later than
+        // the tabular date, +1 when it starts a day earlier. Default 0 already
+        // matches Bangladesh on 19 Dec 2026 (৯ রজব ১৪৪৮).
+        val jd = gregorianToJulianDay(date.year, date.monthValue, date.dayOfMonth) + 0.5 + adjustmentDays
 
         var l = (Math.floor(jd - 1948440 + 10632)).toLong()
         val n = ((l - 1) / 10631).toInt()
@@ -90,9 +99,10 @@ object HijriCalendarEngine {
                 Math.floor((m - 1.0) / 2.0) +
                 d + 1948440.0 - 385.0
 
-        // fromLocalDate consumes a Julian Day Number one below the civil Hijri day
-        // (a Bangladesh sighting convention). Invert with that same offset so that
-        // fromLocalDate(toLocalDate(...)) is an exact round trip.
-        return julianDayToGregorian(jdn - adjustmentDays + 0.5)
+        // jdn is the integer Julian Day Number of the civil date; the inverse
+        // conversion floors (jd + 0.5), so pass jdn - 0.5 to land on that same
+        // civil date. Subtracting adjustmentDays mirrors fromLocalDate, keeping
+        // fromLocalDate(toLocalDate(...)) an exact round trip.
+        return julianDayToGregorian(jdn - adjustmentDays - 0.5)
     }
 }

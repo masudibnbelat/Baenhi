@@ -13,7 +13,7 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.scaleIn
 import androidx.compose.animation.scaleOut
 import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.border
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -38,6 +38,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
@@ -47,7 +48,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.zIndex
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
@@ -55,6 +55,7 @@ import androidx.compose.ui.window.DialogProperties
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.baenhi.R
 import com.example.baenhi.presentation.common.AppCard
+import com.example.baenhi.presentation.common.AppPill
 import com.example.baenhi.presentation.common.AppDialog
 import com.example.baenhi.presentation.common.AppDialogStyle
 import com.example.baenhi.presentation.common.DialogActions
@@ -62,7 +63,6 @@ import com.example.baenhi.presentation.common.DialogDetailRow
 import com.example.baenhi.presentation.common.EmptyState
 import com.example.baenhi.presentation.common.HeroMetric
 import com.example.baenhi.presentation.common.entrance
-import com.example.baenhi.presentation.common.QuickAction
 import com.example.baenhi.presentation.common.SectionHeader
 import com.example.baenhi.presentation.common.StatCard
 import com.example.baenhi.presentation.common.RealisticSunriseIcon
@@ -73,13 +73,12 @@ import com.example.baenhi.domain.calendar.BangladeshHolidays
 import com.example.baenhi.domain.calendar.BangladeshSunTithiCalculator
 import com.example.baenhi.domain.calendar.BangladeshSunTithiCalculator.toBnDigits
 import com.example.baenhi.domain.prayer.PrayerTimesCalculator
-import com.example.baenhi.ui.theme.AccentColors
 import com.example.baenhi.ui.theme.AppShape
+import com.example.baenhi.ui.theme.AppTextStyles
 import com.example.baenhi.ui.theme.rememberAppColors
 import com.example.baenhi.ui.theme.rememberAppDimens
 import com.example.baenhi.utils.NumberUtils
 import com.example.baenhi.widget.CalendarAppWidgetProvider
-import com.example.baenhi.ui.theme.Palette
 import kotlinx.coroutines.delay
 import java.time.LocalDate
 import java.time.LocalTime
@@ -95,6 +94,69 @@ data class CardModalData(
     val primaryActionText: String? = null,
     val onPrimaryAction: (() -> Unit)? = null
 )
+
+/**
+ * Non-clickable twin of [StatCard] for cards whose visible content is
+ * already complete (নামাজের সময়সূচি, তিথি, নক্ষত্র, যোগ, করণ,
+ * ছুটি ও দিবস): no modal/page, no
+ * ripple/press-scale and no chevron/expand affordance, exactly like the
+ * সূর্য ও চন্দ্র card. Layout, pill, artwork/watermark and typography match
+ * StatCard so the grid looks unchanged; title/body wrap fully so nothing
+ * clips on narrow screens or at large font scales.
+ */
+@Composable
+private fun InfoStatCard(
+    header: String,
+    title: String,
+    body: String,
+    modifier: Modifier = Modifier,
+    extraTag: String? = null
+) {
+    val colors = rememberAppColors()
+    AppCard(
+        modifier = modifier,
+        onClick = null,
+        contentPadding = rememberAppDimens().cardPaddingCompact
+    ) {
+        Box(Modifier.fillMaxWidth()) {
+            if (!extraTag.isNullOrEmpty()) {
+                Text(
+                    text = extraTag,
+                    fontSize = 92.sp,
+                    color = colors.textPrimary.copy(alpha = 0.10f),
+                    modifier = Modifier
+                        .align(Alignment.BottomEnd)
+                        .offset(x = 18.dp, y = 22.dp)
+                )
+            }
+            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    AppPill(header)
+                    if (!extraTag.isNullOrEmpty()) {
+                        Text(extraTag, style = MaterialTheme.typography.titleMedium)
+                    }
+                }
+                Spacer(Modifier.height(2.dp))
+                Text(
+                    text = title,
+                    style = AppTextStyles.cardTitle(),
+                    color = colors.textPrimary,
+                    softWrap = true
+                )
+                Text(
+                    text = body,
+                    style = AppTextStyles.cardBody(),
+                    color = colors.textSecondary,
+                    softWrap = true
+                )
+            }
+        }
+    }
+}
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -155,7 +217,33 @@ fun HomeScreen(
     var showNotifications by remember { mutableStateOf(false) }
     var showPanjika by remember { mutableStateOf(false) }
     var panjikaListKind by remember { mutableStateOf<com.example.baenhi.presentation.panjika.PanjikaListKind?>(null) }
+    var panjikaInitialTab by remember { mutableStateOf<com.example.baenhi.presentation.panjika.TithiEclipseTab?>(null) }
     var selectedModalCard by remember { mutableStateOf<CardModalData?>(null) }
+
+    // System-back safety net for every modal opened from Home.
+    // Registered before all of them below, so dispatcher LIFO order
+    // gives each dialog's own (animated) close first — including
+    // nested pages like wedding month/category inside the panjika
+    // page — and this only fires if a dialog handler is absent.
+    // It closes exactly one, topmost-first (reverse composition
+    // order), flipping that state false/null so reopening works;
+    // with nothing open it is disabled and back leaves Home as usual.
+    BackHandler(
+        enabled = selectedModalCard != null || showAboutDialog || showNotifications ||
+            panjikaListKind != null || showPanjika || showDistrictDialog
+    ) {
+        when {
+            selectedModalCard != null -> selectedModalCard = null
+            showAboutDialog -> showAboutDialog = false
+            showNotifications -> showNotifications = false
+            panjikaListKind != null -> {
+                panjikaListKind = null
+                panjikaInitialTab = null
+            }
+            showPanjika -> showPanjika = false
+            showDistrictDialog -> showDistrictDialog = false
+        }
+    }
 
     DisposableEffect(selectedModalCard != null) {
         onModalStateChanged(selectedModalCard != null)
@@ -179,7 +267,12 @@ fun HomeScreen(
             kind = kind,
             isBn = isBn,
             hijriAdjustment = uiState.settings.hijriAdjustment,
-            onDismiss = { panjikaListKind = null }
+            // Reset both on dismiss: no stale kind/tab on reopen.
+            onDismiss = {
+                panjikaListKind = null
+                panjikaInitialTab = null
+            },
+            initialTab = panjikaInitialTab
         )
     }
     if (showNotifications) {
@@ -320,26 +413,52 @@ fun HomeScreen(
                 }
                 NotificationBell(badgeCount = badgeCount) { showNotifications = true }
             }
-            // Hero: flat card, thin red gradient line on top, season pill,
-            // big Bangla date, then sunrise/sunset/day-length metrics.
-            Box(
-                Modifier.entrance(0).padding(horizontal = rememberAppDimens().screenGutter).fillMaxWidth()
-                    .clip(RoundedCornerShape(16.dp))
-                    .background(
-                        Brush.verticalGradient(
-                            if (colors.isDark)
-                                listOf(Palette.HeroRedDarkTop, Palette.HeroRedDarkBottom)
-                            else
-                                listOf(Palette.HeroRedLightTop, Palette.HeroRedLightBottom)
-                        )
-                    )
-                    .border(1.dp, colors.primary.copy(alpha = 0.65f), RoundedCornerShape(16.dp))
+            // Hero: no card — a full-width gradient background (deep at the
+            // top, lightening downwards, all colours from theme variables)
+            // ending in a two-layer wave, with the season pill, big Bangla
+            // date and sunrise/sunset/day-length metrics on top of it.
+            // Width is capped/centred by the parent content column on
+            // tablets; the wave height adapts to the available width.
+            BoxWithConstraints(
+                Modifier.entrance(0).fillMaxWidth()
+                    .background(Brush.verticalGradient(colors.heroGradientColors))
                     .clickable { onNavigateToDateDetail(todayDate) }
             ) {
-                Box(
-                    Modifier.fillMaxWidth().height(3.dp)
-                        .background(Brush.horizontalGradient(colors.headerGradientColors))
-                )
+                val heroDimens = rememberAppDimens()
+                val waveHeight = when {
+                    maxWidth < 360.dp -> 44.dp
+                    maxWidth > 600.dp -> 72.dp
+                    else -> 56.dp
+                }
+                // Two-layer wave along the bottom edge: a translucent
+                // on-hero wave above a screen-background wave, so the
+                // gradient melts into the page below like the reference.
+                Canvas(
+                    Modifier.align(Alignment.BottomCenter)
+                        .fillMaxWidth()
+                        .height(waveHeight)
+                ) {
+                    val w = size.width
+                    val h = size.height
+                    val backWave = Path().apply {
+                        moveTo(0f, h * 0.55f)
+                        cubicTo(w * 0.25f, h * 0.05f, w * 0.45f, h * 0.95f, w * 0.70f, h * 0.55f)
+                        cubicTo(w * 0.85f, h * 0.30f, w * 0.95f, h * 0.35f, w, h * 0.45f)
+                        lineTo(w, h)
+                        lineTo(0f, h)
+                        close()
+                    }
+                    drawPath(backWave, color = colors.onHeroPrimary.copy(alpha = 0.18f))
+                    val frontWave = Path().apply {
+                        moveTo(0f, h * 0.80f)
+                        cubicTo(w * 0.30f, h * 0.35f, w * 0.55f, h * 1.05f, w * 0.78f, h * 0.70f)
+                        cubicTo(w * 0.90f, h * 0.50f, w * 0.97f, h * 0.55f, w, h * 0.62f)
+                        lineTo(w, h)
+                        lineTo(0f, h)
+                        close()
+                    }
+                    drawPath(frontWave, color = colors.screenBg)
+                }
                 // Big sun by day, big moon by night (2026-12-18), based on
                 // the district's actual sunrise/sunset, top-end of hero.
                 val isDaytime = run {
@@ -367,23 +486,36 @@ fun HomeScreen(
                 )
                 Text(
                     text = if (isDaytime) "🌞" else "🌙",
-                    fontSize = 130.sp,
+                    fontSize = if (maxWidth < 360.dp) 96.sp else 130.sp,
                     modifier = Modifier
                         .align(Alignment.TopEnd)
-                        .padding(top = 8.dp, end = 10.dp)
+                        .padding(top = 8.dp, end = heroDimens.screenGutter)
                         .graphicsLayer {
                             translationY = floatOffset
                             alpha = 0.45f
                         }
                 )
-                Column(Modifier.fillMaxWidth().padding(18.dp)) {
-                    Surface(shape = RoundedCornerShape(50), color = colors.primaryPillBg) {
+                Column(
+                    Modifier.fillMaxWidth().padding(
+                        start = heroDimens.screenGutter,
+                        end = heroDimens.screenGutter,
+                        top = 18.dp,
+                        // Clear the wave so the metrics never sit under it.
+                        bottom = waveHeight + 16.dp
+                    )
+                ) {
+                    Surface(
+                        shape = RoundedCornerShape(50),
+                        color = colors.onHeroPrimary.copy(alpha = 0.22f),
+                        border = BorderStroke(1.dp, colors.onHeroPrimary.copy(alpha = 0.35f))
+                    ) {
                         Text(
                             seasonDisplay,
                             Modifier.testTag("home_top_season").padding(horizontal = 10.dp, vertical = 4.dp),
-                            color = colors.primary,
+                            color = colors.onHeroPrimary,
                             style = MaterialTheme.typography.labelMedium,
-                            fontWeight = FontWeight.Bold
+                            fontWeight = FontWeight.Bold,
+                            softWrap = true
                         )
                     }
                     Spacer(Modifier.height(10.dp))
@@ -391,50 +523,79 @@ fun HomeScreen(
                         "$banglaDayDisplay $banglaMonthDisplay",
                         style = MaterialTheme.typography.headlineLarge,
                         fontWeight = FontWeight.Bold,
-                        color = colors.textPrimary
+                        color = colors.onHeroPrimary,
+                        softWrap = true
                     )
                     Text(
                         if (isBn) "$banglaYearDisplay বঙ্গাব্দ" else "$banglaYearDisplay BS",
                         style = MaterialTheme.typography.titleMedium,
-                        color = colors.textSecondary
+                        color = colors.onHeroSecondary,
+                        softWrap = true
                     )
                     Spacer(Modifier.height(12.dp))
                     Text(
                         if (isBn) "$gDayBn $gMonthBn $gYearBn" else englishDateStr,
-                        color = colors.textPrimary,
-                        style = MaterialTheme.typography.titleMedium
+                        color = colors.onHeroPrimary,
+                        style = MaterialTheme.typography.titleMedium,
+                        softWrap = true
                     )
                     // Weekday alone on its own line, very big (2026-12-18)
                     Text(
                         if (isBn) gWeekdayBn else englishWeekday,
-                        color = colors.primary,
+                        color = colors.onHeroPrimary,
                         style = MaterialTheme.typography.headlineLarge,
-                        fontWeight = FontWeight.Bold
+                        fontWeight = FontWeight.Bold,
+                        softWrap = true
                     )
-                    Text(hijriDisplay, color = colors.textSecondary, style = MaterialTheme.typography.bodyMedium)
-                    HorizontalDivider(Modifier.padding(vertical = 14.dp), color = colors.divider)
+                    Text(
+                        hijriDisplay,
+                        color = colors.onHeroSecondary,
+                        style = MaterialTheme.typography.bodyMedium,
+                        softWrap = true
+                    )
+                    HorizontalDivider(
+                        Modifier.padding(vertical = 14.dp),
+                        color = colors.onHeroPrimary.copy(alpha = 0.35f)
+                    )
                     // Two per row so fonts fit properly (2026-12-18).
                     Row(Modifier.fillMaxWidth()) {
-                        HeroMetric(if (isBn) "সূর্যোদয়" else "Sunrise", if (isBn) sunTimes.sunriseTime else sunTimes.sunriseEn) { RealisticSunriseIcon(size = 20.dp) }
-                        HeroMetric(if (isBn) "সূর্যাস্ত" else "Sunset", if (isBn) sunTimes.sunsetTime else sunTimes.sunsetEn) { RealisticSunsetIcon(size = 20.dp) }
+                        HeroMetric(
+                            if (isBn) "সূর্যোদয়" else "Sunrise",
+                            if (isBn) sunTimes.sunriseTime else sunTimes.sunriseEn,
+                            labelColor = colors.onHeroSecondary,
+                            valueColor = colors.onHeroPrimary
+                        ) { RealisticSunriseIcon(size = 20.dp) }
+                        HeroMetric(
+                            if (isBn) "সূর্যাস্ত" else "Sunset",
+                            if (isBn) sunTimes.sunsetTime else sunTimes.sunsetEn,
+                            labelColor = colors.onHeroSecondary,
+                            valueColor = colors.onHeroPrimary
+                        ) { RealisticSunsetIcon(size = 20.dp) }
                     }
                     Spacer(Modifier.height(14.dp))
                     Row(Modifier.fillMaxWidth()) {
-                        HeroMetric(if (isBn) "দিবাভাগ" else "Day length", if (isBn) sunTimes.dayDurationBn else sunTimes.dayDurationEn) {
-                            Icon(Icons.Outlined.Schedule, null, Modifier.size(18.dp), tint = colors.primary)
+                        HeroMetric(
+                            if (isBn) "দিবাভাগ" else "Day length",
+                            if (isBn) sunTimes.dayDurationBn else sunTimes.dayDurationEn,
+                            labelColor = colors.onHeroSecondary,
+                            valueColor = colors.onHeroPrimary
+                        ) {
+                            Icon(Icons.Outlined.Schedule, null, Modifier.size(18.dp), tint = colors.onHeroPrimary)
                         }
-                        HeroMetric(if (isBn) "রাত্রিভাগ" else "Night length", if (isBn) sunTimes.nightDurationBn else sunTimes.nightDurationEn) {
-                            Icon(Icons.Outlined.NightsStay, null, Modifier.size(18.dp), tint = colors.primary)
+                        HeroMetric(
+                            if (isBn) "রাত্রিভাগ" else "Night length",
+                            if (isBn) sunTimes.nightDurationBn else sunTimes.nightDurationEn,
+                            labelColor = colors.onHeroSecondary,
+                            valueColor = colors.onHeroPrimary
+                        ) {
+                            Icon(Icons.Outlined.NightsStay, null, Modifier.size(18.dp), tint = colors.onHeroPrimary)
                         }
                     }
                 }
             }
-            Row(Modifier.entrance(1).fillMaxWidth().padding(horizontal = rememberAppDimens().screenGutter - 4.dp, vertical = 16.dp)) {
-                QuickAction(if (isBn) "বয়স গণনা" else "Age", Icons.Outlined.Cake, testTag = "btn_circle_age_calculator", onClick = onNavigateToAgeCalculator)
-                QuickAction(if (isBn) "আজ" else "Today", Icons.Outlined.Today, testTag = "btn_circle_today", onClick = { onNavigateToDateDetail(todayDate) })
-                QuickAction(if (isBn) "নামাজ" else "Prayer", Icons.Outlined.Schedule, testTag = "btn_quick_prayer", onClick = onNavigateToPrayer)
-                QuickAction(if (isBn) "বিবিধ" else "More", Icons.Outlined.Widgets, testTag = "btn_circle_misc", onClick = onNavigateToMisc)
-            }
+            // Quick-action row (বয়স গণনা / আজ / নামাজ / বিবিধ) removed
+            // by request; those destinations live in the bottom bar/tools.
+            Spacer(Modifier.height(8.dp))
             if (uiState.todayEvents.isNotEmpty()) {
                 AppCard(
                     onClick = { onNavigateToDateDetail(todayDate) },
@@ -462,7 +623,15 @@ fun HomeScreen(
                 district = uiState.settings.district,
                 hijriAdjustment = uiState.settings.hijriAdjustment,
                 onOpenPanjika = { showPanjika = true },
-                onOpenList = { kind -> panjikaListKind = kind }
+                onOpenList = { kind ->
+                    panjikaInitialTab = null
+                    panjikaListKind = kind
+                },
+                onOpenTithiTab = { tab ->
+                    panjikaInitialTab = tab
+                    panjikaListKind =
+                        com.example.baenhi.presentation.panjika.PanjikaListKind.TITHI_DAYS
+                }
             )
             SectionHeader(
                 title = if (isBn) "এক নজরে" else "At a glance",
@@ -502,65 +671,33 @@ fun HomeScreen(
                         } else {
                             "Next: ${prayerCalc.nextWaktNameEn}\nIftar: ${prayerCalc.iftarTimeEn}\nSehri End: ${prayerCalc.sehriTimeEn}"
                         }
-                        val prayerFullDetails = listOf(
-                            (if (isBn) "বর্তমান ওয়াক্ত" else "Current Waqt") to "${prayerCalc.currentWaktNameBn} (${prayerCalc.currentWaktNameEn})",
-                            (if (isBn) "পরবর্তী ওয়াক্ত" else "Next Waqt") to "${prayerCalc.nextWaktNameBn} (${prayerCalc.nextWaktNameEn})",
-                            (if (isBn) "সেহরি শেষ সময়" else "Sehri End") to prayerCalc.sehriTimeBn,
-                            (if (isBn) "সূর্যোদয়" else "Sunrise") to prayerCalc.sunriseTimeBn,
-                            (if (isBn) "সূর্যাস্ত ও ইফতার" else "Iftar & Maghrib") to prayerCalc.iftarTimeBn,
-                            (if (isBn) "তাহাজ্জুদ সময়" else "Tahajjud Time") to prayerCalc.tahajjudTimeBn,
-                            (if (isBn) "চাশত ও ইশরাক" else "Chasht / Ishraq") to prayerCalc.chashtTimeBn,
-                            (if (isBn) "নির্বাচিত জেলা" else "District") to districtDisplay
-                        )
-                        StatCard(
+                        // No modal/page by request — the card itself is
+                        // enough (full schedule lives in the navbar
+                        // prayer tab).
+                        InfoStatCard(
                             modifier = Modifier
                                 .weight(1f)
                                 .fillMaxHeight(),
                             header = prayerHeader,
                             title = prayerTitle,
                             body = prayerBody,
-                            extraTag = "🕌",
-                            onClick = {
-                                selectedModalCard = CardModalData(
-                                    header = prayerHeader,
-                                    title = prayerTitle,
-                                    body = if (isBn) "আজকের নামাজের সঠিক সময়সূচি, বর্তমান ও পরবর্তী ওয়াক্ত এবং সেহরি-ইফতারের পূর্ণ বিবরণ।" else "Authentic prayer times, current and upcoming waqt with Sehri and Iftar schedules.",
-                                    extraTag = "🕌",
-                                    fullDetails = prayerFullDetails,
-                                    primaryActionText = if (isBn) "পূর্ণাঙ্গ সময়সূচি" else "Full Prayer Schedule",
-                                    onPrimaryAction = onNavigateToPrayer
-                                )
-                            }
+                            extraTag = "🕌"
                         )
 
                         val tithiHeader = if (isBn) "তিথি" else "Tithi"
                         val tithiTitle = if (isBn) tithiInfo.nameBn else tithiInfo.nameEn
                         val tithiBody = if (isBn) tithiInfo.detailsBn else "${tithiInfo.nameEn} (${tithiInfo.pakshaBn})"
-                        val tithiFullDetails = listOf(
-                            (if (isBn) "বর্তমান তিথি" else "Current Tithi") to tithiInfo.nameBn,
-                            (if (isBn) "পক্ষ" else "Paksha") to tithiInfo.pakshaBn,
-                            (if (isBn) "পরবর্তী তিথি" else "Next Tithi") to tithiInfo.nextTithiBn,
-                            (if (isBn) "চন্দ্রকলা" else "Moon Phase") to "${tithiInfo.moonPhaseIcon} (${tithiInfo.pakshaBn})"
-                        )
-                        StatCard(
+                        // No modal/page by request — the card itself is
+                        // enough; body carries detailsBn with the
+                        // start/end date, weekday and time.
+                        InfoStatCard(
                             modifier = Modifier
                                 .weight(1f)
                                 .fillMaxHeight(),
                             header = tithiHeader,
                             title = tithiTitle,
                             body = tithiBody,
-                            extraTag = tithiInfo.moonPhaseIcon,
-                            onClick = {
-                                selectedModalCard = CardModalData(
-                                    header = tithiHeader,
-                                    title = tithiTitle,
-                                    body = tithiInfo.detailsBn,
-                                    extraTag = tithiInfo.moonPhaseIcon,
-                                    fullDetails = tithiFullDetails,
-                                    primaryActionText = if (isBn) "আজকের দিনপঞ্জি" else "View Date Detail",
-                                    onPrimaryAction = { onNavigateToDateDetail(todayDate) }
-                                )
-                            }
+                            extraTag = tithiInfo.moonPhaseIcon
                         )
                     }
 
@@ -574,57 +711,29 @@ fun HomeScreen(
                         val nakshatraHeader = if (isBn) "নক্ষত্র" else "Nakshatra"
                         val nakshatraTitle = if (isBn) nakshatraInfo.nameBn else nakshatraInfo.nameEn
                         val nakshatraBody = if (isBn) nakshatraInfo.detailsBn else "${nakshatraInfo.nameEn} Nakshatra"
-                        val nakshatraFullDetails = listOf(
-                            (if (isBn) "নক্ষত্র" else "Nakshatra") to nakshatraInfo.nameBn,
-                            (if (isBn) "ভোগকাল ও বিস্তারিত" else "Duration & Info") to nakshatraInfo.detailsBn
-                        )
-                        StatCard(
+                        // No modal by request — the card itself is enough.
+                        InfoStatCard(
                             modifier = Modifier
                                 .weight(1f)
                                 .fillMaxHeight(),
                             header = nakshatraHeader,
                             title = nakshatraTitle,
                             body = nakshatraBody,
-                            extraTag = "✨",
-                            onClick = {
-                                selectedModalCard = CardModalData(
-                                    header = nakshatraHeader,
-                                    title = nakshatraTitle,
-                                    body = nakshatraInfo.detailsBn,
-                                    extraTag = "✨",
-                                    fullDetails = nakshatraFullDetails,
-                                    primaryActionText = if (isBn) "আজকের দিনপঞ্জি" else "View Date Detail",
-                                    onPrimaryAction = { onNavigateToDateDetail(todayDate) }
-                                )
-                            }
+                            extraTag = "✨"
                         )
 
                         val jogHeader = if (isBn) "যোগ" else "Yoga"
                         val jogTitle = if (isBn) jogInfo.nameBn else jogInfo.nameEn
                         val jogBody = if (isBn) jogInfo.detailsBn else "${jogInfo.nameEn} Yoga"
-                        val jogFullDetails = listOf(
-                            (if (isBn) "যোগের নাম" else "Yoga Name") to jogInfo.nameBn,
-                            (if (isBn) "যোগের প্রভাব ও সময়" else "Effects & Duration") to jogInfo.detailsBn
-                        )
-                        StatCard(
+                        // No modal by request — the card itself is enough.
+                        InfoStatCard(
                             modifier = Modifier
                                 .weight(1f)
                                 .fillMaxHeight(),
                             header = jogHeader,
                             title = jogTitle,
                             body = jogBody,
-                            extraTag = "🪐",
-                            onClick = {
-                                selectedModalCard = CardModalData(
-                                    header = jogHeader,
-                                    title = jogTitle,
-                                    body = jogInfo.detailsBn,
-                                    extraTag = "🪐",
-                                    fullDetails = jogFullDetails,
-                                    primaryActionText = if (isBn) "আজকের দিনপঞ্জি" else "View Date Detail",
-                                    onPrimaryAction = { onNavigateToDateDetail(todayDate) }
-                                )
-                            }
+                            extraTag = "🪐"
                         )
                     }
 
@@ -638,29 +747,15 @@ fun HomeScreen(
                         val koronHeader = if (isBn) "করণ" else "Karana"
                         val koronTitle = if (isBn) koronInfo.nameBn else koronInfo.nameEn
                         val koronBody = if (isBn) koronInfo.detailsBn else "${koronInfo.nameEn} Karana"
-                        val koronFullDetails = listOf(
-                            (if (isBn) "করণের নাম" else "Karana Name") to koronInfo.nameBn,
-                            (if (isBn) "করণের বৈশিষ্ট্য ও সময়" else "Characteristics & Time") to koronInfo.detailsBn
-                        )
-                        StatCard(
+                        // No modal by request — the card itself is enough.
+                        InfoStatCard(
                             modifier = Modifier
                                 .weight(1f)
                                 .fillMaxHeight(),
                             header = koronHeader,
                             title = koronTitle,
                             body = koronBody,
-                            extraTag = "⚡",
-                            onClick = {
-                                selectedModalCard = CardModalData(
-                                    header = koronHeader,
-                                    title = koronTitle,
-                                    body = koronInfo.detailsBn,
-                                    extraTag = "⚡",
-                                    fullDetails = koronFullDetails,
-                                    primaryActionText = if (isBn) "আজকের দিনপঞ্জি" else "View Date Detail",
-                                    onPrimaryAction = { onNavigateToDateDetail(todayDate) }
-                                )
-                            }
+                            extraTag = "⚡"
                         )
 
                         val holidayHeader = if (isBn) "ছুটি ও দিবস" else "Holidays"
@@ -684,42 +779,15 @@ fun HomeScreen(
                                 if (next != null) "Upcoming: ${next.second.nameEn}" else "No holidays"
                             }
                         }
-                        val holidayFullDetails = buildList<Pair<String, String>> {
-                            add((if (isBn) "আজকের ছুটির অবস্থা" else "Today's Status") to holidayTitle)
-                            if (todayHoliday != null) {
-                                add((if (isBn) "ছুটির বিবরণ" else "Holiday") to todayHoliday.nameBn)
-                            }
-                            if (upcomingHolidays.isNotEmpty()) {
-                                add(
-                                    (if (isBn) "আসন্ন সরকারি ছুটিসমূহ" else "Upcoming Holidays") to
-                                        upcomingHolidays.joinToString("\n") { (d, h) ->
-                                            val bDay = d.dayOfMonth.toString().toBnDigits()
-                                            val bMonth = bengaliMonths.getOrElse(d.monthValue - 1) { "" }
-                                            val bWk = bengaliWeekdays.getOrElse(d.dayOfWeek.value - 1) { "" }
-                                            "• ${h.nameBn} - $bDay $bMonth ($bWk)"
-                                        }
-                                )
-                            }
-                        }
-                        StatCard(
+                        // No modal by request — the card itself is enough.
+                        InfoStatCard(
                             modifier = Modifier
                                 .weight(1f)
                                 .fillMaxHeight(),
                             header = holidayHeader,
                             title = holidayTitle,
                             body = holidayBody,
-                            extraTag = "🇧🇩",
-                            onClick = {
-                                selectedModalCard = CardModalData(
-                                    header = holidayHeader,
-                                    title = holidayTitle,
-                                    body = holidayBody,
-                                    extraTag = "🇧🇩",
-                                    fullDetails = holidayFullDetails,
-                                    primaryActionText = if (isBn) "ছুটির ক্যালেন্ডার" else "Holiday Calendar",
-                                    onPrimaryAction = { onNavigateToCalendar(0) }
-                                )
-                            }
+                            extraTag = "🇧🇩"
                         )
                     }
 
@@ -764,39 +832,59 @@ fun HomeScreen(
                             }
                         )
 
+                        // সূর্য ও চন্দ্র: no modal/page by request — the card
+                        // itself carries everything (sunrise, sunset, day
+                        // and night length, moon phase, district), so it
+                        // is deliberately non-clickable. Built on AppCard
+                        // with onClick = null (StatCard is always
+                        // clickable) and no chevron/expand affordance.
+                        // Body text wraps and the row height adapts, so
+                        // the extra lines never clip on narrow screens
+                        // or at large font scales.
                         val sunMoonTitle = if (isBn) "দিবাভাগ: ${sunTimes.dayDurationBn}" else "Day Length: ${sunTimes.dayDurationEn}"
                         val sunMoonBody = if (isBn) {
-                            "সূর্যোদয়: ${sunTimes.sunriseTime}\nসূর্যাস্ত: ${sunTimes.sunsetTime}\nজেলা: $districtDisplay"
+                            "সূর্যোদয়: ${sunTimes.sunriseTime}\n" +
+                                "সূর্যাস্ত: ${sunTimes.sunsetTime}\n" +
+                                "রাত্রিভাগ: ${sunTimes.nightDurationBn}\n" +
+                                "চন্দ্রকলা: ${tithiInfo.moonPhaseIcon} ${tithiInfo.nameBn} (${tithiInfo.pakshaBn})\n" +
+                                "জেলা: $districtDisplay"
                         } else {
-                            "Sunrise: ${sunTimes.sunriseEn}\nSunset: ${sunTimes.sunsetEn}\nDistrict: $districtDisplay"
+                            "Sunrise: ${sunTimes.sunriseEn}\n" +
+                                "Sunset: ${sunTimes.sunsetEn}\n" +
+                                "Night Length: ${sunTimes.nightDurationEn}\n" +
+                                "Moon Phase: ${tithiInfo.moonPhaseIcon} ${tithiInfo.nameEn}\n" +
+                                "District: $districtDisplay"
                         }
-                        val sunMoonFullDetails = listOf(
-                            (if (isBn) "সূর্যোদয়" else "Sunrise") to if (isBn) sunTimes.sunriseTime else sunTimes.sunriseEn,
-                            (if (isBn) "সূর্যাস্ত" else "Sunset") to if (isBn) sunTimes.sunsetTime else sunTimes.sunsetEn,
-                            (if (isBn) "দিবাভাগ (দিনের মোট দৈর্ঘ্য)" else "Day Length") to if (isBn) sunTimes.dayDurationBn else sunTimes.dayDurationEn,
-                            (if (isBn) "রাত্রিভাগ (রাতের মোট দৈর্ঘ্য)" else "Night Length") to if (isBn) sunTimes.nightDurationBn else sunTimes.nightDurationEn,
-                            (if (isBn) "নির্বাচিত জেলা" else "Selected District") to districtDisplay
-                        )
-                        StatCard(
+                        AppCard(
                             modifier = Modifier
                                 .weight(1f)
                                 .fillMaxHeight(),
-                            header = if (isBn) "সূর্য ও চন্দ্র" else "Sun & Moon",
-                            title = sunMoonTitle,
-                            body = sunMoonBody,
-                            artwork = { RealisticSunMoonBadge(size = 32.dp) },
-                            onClick = {
-                                selectedModalCard = CardModalData(
-                                    header = if (isBn) "সূর্য ও চন্দ্র" else "Sun & Moon",
-                                    title = sunMoonTitle,
-                                    body = sunMoonBody,
-                                    extraTag = "🌞 🌕",
-                                    fullDetails = sunMoonFullDetails,
-                                    primaryActionText = if (isBn) "আজকের দিনপঞ্জি" else "View Date Detail",
-                                    onPrimaryAction = { onNavigateToDateDetail(todayDate) }
-                                )
+                            onClick = null,
+                            contentPadding = rememberAppDimens().cardPaddingCompact
+                        ) {
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.SpaceBetween,
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                AppPill(if (isBn) "সূর্য ও চন্দ্র" else "Sun & Moon")
+                                RealisticSunMoonBadge(size = 32.dp)
                             }
-                        )
+                            Spacer(Modifier.height(2.dp))
+                            Text(
+                                text = sunMoonTitle,
+                                style = MaterialTheme.typography.titleMedium,
+                                fontWeight = FontWeight.Bold,
+                                color = colors.textPrimary,
+                                softWrap = true
+                            )
+                            Text(
+                                text = sunMoonBody,
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = colors.textSecondary,
+                                softWrap = true
+                            )
+                        }
                     }
                 }
             }
@@ -805,27 +893,25 @@ fun HomeScreen(
         }
     }
 
-    // Animated 100% Full-Screen Zoom Modal with smooth edge-to-edge layout
-    // Directly rendered in full screen Box without any Dialog constraints, letterboxing, or margins
-    if (selectedModalCard != null) {
-        Box(
-            modifier = Modifier
-                .fillMaxSize()
-                .background(colors.screenBg)
-                .zIndex(999f)
-        ) {
-            CardDetailZoomModal(
-                data = selectedModalCard!!,
-                onDismiss = { selectedModalCard = null }
-            )
-        }
+    // Card detail: only the রাশিফল card opens one now (full page);
+    // every other এক নজরে card is non-clickable. No blank backdrop box.
+    selectedModalCard?.let { card ->
+        CardDetailZoomModal(
+            data = card,
+            onDismiss = { selectedModalCard = null }
+        )
     }
 }
 }
 
 /**
- * Card detail modal built on the shared [AppDialog] shell so every modal in the app
- * has identical headers, spacing and action buttons.
+ * Card detail on the shared [AppDialog] shell.
+ *
+ * Small data (a few detail rows) rises from the bottom as a sheet sized
+ * to its content; large data (১২ রাশিফল, currently its only caller)
+ * opens as a full page. Page mode shows a back button only — no X — and
+ * back returns home. The name appears once (hero row), never repeated in
+ * the header, body and a "name" row as before.
  */
 @Composable
 private fun CardDetailZoomModal(
@@ -834,42 +920,102 @@ private fun CardDetailZoomModal(
 ) {
     val colors = rememberAppColors()
     val isBn = LocalUserSettings.current.appLanguage != "en"
-    androidx.activity.compose.BackHandler(enabled = true) { onDismiss() }
+    val isPage = data.fullDetails.size > 4
+    val primaryText = data.primaryActionText
+    val primaryAction = data.onPrimaryAction
 
+    // Back fallback registered before AppDialog (rashifal full page):
+    // the dialog's own animated close wins; this only fires if that
+    // handler is absent, and still flips selectedModalCard to null in
+    // the parent so the card can be reopened.
+    BackHandler { onDismiss() }
     AppDialog(
         visible = true,
         onDismissRequest = onDismiss,
         title = data.header,
         subtitle = data.title,
         badge = data.extraTag.ifBlank { null },
-        // Bottom sheet sized to its data — rises from below,
-        // no empty space (2026-12-18).
-        style = AppDialogStyle.Centered,
+        style = if (isPage) AppDialogStyle.FullScreenPage else AppDialogStyle.Centered,
         leadingBack = true,
-        testTag = "full_screen_card_modal"
-        // No bottom buttons (2026-12-18): X, back, outside tap and
-        // drag-down already close this modal.
-    ) {
-        Text(
-            text = data.title,
-            style = MaterialTheme.typography.titleMedium,
-            color = colors.textPrimary
-        )
-        HorizontalDivider(color = colors.divider)
-        if (data.fullDetails.isNotEmpty()) {
-            Text(
-                text = if (isBn) "বিস্তারিত বিবরণ" else "Details",
-                style = MaterialTheme.typography.titleSmall,
-                color = colors.primary
-            )
-            data.fullDetails.forEach { (label, value) -> DialogDetailRow(label, value) }
-        } else if (data.body.isNotBlank()) {
-            AppCard(bordered = true) {
-                Text(
-                    text = data.body,
-                    style = MaterialTheme.typography.bodyLarge,
-                    color = colors.textPrimary
+        // Full page: back button only, no cross/X. Sheet keeps its X.
+        showCloseButton = !isPage,
+        testTag = "full_screen_card_modal",
+        footer = if (primaryText != null && primaryAction != null) {
+            {
+                DialogActions(
+                    closeText = if (isBn) "বন্ধ করুন" else "Close",
+                    primaryText = primaryText,
+                    onClose = onDismiss,
+                    onPrimary = {
+                        primaryAction()
+                        onDismiss()
+                    }
                 )
+            }
+        } else {
+            null
+        }
+    ) {
+        // Width-capped and centred on tablets; full width on phones.
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .widthIn(max = 640.dp)
+                .align(Alignment.CenterHorizontally),
+            verticalArrangement = Arrangement.spacedBy(10.dp)
+        ) {
+            // Hero row: icon in a circle + header chip. The title already
+            // sits in the dialog header subtitle, so it is not repeated.
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
+                Surface(
+                    shape = CircleShape,
+                    color = colors.primaryPillBg,
+                    modifier = Modifier.size(52.dp)
+                ) {
+                    Box(contentAlignment = Alignment.Center) {
+                        Text(
+                            text = data.extraTag.ifBlank { "📌" },
+                            fontSize = 24.sp,
+                            textAlign = TextAlign.Center
+                        )
+                    }
+                }
+                Surface(
+                    shape = RoundedCornerShape(50),
+                    color = colors.primaryPillBg
+                ) {
+                    Text(
+                        text = data.header,
+                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 5.dp),
+                        color = colors.primary,
+                        style = MaterialTheme.typography.labelLarge,
+                        fontWeight = FontWeight.Bold,
+                        softWrap = true
+                    )
+                }
+            }
+            HorizontalDivider(color = colors.divider)
+            if (data.fullDetails.isNotEmpty()) {
+                Text(
+                    text = if (isBn) "বিস্তারিত বিবরণ" else "Details",
+                    style = MaterialTheme.typography.titleSmall,
+                    color = colors.primary,
+                    softWrap = true
+                )
+                data.fullDetails.forEach { (label, value) -> DialogDetailRow(label, value) }
+            } else if (data.body.isNotBlank()) {
+                AppCard(bordered = true) {
+                    Text(
+                        text = data.body,
+                        style = MaterialTheme.typography.bodyLarge,
+                        color = colors.textPrimary,
+                        softWrap = true
+                    )
+                }
             }
         }
     }
@@ -881,6 +1027,7 @@ private fun CardDetailZoomModal(
  */
 @Composable
 fun LiveClockPill(modifier: Modifier = Modifier) {
+    val colors = rememberAppColors()
     var currentTime by remember { mutableStateOf(LocalTime.now()) }
     LaunchedEffect(Unit) {
         while (true) {
@@ -898,8 +1045,8 @@ fun LiveClockPill(modifier: Modifier = Modifier) {
 
     Surface(
         shape = RoundedCornerShape(12.dp),
-        color = AccentColors.onGradient.copy(alpha = 0.16f),
-        border = BorderStroke(1.dp, AccentColors.onGradient.copy(alpha = 0.35f)),
+        color = colors.onHeroPrimary.copy(alpha = 0.16f),
+        border = BorderStroke(1.dp, colors.onHeroPrimary.copy(alpha = 0.35f)),
         modifier = modifier
     ) {
         Row(
@@ -909,7 +1056,7 @@ fun LiveClockPill(modifier: Modifier = Modifier) {
             Icon(
                 imageVector = Icons.Default.Schedule,
                 contentDescription = "লাইভ সময়",
-                tint = AccentColors.onGradient,
+                tint = colors.onHeroPrimary,
                 modifier = Modifier.size(15.dp)
             )
             Spacer(modifier = Modifier.width(6.dp))
@@ -917,7 +1064,7 @@ fun LiveClockPill(modifier: Modifier = Modifier) {
                 text = "$timeBn $amPmBn",
                 fontSize = 14.5.sp,
                 fontWeight = FontWeight.Bold,
-                color = AccentColors.onGradient
+                color = colors.onHeroPrimary
             )
         }
     }

@@ -3,12 +3,13 @@ package com.example.baenhi.ui.theme
 import androidx.compose.ui.graphics.Color
 
 /**
- * Baenhi's only two palettes.
+ * The default (red) accent's two palettes. Other accents derive theirs
+ * from their seed in ThemeAccents.kt.
  *
  * Light mode is **light red**: pale red-tinted surfaces, white cards and the
  * logo red as a thin accent. Dark mode sits on a neutral **#181819**
  * background with dark-red accents kept thin (lines, pills, slim gradients)
- * instead of tinting every surface. No other colour families exist.
+ * instead of tinting every surface.
  */
 
 /** Light mode — light red. */
@@ -30,7 +31,14 @@ val LightRedAppColors = AppThemeColors(
     bottomBarBg = Palette.Neutral0,
     headerGradientColors = BrandGradientLight,
     onHeaderPrimary = Color.White,
-    onHeaderSecondary = Palette.PaleRedLight
+    onHeaderSecondary = Palette.PaleRedLight,
+    // Hero: deep red at the top lightening to soft red at the wave.
+    heroGradientColors = listOf(Palette.Red700, Palette.Red500, Palette.Red400, Palette.Red300),
+    onHeroPrimary = Palette.OnPrimary,
+    onHeroSecondary = Palette.PaleRedLight,
+    onPrimary = Palette.OnPrimary,
+    accentPale = Palette.PaleRedLight,
+    accentDeep = Palette.Red700
 )
 
 /** Dark mode — #181819 background, thin dark-red accents. */
@@ -52,5 +60,17 @@ val DarkRedAppColors = AppThemeColors(
     bottomBarBg = Palette.DarkSurface100,
     headerGradientColors = BrandGradientDark,
     onHeaderPrimary = Color.White,
-    onHeaderSecondary = Color(0xFFF3C2C4)
+    onHeaderSecondary = Color(0xFFF3C2C4),
+    // Hero: near-black red at the top lightening to muted red at the wave.
+    heroGradientColors = listOf(
+        Palette.Red900,
+        Palette.HeroRedDarkTop,
+        Palette.GradientDarkMid,
+        Palette.GradientDarkEnd
+    ),
+    onHeroPrimary = Palette.OnPrimary,
+    onHeroSecondary = Palette.PaleRedMuted,
+    onPrimary = Palette.OnPrimary,
+    accentPale = Color(0xFF40262A),
+    accentDeep = Palette.Red300
 )

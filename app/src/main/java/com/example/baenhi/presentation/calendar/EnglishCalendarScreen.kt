@@ -23,7 +23,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.baenhi.ui.theme.rememberAppColors
-import com.example.baenhi.ui.theme.Palette
 import kotlinx.coroutines.launch
 import java.time.LocalDate
 import java.time.YearMonth
@@ -226,7 +225,7 @@ private fun EnglishMonthCard(
                                                 text = dayNum.toString(),
                                                 fontSize = 15.sp,
                                                 fontWeight = FontWeight.Bold,
-                                                color = Palette.OnPrimary
+                                                color = colors.onPrimary
                                             )
                                         }
                                     }

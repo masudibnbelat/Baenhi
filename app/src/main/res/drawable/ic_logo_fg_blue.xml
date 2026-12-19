@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Baenhi logo foreground, blue theme colour: dark upper mark + glossy blue circle. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <group
+        android:translateX="23.1"
+        android:translateY="22.8"
+        android:scaleX="2.6"
+        android:scaleY="2.6">
+        <path
+            android:pathData="M5.4,14.0 L5.4,6.2 C5.4,3.9 7.3,2.0 9.8,2.0 C12.3,2.0 14.2,3.8 14.2,6.1 C14.2,8.0 12.6,9.1 10.4,9.2 C8.0,10.2 6.2,11.8 5.4,14.0 Z"
+            android:fillColor="#FF26262B" />
+        <path android:pathData="M12.1,9.36 a6.3,6.3 0 1,0 0,12.6 a6.3,6.3 0 1,0 0,-12.6 Z">
+            <aapt:attr name="android:fillColor">
+                <gradient
+                    android:type="linear"
+                    android:startX="7"
+                    android:startY="9"
+                    android:endX="18"
+                    android:endY="22">
+                    <item android:offset="0" android:color="#FF7CA2F3" />
+                    <item android:offset="0.55" android:color="#FF2563EB" />
+                    <item android:offset="1" android:color="#FF0A2B70" />
+                </gradient>
+            </aapt:attr>
+        </path>
+    </group>
+</vector>

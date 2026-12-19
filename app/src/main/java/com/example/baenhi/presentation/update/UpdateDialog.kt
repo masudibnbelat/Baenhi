@@ -72,19 +72,31 @@ fun UpdateInstallDialog(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(10.dp)
             ) {
-                TextButton(onClick = onDismiss, modifier = Modifier.weight(1f)) {
+                TextButton(
+                    onClick = onDismiss,
+                    modifier = Modifier.weight(1f).heightIn(min = 48.dp)
+                ) {
                     Text(if (isBn) "পরে" else "Later")
                 }
                 if (state.phase == UpdateManager.Phase.Error) {
-                    Button(onClick = onRetry, modifier = Modifier.weight(1.2f)) {
+                    Button(
+                        onClick = onRetry,
+                        modifier = Modifier.weight(1.2f).heightIn(min = 48.dp)
+                    ) {
                         Text(if (isBn) "আবার চেষ্টা" else "Retry")
                     }
                 } else if (canInstall) {
-                    Button(onClick = onInstall, modifier = Modifier.weight(1.4f)) {
+                    Button(
+                        onClick = onInstall,
+                        modifier = Modifier.weight(1.4f).heightIn(min = 48.dp)
+                    ) {
                         Text(if (isBn) "এখনই ইনস্টল" else "Install now")
                     }
                 } else {
-                    Button(onClick = onOpenPermissionSettings, modifier = Modifier.weight(1.4f)) {
+                    Button(
+                        onClick = onOpenPermissionSettings,
+                        modifier = Modifier.weight(1.4f).heightIn(min = 48.dp)
+                    ) {
                         Text(if (isBn) "অনুমতি দিন" else "Allow installs")
                     }
                 }
@@ -207,7 +219,7 @@ fun UpdateInstallDialog(
             }
         }
 
-        TextButton(onClick = onOpenReleasePage) {
+        TextButton(onClick = onOpenReleasePage, modifier = Modifier.heightIn(min = 48.dp)) {
             Text(if (isBn) "GitHub-এ রিলিজ দেখুন" else "View release on GitHub", color = colors.primary)
         }
     }

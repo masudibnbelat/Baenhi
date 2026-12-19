@@ -76,7 +76,9 @@ fun MuslimFastingDialog(
                         title = "কবে রোজা রাখতে হবে ও ফজিলত",
                         subtitle = "পবিত্র হাদিস ও সুন্নাহ মোতাবেক রোজার বিধান",
                         onDismiss = onDismissRequest,
-                        leadingBack = false
+                        // Full-screen page: UI back arrow is the only
+                        // on-screen way out (no X on full pages).
+                        leadingBack = true
                     )
                 }
             },
@@ -174,7 +176,7 @@ private fun TodayFastingTabContent(
                 border = BorderStroke(
                     2.dp,
                     if (todayStatus.isFastingForbidden) Palette.ErrorRed
-                    else if (todayStatus.isFastingRecommended) Palette.Red500
+                    else if (todayStatus.isFastingRecommended) colors.primary
                     else colors.divider
                 ),
                 modifier = Modifier.fillMaxWidth()
@@ -307,8 +309,8 @@ private fun TodayFastingTabContent(
 
                         Surface(
                             shape = RoundedCornerShape(12.dp),
-                            color = if (colors.isDark) Palette.LightRedAccent.copy(alpha = 0.18f) else Palette.Neutral50,
-                            border = BorderStroke(1.dp, Palette.LightRedAccent.copy(alpha = 0.35f)),
+                            color = colors.primaryPillBg,
+                            border = BorderStroke(1.dp, colors.primary.copy(alpha = 0.35f)),
                             modifier = Modifier.weight(1f)
                         ) {
                             Column(
@@ -321,7 +323,7 @@ private fun TodayFastingTabContent(
                                     text = prayerResult.iftarTimeBn,
                                     fontSize = 18.sp,
                                     fontWeight = FontWeight.Bold,
-                                    color = Palette.LightRedAccent
+                                    color = colors.primary
                                 )
                             }
                         }
@@ -342,7 +344,7 @@ private fun TodayFastingTabContent(
                     text = "বছরের সকল রোজা ও ফজিলতের পূর্ণাঙ্গ তালিকা দেখুন",
                     fontSize = 13.5.sp,
                     fontWeight = FontWeight.Bold,
-                    color = Palette.OnPrimary
+                    color = colors.onPrimary
                 )
             }
         }
@@ -429,7 +431,7 @@ private fun AllFastingRulesTabContent(context: Context) {
 
                     Surface(
                         shape = RoundedCornerShape(6.dp),
-                        color = if (colors.isDark) Palette.OnPrimary.copy(alpha = 0.06f) else Palette.Neutral100
+                        color = colors.headerBg
                     ) {
                         Text(
                             text = "🗓️ সময়: ${item.timingBn}",

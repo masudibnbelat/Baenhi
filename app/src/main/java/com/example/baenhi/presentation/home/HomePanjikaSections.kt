@@ -7,7 +7,9 @@ import androidx.compose.foundation.basicMarquee
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -34,6 +36,7 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
@@ -49,6 +52,13 @@ import com.example.baenhi.utils.NumberUtils
 import java.time.LocalDate
 import java.time.temporal.ChronoUnit
 
+private data class NextTithiCard(
+    val icon: String,
+    val name: String,
+    val days: Int,
+    val detail: String
+)
+
 /**
  * Home sections in the style of a full printed panjika:
  * today's tithi/nakshatra/yoga/karana cards, next Purnima/Amavasya/
@@ -61,22 +71,43 @@ fun HomePanjikaSections(
     district: String,
     hijriAdjustment: Int,
     onOpenPanjika: () -> Unit,
+    // Tithi pills open the merged page on their own tab (অমাবস্যা /
+    // একাদশী must not land on পূর্ণিমা). Default + placement before
+    // onOpenList keeps old/trailing-lambda callers compiling;
+    // HomeScreen wires it to its list-kind + tab state.
+    onOpenTithiTab: (com.example.baenhi.presentation.panjika.TithiEclipseTab) -> Unit = {},
     onOpenList: (com.example.baenhi.presentation.panjika.PanjikaListKind) -> Unit
 ) {
     val colors = rememberAppColors()
     val gutter = rememberAppDimens().screenGutter
     val today = remember { LocalDate.now() }
-    val nextPills = remember(today) {
+    val nextPills = remember(today, isBn) {
+        val calc = com.example.baenhi.domain.calendar.BangladeshSunTithiCalculator
         listOf(
-            Triple("🌕", if (isBn) "পূর্ণিমা" else "Purnima", PanjikaData.daysUntilNextTithi(today, "পূর্ণিমা")),
-            Triple("🌑", if (isBn) "অমাবস্যা" else "Amavasya", PanjikaData.daysUntilNextTithi(today, "অমাবস্যা")),
-            Triple("🪷", if (isBn) "একাদশী" else "Ekadashi", PanjikaData.daysUntilNextTithi(today, "একাদশী"))
-        )
+            Triple("🌕", "পূর্ণিমা", if (isBn) "পূর্ণিমা" else "Purnima"),
+            Triple("🌑", "অমাবস্যা", if (isBn) "অমাবস্যা" else "Amavasya"),
+            Triple("🪷", "একাদশী", if (isBn) "একাদশী" else "Ekadashi")
+        ).map { (icon, marker, label) ->
+            val day = PanjikaData.nextTithiDays(today, marker, 1).firstOrNull()
+            NextTithiCard(
+                icon = icon,
+                name = label,
+                days = day?.let { ChronoUnit.DAYS.between(today, it.date).toInt() } ?: -1,
+                detail = when {
+                    day == null -> ""
+                    isBn && day.start != null && day.end != null ->
+                        "${calc.formatDateBn(day.date)}\nশুরু: ${calc.formatDateTimeBn(day.start)}\nশেষ: ${calc.formatDateTimeBn(day.end)}"
+                    isBn -> calc.formatDateBn(day.date)
+                    day.start != null && day.end != null ->
+                        "${day.date}\nStarts: ${calc.formatDateTimeEn(day.start)}\nEnds: ${calc.formatDateTimeEn(day.end)}"
+                    else -> "${day.date}"
+                }
+            )
+        }
     }
-    val nextEclipseDays = remember(today, hijriAdjustment) {
+    val nextEclipse = remember(today, hijriAdjustment) {
         UpcomingEvents.build(today, hijriAdjustment, daysAhead = 400)
             .firstOrNull { it.kind == com.example.baenhi.domain.calendar.UpcomingKind.ECLIPSE }
-            ?.let { ChronoUnit.DAYS.between(today, it.date).toInt() }
     }
     val upcoming = remember(today, hijriAdjustment) {
         UpcomingEvents.build(today, hijriAdjustment, daysAhead = 120).take(10)
@@ -90,16 +121,28 @@ fun HomePanjikaSections(
         title = if (isBn) "এরপরের পূর্ণিমা, অমাবস্যা, একাদশী কবে?" else "Next Purnima, Amavasya, Ekadashi?",
         modifier = Modifier.padding(horizontal = gutter)
     )
+    BoxWithConstraints(Modifier.fillMaxWidth().padding(horizontal = gutter)) {
+    // Responsive: one column on narrow screens / large font scale.
+    val pillColumns = if (maxWidth < 380.dp || LocalDensity.current.fontScale > 1.3f) 1 else 2
     Column(
-        Modifier.padding(horizontal = gutter),
+        Modifier.fillMaxWidth(),
         verticalArrangement = Arrangement.spacedBy(10.dp)
     ) {
+        val calc = com.example.baenhi.domain.calendar.BangladeshSunTithiCalculator
         val allPills = nextPills + listOf(
-            Triple("🌑", if (isBn) "গ্রহণ" else "Eclipse", nextEclipseDays ?: -1)
+            NextTithiCard(
+                icon = "🌑",
+                name = if (isBn) "গ্রহণ" else "Eclipse",
+                days = nextEclipse?.let { ChronoUnit.DAYS.between(today, it.date).toInt() } ?: -1,
+                detail = nextEclipse?.let {
+                    (if (isBn) calc.formatDateBn(it.date) else "${it.date}") +
+                        "\n" + if (isBn) it.detailBn else it.detailEn
+                } ?: ""
+            )
         )
-        allPills.chunked(2).forEach { row ->
+        allPills.chunked(pillColumns).forEach { row ->
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                row.forEach { (icon, name, days) ->
+                row.forEach { (icon, name, days, detail) ->
                     // Big modern card (2026-12-18): large icon chip, name,
                     // big days-left, and the same icon huge and faint as a
                     // background watermark clipped by the card corners.
@@ -109,8 +152,23 @@ fun HomePanjikaSections(
                         border = BorderStroke(1.dp, colors.border),
                         modifier = Modifier
                             .weight(1f)
-                            .height(108.dp)
-                            .clickable { onOpenList(com.example.baenhi.presentation.panjika.PanjikaListKind.TITHI_DAYS) }
+                            .heightIn(min = 132.dp)
+                            .clickable {
+                                when (name) {
+                                    "গ্রহণ", "Eclipse" -> onOpenList(
+                                        com.example.baenhi.presentation.panjika.PanjikaListKind.ECLIPSES
+                                    )
+                                    "অমাবস্যা", "Amavasya" -> onOpenTithiTab(
+                                        com.example.baenhi.presentation.panjika.TithiEclipseTab.AMAVASYA
+                                    )
+                                    "একাদশী", "Ekadashi" -> onOpenTithiTab(
+                                        com.example.baenhi.presentation.panjika.TithiEclipseTab.EKADASHI
+                                    )
+                                    else -> onOpenTithiTab(
+                                        com.example.baenhi.presentation.panjika.TithiEclipseTab.PURNIMA
+                                    )
+                                }
+                            }
                     ) {
                         Box(Modifier.clip(RoundedCornerShape(20.dp))) {
                             Text(
@@ -141,8 +199,7 @@ fun HomePanjikaSections(
                                         color = colors.textPrimary,
                                         fontWeight = FontWeight.Bold,
                                         fontSize = 16.sp,
-                                        maxLines = 1,
-                                        softWrap = false
+                                        modifier = Modifier.weight(1f)
                                     )
                                 }
                                 Text(
@@ -154,17 +211,24 @@ fun HomePanjikaSections(
                                     },
                                     color = colors.primary,
                                     fontWeight = FontWeight.ExtraBold,
-                                    fontSize = 19.sp,
-                                    maxLines = 1,
-                                    softWrap = false
+                                    fontSize = 19.sp
                                 )
+                                if (detail.isNotBlank()) {
+                                    Text(
+                                        text = detail,
+                                        color = colors.textSecondary,
+                                        fontSize = 12.5.sp,
+                                        lineHeight = 17.sp
+                                    )
+                                }
                             }
                         }
                     }
                 }
-                if (row.size == 1) Spacer(Modifier.weight(1f))
+                if (row.size == 1 && pillColumns == 2) Spacer(Modifier.weight(1f))
             }
         }
+    }
     }
 
     Spacer(Modifier.height(18.dp))
@@ -174,6 +238,7 @@ fun HomePanjikaSections(
     Row(
         modifier = Modifier
             .fillMaxWidth()
+            .heightIn(min = 48.dp)
             .padding(horizontal = gutter)
             .clickable { onOpenList(com.example.baenhi.presentation.panjika.PanjikaListKind.PUJA_DIBOSH) },
         verticalAlignment = Alignment.CenterVertically

@@ -38,7 +38,6 @@ import com.example.baenhi.presentation.common.BottomSheetDialog
 import com.example.baenhi.presentation.common.AppDialogStyle
 import com.example.baenhi.ui.theme.rememberAppColors
 import com.example.baenhi.utils.NumberUtils
-import com.example.baenhi.ui.theme.Palette
 import java.time.LocalDate
 
 /**
@@ -116,9 +115,12 @@ fun UniversalDateJumpDialog(
                 onDateSelected(LocalDate.now())
                 onDismiss()
             },
-            colors = androidx.compose.material3.ButtonDefaults.buttonColors(containerColor = Palette.Red800),
+            colors = androidx.compose.material3.ButtonDefaults.buttonColors(
+                containerColor = colors.primary,
+                contentColor = colors.onPrimary
+            ),
             shape = RoundedCornerShape(50),
-            modifier = Modifier.fillMaxWidth().height(42.dp)
+            modifier = Modifier.fillMaxWidth().height(48.dp)
         ) {
             Text(
                 text = if (isBn) "📆 আজকের তারিখে যান" else "📆 Go to today",
@@ -142,7 +144,7 @@ fun UniversalDateJumpDialog(
                 val isSelected = selectedCalendar == index
                 Surface(
                     shape = RoundedCornerShape(10.dp),
-                    color = if (isSelected) Palette.Red800 else Color.Transparent,
+                    color = if (isSelected) colors.primary else Color.Transparent,
                     modifier = Modifier
                         .weight(1f)
                         .clickable {
@@ -158,7 +160,7 @@ fun UniversalDateJumpDialog(
                         text = title,
                         fontSize = 14.sp,
                         fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
-                        color = if (isSelected) Palette.OnPrimary else colors.textSecondary,
+                        color = if (isSelected) colors.onPrimary else colors.textSecondary,
                         textAlign = TextAlign.Center,
                         modifier = Modifier.padding(vertical = 8.dp)
                     )
@@ -198,7 +200,8 @@ fun UniversalDateJumpDialog(
                             }
                         }
                 ) {
-                    Box(modifier = Modifier.size(36.dp), contentAlignment = Alignment.Center) {
+                    // >=48dp touch target for the previous-year arrow.
+                    Box(modifier = Modifier.size(48.dp), contentAlignment = Alignment.Center) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.ArrowBack,
                             contentDescription = "পূর্ববর্তী বছর",
@@ -256,7 +259,8 @@ fun UniversalDateJumpDialog(
                             }
                         }
                 ) {
-                    Box(modifier = Modifier.size(36.dp), contentAlignment = Alignment.Center) {
+                    // >=48dp touch target for the next-year arrow.
+                    Box(modifier = Modifier.size(48.dp), contentAlignment = Alignment.Center) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.ArrowForward,
                             contentDescription = "পরবর্তী বছর",
@@ -326,8 +330,8 @@ fun UniversalDateJumpDialog(
 
                             Surface(
                                 shape = RoundedCornerShape(12.dp),
-                                color = if (isCurMonth) Palette.Red800 else colors.cardBg,
-                                border = BorderStroke(1.dp, if (isCurMonth) Palette.Red800 else colors.border),
+                                color = if (isCurMonth) colors.primary else colors.cardBg,
+                                border = BorderStroke(1.dp, if (isCurMonth) colors.primary else colors.border),
                                 modifier = Modifier
                                     .weight(1f)
                                     .clickable {
@@ -339,7 +343,7 @@ fun UniversalDateJumpDialog(
                                     text = monthName,
                                     fontSize = 12.5.sp,
                                     fontWeight = if (isCurMonth) FontWeight.Bold else FontWeight.Medium,
-                                    color = if (isCurMonth) Palette.OnPrimary else colors.textPrimary,
+                                    color = if (isCurMonth) colors.onPrimary else colors.textPrimary,
                                     textAlign = TextAlign.Center,
                                     maxLines = 1,
                                     overflow = TextOverflow.Ellipsis,
@@ -383,12 +387,34 @@ fun UniversalDateJumpDialog(
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
-                    Text(
-                        text = if (isBn) "বছর নির্বাচন করুন" else "Select Year",
-                        fontSize = 16.sp,
-                        fontWeight = FontWeight.Bold,
-                        color = colors.primary
-                    )
+                    // Nested full-screen picker: UI back returns to the
+                    // parent date dialog (system back does the same via
+                    // BottomSheetDialog); without this there was no
+                    // on-screen way out.
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        IconButton(
+                            onClick = { showYearGridDialog = false },
+                            modifier = Modifier.size(48.dp).testTag("btn_year_grid_back")
+                        ) {
+                            Icon(
+                                imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                                contentDescription = if (isBn) "ফিরে যান" else "Back",
+                                tint = colors.primary
+                            )
+                        }
+                        Text(
+                            text = if (isBn) "বছর নির্বাচন করুন" else "Select Year",
+                            fontSize = 16.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = colors.primary,
+                            textAlign = TextAlign.Center,
+                            modifier = Modifier.weight(1f)
+                        )
+                        Spacer(Modifier.size(48.dp))
+                    }
 
                     LazyVerticalGrid(
                         columns = GridCells.Fixed(3),
@@ -401,8 +427,8 @@ fun UniversalDateJumpDialog(
                             val isSelected = yearItem == curYear
                             Surface(
                                 shape = RoundedCornerShape(10.dp),
-                                color = if (isSelected) Palette.Red800 else colors.cardBg,
-                                border = BorderStroke(1.dp, if (isSelected) Palette.Red800 else colors.border),
+                                color = if (isSelected) colors.primary else colors.cardBg,
+                                border = BorderStroke(1.dp, if (isSelected) colors.primary else colors.border),
                                 modifier = Modifier.clickable {
                                     when (selectedCalendar) {
                                         0 -> banglaYear = yearItem
@@ -416,7 +442,7 @@ fun UniversalDateJumpDialog(
                                     text = NumberUtils.formatNumber(yearItem, isBn),
                                     fontSize = 14.sp,
                                     fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal,
-                                    color = if (isSelected) Palette.OnPrimary else colors.textPrimary,
+                                    color = if (isSelected) colors.onPrimary else colors.textPrimary,
                                     textAlign = TextAlign.Center,
                                     modifier = Modifier.padding(vertical = 8.dp)
                                 )

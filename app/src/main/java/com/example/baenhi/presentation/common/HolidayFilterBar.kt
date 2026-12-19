@@ -36,7 +36,7 @@ fun <T> AppFilterChips(
                 modifier = Modifier.height(34.dp),
                 colors = FilterChipDefaults.filterChipColors(
                     selectedContainerColor = colors.primary,
-                    selectedLabelColor = colors.onHeaderPrimary
+                    selectedLabelColor = colors.onPrimary
                 )
             )
         }

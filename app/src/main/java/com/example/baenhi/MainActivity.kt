@@ -137,7 +137,15 @@ class MainActivity : ComponentActivity() {
 
             CompositionLocalProvider(LocalUserSettings provides userSettings) {
                 // Keep the system bars legible against whatever theme is active right now.
-                val appIsDark = com.example.baenhi.ui.theme.resolveAppColors(userSettings.themeMode, isSystemInDarkTheme()).isDark
+                val appIsDark = com.example.baenhi.ui.theme.resolveAppColors(userSettings.themeMode, isSystemInDarkTheme(), userSettings.themeAccent).isDark
+                // Keep the launcher icon the selected theme colour (no-op
+                // when it already is, e.g. after a backup restore).
+                val iconContext = LocalContext.current
+                LaunchedEffect(userSettings.themeAccent, userSettings.logoVariant) {
+                    com.example.baenhi.ui.theme.applyLauncherIcon(
+                        iconContext, userSettings.themeAccent, userSettings.logoVariant
+                    )
+                }
                 val view = LocalView.current
                 if (!view.isInEditMode) {
                     SideEffect {
@@ -152,6 +160,7 @@ class MainActivity : ComponentActivity() {
                 }
                 BaenhiTheme(
                     themeMode = userSettings.themeMode,
+                    themeAccent = userSettings.themeAccent,
                     fontChoice = userSettings.appFont
                 ) {
                     Surface(modifier = Modifier.fillMaxSize()) {
@@ -159,7 +168,9 @@ class MainActivity : ComponentActivity() {
 
                         LaunchedEffect(pendingPrayer) {
                             if (pendingPrayer) {
-                                navController.navigate(NavRoutes.PRAYER)
+                                navController.navigate(NavRoutes.PRAYER) {
+                                    launchSingleTop = true
+                                }
                                 pendingPrayer = false
                             }
                         }
@@ -168,9 +179,13 @@ class MainActivity : ComponentActivity() {
                             pendingDateDetail?.let { dateStr ->
                                 try {
                                     val parsed = LocalDate.parse(dateStr)
-                                    navController.navigate(NavRoutes.dateDetailRoute(parsed))
+                                    navController.navigate(NavRoutes.dateDetailRoute(parsed)) {
+                                        launchSingleTop = true
+                                    }
                                 } catch (_: Exception) {
-                                    navController.navigate(NavRoutes.dateDetailRoute(LocalDate.now()))
+                                    navController.navigate(NavRoutes.dateDetailRoute(LocalDate.now())) {
+                                        launchSingleTop = true
+                                    }
                                 }
                                 pendingDateDetail = null
                             }

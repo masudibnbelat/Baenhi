@@ -27,7 +27,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.scale
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
@@ -44,11 +43,9 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import com.example.baenhi.domain.calendar.BangladeshSunTithiCalculator.toBnDigits
 import com.example.baenhi.ui.theme.rememberAppColors
-import com.example.baenhi.ui.theme.Palette
 import com.example.baenhi.presentation.common.ModalHeader
 import com.example.baenhi.presentation.common.BottomSheetDialog
 import com.example.baenhi.presentation.common.ModalIconButton
-import com.example.baenhi.presentation.common.ModalBackHandler
 
 @Composable
 fun DigitalTasbihDialog(
@@ -136,7 +133,10 @@ fun DigitalTasbihDialog(
         onDismissRequest = onDismissRequest,
         properties = DialogProperties(usePlatformDefaultWidth = false)
     ) {
-        ModalBackHandler(onDismissRequest)
+        // No extra ModalBackHandler: BottomSheetDialog's own BackHandler
+        // (dismissOnBackPress defaults true) closes topmost with animation;
+        // a second handler registered here would pre-empt it (LIFO) and
+        // dismiss instantly without the exit animation.
         Surface(
             modifier = Modifier
                 .fillMaxWidth()
@@ -207,15 +207,15 @@ fun DigitalTasbihDialog(
                                         selectedPresetIndex = index
                                         currentCount = 0
                                     },
-                                color = if (isSelected) primaryColor else if (colors.isDark) Palette.DarkChip else Palette.LightChip
+                                color = if (isSelected) primaryColor else colors.accentPale
                             ) {
                                 val label = if (isBn) item.third.toString().toBnDigits() + " বার" else "${item.third}x"
                                 Text(
                                     text = label,
                                     fontSize = 13.sp,
                                     fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal,
-                                    color = if (isSelected) Palette.OnPrimary else colors.textPrimary,
-                                    modifier = Modifier.padding(horizontal = 14.dp, vertical = 6.dp)
+                                    color = if (isSelected) colors.onPrimary else colors.textPrimary,
+                                    modifier = Modifier.padding(horizontal = 14.dp, vertical = 15.dp)
                                 )
                             }
                         }
@@ -229,7 +229,7 @@ fun DigitalTasbihDialog(
                         .padding(vertical = 10.dp),
                     shape = RoundedCornerShape(24.dp),
                     colors = CardDefaults.cardColors(
-                        containerColor = if (colors.isDark) Palette.DarkCardAlt else Palette.Neutral100
+                        containerColor = colors.headerBg
                     )
                 ) {
                     Column(
@@ -282,7 +282,7 @@ fun DigitalTasbihDialog(
                                 .height(8.dp)
                                 .clip(RoundedCornerShape(4.dp)),
                             color = primaryColor,
-                            trackColor = if (colors.isDark) Palette.NeutralTrackDark else Palette.Neutral200
+                            trackColor = colors.divider
                         )
                     }
                 }
@@ -320,14 +320,14 @@ fun DigitalTasbihDialog(
                                 text = if (isBn) "ট্যাপ করুন" else "TAP",
                                 fontSize = 22.sp,
                                 fontWeight = FontWeight.Bold,
-                                color = Palette.OnPrimary
+                                color = colors.onPrimary
                             )
                             Spacer(modifier = Modifier.height(2.dp))
                             Text(
                                 text = "COUNT",
                                 fontSize = 12.sp,
                                 fontWeight = FontWeight.Medium,
-                                color = Palette.OnPrimary.copy(alpha = 0.8f)
+                                color = colors.onPrimary.copy(alpha = 0.8f)
                             )
                         }
                     }
@@ -337,6 +337,7 @@ fun DigitalTasbihDialog(
                     // Mini reset current count button
                     OutlinedButton(
                         onClick = { currentCount = 0 },
+                        modifier = Modifier.heightIn(min = 48.dp),
                         shape = RoundedCornerShape(20.dp),
                         colors = ButtonDefaults.outlinedButtonColors(contentColor = colors.textSecondary)
                     ) {

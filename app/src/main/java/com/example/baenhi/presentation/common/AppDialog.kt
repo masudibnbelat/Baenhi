@@ -3,6 +3,7 @@ package com.example.baenhi.presentation.common
 import android.os.Build
 import android.view.WindowManager
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.MutableTransitionState
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
@@ -37,7 +38,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -83,7 +83,6 @@ import androidx.compose.ui.window.DialogWindowProvider
 import com.example.baenhi.ui.theme.AppShape
 import kotlinx.coroutines.launch
 import com.example.baenhi.ui.theme.AppTextStyles
-import com.example.baenhi.ui.theme.Palette
 import com.example.baenhi.ui.theme.percentHeight
 import com.example.baenhi.ui.theme.percentWidth
 import com.example.baenhi.ui.theme.rememberAppColors
@@ -104,7 +103,7 @@ enum class AppDialogStyle {
 /**
  * The single reusable modal shell for the whole app.
  *
- * Design (v2.5.7): flat card surface from theme variables, a thin red
+ * Design (v2.5.7): flat card surface from theme variables, a thin accent
  * gradient line on top, round close/back buttons, titles and subtitles that
  * wrap instead of being cut, and percent-based sizing — width 92% of the
  * screen (capped on tablets), height at most 88%, padding as a percent of
@@ -123,6 +122,12 @@ fun AppDialog(
     leadingBack: Boolean = false,
     scrollable: Boolean = true,
     dismissible: Boolean = true,
+    /**
+     * Trailing X button. Large-data full pages (e.g. ১২ রাশিফল) pass
+     * false: back button only, no cross. FullScreenPage never shows an
+     * X regardless of this flag.
+     */
+    showCloseButton: Boolean = true,
     headerActions: (@Composable () -> Unit)? = null,
     footer: (@Composable () -> Unit)? = null,
     testTag: String? = null,
@@ -135,8 +140,23 @@ fun AppDialog(
     val latestDismiss by rememberUpdatedState(onDismissRequest)
     var closeSignal by remember { mutableIntStateOf(0) }
     val requestClose: () -> Unit = { if (dismissible) closeSignal++ }
-    androidx.activity.compose.BackHandler(enabled = dismissible) { requestClose() }
+    // NOTE: no BackHandler here — BottomSheetDialog owns the single
+    // back handler (its Popup window receives the back key first).
+    // A second handler here could shadow a nested dialog's handler
+    // and close the parent page instead of the topmost dialog.
 
+    // Fresh sheet state on every open: if the dialog is reopened while
+    // the previous exit animation is still composed, the old sheet's
+    // `closing` flag would otherwise stay true and the reopened page
+    // would be invisible with a dead back button.
+    var session by remember { mutableIntStateOf(0) }
+    var wasVisible by remember { mutableStateOf(false) }
+    SideEffect {
+        if (visible && !wasVisible) session++
+        wasVisible = visible
+    }
+
+    androidx.compose.runtime.key(session) {
     BottomSheetDialog(
         onDismissRequest = { if (dismissible) latestDismiss() },
         properties = DialogProperties(
@@ -156,6 +176,8 @@ fun AppDialog(
                 badge = badge,
                 leadingBack = leadingBack,
                 scrollable = scrollable,
+                // A full page is back-button only, never an X.
+                showCloseButton = false,
                 headerActions = headerActions,
                 footer = footer,
                 testTag = testTag,
@@ -168,6 +190,7 @@ fun AppDialog(
                 title = title,
                 subtitle = subtitle,
                 badge = badge,
+                showCloseButton = showCloseButton,
                 headerActions = headerActions,
                 footer = footer,
                 scrollable = scrollable,
@@ -178,29 +201,32 @@ fun AppDialog(
             )
         }
     }
+    }
 }
 
 /**
- * The one close button every modal uses: red circle, white X — the same
- * in light and dark mode.
+ * The one close button every modal uses: accent circle, on-primary X.
  */
 @Composable
 fun RedCloseButton(onClick: () -> Unit, modifier: Modifier = Modifier) {
     val colors = rememberAppColors()
     val isBn = isBanglaUi()
-    Surface(
-        shape = CircleShape,
-        color = colors.primary,
-        shadowElevation = 4.dp,
-        modifier = modifier.size(40.dp)
-    ) {
-        androidx.compose.material3.IconButton(onClick = onClick) {
-            Icon(
-                imageVector = Icons.Filled.Close,
-                contentDescription = if (isBn) "বন্ধ করুন" else "Close",
-                tint = Palette.OnPrimary,
-                modifier = Modifier.size(20.dp)
-            )
+    // 48dp touch target (visual circle stays compact inside it).
+    Box(modifier.size(48.dp), contentAlignment = Alignment.Center) {
+        Surface(
+            shape = CircleShape,
+            color = colors.primary,
+            shadowElevation = 4.dp,
+            modifier = Modifier.size(40.dp)
+        ) {
+            androidx.compose.material3.IconButton(onClick = onClick) {
+                Icon(
+                    imageVector = Icons.Filled.Close,
+                    contentDescription = if (isBn) "বন্ধ করুন" else "Close",
+                    tint = colors.onPrimary,
+                    modifier = Modifier.size(20.dp)
+                )
+            }
         }
     }
 }
@@ -209,11 +235,12 @@ fun RedCloseButton(onClick: () -> Unit, modifier: Modifier = Modifier) {
 @Composable
 fun SheetHandle(modifier: Modifier = Modifier) {
     val colors = rememberAppColors()
+    // No background of its own: the handle sits directly on the sheet
+    // surface, so there is never a two-tone band at the top of the sheet.
     Box(
         modifier
             .fillMaxWidth()
-            .background(colors.screenBg)
-            .padding(vertical = 16.dp),
+            .padding(vertical = 10.dp),
         contentAlignment = Alignment.Center
     ) {
         Box(
@@ -227,16 +254,19 @@ fun SheetHandle(modifier: Modifier = Modifier) {
 }
 
 /**
- * THE one reusable modal shell for the whole app (2026-12-18 redesign).
+ * THE one reusable modal shell for the whole app.
  * Every modal — AppDialog and every custom dialog — goes through here, so
  * they all behave the same:
- * - slides up from the bottom, animated
- * - height only as tall as the content needs (max 92% of screen), so
- *   there is never a big empty area inside the sheet
- * - drag the handle down to dismiss
- * - tapping outside the sheet closes it
- * - the background behind is NOT darkened; it is blurred instead
- *   (Android 12+ blur-behind; older versions just get no dim)
+ * - rises from the bottom, animated; drag the handle down to dismiss
+ * - a sheet is only as tall as its data needs (max 85% of the screen;
+ *   taller content scrolls inside the sheet), so there is never a big
+ *   empty area — and on tablets/foldables the sheet width is capped and
+ *   centred instead of stretching across the whole display
+ * - data-heavy content does not belong in a sheet at all: callers open it
+ *   as a full page instead ([AppDialogStyle.FullScreenPage], or
+ *   heightFraction = 1f here), which fills the whole screen
+ * - behind a sheet the previous screen stays visible under a dim scrim;
+ *   tapping the scrim dismisses (when dismissible)
  */
 @Composable
 fun BottomSheetDialog(
@@ -267,20 +297,40 @@ fun BottomSheetDialog(
         if (closeSignal > 0) requestClose()
     }
 
+    val fullScreen = (heightFraction ?: 0f) >= 1f
+    // Dim scrim over the previous screen (none for a full page, which
+    // covers everything anyway). Fades out with the sheet on close.
+    val scrimColor by animateColorAsState(
+        targetValue = if (closing || fullScreen) Color.Transparent
+            else Color.Black.copy(alpha = 0.35f),
+        animationSpec = tween(240),
+        label = "sheetScrim"
+    )
+
     // Popup in the SAME window, not a Dialog: a Dialog window kept
     // painting opaque white/black outside the sheet on the user's phone
     // despite transparent-background attempts. A popup has no window
-    // background at all, so the app screen behind is always visible
-    // and only the sheet shadow falls on it (2026-12-19).
+    // background at all, so the app screen behind stays visible under
+    // the scrim above.
+    // System back: the focusable Popup window receives the back key
+    // BEFORE the activity, so dismissOnBackPress must be true or the
+    // key is swallowed by the popup and BackHandler never fires
+    // (back button appeared dead inside pages/dialogs). The popup
+    // forwards it to onDismissRequest -> animated requestClose().
+    // BackHandler stays as the path for predictive-back / dispatcher
+    // events that do reach the activity; requestClose() is idempotent
+    // (closing guard), so the two paths can never double-dismiss.
+    // Nested dialogs: the innermost popup is the topmost window, so
+    // it receives back first and only it closes — one step back.
     if (properties.dismissOnBackPress) {
         androidx.activity.compose.BackHandler { requestClose() }
     }
     androidx.compose.ui.window.Popup(
         alignment = Alignment.TopStart,
-        onDismissRequest = { requestClose() },
+        onDismissRequest = { if (properties.dismissOnBackPress) requestClose() },
         properties = androidx.compose.ui.window.PopupProperties(
             focusable = true,
-            dismissOnBackPress = false,
+            dismissOnBackPress = properties.dismissOnBackPress,
             dismissOnClickOutside = false,
             usePlatformDefaultWidth = false
         )
@@ -288,6 +338,7 @@ fun BottomSheetDialog(
         BoxWithConstraints(
             Modifier
                 .fillMaxSize()
+                .background(scrimColor)
                 .clickable(
                     interactionSource = remember { MutableInteractionSource() },
                     indication = null
@@ -296,12 +347,10 @@ fun BottomSheetDialog(
                 },
             contentAlignment = Alignment.BottomCenter
         ) {
-            // Rule (2026-12-19): data taller than the page = full screen,
-            // automatically. Small data stays a bottom sheet.
-            var autoFull by remember { mutableStateOf(false) }
-            val fullScreen = (heightFraction ?: 0.92f) >= 1f || autoFull
-            val maxSheetHeight = maxHeight * (heightFraction ?: 0.92f)
-            val maxSheetHeightPx = with(density) { maxSheetHeight.toPx() }
+            // A sheet wraps its content, capped at 85% of the screen
+            // height (or the caller's fraction); taller content scrolls
+            // inside. Only an explicit full page fills the screen.
+            val maxSheetHeight = maxHeight * (heightFraction ?: 0.85f)
             AnimatedVisibility(
                 visibleState = transition,
                 enter = slideInVertically(
@@ -313,10 +362,17 @@ fun BottomSheetDialog(
                     else RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp)
                 Surface(
                     shape = sheetShape,
-                    color = colors.screenBg,
+                    // Same colour as the inner card, so the sheet reads as
+                    // one surface with no two-tone band.
+                    color = colors.cardBg,
                     shadowElevation = 24.dp,
                     modifier = Modifier
-                        .fillMaxWidth()
+                        // Capped + centred on tablets/foldables; a full
+                        // page always takes the whole width.
+                        .then(
+                            if (fullScreen) Modifier.fillMaxWidth()
+                            else Modifier.widthIn(max = 640.dp).fillMaxWidth()
+                        )
                         .then(
                             if (fullScreen) Modifier.fillMaxHeight()
                             else Modifier.heightIn(max = maxSheetHeight)
@@ -326,19 +382,20 @@ fun BottomSheetDialog(
                             interactionSource = remember { MutableInteractionSource() },
                             indication = null
                         ) { /* taps on the sheet itself never close it */ }
-                        .onSizeChanged { size ->
-                            if (!autoFull && heightFraction == null &&
-                                size.height >= maxSheetHeightPx - 2f
-                            ) autoFull = true
-                        }
                 ) {
                     Column(
                         Modifier
                             .clip(sheetShape)
                             .then(if (fullScreen) Modifier.fillMaxHeight() else Modifier)
-                            .then(if (fullScreen) Modifier.statusBarsPadding() else Modifier)
+                            // Sheet background fills the gesture area;
+                            // content stays above it. A full page handles
+                            // its own insets (AppDialogPage), so no double
+                            // padding there.
+                            .then(if (fullScreen) Modifier else Modifier.navigationBarsPadding())
                     ) {
-                        SheetHandle(
+                        // A full page has no drag handle — it is a page,
+                        // with a back button, not a sheet.
+                        if (!fullScreen) SheetHandle(
                             modifier = Modifier.pointerInput(Unit) {
                                 detectVerticalDragGestures(
                                     onVerticalDrag = { change, dragAmount ->
@@ -352,7 +409,11 @@ fun BottomSheetDialog(
                                     onDragEnd = {
                                         val threshold = with(density) { 70.dp.toPx() }
                                         scope.launch {
-                                            if (dragOffset.value > threshold) {
+                                            // A non-dismissible sheet must not be
+                                            // draggable away either.
+                                            if (properties.dismissOnBackPress &&
+                                                dragOffset.value > threshold
+                                            ) {
                                                 dragOffset.animateTo(
                                                     dragOffset.value + with(density) { 600.dp.toPx() },
                                                     tween(220)
@@ -388,7 +449,7 @@ fun ModalBackHandler(onDismiss: () -> Unit) {
     androidx.activity.compose.BackHandler(enabled = true) { latest() }
 }
 
-/** Thin red gradient line — the one accent every modal shares. */
+/** Thin accent gradient line — the one accent every modal shares. */
 @Composable
 fun ThinGradientLine(modifier: Modifier = Modifier) {
     val colors = rememberAppColors()
@@ -410,11 +471,12 @@ fun ModalIconButton(
     tint: androidx.compose.ui.graphics.Color? = null
 ) {
     val colors = rememberAppColors()
+    // 48dp minimum touch target so the back arrow is easy to hit.
     Surface(
         shape = CircleShape,
         color = colors.cardBg,
         border = BorderStroke(1.dp, colors.border),
-        modifier = modifier.size(44.dp)
+        modifier = modifier.size(48.dp)
     ) {
         androidx.compose.material3.IconButton(onClick = onClick) {
             Icon(
@@ -482,8 +544,9 @@ fun ModalHeader(
                             }
                         ),
                         color = colors.textPrimary,
-                        maxLines = 1,
-                        softWrap = false,
+                        // Wraps (large font scales included) instead of
+                        // being clipped to one line.
+                        maxLines = 2,
                         modifier = Modifier.weight(1f, fill = false)
                     )
                     if (badge != null) AppPill(badge)
@@ -526,14 +589,17 @@ fun ModalCloseFooter(
             Button(
                 onClick = onDismiss,
                 shape = RoundedCornerShape(14.dp),
-                colors = ButtonDefaults.buttonColors(containerColor = colors.primary),
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = colors.primary,
+                    contentColor = colors.onPrimary
+                ),
                 modifier = Modifier
                     .fillMaxWidth()
                     .heightIn(min = 48.dp)
             ) {
                 Text(
                     closeText ?: if (isBn) "বন্ধ করুন" else "Close",
-                    color = Palette.OnPrimary,
+                    color = colors.onPrimary,
                     textAlign = TextAlign.Center
                 )
             }
@@ -549,6 +615,7 @@ private fun AppDialogPage(
     badge: String?,
     leadingBack: Boolean,
     scrollable: Boolean,
+    showCloseButton: Boolean = false,
     headerActions: (@Composable () -> Unit)?,
     footer: (@Composable () -> Unit)?,
     testTag: String?,
@@ -559,7 +626,7 @@ private fun AppDialogPage(
     val dimens = rememberAppDimens()
     Surface(
         modifier = modifier
-            .fillMaxWidth()
+            .fillMaxSize()
             .then(if (testTag != null) Modifier.testTag(testTag) else Modifier),
         color = colors.screenBg
     ) {
@@ -576,7 +643,7 @@ private fun AppDialogPage(
                 badge = badge,
                 // Full-screen data pages: back button top-left, no X.
                 leadingBack = true,
-                showClose = false,
+                showClose = showCloseButton,
                 onDismiss = onDismiss,
                 headerActions = headerActions
             )
@@ -623,6 +690,7 @@ private fun AppDialogCard(
     title: String,
     subtitle: String?,
     badge: String?,
+    showCloseButton: Boolean = true,
     headerActions: (@Composable () -> Unit)?,
     footer: (@Composable () -> Unit)?,
     scrollable: Boolean,
@@ -640,17 +708,19 @@ private fun AppDialogCard(
         // Bottom sheet: full width (capped on tablets), height as needed.
         val dialogWidth = minOf(maxWidth * maxWidthFraction, 640.dp)
         val sidePadding = (dialogWidth * 0.055f).coerceIn(16.dp, 26.dp)
+        // One surface with the outer sheet: same colour, top corners
+        // rounded, bottom square — no inner card floating in the sheet.
+        val sheetShape = RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp)
         Surface(
             modifier = modifier
                 .width(dialogWidth)
-                .heightIn(max = maxHeight * 0.92f)
+                .heightIn(max = maxHeight * 0.85f)
                 .then(if (testTag != null) Modifier.testTag(testTag) else Modifier),
-            shape = AppShape.dialog,
+            shape = sheetShape,
             color = colors.cardBg,
-            border = BorderStroke(1.dp, colors.border),
-            shadowElevation = 8.dp
+            shadowElevation = 0.dp
         ) {
-            Column(Modifier.clip(AppShape.dialog)) {
+            Column(Modifier.clip(sheetShape)) {
                 ThinGradientLine()
                 Row(
                     modifier = Modifier
@@ -665,7 +735,7 @@ private fun AppDialogCard(
                             shape = CircleShape,
                             color = colors.cardBg,
                             border = BorderStroke(1.dp, colors.border),
-                            modifier = Modifier.size(44.dp)
+                            modifier = Modifier.size(48.dp)
                         ) {
                             Box(contentAlignment = Alignment.Center) {
                                 Icon(
@@ -686,7 +756,7 @@ private fun AppDialogCard(
                                 title,
                                 style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
                                 color = colors.textPrimary,
-                                modifier = Modifier.weight(1f, fill = false)
+                                modifier = Modifier.weight(1f)
                             )
                             if (badge != null) AppPill(badge)
                         }
@@ -700,8 +770,8 @@ private fun AppDialogCard(
                     }
                     if (headerActions != null) {
                         headerActions()
-                        RedCloseButton(onClick = onDismiss)
-                    } else {
+                    }
+                    if (showCloseButton) {
                         RedCloseButton(onClick = onDismiss)
                     }
                 }
@@ -762,10 +832,17 @@ fun DialogActions(
                 shape = RoundedCornerShape(14.dp),
                 modifier = Modifier.weight(1.4f).heightIn(min = 48.dp),
                 colors = ButtonDefaults.buttonColors(
-                    containerColor = if (destructive) colors.fridayColor else colors.primary
+                    containerColor = if (destructive) colors.fridayColor else colors.primary,
+                    // Destructive stays semantic red with white text;
+                    // otherwise text follows the filled accent.
+                    contentColor = if (destructive) Color.White else colors.onPrimary
                 )
             ) {
-                Text(primaryText, color = Palette.OnPrimary, textAlign = TextAlign.Center)
+                Text(
+                    primaryText,
+                    color = if (destructive) Color.White else colors.onPrimary,
+                    textAlign = TextAlign.Center
+                )
             }
         }
     }

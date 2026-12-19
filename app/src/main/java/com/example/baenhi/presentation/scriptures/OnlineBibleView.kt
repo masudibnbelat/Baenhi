@@ -4,6 +4,7 @@ import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
 import android.widget.Toast
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
@@ -33,7 +34,6 @@ import androidx.compose.ui.unit.sp
 import com.example.baenhi.ui.theme.rememberAppColors
 import com.example.baenhi.utils.NumberUtils
 import kotlinx.coroutines.launch
-import com.example.baenhi.ui.theme.Palette
 
 @Composable
 fun OnlineBibleView(
@@ -45,7 +45,6 @@ fun OnlineBibleView(
 ) {
     val context = LocalContext.current
     val colors = rememberAppColors()
-    val isDark = colors.isDark
     val scope = rememberCoroutineScope()
 
     val availableBooks = remember(filterBooks) {
@@ -56,11 +55,19 @@ fun OnlineBibleView(
     var selectedBook by remember(availableBooks, initialBookId) {
         mutableStateOf(availableBooks.firstOrNull { it.id == initialBookId } ?: availableBooks.first())
     }
-    var selectedChapter by remember { mutableIntStateOf(1) }
-    var filterCategory by remember { mutableStateOf(if (filterBooks != null) "all" else "gospels") } // "all", "gospels", "new_testament", "old_testament"
+    // Keyed by book/title so reusing this view for Bible/Injeel/Zabur
+    // resets chapter, filter and picker instead of leaking prior state.
+    var selectedChapter by remember(initialBookId, titleBn) { mutableIntStateOf(1) }
+    var filterCategory by remember(initialBookId, titleBn) { mutableStateOf(if (filterBooks != null) "all" else "gospels") } // "all", "gospels", "new_testament", "old_testament"
     var selectedVersion by remember { mutableStateOf(BibleVersion.WEB) }
-    var searchQuery by remember { mutableStateOf("") }
-    var showBookPicker by remember { mutableStateOf(false) }
+    var searchQuery by remember(initialBookId, titleBn) { mutableStateOf("") }
+    var showBookPicker by remember(initialBookId, titleBn) { mutableStateOf(false) }
+
+    // System back closes the book picker first; only then does the
+    // parent SacredTextsScreen handler exit the reader. Registered
+    // here (after the parent's) so LIFO dispatch picks this first,
+    // and only while the picker is actually open.
+    BackHandler(enabled = showBookPicker) { showBookPicker = false }
 
     var verses by remember { mutableStateOf<List<ParallelBibleVerse>>(emptyList()) }
     var isLoading by remember { mutableStateOf(false) }
@@ -116,9 +123,10 @@ fun OnlineBibleView(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     IconButton(
-                        onClick = onBack,
+                        // UI back mirrors system back: close picker first.
+                        onClick = { if (showBookPicker) showBookPicker = false else onBack() },
                         modifier = Modifier
-                            .size(36.dp)
+                            .size(48.dp)
                             .clip(CircleShape)
                             .background(colors.cardBg)
                     ) {
@@ -183,7 +191,7 @@ fun OnlineBibleView(
                             Toast.makeText(context, "${selectedBook.nameBn} অধ্যায় ${NumberUtils.toBengaliDigits(selectedChapter)} কপি করা হয়েছে! 📋", Toast.LENGTH_SHORT).show()
                         },
                         modifier = Modifier
-                            .size(36.dp)
+                            .size(48.dp)
                             .clip(CircleShape)
                             .background(colors.cardBg)
                     ) {
@@ -229,8 +237,8 @@ fun OnlineBibleView(
                                 text = "${b.nameBn.split(' ')[0]} (${b.nameEn})",
                                 fontSize = 12.5.sp,
                                 fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal,
-                                color = if (isSelected) Palette.OnPrimary else colors.textPrimary,
-                                modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp)
+                                color = if (isSelected) colors.onPrimary else colors.textPrimary,
+                                modifier = Modifier.padding(horizontal = 10.dp, vertical = 15.dp)
                             )
                         }
                     }
@@ -243,7 +251,7 @@ fun OnlineBibleView(
                     ) {
                         Row(
                             verticalAlignment = Alignment.CenterVertically,
-                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp)
+                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 15.dp)
                         ) {
                             Text(
                                 text = "সকল ৬৬ পুস্তক ▾",
@@ -283,7 +291,14 @@ fun OnlineBibleView(
                                     FilterChip(
                                         selected = filterCategory == catKey,
                                         onClick = { filterCategory = catKey },
-                                        label = { Text(label, fontSize = 11.sp) }
+                                        modifier = Modifier.heightIn(min = 48.dp),
+                                        label = { Text(label, fontSize = 11.sp) },
+                                        colors = FilterChipDefaults.filterChipColors(
+                                            selectedContainerColor = colors.primary,
+                                            selectedLabelColor = colors.onPrimary,
+                                            containerColor = colors.screenBg,
+                                            labelColor = colors.textPrimary
+                                        )
                                     )
                                 }
                             }
@@ -309,7 +324,8 @@ fun OnlineBibleView(
                                         Row(
                                             modifier = Modifier
                                                 .fillMaxWidth()
-                                                .padding(horizontal = 10.dp, vertical = 8.dp),
+                                                .heightIn(min = 48.dp)
+                                                .padding(horizontal = 10.dp, vertical = 14.dp),
                                             horizontalArrangement = Arrangement.SpaceBetween
                                         ) {
                                             Text(
@@ -355,7 +371,7 @@ fun OnlineBibleView(
                                 shape = RoundedCornerShape(8.dp),
                                 color = if (isSel) colors.primary else colors.cardBg,
                                 modifier = Modifier
-                                    .size(34.dp)
+                                    .size(48.dp)
                                     .clickable { selectedChapter = ch },
                                 shadowElevation = if (isSel) 2.dp else 0.dp
                             ) {
@@ -364,7 +380,7 @@ fun OnlineBibleView(
                                         text = NumberUtils.toBengaliDigits(ch),
                                         fontSize = 13.sp,
                                         fontWeight = FontWeight.Bold,
-                                        color = if (isSel) Palette.OnPrimary else colors.textPrimary
+                                        color = if (isSel) colors.onPrimary else colors.textPrimary
                                     )
                                 }
                             }
@@ -442,7 +458,6 @@ fun OnlineBibleView(
 private fun BibleVerseCard(verse: ParallelBibleVerse) {
     val context = LocalContext.current
     val colors = rememberAppColors()
-    val isDark = colors.isDark
 
     Surface(
         shape = RoundedCornerShape(14.dp),
@@ -482,7 +497,7 @@ private fun BibleVerseCard(verse: ParallelBibleVerse) {
                         clipboard.setPrimaryClip(clip)
                         Toast.makeText(context, "${verse.reference} কপি হয়েছে! 📋", Toast.LENGTH_SHORT).show()
                     },
-                    modifier = Modifier.size(28.dp)
+                    modifier = Modifier.size(48.dp)
                 ) {
                     Icon(
                         imageVector = Icons.Default.ContentCopy,
@@ -496,7 +511,7 @@ private fun BibleVerseCard(verse: ParallelBibleVerse) {
             // Original Greek or Hebrew Text
             Surface(
                 shape = RoundedCornerShape(8.dp),
-                color = if (isDark) Palette.DarkSurface200 else Palette.Neutral50,
+                color = colors.screenBg,
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Column(modifier = Modifier.padding(10.dp)) {

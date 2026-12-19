@@ -45,8 +45,8 @@ import com.example.baenhi.data.datastore.LocalUserSettings
 import com.example.baenhi.domain.calendar.BanglaCalendarEngine
 import com.example.baenhi.domain.calendar.BangladeshSunTithiCalculator
 import com.example.baenhi.domain.calendar.CalendarConversionEngine
+import com.example.baenhi.domain.calendar.HolidayType
 import com.example.baenhi.domain.calendar.UnifiedDate
-import com.example.baenhi.ui.theme.Palette
 import com.example.baenhi.ui.theme.rememberAppColors
 import com.example.baenhi.utils.NumberUtils
 import kotlinx.coroutines.launch
@@ -363,7 +363,9 @@ fun BanglaCalendarScreen(
                                 Row(
                                     modifier = Modifier
                                         .fillMaxWidth()
-                                        .height(72.dp)
+                                        // Minimum height only: cells grow with
+                                        // large font scales instead of clipping.
+                                        .heightIn(min = 76.dp)
                                     ) {
                                     week.forEachIndexed { cIndex, cell ->
                                         val isFriday = cIndex == 0
@@ -380,6 +382,9 @@ fun BanglaCalendarScreen(
                                         val numeralColor = when {
                                             isToday -> colors.primary
                                             !isCurrentMonth -> colors.overflowDayColor
+                                            // Public holidays read red at a glance,
+                                            // like Fridays.
+                                            cell.isPublicHoliday -> colors.fridayColor
                                             isFriday -> colors.fridayColor
                                             else -> colors.textPrimary
                                         }
@@ -499,34 +504,99 @@ fun BanglaCalendarScreen(
                                                 }
                                                 // Occasion line: always reserved so
                                                 // text is never cut or overlapped.
+                                                // Moon + occasion icons sit beside
+                                                // the label; the date number above
+                                                // always stays visible. Overflow
+                                                // (other-month) cells get no markers.
                                                 Box(
-                                                    modifier = Modifier.height(14.dp),
+                                                    modifier = Modifier
+                                                        .fillMaxWidth()
+                                                        .heightIn(min = 18.dp),
                                                     contentAlignment = Alignment.Center
                                                 ) {
-                                                    if (isCurrentMonth && cell.bottomLabel != null) {
-                                                        Text(
-                                                            text = if (isBn) cell.bottomLabel else when (cell.bottomLabel) {
-                                                                "ছুটি" -> "Holiday"
-                                                                "দিবস" -> "Day"
-                                                                "পূর্ণিমা" -> "Purnima"
-                                                                "অমাবস্যা" -> "Amavasya"
-                                                                "একাদশী" -> "Ekadashi"
-                                                                else -> cell.bottomLabel
-                                                            },
-                                                            fontSize = 8.sp,
-                                                            lineHeight = 9.5.sp,
-                                                            textAlign = androidx.compose.ui.text.style.TextAlign.Center,
-                                                            fontWeight = FontWeight.Bold,
-                                                            color = if (cell.isHoliday) colors.fridayColor else colors.textSecondary,
-                                                            maxLines = 1,
-                                                            softWrap = false,
-                                                            // Long occasion names marquee-scroll
-                                                            // instead of being cut off (2026-12-18).
-                                                            modifier = Modifier
-                                                                .fillMaxWidth()
-                                                                .padding(horizontal = 2.dp)
-                                                                .basicMarquee(iterations = Int.MAX_VALUE, initialDelayMillis = 1500)
-                                                        )
+                                                    if (isCurrentMonth) {
+                                                        val moonIcon = when {
+                                                            cell.isPurnima -> "🌕"
+                                                            cell.isAmavasya -> "🌑"
+                                                            cell.isEkadashi -> "🌙"
+                                                            else -> null
+                                                        }
+                                                        val occasionIcon = when {
+                                                            cell.holidayType == null -> null
+                                                            cell.isPublicHoliday ||
+                                                                cell.holidayType == HolidayType.NATIONAL -> "★"
+                                                            cell.holidayType == HolidayType.RELIGIOUS -> "✨"
+                                                            else -> "●"
+                                                        }
+                                                        val occasionColor = when {
+                                                            cell.isPublicHoliday -> colors.fridayColor
+                                                            cell.holidayType == HolidayType.OBSERVANCE ->
+                                                                colors.textSecondary
+                                                            cell.holidayType != null -> colors.primary
+                                                            else -> colors.textSecondary
+                                                        }
+                                                        if (moonIcon != null || occasionIcon != null ||
+                                                            cell.bottomLabel != null
+                                                        ) {
+                                                            Row(
+                                                                modifier = Modifier
+                                                                    .fillMaxWidth()
+                                                                    .padding(horizontal = 1.dp),
+                                                                horizontalArrangement = Arrangement.Center,
+                                                                verticalAlignment = Alignment.CenterVertically
+                                                            ) {
+                                                                if (moonIcon != null) {
+                                                                    Text(
+                                                                        text = moonIcon,
+                                                                        fontSize = 10.sp,
+                                                                        lineHeight = 12.sp,
+                                                                        maxLines = 1,
+                                                                        softWrap = false
+                                                                    )
+                                                                }
+                                                                if (occasionIcon != null) {
+                                                                    Text(
+                                                                        text = occasionIcon,
+                                                                        fontSize = 9.sp,
+                                                                        lineHeight = 11.sp,
+                                                                        fontWeight = FontWeight.Bold,
+                                                                        color = occasionColor,
+                                                                        maxLines = 1,
+                                                                        softWrap = false
+                                                                    )
+                                                                }
+                                                                if (cell.bottomLabel != null) {
+                                                                    Text(
+                                                                        text = if (isBn) cell.bottomLabel else when (cell.bottomLabel) {
+                                                                            "ছুটি" -> "Holiday"
+                                                                            "দিবস" -> "Day"
+                                                                            "পূর্ণিমা" -> "Purnima"
+                                                                            "অমাবস্যা" -> "Amavasya"
+                                                                            "একাদশী" -> "Ekadashi"
+                                                                            else -> cell.bottomLabel
+                                                                        },
+                                                                        fontSize = 8.sp,
+                                                                        lineHeight = 10.sp,
+                                                                        textAlign = TextAlign.Center,
+                                                                        fontWeight = FontWeight.Bold,
+                                                                        color = occasionColor,
+                                                                        maxLines = 1,
+                                                                        softWrap = false,
+                                                                        // Flexible width: icons keep
+                                                                        // their size, long names
+                                                                        // marquee instead of clipping
+                                                                        // on narrow screens.
+                                                                        modifier = Modifier
+                                                                            .weight(1f, fill = false)
+                                                                            .padding(horizontal = 1.dp)
+                                                                            .basicMarquee(
+                                                                                iterations = Int.MAX_VALUE,
+                                                                                initialDelayMillis = 1500
+                                                                            )
+                                                                    )
+                                                                }
+                                                            }
+                                                        }
                                                     }
                                                 }
                                             }
@@ -540,6 +610,67 @@ fun BanglaCalendarScreen(
                     }
                 }
             }
+
+        // Legend for the occasion markers in the grid above. Column count
+        // follows the available width (narrow phone / landscape / tablet),
+        // and every entry may wrap to two lines at large font scales.
+        item {
+            val legendItems = listOf(
+                "🌕" to if (isBn) "পূর্ণিমা" else "Purnima",
+                "🌑" to if (isBn) "অমাবস্যা" else "Amavasya",
+                "🌙" to if (isBn) "একাদশী" else "Ekadashi",
+                "★" to if (isBn) "সরকারি ছুটি/দিবস" else "Public holiday/day",
+                "✨" to if (isBn) "ধর্মীয় দিবস" else "Religious day",
+                "●" to if (isBn) "দিবস" else "Observance"
+            )
+            BoxWithConstraints(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 4.dp, vertical = 8.dp)
+            ) {
+                val columns = when {
+                    maxWidth >= 600.dp -> 6
+                    maxWidth >= 420.dp -> 3
+                    else -> 2
+                }
+                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    legendItems.chunked(columns).forEach { rowItems ->
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(8.dp)
+                        ) {
+                            rowItems.forEach { (icon, label) ->
+                                Row(
+                                    modifier = Modifier.weight(1f),
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.spacedBy(4.dp)
+                                ) {
+                                    Text(
+                                        text = icon,
+                                        fontSize = 12.sp,
+                                        lineHeight = 14.sp,
+                                        maxLines = 1,
+                                        softWrap = false
+                                    )
+                                    Text(
+                                        text = label,
+                                        fontSize = 11.sp,
+                                        lineHeight = 13.sp,
+                                        color = colors.textSecondary,
+                                        maxLines = 2,
+                                        modifier = Modifier.weight(1f)
+                                    )
+                                }
+                            }
+                            // Keep the last row's columns aligned with the rest.
+                            repeat(columns - rowItems.size) {
+                                Spacer(modifier = Modifier.weight(1f))
+                            }
+                        }
+                    }
+                }
+            }
+        }
 
         // Selected Date Insight Card
         item {
@@ -574,7 +705,7 @@ fun BanglaCalendarScreen(
                                     text = if (isBn) "★ ${holiday.nameBn} — ${if (holiday.isPublicHoliday) "সরকারি ছুটি" else "ঐচ্ছিক/ধর্মীয় দিবস"}" else "★ ${holiday.nameEn.ifBlank { holiday.nameBn }} — ${if (holiday.isPublicHoliday) "Public holiday" else "Optional/religious day"}",
                                     fontSize = 16.sp,
                                     fontWeight = FontWeight.Bold,
-                                    color = Palette.OnPrimary,
+                                    color = colors.onPrimary,
                                     modifier = Modifier.padding(horizontal = 14.dp, vertical = 12.dp)
                                 )
                             }
@@ -658,44 +789,83 @@ fun BanglaCalendarScreen(
                                 Text(
                                     tithiInfo.moonPhaseIcon,
                                     fontSize = 64.sp,
-                                    color = colors.primary.copy(alpha = 0.10f),
-                                    modifier = Modifier.align(Alignment.CenterEnd)
+                                    color = colors.primary.copy(alpha = 0.06f),
+                                    modifier = Modifier.align(Alignment.BottomEnd)
                                 )
-                                Row(
-                                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 14.dp),
-                                    verticalAlignment = Alignment.CenterVertically
+                                // Stacked layout (no side-by-side columns):
+                                // the tithi name gets the full width and
+                                // wraps, start/end details sit below it,
+                                // and day length is its own row — nothing
+                                // can overlap on narrow screens or at
+                                // large font scales.
+                                Column(
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .padding(horizontal = 16.dp, vertical = 14.dp),
+                                    verticalArrangement = Arrangement.spacedBy(8.dp)
                                 ) {
-                                    Text(tithiInfo.moonPhaseIcon, fontSize = 32.sp)
-                                    Spacer(modifier = Modifier.width(12.dp))
-                                    Column {
+                                    Row(
+                                        modifier = Modifier.fillMaxWidth(),
+                                        verticalAlignment = Alignment.CenterVertically
+                                    ) {
                                         Text(
-                                            if (isBn) "তিথি ও পক্ষ" else "Tithi & paksha",
-                                            fontSize = 13.sp,
-                                            fontWeight = FontWeight.SemiBold,
-                                            color = colors.textSecondary
+                                            tithiInfo.moonPhaseIcon,
+                                            fontSize = 32.sp,
+                                            maxLines = 1,
+                                            softWrap = false
                                         )
+                                        Spacer(modifier = Modifier.width(12.dp))
+                                        Column(modifier = Modifier.weight(1f)) {
+                                            Text(
+                                                if (isBn) "তিথি ও পক্ষ" else "Tithi & paksha",
+                                                fontSize = 13.sp,
+                                                fontWeight = FontWeight.SemiBold,
+                                                color = colors.textSecondary
+                                            )
+                                            Text(
+                                                "${tithiInfo.nameBn} (${tithiInfo.pakshaBn})",
+                                                fontSize = 20.sp,
+                                                lineHeight = 24.sp,
+                                                fontWeight = FontWeight.ExtraBold,
+                                                color = colors.primary
+                                            )
+                                        }
+                                    }
+                                    val tithiDetails = if (isBn) {
+                                        tithiInfo.detailsBn
+                                    } else {
+                                        tithiInfo.detailsEn.ifBlank { tithiInfo.detailsBn }
+                                    }
+                                    if (tithiDetails.isNotBlank()) {
                                         Text(
-                                            "${tithiInfo.nameBn} (${tithiInfo.pakshaBn})",
-                                            fontSize = 20.sp,
-                                            fontWeight = FontWeight.ExtraBold,
-                                            color = colors.primary,
-                                            maxLines = 1
+                                            text = tithiDetails,
+                                            fontSize = 14.sp,
+                                            lineHeight = 19.sp,
+                                            color = colors.textSecondary,
+                                            modifier = Modifier.fillMaxWidth()
                                         )
                                     }
-                                    Spacer(modifier = Modifier.weight(1f))
-                                    Column(horizontalAlignment = Alignment.End) {
+                                    HorizontalDivider(color = colors.divider, thickness = 0.8.dp)
+                                    Row(
+                                        modifier = Modifier.fillMaxWidth(),
+                                        horizontalArrangement = Arrangement.SpaceBetween,
+                                        verticalAlignment = Alignment.CenterVertically
+                                    ) {
                                         Text(
-                                            if (isBn) "দিবাভাগ" else "Day length",
+                                            if (isBn) "☀️ দিবাভাগ" else "☀️ Day length",
                                             fontSize = 13.sp,
                                             fontWeight = FontWeight.SemiBold,
-                                            color = colors.textSecondary
+                                            color = colors.textSecondary,
+                                            modifier = Modifier.weight(1f)
                                         )
                                         Text(
                                             if (isBn) sunTimes.dayDurationBn else sunTimes.dayDurationEn,
                                             fontSize = 16.sp,
+                                            lineHeight = 20.sp,
                                             fontWeight = FontWeight.Bold,
                                             color = colors.textPrimary,
-                                            maxLines = 1
+                                            textAlign = TextAlign.End,
+                                            modifier = Modifier.weight(1f)
                                         )
                                     }
                                 }
@@ -760,7 +930,9 @@ private data class BanglaGridCell(
     val isEkadashi: Boolean,
     val bottomLabel: String?,
     val isHoliday: Boolean,
-    val gregorianMonthLabel: String?
+    val gregorianMonthLabel: String?,
+    val holidayType: HolidayType? = null,
+    val isPublicHoliday: Boolean = false
 )
 
 private fun buildBanglaGrid(
@@ -811,12 +983,19 @@ private fun buildBanglaGrid(
         val isAmavasya = tithi.nameBn.contains("অমাবস্যা")
         val isEkadashi = tithi.nameBn.contains("একাদশী")
 
-        val bottomLabel = when {
-            holiday != null -> "★ " + holiday.nameBn
+        val tithiLabel = when {
             isPurnima -> "পূর্ণিমা"
             isAmavasya -> "অমাবস্যা"
             isEkadashi -> "একাদশী"
             else -> null
+        }
+        // Holiday + tithi on the same day: keep both in the label (the
+        // icons beside it also show both), neither one is lost. The
+        // occasion icon itself is drawn by the cell, not baked in here.
+        val bottomLabel = when {
+            holiday != null && tithiLabel != null -> "${holiday.nameBn} · $tithiLabel"
+            holiday != null -> holiday.nameBn
+            else -> tithiLabel
         }
 
         val gMonthLabel = if (unified.gregorian.day == 1) {
@@ -833,7 +1012,9 @@ private fun buildBanglaGrid(
                 isEkadashi = isEkadashi,
                 bottomLabel = bottomLabel,
                 isHoliday = holiday?.isPublicHoliday ?: false,
-                gregorianMonthLabel = gMonthLabel
+                gregorianMonthLabel = gMonthLabel,
+                holidayType = holiday?.type,
+                isPublicHoliday = holiday?.isPublicHoliday ?: false
             )
         )
     }
@@ -879,7 +1060,8 @@ private fun CalendarNavButton(
         color = colors.cardBg,
         border = BorderStroke(1.dp, colors.border),
         modifier = Modifier
-            .size(38.dp)
+            // >=48dp touch target for the month back/forward arrows.
+            .size(48.dp)
             .clickable(onClick = onClick)
             .testTag(testTag)
     ) {
@@ -905,12 +1087,12 @@ private fun CalendarTogglePill(
 ) {
     val colors = rememberAppColors()
     val bg by animateColorAsState(
-        targetValue = if (selected) Palette.Red800.copy(alpha = 0.82f) else colors.headerBg,
+        targetValue = if (selected) colors.primary.copy(alpha = 0.82f) else colors.headerBg,
         animationSpec = tween(220),
         label = "toggleBg"
     )
     val fg by animateColorAsState(
-        targetValue = if (selected) Palette.OnPrimary else colors.textSecondary,
+        targetValue = if (selected) colors.onPrimary else colors.textSecondary,
         animationSpec = tween(220),
         label = "toggleFg"
     )

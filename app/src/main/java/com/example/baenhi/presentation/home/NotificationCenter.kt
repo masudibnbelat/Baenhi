@@ -44,7 +44,6 @@ import com.example.baenhi.domain.calendar.UpcomingKind
 import com.example.baenhi.domain.prayer.PrayerTimesCalculator
 import com.example.baenhi.presentation.common.AppDialog
 import com.example.baenhi.presentation.common.AppDialogStyle
-import com.example.baenhi.ui.theme.Palette
 import com.example.baenhi.ui.theme.rememberAppColors
 import com.example.baenhi.utils.NumberUtils
 import java.time.Duration
@@ -72,7 +71,7 @@ fun NotificationBell(badgeCount: Int, onClick: () -> Unit) {
     )
     Box(
         modifier = Modifier
-            .size(44.dp)
+            .size(48.dp)
             .clip(CircleShape)
             .background(colors.primaryPillBg)
             .clickable { onClick() }
@@ -100,7 +99,7 @@ fun NotificationBell(badgeCount: Int, onClick: () -> Unit) {
             ) {
                 Text(
                     text = badgeCount.coerceAtMost(9).toString(),
-                    color = Palette.OnPrimary,
+                    color = colors.onPrimary,
                     fontSize = 10.sp,
                     fontWeight = FontWeight.Bold
                 )
@@ -132,6 +131,10 @@ fun NotificationCenterDialog(
     }
     val countdown = remember(now, district) { sehriIftarCountdown(district, now, isBn) }
 
+    // Back fallback registered before AppDialog: the dialog's own
+    // animated close wins; this only fires if that handler is absent,
+    // and still flips the parent's showNotifications to false.
+    androidx.activity.compose.BackHandler { onDismiss() }
     AppDialog(
         visible = true,
         onDismissRequest = onDismiss,

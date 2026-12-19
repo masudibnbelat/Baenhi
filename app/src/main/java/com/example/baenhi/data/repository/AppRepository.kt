@@ -22,6 +22,7 @@ class AppRepository(context: Context) {
     val userSettings: Flow<UserSettings> = preferences.userSettingsFlow
 
     suspend fun setThemeMode(mode: String) = preferences.setThemeMode(mode)
+    suspend fun setThemeAccent(accent: String) = preferences.setThemeAccent(accent)
     suspend fun setLogoVariant(variant: String) = preferences.setLogoVariant(variant)
     suspend fun setBengaliNumerals(enabled: Boolean) = preferences.setBengaliNumerals(enabled)
     suspend fun setFirstDayOfWeek(day: String) = preferences.setFirstDayOfWeek(day)

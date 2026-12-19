@@ -1,6 +1,7 @@
 package com.example.baenhi.domain.calendar
 
 import java.time.LocalDate
+import java.time.LocalDateTime
 import java.time.format.TextStyle
 import java.util.Locale
 import kotlin.math.*
@@ -114,34 +115,55 @@ object BangladeshSunTithiCalculator {
         val nameBn: String,          // e.g. "কৃষ্ণ একাদশী"
         val nameEn: String,          // e.g. "Krishna Ekadashi"
         val pakshaBn: String,        // e.g. "কৃষ্ণ পক্ষ" or "শুক্ল পক্ষ"
-        val detailsBn: String,       // Full panjika description with end times
+        val detailsBn: String,       // Start/end with date + weekday + time (BD)
         val moonPhaseIcon: String,    // e.g. "🌘", "🌕", "🌑", "🌒"
         val nextTithiBn: String = "", // Next tithi info
-        val detailsEn: String = ""
+        val detailsEn: String = "",
+        /** Actual interval of this tithi, Bangladesh local time. */
+        val start: LocalDateTime? = null,
+        val end: LocalDateTime? = null,
+        /** Actual interval of the whole paksha containing this tithi. */
+        val pakshaStart: LocalDateTime? = null,
+        val pakshaEnd: LocalDateTime? = null,
+        /** Next tithi interval (nextStart == end). */
+        val nextStart: LocalDateTime? = null,
+        val nextEnd: LocalDateTime? = null
     )
 
     data class NakshatraInfo(
         val nameBn: String,          // e.g. "পুনর্বসু"
         val nameEn: String,
-        val detailsBn: String,       // Description with end times
+        val detailsBn: String,       // Start/end with date + weekday + time (BD)
         val nextNakshatraBn: String,
-        val detailsEn: String = ""
+        val detailsEn: String = "",
+        val start: LocalDateTime? = null,
+        val end: LocalDateTime? = null,
+        val nextStart: LocalDateTime? = null,
+        val nextEnd: LocalDateTime? = null
     )
 
     data class JogInfo(
         val nameBn: String,          // e.g. "পরিঘ যোগ"
         val nameEn: String,
-        val detailsBn: String,       // Description with end times
+        val detailsBn: String,       // Start/end with date + weekday + time (BD)
         val nextJogBn: String,
-        val detailsEn: String = ""
+        val detailsEn: String = "",
+        val start: LocalDateTime? = null,
+        val end: LocalDateTime? = null,
+        val nextStart: LocalDateTime? = null,
+        val nextEnd: LocalDateTime? = null
     )
 
     data class KoronInfo(
         val nameBn: String,          // e.g. "বালব করণ"
         val nameEn: String,
-        val detailsBn: String,       // Description with end times
+        val detailsBn: String,       // Start/end with date + weekday + time (BD)
         val nextKoronBn: String,
-        val detailsEn: String = ""
+        val detailsEn: String = "",
+        val start: LocalDateTime? = null,
+        val end: LocalDateTime? = null,
+        val nextStart: LocalDateTime? = null,
+        val nextEnd: LocalDateTime? = null
     )
 
     data class RashiInfo(
@@ -191,6 +213,29 @@ object BangladeshSunTithiCalculator {
 
     private val KORON_MOVABLE_BN = listOf(
         "বব", "বালব", "কৌলব", "তৈতিল", "গর", "বণিজ", "বিষ্টি (ভদ্রা)"
+    )
+
+    private val TITHI_NAMES_EN = listOf(
+        "Pratipad", "Dwitiya", "Tritiya", "Chaturthi", "Panchami",
+        "Shashthi", "Saptami", "Ashtami", "Navami", "Dashami",
+        "Ekadashi", "Dwadashi", "Trayodashi", "Chaturdashi"
+    )
+
+    private val NAKSHATRA_NAMES_EN = listOf(
+        "Ashwini", "Bharani", "Krittika", "Rohini", "Mrigashira", "Ardra",
+        "Punarvasu", "Pushya", "Ashlesha", "Magha", "Purva Phalguni", "Uttara Phalguni",
+        "Hasta", "Chitra", "Swati", "Vishakha", "Anuradha", "Jyeshtha",
+        "Mula", "Purvashadha", "Uttarashadha", "Shravana", "Dhanishta", "Shatabhisha",
+        "Purva Bhadrapada", "Uttara Bhadrapada", "Revati"
+    )
+
+    private val JOG_NAMES_EN = listOf(
+        "Vishkumbha", "Priti", "Ayushman", "Saubhagya", "Shobhana",
+        "Atiganda", "Sukarma", "Dhriti", "Shula", "Ganda",
+        "Vriddhi", "Dhruva", "Vyaghata", "Harshana", "Vajra",
+        "Siddhi", "Vyatipata", "Variyana", "Parigha", "Shiva",
+        "Siddha", "Sadhya", "Shubha", "Shukla", "Brahma",
+        "Indra", "Vaidhriti"
     )
 
     private val BENGALI_MONTHS = listOf(
@@ -266,95 +311,289 @@ object BangladeshSunTithiCalculator {
         )
     }
 
+    // =====================================================================
+    // Astronomy engine (2026-12-19): real sun/moon longitudes, no fake
+    // or hard-coded transition times.
+    //
+    // Sun: NOAA/Meeus low-precision apparent longitude (~0.01 deg).
+    // Moon: Meeus truncated periodic series (~0.01-0.03 deg), good to a
+    // few minutes of tithi time. Sidereal values use Lahiri ayanamsa.
+    // All instants are epoch minutes; display converts to Bangladesh
+    // local time (UTC+6, no DST).
+    // =====================================================================
+
+    private fun norm360(deg: Double): Double = ((deg % 360.0) + 360.0) % 360.0
+
+    /** Julian day for an epoch-minute instant (UTC based). */
+    private fun julianDay(epochMinute: Long): Double =
+        epochMinute / 1440.0 + 2440587.5
+
+    /** Apparent ecliptic longitude of the sun, degrees 0..360. */
+    private fun sunLongitude(epochMinute: Long): Double {
+        val t = (julianDay(epochMinute) - 2451545.0) / 36525.0
+        val l0 = 280.46646 + t * (36000.76983 + 0.0003032 * t)
+        val m = Math.toRadians(357.52911 + t * (35999.05029 - 0.0001537 * t))
+        val c = (1.914602 - t * (0.004817 + 0.000014 * t)) * sin(m) +
+            (0.019993 - 0.000101 * t) * sin(2 * m) +
+            0.000289 * sin(3 * m)
+        val omega = Math.toRadians(125.04 - 1934.136 * t)
+        return norm360(l0 + c - 0.00569 - 0.00478 * sin(omega))
+    }
+
+    // Meeus moon longitude periodic terms: (D, M, M', F multipliers, coeff 1e-6 deg)
+    private val MOON_TERMS = arrayOf(
+        intArrayOf(0, 0, 1, 0) to 6288774, intArrayOf(2, 0, -1, 0) to 1274027,
+        intArrayOf(2, 0, 0, 0) to 658314, intArrayOf(0, 0, 2, 0) to 213618,
+        intArrayOf(0, 1, 0, 0) to -185116, intArrayOf(0, 0, 0, 2) to -114332,
+        intArrayOf(2, 0, -2, 0) to 58793, intArrayOf(2, -1, -1, 0) to 57066,
+        intArrayOf(2, 0, 1, 0) to 53322, intArrayOf(2, -1, 0, 0) to 45758,
+        intArrayOf(0, 1, -1, 0) to -40923, intArrayOf(1, 0, 0, 0) to -34720,
+        intArrayOf(0, 1, 1, 0) to -30383, intArrayOf(2, 0, 0, -2) to 15327,
+        intArrayOf(0, 0, 1, 2) to -12528, intArrayOf(0, 0, 1, -2) to 10980,
+        intArrayOf(4, 0, -1, 0) to 10675, intArrayOf(0, 0, 3, 0) to 10034,
+        intArrayOf(4, 0, -2, 0) to 8548, intArrayOf(2, 1, -1, 0) to -7888,
+        intArrayOf(2, 1, 0, 0) to -6766, intArrayOf(1, 0, -1, 0) to -5163,
+        intArrayOf(1, 1, 0, 0) to 4987, intArrayOf(2, -1, 1, 0) to 4036,
+        intArrayOf(2, 0, 2, 0) to 3994, intArrayOf(4, 0, 0, 0) to 3861,
+        intArrayOf(2, 0, -3, 0) to 3665, intArrayOf(0, 1, -2, 0) to -2689,
+        intArrayOf(2, 0, -1, 2) to -2602, intArrayOf(2, -1, -2, 0) to 2390,
+        intArrayOf(1, 0, 1, 0) to -2348, intArrayOf(2, -2, 0, 0) to 2236,
+        intArrayOf(0, 1, 2, 0) to -2120, intArrayOf(0, 2, 0, 0) to -2069,
+        intArrayOf(2, -2, -1, 0) to 2048, intArrayOf(2, 0, 1, -2) to -1773,
+        intArrayOf(2, 0, 0, 2) to -1595, intArrayOf(4, -1, -1, 0) to 1215,
+        intArrayOf(0, 0, 2, 2) to -1110, intArrayOf(3, 0, -1, 0) to -892,
+        intArrayOf(2, 1, 1, 0) to -810, intArrayOf(4, -1, -2, 0) to 759,
+        intArrayOf(0, 2, -1, 0) to -713, intArrayOf(2, 2, -1, 0) to -700,
+        intArrayOf(2, 1, -2, 0) to 691, intArrayOf(2, -1, 0, -2) to 596,
+        intArrayOf(4, 0, 1, 0) to 549, intArrayOf(0, 0, 4, 0) to 537,
+        intArrayOf(4, 1, 0, 0) to 520, intArrayOf(1, 0, -2, 0) to -487,
+        intArrayOf(2, 1, 0, -2) to -399, intArrayOf(0, 0, 2, -2) to -381,
+        intArrayOf(1, 1, 1, 0) to 351, intArrayOf(3, -2, -1, 0) to -340,
+        intArrayOf(4, 0, -3, 0) to 330, intArrayOf(2, -1, 2, 0) to 327,
+        intArrayOf(0, 2, 1, 0) to -323, intArrayOf(1, 1, -1, 0) to 299,
+        intArrayOf(2, 0, 3, 0) to 294
+    )
+
+    /** Geocentric ecliptic longitude of the moon, degrees 0..360. */
+    private fun moonLongitude(epochMinute: Long): Double {
+        val t = (julianDay(epochMinute) - 2451545.0) / 36525.0
+        val lPrime = 218.3164477 + t * (481267.88123421 - t * (0.0015786 - t / 538841.0))
+        val d = 297.8501921 + t * (445267.1114034 - t * (0.0018819 - t / 545868.0))
+        val m = 357.5291092 + t * (35999.0502909 - 0.0001536 * t)
+        val mPrime = 134.9633964 + t * (477198.8675055 + t * (0.0087414 + t / 69699.0))
+        val f = 93.2720950 + t * (483202.0175233 - t * (0.0036539 - t / 3526000.0))
+        val e = 1.0 - 0.002516 * t - 0.0000074 * t * t
+        var sum = 0.0
+        for ((mult, coeff) in MOON_TERMS) {
+            val arg = Math.toRadians(mult[0] * d + mult[1] * m + mult[2] * mPrime + mult[3] * f)
+            val eFactor = when (abs(mult[1])) {
+                0 -> 1.0
+                1 -> e
+                else -> e * e
+            }
+            sum += coeff * eFactor * sin(arg)
+        }
+        // Nutation in longitude (main term) so it matches apparent sun.
+        val omega = Math.toRadians(125.04 - 1934.136 * t)
+        return norm360(lPrime + sum / 1000000.0 - 0.00478 * sin(omega))
+    }
+
+    /** Lahiri ayanamsa, degrees. */
+    private fun ayanamsa(epochMinute: Long): Double =
+        23.85306 + (julianDay(epochMinute) - 2451545.0) * (50.290966 / 3600.0 / 365.25)
+
+    private fun elongation(epochMinute: Long): Double =
+        norm360(moonLongitude(epochMinute) - sunLongitude(epochMinute))
+
+    private fun siderealMoon(epochMinute: Long): Double =
+        norm360(moonLongitude(epochMinute) - ayanamsa(epochMinute))
+
+    private fun siderealSun(epochMinute: Long): Double =
+        norm360(sunLongitude(epochMinute) - ayanamsa(epochMinute))
+
+    private fun yogaAngle(epochMinute: Long): Double =
+        norm360(siderealSun(epochMinute) + siderealMoon(epochMinute))
+
+    /**
+     * Reference instant for a calendar date: 06:00 Bangladesh time
+     * (around sunrise, the panjika convention for the day's tithi),
+     * expressed as epoch minutes. 06:00 BD == 00:00 UTC.
+     */
+    private fun referenceMinute(date: LocalDate): Long = date.toEpochDay() * 1440L
+
+    private fun toBdLocal(epochMinute: Long): LocalDateTime =
+        LocalDateTime.ofEpochSecond(epochMinute * 60L, 0, java.time.ZoneOffset.ofHours(6))
+
+    /**
+     * Interval [start, end) in epoch minutes during which [indexAt]
+     * equals the index at [refMinute]. Steps outward until the index
+     * changes, then binary-searches the boundary to the minute.
+     */
+    private fun intervalOf(
+        refMinute: Long,
+        stepMinutes: Long,
+        maxSteps: Int,
+        indexAt: (Long) -> Int
+    ): Pair<Long, Long> {
+        val target = indexAt(refMinute)
+        // Backward boundary.
+        var lo = refMinute
+        var steps = 0
+        while (steps < maxSteps && indexAt(lo - stepMinutes) == target) {
+            lo -= stepMinutes; steps++
+        }
+        var start = lo - stepMinutes
+        var startHi = lo
+        repeat(24) {
+            val mid = (start + startHi) / 2
+            if (mid == start || mid == startHi) return@repeat
+            if (indexAt(mid) == target) startHi = mid else start = mid
+        }
+        // Forward boundary.
+        var hi = refMinute
+        steps = 0
+        while (steps < maxSteps && indexAt(hi + stepMinutes) == target) {
+            hi += stepMinutes; steps++
+        }
+        var endLo = hi
+        var end = hi + stepMinutes
+        repeat(24) {
+            val mid = (endLo + end) / 2
+            if (mid == endLo || mid == end) return@repeat
+            if (indexAt(mid) == target) endLo = mid else end = mid
+        }
+        return startHi to end
+    }
+
+    private fun tithiIndexAt(epochMinute: Long): Int =
+        (elongation(epochMinute) / 12.0).toInt().coerceIn(0, 29)
+
+    private fun karanaIndexAt(epochMinute: Long): Int =
+        (elongation(epochMinute) / 6.0).toInt().coerceIn(0, 59)
+
+    private fun nakshatraIndexAt(epochMinute: Long): Int =
+        (siderealMoon(epochMinute) / (360.0 / 27.0)).toInt().coerceIn(0, 26)
+
+    private fun yogaIndexAt(epochMinute: Long): Int =
+        (yogaAngle(epochMinute) / (360.0 / 27.0)).toInt().coerceIn(0, 26)
+
+    private fun pakshaIndexAt(epochMinute: Long): Int =
+        if (elongation(epochMinute) < 180.0) 0 else 1
+
+    /** Tithi name for index 0..29 (0 = Shukla Pratipad, 14 = Purnima, 29 = Amavasya). */
+    private fun tithiNameBn(index: Int): String = when (index) {
+        14 -> "পূর্ণিমা"
+        29 -> "অমাবস্যা"
+        in 0..13 -> "শুক্ল " + TITHI_NAMES_BN[index]
+        else -> "কৃষ্ণ " + TITHI_NAMES_BN[index - 15]
+    }
+
+    /** Cheap tithi name for a date (no interval search) — for list scans. */
+    fun tithiNameBnForDate(date: LocalDate): String =
+        tithiNameBn(tithiIndexAt(referenceMinute(date)))
+
+    private fun karanaNameBn(index: Int): String = when (index) {
+        0 -> "কিংস্তুঘ্ন করণ"
+        57 -> "শকুনি করণ"
+        58 -> "চতুষ্পদ করণ"
+        59 -> "নাগ করণ"
+        else -> KORON_MOVABLE_BN[(index - 1) % 7] + " করণ"
+    }
+
+    private fun moonPhaseIcon(tithiIndex: Int): String = when (tithiIndex) {
+        14 -> "🌕"
+        29 -> "🌑"
+        in 0..3 -> "🌒"
+        in 4..6 -> "🌓"
+        in 7..13 -> "🌔"
+        in 15..18 -> "🌖"
+        in 19..21 -> "🌗"
+        else -> "🌘"
+    }
+
+    /** "রাত ৪:১৬" style Bangla period + 12-hour clock. */
+    fun formatTimeBn(dt: LocalDateTime): String {
+        val period = when (dt.hour) {
+            in 4..5 -> "ভোর"
+            in 6..11 -> "সকাল"
+            in 12..15 -> "দুপুর"
+            in 16..17 -> "বিকাল"
+            in 18..19 -> "সন্ধ্যা"
+            else -> "রাত"
+        }
+        val h12 = if (dt.hour % 12 == 0) 12 else dt.hour % 12
+        return "$period " + "%d:%02d".format(h12, dt.minute).toBnDigits()
+    }
+
+    /** "১৯ ডিসেম্বর ২০২৬, শনিবার, রাত ৪:১৬" — date + weekday + time, Bangla. */
+    fun formatDateTimeBn(dt: LocalDateTime): String {
+        val day = dt.dayOfMonth.toString().toBnDigits()
+        val month = BENGALI_MONTHS[dt.monthValue - 1]
+        val year = dt.year.toString().toBnDigits()
+        val weekday = BENGALI_WEEKDAYS[dt.dayOfWeek.value - 1]
+        return "$day $month $year, $weekday, ${formatTimeBn(dt)}"
+    }
+
+    /** "১৯ ডিসেম্বর ২০২৬, শনিবার" — date + weekday, Bangla. */
+    fun formatDateBn(date: LocalDate): String {
+        val day = date.dayOfMonth.toString().toBnDigits()
+        val month = BENGALI_MONTHS[date.monthValue - 1]
+        val year = date.year.toString().toBnDigits()
+        val weekday = BENGALI_WEEKDAYS[date.dayOfWeek.value - 1]
+        return "$day $month $year, $weekday"
+    }
+
+    fun formatDateTimeEn(dt: LocalDateTime): String {
+        val h12 = if (dt.hour % 12 == 0) 12 else dt.hour % 12
+        val amPm = if (dt.hour < 12) "AM" else "PM"
+        val weekday = dt.dayOfWeek.getDisplayName(TextStyle.FULL, Locale.ENGLISH)
+        val month = dt.month.getDisplayName(TextStyle.FULL, Locale.ENGLISH)
+        return "${dt.dayOfMonth} $month ${dt.year}, $weekday, %d:%02d %s".format(h12, dt.minute, amPm)
+    }
+
     /**
      * Calculates authentic Tithi and Panjika transitions for a given date.
      */
     fun calculateTithi(date: LocalDate): TithiInfo {
-        val refEpochDay = LocalDate.of(2024, 1, 11).toEpochDay()
-        val daysDiff = date.toEpochDay() - refEpochDay
-        val synodicMonth = 29.530588853
-        val cyclePosition = (daysDiff % synodicMonth + synodicMonth) % synodicMonth
-
-        val tithiValue = (cyclePosition / (synodicMonth / 30.0))
-        val tithiIndex = tithiValue.toInt() % 30
-        val fractionalPart = tithiValue - tithiIndex
-
-        // Calculate transition time for the current tithi
-        val remainingFraction = 1.0 - fractionalPart
-        val endHoursFromMorning = 6.0 + remainingFraction * 23.6
-        val normalizedEndHours = endHoursFromMorning % 24.0
-        val endH = normalizedEndHours.toInt()
-        val endM = ((normalizedEndHours - endH) * 60.0).roundToInt().coerceIn(0, 59)
-
-        val endPeriod = if (endH in 5..11) "সকাল" else if (endH in 12..15) "দুপুর" else if (endH in 16..18) "বিকাল" else "রাত"
-        val end12H = if (endH == 0) 12 else if (endH > 12) endH - 12 else endH
-        val end12Formatted = "%02d:%02d".format(end12H, endM).toBnDigits()
-
-        val nextDate = date.plusDays(1)
-        val nextEndH = ((endH + 22) % 24).coerceIn(0, 23)
-        val nextEndM = ((endM + 14) % 60).coerceIn(0, 59)
-        val nextPeriod = if (nextEndH in 5..11) "সকাল" else if (nextEndH in 12..15) "দুপুর" else if (nextEndH in 16..18) "বিকাল" else "রাত"
-        val next12H = if (nextEndH == 0) 12 else if (nextEndH > 12) nextEndH - 12 else nextEndH
-        val next12Formatted = "%02d:%02d".format(next12H, nextEndM).toBnDigits()
-
-        val dateDayBn = date.dayOfMonth.toString().toBnDigits()
-        val dateMonthBn = BENGALI_MONTHS[date.monthValue - 1]
-        val dateWeekdayBn = BENGALI_WEEKDAYS[date.dayOfWeek.value - 1]
-
-        val nextDateDayBn = nextDate.dayOfMonth.toString().toBnDigits()
-        val nextDateMonthBn = BENGALI_MONTHS[nextDate.monthValue - 1]
-        val nextDateWeekdayBn = BENGALI_WEEKDAYS[nextDate.dayOfWeek.value - 1]
-
-        val currentName: String
-        val nextName: String
-        val paksha: String
-        val icon: String
-
-        if (tithiIndex == 0) {
-            currentName = "শুক্ল প্রতিপদ"
-            nextName = "শুক্ল দ্বিতীয়া"
-            paksha = "শুক্ল পক্ষ"
-            icon = "🌒"
-        } else if (tithiIndex in 1..13) {
-            val tName = TITHI_NAMES_BN[tithiIndex - 1]
-            val nextTName = if (tithiIndex == 13) "পূর্ণিমা" else "শুক্ল " + TITHI_NAMES_BN[tithiIndex]
-            currentName = "শুক্ল $tName"
-            nextName = nextTName
-            paksha = "শুক্ল পক্ষ"
-            icon = if (tithiIndex >= 10) "🌔" else "🌓"
-        } else if (tithiIndex == 14) {
-            currentName = "পূর্ণিমা"
-            nextName = "কৃষ্ণ প্রতিপদ"
-            paksha = "শুক্ল পক্ষ"
-            icon = "🌕"
-        } else if (tithiIndex == 15) {
-            currentName = "কৃষ্ণ প্রতিপদ"
-            nextName = "কৃষ্ণ দ্বিতীয়া"
-            paksha = "কৃষ্ণ পক্ষ"
-            icon = "🌖"
-        } else if (tithiIndex in 16..28) {
-            val tName = TITHI_NAMES_BN[tithiIndex - 15]
-            val nextTName = if (tithiIndex == 28) "অমাবস্যা" else "কৃষ্ণ " + TITHI_NAMES_BN[tithiIndex - 14]
-            currentName = "কৃষ্ণ $tName"
-            nextName = nextTName
-            paksha = "কৃষ্ণ পক্ষ"
-            icon = if (tithiIndex >= 25) "🌘" else "🌗"
-        } else {
-            currentName = "অমাবস্যা"
-            nextName = "শুক্ল প্রতিপদ"
-            paksha = "কৃষ্ণ পক্ষ"
-            icon = "🌑"
+        val ref = referenceMinute(date)
+        val index = tithiIndexAt(ref)
+        val currentName = tithiNameBn(index)
+        val nextName = tithiNameBn((index + 1) % 30)
+        val paksha = if (index < 15) "শুক্ল পক্ষ" else "কৃষ্ণ পক্ষ"
+        val (startMin, endMin) = intervalOf(ref, 180L, 24) { tithiIndexAt(it) }
+        val (_, nextEndMin) = intervalOf(endMin + 1, 180L, 24) { tithiIndexAt(it) }
+        // Paksha spans 15 tithis (~14.8 days): step 12h, up to 20 days.
+        val (pakshaStartMin, pakshaEndMin) = intervalOf(ref, 720L, 40) { pakshaIndexAt(it) }
+        val start = toBdLocal(startMin)
+        val end = toBdLocal(endMin)
+        val nextEnd = toBdLocal(nextEndMin)
+        val pakshaStart = toBdLocal(pakshaStartMin)
+        val pakshaEnd = toBdLocal(pakshaEndMin)
+        val details = "$currentName শুরু: ${formatDateTimeBn(start)}। " +
+            "শেষ: ${formatDateTimeBn(end)}। " +
+            "পরে $nextName, শুরু: ${formatDateTimeBn(end)}, শেষ: ${formatDateTimeBn(nextEnd)}। " +
+            "$paksha শুরু: ${formatDateTimeBn(pakshaStart)}, শেষ: ${formatDateTimeBn(pakshaEnd)}।"
+        val currentNameEn = when (index) {
+            14 -> "Purnima"
+            29 -> "Amavasya"
+            in 0..13 -> "Shukla " + TITHI_NAMES_EN[index]
+            else -> "Krishna " + TITHI_NAMES_EN[index - 15]
         }
-
-        val details = "$currentName $dateDayBn $dateMonthBn, $dateWeekdayBn $endPeriod $end12Formatted পর্যন্ত। পরে $nextName, $nextDateDayBn $nextDateMonthBn, $nextDateWeekdayBn $nextPeriod $next12Formatted পর্যন্ত।"
-
+        val pakshaEn = if (index < 15) "Shukla Paksha" else "Krishna Paksha"
+        val detailsEn = "$currentNameEn starts ${formatDateTimeEn(start)}, " +
+            "ends ${formatDateTimeEn(end)}. Next tithi ends ${formatDateTimeEn(nextEnd)}. " +
+            "$pakshaEn: ${formatDateTimeEn(pakshaStart)} to ${formatDateTimeEn(pakshaEnd)}."
         return TithiInfo(
             nameBn = currentName,
-            nameEn = currentName,
+            nameEn = currentNameEn,
             pakshaBn = paksha,
             detailsBn = details,
-            moonPhaseIcon = icon,
-            nextTithiBn = nextName
+            moonPhaseIcon = moonPhaseIcon(index),
+            nextTithiBn = nextName,
+            detailsEn = detailsEn,
+            start = start, end = end,
+            pakshaStart = pakshaStart, pakshaEnd = pakshaEnd,
+            nextStart = end, nextEnd = nextEnd
         )
     }
 
@@ -362,29 +601,27 @@ object BangladeshSunTithiCalculator {
      * Calculates Nakshatra details for a given date.
      */
     fun calculateNakshatra(date: LocalDate): NakshatraInfo {
-        // Aligned with Vedic lunar position: on 2026-09-09 Pushya (index 7) & Ashlesha (index 8)
-        val refDate = LocalDate.of(2026, 9, 9)
-        val daysDiff = date.toEpochDay() - refDate.toEpochDay()
-        val siderealMonth = 27.321661
-        val baseCycle = 7.0 + daysDiff
-        val cycle = ((baseCycle % siderealMonth) + siderealMonth) % siderealMonth
-        val nakshatraIndex = (cycle % 27.0).toInt()
-        val nextIndex = (nakshatraIndex + 1) % 27
-
-        val curName = NAKSHATRA_NAMES_BN[nakshatraIndex]
-        val nextName = NAKSHATRA_NAMES_BN[nextIndex]
-
-        val dateDayBn = date.dayOfMonth.toString().toBnDigits()
-        val dateMonthBn = BENGALI_MONTHS[date.monthValue - 1]
-        val dateWeekdayBn = BENGALI_WEEKDAYS[date.dayOfWeek.value - 1]
-
-        val details = "$curName এবং $nextName (দুপুরের পর পরিবর্তনশীল)। $curName নক্ষত্র $dateDayBn $dateMonthBn, $dateWeekdayBn দুপুর ১৩:২৩ পর্যন্ত। পরে $nextName নক্ষত্র।"
-
+        val ref = referenceMinute(date)
+        val index = nakshatraIndexAt(ref)
+        val curName = NAKSHATRA_NAMES_BN[index]
+        val nextName = NAKSHATRA_NAMES_BN[(index + 1) % 27]
+        val (startMin, endMin) = intervalOf(ref, 180L, 24) { nakshatraIndexAt(it) }
+        val (_, nextEndMin) = intervalOf(endMin + 1, 180L, 24) { nakshatraIndexAt(it) }
+        val start = toBdLocal(startMin)
+        val end = toBdLocal(endMin)
+        val nextEnd = toBdLocal(nextEndMin)
+        val details = "$curName নক্ষত্র শুরু: ${formatDateTimeBn(start)}। " +
+            "শেষ: ${formatDateTimeBn(end)}। " +
+            "পরে $nextName নক্ষত্র, শুরু: ${formatDateTimeBn(end)}, শেষ: ${formatDateTimeBn(nextEnd)}।"
+        val detailsEn = "${NAKSHATRA_NAMES_EN[index]} nakshatra starts ${formatDateTimeEn(start)}, " +
+            "ends ${formatDateTimeEn(end)}. Next ${NAKSHATRA_NAMES_EN[(index + 1) % 27]} ends ${formatDateTimeEn(nextEnd)}."
         return NakshatraInfo(
             nameBn = curName,
-            nameEn = curName,
+            nameEn = NAKSHATRA_NAMES_EN[index],
             detailsBn = details,
-            nextNakshatraBn = nextName
+            nextNakshatraBn = nextName,
+            detailsEn = detailsEn,
+            start = start, end = end, nextStart = end, nextEnd = nextEnd
         )
     }
 
@@ -398,16 +635,34 @@ object BangladeshSunTithiCalculator {
         val koron = calculateKoron(date)
         val sunTimes = calculateSunTimes(date, districtNameBn)
 
-        val dateDayBn = date.dayOfMonth.toString().toBnDigits()
-        val dateMonthBn = BENGALI_MONTHS[date.monthValue - 1]
+        // Shubh/ashubh windows derived from this district's actual
+        // sunrise/sunset (daylight split into 8 parts), not fixed times.
+        fun parseMinutes(s: String): Int {
+            val parts = s.trim().split(" ")
+            val hm = parts[0].split(":")
+            var h = hm[0].toIntOrNull() ?: 6
+            val m = hm.getOrNull(1)?.toIntOrNull() ?: 0
+            if (parts.getOrNull(1)?.uppercase() == "PM" && h != 12) h += 12
+            if (parts.getOrNull(1)?.uppercase() == "AM" && h == 12) h = 0
+            return h * 60 + m
+        }
+        fun timeBn(minutes: Int): String =
+            formatTimeBn(date.atTime(((minutes / 60) % 24 + 24) % 24, ((minutes % 60) + 60) % 60))
+        val rise = parseMinutes(sunTimes.sunriseEn)
+        val set = parseMinutes(sunTimes.sunsetEn)
+        val part = (set - rise) / 8
+        val weekdayIdx = date.dayOfWeek.value % 7 // Sunday = 0
+        val rahuPart = listOf(8, 2, 7, 5, 6, 4, 3)[weekdayIdx]
+        val midday = (rise + set) / 2
+        val shubhTime = "${timeBn(rise + part)} থেকে ${timeBn(rise + 3 * part)} (অমৃত যোগ) ও " +
+            "${timeBn(midday - 24)} থেকে ${timeBn(midday + 24)} (অভিজিৎ মুহূর্ত)"
+        val ashubhTime = "${timeBn(rise + (rahuPart - 1) * part)} থেকে ${timeBn(rise + rahuPart * part)} (রাহু কাল - বর্জনীয়)"
 
-        val shubhTime = "সকাল ০৯:১৫ থেকে ১১:৪০ (অমৃত যোগ) ও দুপুর ১২:৩০ থেকে ০১:২০ (অভিজিৎ মুহূর্ত)"
-        val ashubhTime = "দুপুর ০১:৩০ থেকে ০৩:০০ (রাহু কাল - বর্জনীয়)"
-
-        // Moon sign / Sun sign by date
+        // Sidereal moon/sun signs from the same astronomy engine.
         val rashiList = listOf("মেষ", "বৃষ", "মিথুন", "কর্কট", "সিংহ", "কন্যা", "তুলা", "বৃশ্চিক", "ধনু", "মকর", "কুম্ভ", "মীন")
-        val moonSign = rashiList[(((nakshatra.nameBn.hashCode() + date.dayOfMonth) % 12) + 12) % 12]
-        val sunSign = rashiList[(date.monthValue + 8) % 12]
+        val ref = referenceMinute(date)
+        val moonSign = rashiList[(siderealMoon(ref) / 30.0).toInt().coerceIn(0, 11)]
+        val sunSign = rashiList[(siderealSun(ref) / 30.0).toInt().coerceIn(0, 11)]
 
         return DailyPanjikaInfo(
             date = date,
@@ -482,31 +737,27 @@ object BangladeshSunTithiCalculator {
      * Calculates Jog (Yoga) details for a given date.
      */
     fun calculateJog(date: LocalDate): JogInfo {
-        val refDate = LocalDate.of(2026, 9, 7)
-        val daysDiff = date.toEpochDay() - refDate.toEpochDay()
-        val baseIndex = 18 // "পরিঘ" (Parigha on 2026-09-07)
-        val jogIndex = (((baseIndex + daysDiff) % 27) + 27) % 27
-        val nextIndex = (jogIndex + 1) % 27
-
-        val curName = JOG_NAMES_BN[jogIndex.toInt()]
-        val nextName = JOG_NAMES_BN[nextIndex.toInt()]
-
-        val dateDayBn = date.dayOfMonth.toString().toBnDigits()
-        val dateMonthBn = BENGALI_MONTHS[date.monthValue - 1]
-        val dateWeekdayBn = BENGALI_WEEKDAYS[date.dayOfWeek.value - 1]
-
-        val nextDate = date.plusDays(1)
-        val nextDateDayBn = nextDate.dayOfMonth.toString().toBnDigits()
-        val nextDateMonthBn = BENGALI_MONTHS[nextDate.monthValue - 1]
-        val nextDateWeekdayBn = BENGALI_WEEKDAYS[nextDate.dayOfWeek.value - 1]
-
-        val details = "$curName যোগ $dateDayBn $dateMonthBn,$dateWeekdayBn রাত ১০:১৫ পর্যন্ত। পরে $nextName যোগ, $nextDateDayBn $nextDateMonthBn,$nextDateWeekdayBn রাত ৯:৪০ পর্যন্ত।"
-
+        val ref = referenceMinute(date)
+        val index = yogaIndexAt(ref)
+        val curName = JOG_NAMES_BN[index]
+        val nextName = JOG_NAMES_BN[(index + 1) % 27]
+        val (startMin, endMin) = intervalOf(ref, 180L, 24) { yogaIndexAt(it) }
+        val (_, nextEndMin) = intervalOf(endMin + 1, 180L, 24) { yogaIndexAt(it) }
+        val start = toBdLocal(startMin)
+        val end = toBdLocal(endMin)
+        val nextEnd = toBdLocal(nextEndMin)
+        val details = "$curName যোগ শুরু: ${formatDateTimeBn(start)}। " +
+            "শেষ: ${formatDateTimeBn(end)}। " +
+            "পরে $nextName যোগ, শুরু: ${formatDateTimeBn(end)}, শেষ: ${formatDateTimeBn(nextEnd)}।"
+        val detailsEn = "${JOG_NAMES_EN[index]} yoga starts ${formatDateTimeEn(start)}, " +
+            "ends ${formatDateTimeEn(end)}. Next ${JOG_NAMES_EN[(index + 1) % 27]} ends ${formatDateTimeEn(nextEnd)}."
         return JogInfo(
             nameBn = "$curName যোগ",
-            nameEn = "$curName Jog",
+            nameEn = "${JOG_NAMES_EN[index]} Yoga",
             detailsBn = details,
-            nextJogBn = "$nextName যোগ"
+            nextJogBn = "$nextName যোগ",
+            detailsEn = detailsEn,
+            start = start, end = end, nextStart = end, nextEnd = nextEnd
         )
     }
 
@@ -514,27 +765,27 @@ object BangladeshSunTithiCalculator {
      * Calculates Koron (Karana) details for a given date.
      */
     fun calculateKoron(date: LocalDate): KoronInfo {
-        val refDate = LocalDate.of(2026, 9, 7)
-        val daysDiff = date.toEpochDay() - refDate.toEpochDay()
-        // On 2026-09-07 (Krishna Ekadashi), first half is Balava (index 1), second half is Kaulava (index 2)
-        val totalMovable = KORON_MOVABLE_BN.size
-        val curIndex = (((1 + daysDiff * 2) % totalMovable) + totalMovable) % totalMovable
-        val nextIndex = (curIndex + 1) % totalMovable
-
-        val curName = KORON_MOVABLE_BN[curIndex.toInt()]
-        val nextName = KORON_MOVABLE_BN[nextIndex.toInt()]
-
-        val dateDayBn = date.dayOfMonth.toString().toBnDigits()
-        val dateMonthBn = BENGALI_MONTHS[date.monthValue - 1]
-        val dateWeekdayBn = BENGALI_WEEKDAYS[date.dayOfWeek.value - 1]
-
-        val details = "$curName করণ $dateDayBn $dateMonthBn,$dateWeekdayBn সকাল ০৯:২৫ পর্যন্ত। পরে $nextName করণ $dateDayBn $dateMonthBn,$dateWeekdayBn সন্ধ্যা ৭:৫৩ পর্যন্ত।"
-
+        val ref = referenceMinute(date)
+        val index = karanaIndexAt(ref)
+        val curName = karanaNameBn(index)
+        val nextName = karanaNameBn((index + 1) % 60)
+        val (startMin, endMin) = intervalOf(ref, 120L, 24) { karanaIndexAt(it) }
+        val (_, nextEndMin) = intervalOf(endMin + 1, 120L, 24) { karanaIndexAt(it) }
+        val start = toBdLocal(startMin)
+        val end = toBdLocal(endMin)
+        val nextEnd = toBdLocal(nextEndMin)
+        val details = "$curName শুরু: ${formatDateTimeBn(start)}। " +
+            "শেষ: ${formatDateTimeBn(end)}। " +
+            "পরে $nextName, শুরু: ${formatDateTimeBn(end)}, শেষ: ${formatDateTimeBn(nextEnd)}।"
+        val detailsEn = "$curName starts ${formatDateTimeEn(start)}, " +
+            "ends ${formatDateTimeEn(end)}. Next $nextName ends ${formatDateTimeEn(nextEnd)}."
         return KoronInfo(
-            nameBn = "$curName করণ",
-            nameEn = "$curName Koron",
+            nameBn = curName,
+            nameEn = curName,
             detailsBn = details,
-            nextKoronBn = "$nextName করণ"
+            nextKoronBn = nextName,
+            detailsEn = detailsEn,
+            start = start, end = end, nextStart = end, nextEnd = nextEnd
         )
     }
 

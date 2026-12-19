@@ -93,7 +93,7 @@ fun InterfaithHeroCountdownArc(
 
             // Track arc: True half circle (180 to 360 deg)
             drawArc(
-                color = if (colors.isDark) Palette.OnPrimary.copy(alpha = 0.08f) else primaryColor.copy(alpha = 0.10f),
+                color = if (colors.isDark) colors.textPrimary.copy(alpha = 0.08f) else primaryColor.copy(alpha = 0.10f),
                 startAngle = 180f,
                 sweepAngle = 180f,
                 useCenter = false,
@@ -383,7 +383,7 @@ fun InterfaithTimetableCard(
                                     Icon(
                                         imageVector = Icons.Default.Check,
                                         contentDescription = null,
-                                        tint = Palette.OnPrimary,
+                                        tint = colors.onPrimary,
                                         modifier = Modifier.size(12.dp)
                                     )
                                 }
@@ -485,7 +485,7 @@ fun HinduPujaTimesView(
     modifier: Modifier = Modifier
 ) {
     val colors = rememberAppColors()
-    val accentColor = Palette.LightRedAccent
+    val accentColor = colors.primary
     val accentGradient = colors.headerGradientColors // thin red gradient
 
     Column(
@@ -565,11 +565,11 @@ fun HinduPujaTimesView(
             card1Icon = "🧘‍♂️",
             card1Title = "ব্রাহ্মমুহূর্ত",
             card1Time = brahmaItem?.timeRangeBn?.split("-")?.firstOrNull()?.trim() ?: "ভোর ০৪:৩০",
-            card1Color = if (colors.isDark) Palette.ErrorDarkOnContainer else Palette.LightRedAccent,
+            card1Color = colors.primary,
             card2Icon = "🔔",
             card2Title = "সন্ধ্যা আরতি",
             card2Time = sandhyaItem?.timeRangeBn?.split("-")?.firstOrNull()?.trim() ?: "সন্ধ্যা ০৫:৪৫",
-            card2Color = if (colors.isDark) Palette.LightRedAccent else Palette.LightRedAccent
+            card2Color = colors.primary
         )
 
         // 4. MAIN PUJA TIMETABLE (Unified single-card like 5-waqt list)
@@ -632,7 +632,7 @@ fun BuddhistTimetableView(
     modifier: Modifier = Modifier
 ) {
     val colors = rememberAppColors()
-    val accentColor = Palette.LightRedAccent
+    val accentColor = colors.primary
     val accentGradient = colors.headerGradientColors // thin red gradient
 
     Column(
@@ -712,11 +712,11 @@ fun BuddhistTimetableView(
             card1Icon = "☸️",
             card1Title = "প্রাতঃ বন্দনা",
             card1Time = morningItem?.timeRangeBn?.split("-")?.firstOrNull()?.trim() ?: "সকাল ০৫:৩০",
-            card1Color = if (colors.isDark) Palette.PaleRed else Palette.LightRedAccent,
+            card1Color = colors.primary,
             card2Icon = "🕯️",
             card2Title = "সায়ং বন্দনা",
             card2Time = eveningItem?.timeRangeBn?.split("-")?.firstOrNull()?.trim() ?: "সন্ধ্যা ০৬:১৫",
-            card2Color = if (colors.isDark) Palette.LightRedAccent else Palette.LightRedAccent
+            card2Color = colors.primary
         )
 
         // 4. MAIN BUDDHIST TIMETABLE
@@ -773,7 +773,7 @@ fun ChristianPrayerTimesView(
     modifier: Modifier = Modifier
 ) {
     val colors = rememberAppColors()
-    val accentColor = Palette.RedAccent
+    val accentColor = colors.primary
     val accentGradient = colors.headerGradientColors // thin red gradient
 
     Column(
@@ -853,11 +853,11 @@ fun ChristianPrayerTimesView(
             card1Icon = "☀️",
             card1Title = "প্রাতঃকালীন প্রার্থনা",
             card1Time = laudsItem?.timeRangeBn?.split("-")?.firstOrNull()?.trim() ?: "সকাল ০৬:০০",
-            card1Color = if (colors.isDark) Palette.Red300 else Palette.RedAccent,
+            card1Color = colors.primary,
             card2Icon = "🕯️",
             card2Title = "সায়াহ্নিক উপাসনা",
             card2Time = vespersItem?.timeRangeBn?.split("-")?.firstOrNull()?.trim() ?: "সন্ধ্যা ০৬:০০",
-            card2Color = if (colors.isDark) Palette.RedHighlight else Palette.RedAccent
+            card2Color = colors.primary
         )
 
         // 4. MAIN CHRISTIAN TIMETABLE
@@ -914,7 +914,7 @@ fun JewishPrayerTimesView(
     modifier: Modifier = Modifier
 ) {
     val colors = rememberAppColors()
-    val accentColor = Palette.RedAccent
+    val accentColor = colors.primary
     val accentGradient = colors.headerGradientColors // thin red gradient
 
     Column(
@@ -924,7 +924,7 @@ fun JewishPrayerTimesView(
         // 1. Top Spiritual Status Card
         Surface(
             shape = RoundedCornerShape(16.dp),
-            color = if (colors.isDark) Palette.Red900.copy(alpha = 0.35f) else Palette.Neutral50,
+            color = colors.cardBg,
             border = BorderStroke(1.dp, accentColor.copy(alpha = 0.35f)),
             modifier = Modifier.fillMaxWidth().testTag("jewish_status_card")
         ) {
@@ -994,11 +994,11 @@ fun JewishPrayerTimesView(
             card1Icon = "✡️",
             card1Title = "শাখারিত (সকাল)",
             card1Time = shacharitItem?.timeRangeBn?.split("-")?.firstOrNull()?.trim() ?: "সকাল ০৬:০০",
-            card1Color = if (colors.isDark) Palette.RedHighlightSoft else Palette.Red800,
+            card1Color = colors.primary,
             card2Icon = "🕯️",
             card2Title = "মারিভ (রাত)",
             card2Time = maarivItem?.timeRangeBn?.split("-")?.firstOrNull()?.trim() ?: "সন্ধ্যা ০৬:৩০",
-            card2Color = if (colors.isDark) Palette.RedHighlight else Palette.RedAccent
+            card2Color = colors.primary
         )
 
         // 4. MAIN JEWISH TIMETABLE
@@ -1055,7 +1055,7 @@ fun OtherSpiritualView(
     modifier: Modifier = Modifier
 ) {
     val colors = rememberAppColors()
-    val accentColor = Palette.RedAccent
+    val accentColor = colors.primary
     val accentGradient = colors.headerGradientColors // thin red gradient
 
     val todayDate = liveDateTime.toLocalDate()
@@ -1070,7 +1070,7 @@ fun OtherSpiritualView(
         // 1. Top Spiritual Status Card
         Surface(
             shape = RoundedCornerShape(16.dp),
-            color = if (colors.isDark) Palette.Red900.copy(alpha = 0.35f) else Palette.Neutral50,
+            color = colors.cardBg,
             border = BorderStroke(1.dp, accentColor.copy(alpha = 0.35f)),
             modifier = Modifier.fillMaxWidth().testTag("other_spiritual_status_card")
         ) {
@@ -1134,11 +1134,11 @@ fun OtherSpiritualView(
             card1Icon = "🧘",
             card1Title = "প্রভাতী ধ্যান",
             card1Time = morningItem?.timeRangeBn?.split("-")?.firstOrNull()?.trim() ?: "ভোর ০৫:৩০",
-            card1Color = if (colors.isDark) Palette.Red300 else Palette.Red600,
+            card1Color = colors.primary,
             card2Icon = "🌅",
             card2Title = "সায়াহ্ন প্রশান্তি",
             card2Time = eveningItem?.timeRangeBn?.split("-")?.firstOrNull()?.trim() ?: "বিকাল ০৫:১৫",
-            card2Color = if (colors.isDark) Palette.Red400 else Palette.RedAccent
+            card2Color = colors.primary
         )
 
         // 4. MAIN TIMETABLE

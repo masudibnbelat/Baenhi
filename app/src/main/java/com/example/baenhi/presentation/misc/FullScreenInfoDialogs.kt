@@ -37,7 +37,6 @@ import com.example.baenhi.domain.calendar.BangladeshSunTithiCalculator
 import com.example.baenhi.presentation.common.BottomSheetDialog
 import com.example.baenhi.presentation.common.ModalHeader
 import com.example.baenhi.ui.theme.Palette
-import com.example.baenhi.presentation.common.ModalBackHandler
 import com.example.baenhi.presentation.common.DistrictPicker
 import androidx.compose.ui.platform.LocalContext
 import kotlinx.coroutines.launch
@@ -172,7 +171,7 @@ fun FullScreenTideDialog(
         properties = DialogProperties(usePlatformDefaultWidth = false),
         heightFraction = 1f
     ) {
-        ModalBackHandler(onDismiss)
+        // BottomSheetDialog's own BackHandler handles system back (animated).
         Surface(
             modifier = Modifier
                 .fillMaxWidth()
@@ -231,10 +230,11 @@ fun FullScreenTideDialog(
                                 FilterChip(
                                     selected = isSelected,
                                     onClick = { selectedIndex = index },
+                                    modifier = Modifier.heightIn(min = 48.dp),
                                     label = { Text(item.locationNameBn, fontSize = 13.sp) },
                                     colors = FilterChipDefaults.filterChipColors(
-                                        selectedContainerColor = Palette.Red800,
-                                        selectedLabelColor = Palette.OnPrimary
+                                        selectedContainerColor = colors.primary,
+                                        selectedLabelColor = colors.onPrimary
                                     )
                                 )
                             }
@@ -246,7 +246,7 @@ fun FullScreenTideDialog(
                         Card(
                             shape = RoundedCornerShape(16.dp),
                             colors = CardDefaults.cardColors(containerColor = colors.cardBg),
-                            border = BorderStroke(1.dp, if (isDark) Palette.Red400.copy(alpha = 0.4f) else colors.divider),
+                            border = BorderStroke(1.dp, if (isDark) colors.primary.copy(alpha = 0.4f) else colors.divider),
                             modifier = Modifier.fillMaxWidth()
                         ) {
                             Column(modifier = Modifier.padding(16.dp)) {
@@ -284,7 +284,7 @@ fun FullScreenTideDialog(
                                     text = currentTide.tidePhaseBn,
                                     fontSize = 13.5.sp,
                                     fontWeight = FontWeight.SemiBold,
-                                    color = Palette.RedAccent
+                                    color = colors.primary
                                 )
                                 Spacer(modifier = Modifier.height(14.dp))
 
@@ -431,8 +431,8 @@ private fun TideStageBox(
 
     Surface(
         shape = RoundedCornerShape(12.dp),
-        color = if (isHighTide) Palette.RedAccent.copy(alpha = 0.12f) else Palette.LightRedAccent.copy(alpha = 0.12f),
-        border = BorderStroke(1.dp, if (isHighTide) Palette.RedAccent.copy(alpha = 0.3f) else Palette.LightRedAccent.copy(alpha = 0.3f)),
+        color = colors.primary.copy(alpha = 0.12f),
+        border = BorderStroke(1.dp, colors.primary.copy(alpha = 0.3f)),
         modifier = modifier
     ) {
         Column(
@@ -443,7 +443,7 @@ private fun TideStageBox(
                 text = stageName,
                 fontSize = 11.5.sp,
                 fontWeight = FontWeight.SemiBold,
-                color = if (isHighTide) Palette.RedAccent else Palette.LightRedAccent,
+                color = colors.primary,
                 maxLines = 1
             )
             Text(
@@ -562,7 +562,7 @@ fun FullScreenEclipseDialog(
         properties = DialogProperties(usePlatformDefaultWidth = false),
         heightFraction = 1f
     ) {
-        ModalBackHandler(onDismiss)
+        // BottomSheetDialog's own BackHandler handles system back (animated).
         Surface(
             modifier = Modifier
                 .fillMaxWidth()
@@ -629,7 +629,7 @@ fun FullScreenEclipseDialog(
                                     text = "তারিখ: ${eclipse.dateBn}",
                                     fontSize = 13.5.sp,
                                     fontWeight = FontWeight.Medium,
-                                    color = if (isDark) Palette.RedHighlightSoft else Palette.RedAccent
+                                    color = colors.primary
                                 )
                                 Text(
                                     text = "ধরন: ${eclipse.typeBn}",
@@ -664,7 +664,7 @@ fun FullScreenEclipseDialog(
                                 Spacer(modifier = Modifier.height(10.dp))
                                 Surface(
                                     shape = RoundedCornerShape(10.dp),
-                                    color = if (isDark) Palette.DarkSurface300 else Palette.Neutral100,
+                                    color = colors.headerBg,
                                     modifier = Modifier.fillMaxWidth()
                                 ) {
                                     Text(
@@ -761,14 +761,10 @@ fun FullScreenIftarDialog(
             com.example.baenhi.data.repository.AppRepository(context).setDistrict(district)
         }
     }
-    if (showDistrictPicker) {
-        DistrictPicker(
-            selected = selectedDistrict,
-            bn = isBn,
-            onDismiss = { showDistrictPicker = false },
-            onSelect = { selectDistrict(it); showDistrictPicker = false }
-        )
-    }
+    // DistrictPicker is composed AFTER the BottomSheetDialog below (end of
+    // this function), never before it: BackHandler dispatch is LIFO, so a
+    // picker composed first would register its handler before the parent
+    // sheet's and system back would close Iftar instead of the picker.
 
     val todayCalc = remember(selectedDistrict, now) {
         PrayerTimesCalculator.calculate(selectedDistrict, now)
@@ -816,7 +812,7 @@ fun FullScreenIftarDialog(
         properties = DialogProperties(usePlatformDefaultWidth = false),
         heightFraction = 1f
     ) {
-        ModalBackHandler(onDismiss)
+        // BottomSheetDialog's own BackHandler handles system back (animated).
         Surface(
             modifier = Modifier
                 .fillMaxWidth()
@@ -852,10 +848,11 @@ fun FullScreenIftarDialog(
                             FilterChip(
                                 selected = false,
                                 onClick = { showDistrictPicker = true },
+                                modifier = Modifier.heightIn(min = 48.dp),
                                 label = { Text(if (isBn) "🔍 সব জেলা" else "🔍 All districts", fontSize = 12.sp, fontWeight = FontWeight.Bold) },
                                 colors = FilterChipDefaults.filterChipColors(
-                                    selectedContainerColor = Palette.Red800,
-                                    selectedLabelColor = Palette.OnPrimary
+                                    selectedContainerColor = colors.primary,
+                                    selectedLabelColor = colors.onPrimary
                                 )
                             )
                             // All 64 districts of Bangladesh.
@@ -865,10 +862,11 @@ fun FullScreenIftarDialog(
                                 FilterChip(
                                     selected = isSel,
                                     onClick = { selectDistrict(district.nameBn) },
+                                    modifier = Modifier.heightIn(min = 48.dp),
                                     label = { Text(dist, fontSize = 12.sp) },
                                     colors = FilterChipDefaults.filterChipColors(
-                                        selectedContainerColor = Palette.Red800,
-                                        selectedLabelColor = Palette.OnPrimary
+                                        selectedContainerColor = colors.primary,
+                                        selectedLabelColor = colors.onPrimary
                                     )
                                 )
                             }
@@ -927,7 +925,7 @@ fun FullScreenIftarDialog(
                                     // Sehri Card
                                     Surface(
                                         shape = RoundedCornerShape(12.dp),
-                                        color = if (isDark) Palette.Red900 else Palette.PaleRedLight,
+                                        color = colors.primaryPillBg,
                                         modifier = Modifier.weight(1f)
                                     ) {
                                         Column(
@@ -938,19 +936,19 @@ fun FullScreenIftarDialog(
                                                 text = if (isBn) "সেহরি শেষ সময়" else "Sehri ends",
                                                 fontSize = 12.sp,
                                                 fontWeight = FontWeight.SemiBold,
-                                                color = if (isDark) Palette.Red300 else Palette.Red600
+                                                color = colors.primary
                                             )
                                             Spacer(modifier = Modifier.height(4.dp))
                                             Text(
                                                 text = todayCalc.sehriTimeBn,
                                                 fontSize = 20.sp,
                                                 fontWeight = FontWeight.ExtraBold,
-                                                color = if (isDark) Palette.OnPrimary else Palette.Red900
+                                                color = colors.textPrimary
                                             )
                                             Text(
                                                 text = "ফজর: ${todayCalc.prayerList.firstOrNull { it.nameEn == "Fajr" }?.startTimeStr ?: "০৪:২৫"}",
                                                 fontSize = 11.sp,
-                                                color = if (isDark) Palette.Red300 else Palette.Red600
+                                                color = colors.primary
                                             )
                                         }
                                     }
@@ -958,7 +956,7 @@ fun FullScreenIftarDialog(
                                     // Iftar Card
                                     Surface(
                                         shape = RoundedCornerShape(12.dp),
-                                        color = if (isDark) Palette.DeepRedButton else Palette.PaleRedLight,
+                                        color = colors.accentPale,
                                         modifier = Modifier.weight(1f)
                                     ) {
                                         Column(
@@ -969,19 +967,19 @@ fun FullScreenIftarDialog(
                                                 text = if (isBn) "ইফতার ও মাগরিব" else "Iftar & Maghrib",
                                                 fontSize = 12.sp,
                                                 fontWeight = FontWeight.SemiBold,
-                                                color = if (isDark) Palette.PaleRed else Palette.LightRedAccent
+                                                color = colors.primary
                                             )
                                             Spacer(modifier = Modifier.height(4.dp))
                                             Text(
                                                 text = todayCalc.iftarTimeBn,
                                                 fontSize = 20.sp,
                                                 fontWeight = FontWeight.ExtraBold,
-                                                color = if (isDark) Palette.OnPrimary else Palette.Red800
+                                                color = colors.textPrimary
                                             )
                                             Text(
                                                 text = "সূর্যাস্ত: ${todayCalc.sunsetTimeBn}",
                                                 fontSize = 11.sp,
-                                                color = if (isDark) Palette.PaleRed else Palette.LightRedAccent
+                                                color = colors.primary
                                             )
                                         }
                                     }
@@ -1180,5 +1178,16 @@ fun FullScreenIftarDialog(
 
             }
         }
+    }
+
+    // Nested sub-dialog LAST so its BackHandler registers after the parent
+    // sheet's and system back closes the picker first, then Iftar.
+    if (showDistrictPicker) {
+        DistrictPicker(
+            selected = selectedDistrict,
+            bn = isBn,
+            onDismiss = { showDistrictPicker = false },
+            onSelect = { selectDistrict(it); showDistrictPicker = false }
+        )
     }
 }

@@ -2,7 +2,6 @@ package com.example.baenhi.presentation.navigation
 
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -10,7 +9,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -26,9 +24,9 @@ import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.outlined.Build
 import androidx.compose.material.icons.outlined.Home
 import androidx.compose.material.icons.outlined.Settings
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -38,16 +36,15 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.example.baenhi.R
 import com.example.baenhi.data.datastore.LocalUserSettings
 import com.example.baenhi.presentation.common.AppMotion
@@ -63,14 +60,24 @@ enum class BottomTabType {
 }
 
 /**
- * Floating Material 3 bottom navigation (v2.5 redesign).
+ * Bottom-anchored Material 3 bottom navigation.
  *
- * - A rounded pill that floats above the content with a soft shadow,
- *   capped in width and centred on tablets.
- * - The selected tab gets an animated pill indicator; its icon pops with a
- *   spring and the label turns bold — all colours from theme tokens.
- * - Real tab semantics (role + selected) for accessibility services.
- * - Honors the user's haptic-feedback preference.
+ * - The background fills the full width and extends to the very bottom
+ *   edge of the screen, including the navigation-bar / gesture area
+ *   (the inset padding lives inside the surface, so the icons sit above
+ *   the gesture bar while the colour fills behind it). Only the top
+ *   corners are rounded.
+ * - On tablets / foldables the background still fills the width, but the
+ *   tab row itself is width-capped and centred so the tabs do not stretch
+ *   absurdly far apart. On short screens (landscape phones) the bar is a
+ *   little shorter so it does not eat the content.
+ * - The prayer tab icon is always the mosque logo, whatever religion is
+ *   selected at the top of the prayer screen — the selector only changes
+ *   that screen, never the navbar.
+ * - The selected tab gets an animated pill indicator and its icon pops
+ *   with a spring — all colours from theme tokens. Real tab semantics
+ *   (role + selected + label) for accessibility services, and the user's
+ *   haptic-feedback preference is honoured.
  */
 @Composable
 fun BanglaCalendarBottomBar(
@@ -82,30 +89,36 @@ fun BanglaCalendarBottomBar(
     val userSettings = LocalUserSettings.current
     val isBn = userSettings.appLanguage != "en"
     val haptic = LocalHapticFeedback.current
+    // Short screens (landscape phones) get a slightly shorter bar.
+    val barHeight = if (LocalConfiguration.current.screenHeightDp < 480) 56.dp else 68.dp
 
-    Box(
+    Surface(
+        color = colors.bottomBarBg,
+        shape = RoundedCornerShape(topStart = 20.dp, topEnd = 20.dp),
+        shadowElevation = 8.dp,
+        tonalElevation = 0.dp,
         modifier = modifier
             .fillMaxWidth()
-            .navigationBarsPadding()
-            .padding(horizontal = 14.dp, vertical = 10.dp),
-        contentAlignment = Alignment.Center
+            .testTag("bottom_nav_bar")
     ) {
-        Surface(
-            color = colors.bottomBarBg,
-            shape = RoundedCornerShape(18.dp),
-            shadowElevation = 6.dp,
-            tonalElevation = 0.dp,
-            border = BorderStroke(0.5.dp, colors.divider),
+        Column(
             modifier = Modifier
-                .widthIn(max = 560.dp)
                 .fillMaxWidth()
-                .testTag("bottom_nav_bar")
+                // Inside the surface: the background fills the gesture /
+                // navigation-bar area, the tabs stay above it.
+                .navigationBarsPadding()
         ) {
+            HorizontalDivider(color = colors.divider, thickness = 0.5.dp)
+            Box(
+                modifier = Modifier.fillMaxWidth(),
+                contentAlignment = Alignment.Center
+            ) {
             Row(
                 modifier = Modifier
+                    .widthIn(max = 640.dp)
                     .fillMaxWidth()
-                    .height(56.dp)
-                    .padding(horizontal = 6.dp, vertical = 6.dp),
+                    .height(barHeight)
+                    .padding(horizontal = 8.dp, vertical = 6.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 BottomTabType.entries.forEach { tab ->
@@ -114,12 +127,9 @@ fun BanglaCalendarBottomBar(
                         BottomTabType.SETTINGS -> if (isBn) "সেটিংস" else "Settings"
                         BottomTabType.MISC -> if (isBn) "টুলস" else "Tools"
                         BottomTabType.HOME -> if (isBn) "হোম" else "Home"
-                        BottomTabType.PRAYER -> when (userSettings.selectedReligion.lowercase()) {
-                            "hinduism" -> if (isBn) "পূজা" else "Puja"
-                            "buddhism" -> if (isBn) "উপাসনা" else "Worship"
-                            "christianity", "judaism" -> if (isBn) "প্রার্থনা" else "Prayer"
-                            else -> if (isBn) "নামাজ" else "Prayer"
-                        }
+                        // Fixed label: the navbar never follows the
+                        // religion selector on the prayer screen.
+                        BottomTabType.PRAYER -> if (isBn) "নামাজ" else "Prayer"
                         BottomTabType.BANGLA -> if (isBn) "ক্যালেন্ডার" else "Calendar"
                     }
 
@@ -143,7 +153,10 @@ fun BanglaCalendarBottomBar(
                             .weight(1f)
                             .fillMaxHeight()
                             .testTag("nav_item_${tab.name.lowercase()}")
-                            .semantics { selected = isSelected }
+                            .semantics {
+                                selected = isSelected
+                                contentDescription = label
+                            }
                             .clip(RoundedCornerShape(14.dp))
                             // Whole tab area (icon + label) gets the bg,
                             // not just the icon (2026-12-18).
@@ -165,7 +178,7 @@ fun BanglaCalendarBottomBar(
                         Box(
                             Modifier
                                 .fillMaxWidth()
-                                .height(30.dp),
+                                .height(36.dp),
                             contentAlignment = Alignment.Center
                         ) {
                             Box(
@@ -174,54 +187,51 @@ fun BanglaCalendarBottomBar(
                                     scaleY = iconScale
                                 }
                             ) {
-                                TabIcon(tab, isSelected, tint, userSettings.selectedReligion)
+                                TabIcon(tab, isSelected, tint)
                             }
                         }
                     }
                 }
+            }
             }
         }
     }
 }
 
 @Composable
-private fun TabIcon(tab: BottomTabType, isSelected: Boolean, tint: Color, religion: String) {
+private fun TabIcon(tab: BottomTabType, isSelected: Boolean, tint: Color) {
     when (tab) {
         BottomTabType.HOME -> Icon(
             imageVector = if (isSelected) Icons.Filled.Home else Icons.Outlined.Home,
             contentDescription = null,
             tint = tint,
-            modifier = Modifier.size(26.dp)
+            modifier = Modifier.size(28.dp)
         )
         BottomTabType.SETTINGS -> Icon(
             imageVector = if (isSelected) Icons.Filled.Settings else Icons.Outlined.Settings,
             contentDescription = null,
             tint = tint,
-            modifier = Modifier.size(25.dp)
+            modifier = Modifier.size(27.dp)
         )
         BottomTabType.MISC -> Icon(
             imageVector = if (isSelected) Icons.Filled.Build else Icons.Outlined.Build,
             contentDescription = null,
             tint = tint,
-            modifier = Modifier.size(24.dp)
+            modifier = Modifier.size(26.dp)
         )
-        BottomTabType.PRAYER -> when (religion.lowercase()) {
-            "hinduism" -> Text("🕉️", fontSize = 17.sp)
-            "buddhism" -> Text("☸️", fontSize = 17.sp)
-            "christianity" -> Text("✝️", fontSize = 17.sp)
-            "judaism" -> Text("✡️", fontSize = 17.sp)
-            else -> Icon(
-                painter = painterResource(id = R.drawable.ic_mosque),
-                contentDescription = null,
-                tint = tint,
-                modifier = Modifier.size(25.dp)
-            )
-        }
+        // Always the mosque logo, regardless of the religion selected
+        // on the prayer screen.
+        BottomTabType.PRAYER -> Icon(
+            painter = painterResource(id = R.drawable.ic_mosque),
+            contentDescription = null,
+            tint = tint,
+            modifier = Modifier.size(27.dp)
+        )
         BottomTabType.BANGLA -> Icon(
             painter = painterResource(id = R.drawable.ic_calendar),
             contentDescription = null,
             tint = tint,
-            modifier = Modifier.size(24.dp)
+            modifier = Modifier.size(26.dp)
         )
     }
 }

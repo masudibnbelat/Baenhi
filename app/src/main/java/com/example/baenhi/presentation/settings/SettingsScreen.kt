@@ -5,7 +5,6 @@ import android.content.Intent
 import android.net.Uri
 import android.widget.Toast
 import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -71,8 +70,6 @@ import com.example.baenhi.presentation.common.DistrictPicker
 import com.example.baenhi.presentation.update.UpdateStatusBadge
 import com.example.baenhi.presentation.update.UpdateViewModel
 import com.example.baenhi.ui.theme.AppShape
-import com.example.baenhi.ui.theme.LightRedAppColors
-import com.example.baenhi.ui.theme.Palette
 import com.example.baenhi.ui.theme.rememberAppColors
 import com.example.baenhi.ui.theme.rememberAppDimens
 import com.example.baenhi.widget.CalendarAppWidgetProvider
@@ -114,10 +111,10 @@ fun SettingsScreen(
     var showLogoDialog by remember { mutableStateOf(false) }
 
     val switchColors = SwitchDefaults.colors(
-        checkedThumbColor = Palette.OnPrimary,
+        checkedThumbColor = colors.onPrimary,
         checkedTrackColor = colors.primary,
-        uncheckedThumbColor = Palette.OnPrimary,
-        uncheckedTrackColor = if (colors.isDark) Palette.DarkSurface400 else Palette.Neutral200,
+        uncheckedThumbColor = colors.textPrimary,
+        uncheckedTrackColor = colors.border,
         uncheckedBorderColor = Color.Transparent
     )
 
@@ -275,12 +272,20 @@ fun SettingsScreen(
                 }
             }
 
-            // --- Appearance: light red / dark red only ---
+            // --- Appearance: light/dark toggle + theme colour ---
             SectionLabel(if (isBn) "চেহারা" else "Appearance")
             AppearancePicker(
                 themeMode = settings.themeMode,
+                themeAccent = settings.themeAccent,
                 isBn = isBn,
-                onThemeChange = { viewModel.setThemeMode(it) }
+                onThemeChange = { viewModel.setThemeMode(it) },
+                onAccentChange = { accent ->
+                    viewModel.setThemeAccent(accent)
+                    // Launcher icon becomes the selected colour too.
+                    com.example.baenhi.ui.theme.applyLauncherIcon(
+                        context, accent, settings.logoVariant
+                    )
+                }
             )
             Spacer(Modifier.size(10.dp))
             GroupCard {
@@ -298,13 +303,12 @@ fun SettingsScreen(
                         border = BorderStroke(1.dp, colors.border),
                         modifier = Modifier.size(48.dp)
                     ) {
-                        Image(
-                            painter = painterResource(
-                                if (settings.logoVariant == "black") R.drawable.ic_app_logo_black
-                                else R.drawable.ic_app_logo
-                            ),
+                        // In-app logo follows the selected theme colour.
+                        Icon(
+                            painter = painterResource(R.drawable.ic_app_logo_vector),
                             contentDescription = null,
-                            modifier = Modifier.padding(6.dp)
+                            tint = colors.primary,
+                            modifier = Modifier.padding(7.dp)
                         )
                     }
                     Spacer(Modifier.width(12.dp))
@@ -498,19 +502,19 @@ fun SettingsScreen(
                             .background(if (variant == "black") Color.Black else Color.White)
                             .clickable {
                                 viewModel.setLogoVariant(variant)
-                                applyLogoVariant(context, variant)
+                                com.example.baenhi.ui.theme.applyLauncherIcon(
+                                    context, settings.themeAccent, variant
+                                )
                                 showLogoDialog = false
                             }
                             .testTag("logo_option_$variant")
                             .padding(vertical = 18.dp),
                         horizontalAlignment = Alignment.CenterHorizontally
                     ) {
-                        Image(
-                            painter = painterResource(
-                                if (variant == "black") R.drawable.ic_app_logo_black
-                                else R.drawable.ic_app_logo
-                            ),
+                        Icon(
+                            painter = painterResource(R.drawable.ic_app_logo_vector),
                             contentDescription = null,
+                            tint = colors.primary,
                             modifier = Modifier.size(84.dp)
                         )
                         Spacer(Modifier.size(10.dp))
@@ -536,10 +540,11 @@ fun SettingsScreen(
 
 }
 
-/** App logo on a pale light-red tile, so the dark part of the mark stays visible in dark mode. */
+/** App logo tinted with the selected theme colour, on a white/black tile. */
 @Composable
 private fun LogoTile(size: androidx.compose.ui.unit.Dp) {
     val black = com.example.baenhi.data.datastore.LocalUserSettings.current.logoVariant == "black"
+    val colors = rememberAppColors()
     Box(
         modifier = Modifier
             .size(size)
@@ -547,12 +552,13 @@ private fun LogoTile(size: androidx.compose.ui.unit.Dp) {
             .background(if (black) Color.Black else Color.White),
         contentAlignment = Alignment.Center
     ) {
-        Image(
-            painter = painterResource(id = if (black) R.drawable.ic_app_logo_black else R.drawable.ic_app_logo),
+        Icon(
+            painter = painterResource(id = R.drawable.ic_app_logo_vector),
             contentDescription = null,
+            tint = colors.primary,
             modifier = Modifier
                 .fillMaxSize()
-                .padding(size / 8)
+                .padding(size / 6)
         )
     }
 }
@@ -687,7 +693,7 @@ private fun LanguageChip(text: String, selected: Boolean, onClick: () -> Unit) {
             text = text,
             fontSize = 13.5.sp,
             fontWeight = FontWeight.Bold,
-            color = if (selected) Palette.OnPrimary else colors.textSecondary
+            color = if (selected) colors.onPrimary else colors.textSecondary
         )
     }
 }
@@ -711,25 +717,6 @@ private fun PinBadge() {
     }
 }
 
-
-/** Switch the launcher icon between the white and black logo aliases. */
-private fun applyLogoVariant(context: Context, variant: String) {
-    val pm = context.packageManager
-    val white = android.content.ComponentName(context, "com.example.baenhi.MainActivityWhite")
-    val black = android.content.ComponentName(context, "com.example.baenhi.MainActivityBlack")
-    val enable = if (variant == "black") black else white
-    val disable = if (variant == "black") white else black
-    pm.setComponentEnabledSetting(
-        enable,
-        android.content.pm.PackageManager.COMPONENT_ENABLED_STATE_ENABLED,
-        android.content.pm.PackageManager.DONT_KILL_APP
-    )
-    pm.setComponentEnabledSetting(
-        disable,
-        android.content.pm.PackageManager.COMPONENT_ENABLED_STATE_DISABLED,
-        android.content.pm.PackageManager.DONT_KILL_APP
-    )
-}
 
 // ---------------------------------------------------------------------
 // Widget previews (2026-12-18): each preview looks like the real widget
@@ -812,14 +799,15 @@ private fun PreviewText(text: String, size: Int, bold: Boolean = false, color: C
 
 @androidx.compose.runtime.Composable
 private fun CalendarWidgetPreview(isBn: Boolean) {
+    val colors = rememberAppColors()
     Column {
         PreviewText(if (isBn) "শুক্রবার, ১৮ ডিসেম্বর ২০২৬" else "Friday, 18 December 2026", 13, color = Color.White.copy(alpha = 0.85f))
         PreviewText(if (isBn) "রাত ১০:০৩" else "10:03 PM", 34, bold = true)
         Spacer(Modifier.height(4.dp))
-        Box(Modifier.fillMaxWidth().height(2.dp).background(Color(0xFFE5484D)))
+        Box(Modifier.fillMaxWidth().height(2.dp).background(colors.primary))
         Spacer(Modifier.height(6.dp))
         PreviewText(if (isBn) "৩ পৌষ ১৪৩৩ বঙ্গাব্দ · ২৭ জমাদিউস সানি ১৪৪৮ হিজরি" else "3 Poush 1433 · 27 Jumada al-Akhirah 1448", 12)
-        PreviewText(if (isBn) "নামাজ: এশা | ইফতার ও সেহরি" else "Prayer: Isha | Iftar & Sehri", 12, color = Color(0xFFFFB3B8))
+        PreviewText(if (isBn) "নামাজ: এশা | ইফতার ও সেহরি" else "Prayer: Isha | Iftar & Sehri", 12, color = colors.onHeroSecondary)
     }
 }
 
@@ -833,11 +821,12 @@ private fun MinimalWidgetPreview(isBn: Boolean) {
 
 @androidx.compose.runtime.Composable
 private fun NextPrayerWidgetPreview(isBn: Boolean) {
+    val colors = rememberAppColors()
     Column {
         PreviewText(if (isBn) "পরবর্তী: ফজর" else "Next: Fajr", 20, bold = true)
-        PreviewText(if (isBn) "ভোর ৫:১৯ · বাকি ৭ ঘণ্টা ১৬ মিনিট" else "5:19 AM · in 7h 16m", 13, color = Color(0xFFFFE5E7))
+        PreviewText(if (isBn) "ভোর ৫:১৯ · বাকি ৭ ঘণ্টা ১৬ মিনিট" else "5:19 AM · in 7h 16m", 13, color = colors.onHeroSecondary)
         Spacer(Modifier.height(4.dp))
-        Box(Modifier.fillMaxWidth().height(2.dp).background(Color(0xFFE5484D)))
+        Box(Modifier.fillMaxWidth().height(2.dp).background(colors.primary))
         Spacer(Modifier.height(6.dp))
         PreviewText(if (isBn) "শুক্রবার • ১৮ ডিসেম্বর ২০২৬" else "Friday • 18 December 2026", 12, color = Color.White.copy(alpha = 0.85f))
     }
@@ -845,11 +834,12 @@ private fun NextPrayerWidgetPreview(isBn: Boolean) {
 
 @androidx.compose.runtime.Composable
 private fun BanglaDateWidgetPreview(isBn: Boolean) {
+    val colors = rememberAppColors()
     Column {
         PreviewText(if (isBn) "৩" else "3", 40, bold = true)
         PreviewText(if (isBn) "পৌষ ১৪৩৩" else "Poush 1433", 15, bold = true)
         PreviewText(if (isBn) "১৮ ডিসেম্বর ২০২৬" else "18 December 2026", 12, color = Color.White.copy(alpha = 0.85f))
-        PreviewText(if (isBn) "২৭ জমাদিউস সানি ১৪৪৮ হিজরি" else "27 Jumada al-Akhirah 1448", 12, color = Color(0xFFFFB3B8))
+        PreviewText(if (isBn) "২৭ জমাদিউস সানি ১৪৪৮ হিজরি" else "27 Jumada al-Akhirah 1448", 12, color = colors.onHeroSecondary)
     }
 }
 

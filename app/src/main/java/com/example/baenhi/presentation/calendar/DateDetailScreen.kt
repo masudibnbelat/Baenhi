@@ -27,7 +27,6 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
@@ -308,7 +307,7 @@ fun DateDetailScreen(
                             Icon(
                                 imageVector = Icons.Default.Celebration,
                                 contentDescription = null,
-                                tint = androidx.compose.ui.graphics.Color.White,
+                                tint = colors.onPrimary,
                                 modifier = Modifier.size(26.dp)
                             )
                             Spacer(modifier = Modifier.width(12.dp))
@@ -317,7 +316,7 @@ fun DateDetailScreen(
                                     text = if (isBn) h.nameBn else h.nameEn.ifBlank { h.nameBn },
                                     style = MaterialTheme.typography.titleLarge,
                                     fontWeight = FontWeight.Bold,
-                                    color = androidx.compose.ui.graphics.Color.White
+                                    color = colors.onPrimary
                                 )
                                 Text(
                                     text = if (isBn) {
@@ -326,7 +325,7 @@ fun DateDetailScreen(
                                         if (h.isPublicHoliday) "Public holiday" else "Optional/religious day"
                                     },
                                     style = MaterialTheme.typography.bodyMedium,
-                                    color = androidx.compose.ui.graphics.Color.White.copy(alpha = 0.9f)
+                                    color = colors.onPrimary.copy(alpha = 0.9f)
                                 )
                             }
                         }
@@ -474,45 +473,10 @@ fun DateDetailScreen(
                         color = primaryColor
                     )
                 }
+                // The duplicate tithi + sunrise/sunset box that used to sit
+                // here was removed: the detailed বৈদিক পঞ্জিকা বিবরণ cards
+                // below already show the tithi with start/end details.
                 Spacer(modifier = Modifier.height(16.dp))
-                // Tithi + sun times: two big lines in their own surface.
-                Surface(
-                    shape = RoundedCornerShape(16.dp),
-                    color = primaryColor.copy(alpha = 0.08f),
-                    border = BorderStroke(1.dp, primaryColor.copy(alpha = 0.30f)),
-                    modifier = Modifier.fillMaxWidth()
-                ) {
-                    Column(
-                        Modifier.padding(horizontal = 16.dp, vertical = 16.dp),
-                        horizontalAlignment = Alignment.CenterHorizontally,
-                        verticalArrangement = Arrangement.spacedBy(10.dp)
-                    ) {
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            Text(tithi.moonPhaseIcon, fontSize = 34.sp)
-                            Spacer(modifier = Modifier.width(10.dp))
-                            Text(
-                                text = "${tithi.nameBn} (${tithi.pakshaBn})",
-                                fontSize = 20.sp,
-                                maxLines = 1,
-                                softWrap = false,
-                                fontWeight = FontWeight.Bold,
-                                color = colors.textPrimary
-                            )
-                        }
-                        Text(
-                            text = if (isBn)
-                                "🌅 ${sunTimes.sunriseTime}\n🌇 ${sunTimes.sunsetTime}"
-                            else
-                                "🌅 ${sunTimes.sunriseEn}\n🌇 ${sunTimes.sunsetEn}",
-                            textAlign = TextAlign.Center,
-                            lineHeight = 30.sp,
-                            fontSize = 21.sp,
-                            fontWeight = FontWeight.Bold,
-                            color = primaryColor
-                        )
-                    }
-                }
-                Spacer(modifier = Modifier.height(12.dp))
                 Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     BigInfoTile("☀️", if (isBn) "দিবাভাগ" else "Day length",
                         if (isBn) sunTimes.dayDurationBn else sunTimes.dayDurationEn, Modifier.weight(1f))
@@ -744,7 +708,7 @@ fun DateDetailScreen(
                                 Icon(
                                     Icons.Default.Add,
                                     contentDescription = if (isBn) "যোগ করুন" else "Add",
-                                    tint = Color.White,
+                                    tint = colors.onPrimary,
                                     modifier = Modifier.size(24.dp)
                                 )
                             }
@@ -776,7 +740,10 @@ fun DateDetailScreen(
                                 Spacer(modifier = Modifier.height(12.dp))
                                 Button(
                                     onClick = { showAddEventDialog = true },
-                                    colors = ButtonDefaults.buttonColors(containerColor = primaryColor),
+                                    colors = ButtonDefaults.buttonColors(
+                                        containerColor = primaryColor,
+                                        contentColor = colors.onPrimary
+                                    ),
                                     shape = RoundedCornerShape(50),
                                     modifier = Modifier.height(46.dp)
                                 ) {
@@ -839,7 +806,7 @@ fun DateDetailScreen(
                                                 Icon(
                                                     imageVector = Icons.Default.Edit,
                                                     contentDescription = "Edit",
-                                                    tint = MaterialTheme.colorScheme.primary,
+                                                    tint = primaryColor,
                                                     modifier = Modifier.size(18.dp)
                                                 )
                                             }

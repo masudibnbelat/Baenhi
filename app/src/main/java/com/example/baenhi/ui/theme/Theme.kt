@@ -31,7 +31,7 @@ private fun onColorFor(background: Color): Color =
  */
 private fun materialSchemeFrom(c: AppThemeColors) = if (c.isDark) darkColorScheme(
     primary = c.primary,
-    onPrimary = onColorFor(c.primary),
+    onPrimary = c.onPrimary,
     primaryContainer = c.primaryPillBg,
     onPrimaryContainer = c.textPrimary,
     inversePrimary = c.primary,
@@ -68,7 +68,7 @@ private fun materialSchemeFrom(c: AppThemeColors) = if (c.isDark) darkColorSchem
     surfaceContainerHighest = c.headerBg
 ) else lightColorScheme(
     primary = c.primary,
-    onPrimary = onColorFor(c.primary),
+    onPrimary = c.onPrimary,
     primaryContainer = c.primaryPillBg,
     onPrimaryContainer = c.textPrimary,
     inversePrimary = c.primary,
@@ -123,6 +123,7 @@ private fun animatedAppColors(target: AppThemeColors): AppThemeColors {
         return value
     }
     val gradient = target.headerGradientColors.map { anim(it) }
+    val heroGradient = target.heroGradientColors.map { anim(it) }
     return target.copy(
         screenBg = anim(target.screenBg),
         cardBg = anim(target.cardBg),
@@ -140,18 +141,25 @@ private fun animatedAppColors(target: AppThemeColors): AppThemeColors {
         bottomBarBg = anim(target.bottomBarBg),
         headerGradientColors = gradient,
         onHeaderPrimary = anim(target.onHeaderPrimary),
-        onHeaderSecondary = anim(target.onHeaderSecondary)
+        onHeaderSecondary = anim(target.onHeaderSecondary),
+        heroGradientColors = heroGradient,
+        onHeroPrimary = anim(target.onHeroPrimary),
+        onHeroSecondary = anim(target.onHeroSecondary),
+        onPrimary = anim(target.onPrimary),
+        accentPale = anim(target.accentPale),
+        accentDeep = anim(target.accentDeep)
     )
 }
 
 @Composable
 fun BaenhiTheme(
     themeMode: String = "system",
+    themeAccent: String = "red",
     fontChoice: String = "default",
     content: @Composable () -> Unit
 ) {
     val isSystemDark = isSystemInDarkTheme()
-    val resolved = resolveAppColors(themeMode, isSystemDark)
+    val resolved = resolveAppColors(themeMode, isSystemDark, themeAccent)
     // Single source of truth: the resolved palette decides dark/light, so
     // status-bar icons always match the surface behind them.
     val isDark = resolved.isDark

@@ -165,13 +165,13 @@ fun AppNavigation(
                         else navController.navigate(NavRoutes.BANGLA)
                     },
                     onNavigateToAgeCalculator = {
-                        navController.navigate(NavRoutes.AGE_CALCULATOR)
+                        navController.navigate(NavRoutes.AGE_CALCULATOR) { launchSingleTop = true }
                     },
                     onNavigateToSettings = { section ->
                         navController.navigate(NavRoutes.settingsRoute(section))
                     },
                     onNavigateToDateDetail = { date ->
-                        navController.navigate(NavRoutes.dateDetailRoute(date))
+                        navController.navigate(NavRoutes.dateDetailRoute(date)) { launchSingleTop = true }
                     },
                     onNavigateToPrayer = { navController.navigate(NavRoutes.PRAYER) },
                     onNavigateToMisc = {
@@ -188,7 +188,7 @@ fun AppNavigation(
                 BanglaCalendarScreen(
                     viewModel = calendarViewModel,
                     onNavigateToDateDetail = { date ->
-                        navController.navigate(NavRoutes.dateDetailRoute(date))
+                        navController.navigate(NavRoutes.dateDetailRoute(date)) { launchSingleTop = true }
                     }
                 )
             }
@@ -198,7 +198,7 @@ fun AppNavigation(
                 PrayerTimesScreen(
                     homeViewModel = homeViewModel,
                     onNavigateToDateDetail = { date ->
-                        navController.navigate(NavRoutes.dateDetailRoute(date))
+                        navController.navigate(NavRoutes.dateDetailRoute(date)) { launchSingleTop = true }
                     }
                 )
             }
@@ -208,7 +208,7 @@ fun AppNavigation(
                 EnglishCalendarScreen(
                     viewModel = calendarViewModel,
                     onNavigateToDateDetail = { date ->
-                        navController.navigate(NavRoutes.dateDetailRoute(date))
+                        navController.navigate(NavRoutes.dateDetailRoute(date)) { launchSingleTop = true }
                     }
                 )
             }
@@ -228,14 +228,14 @@ fun AppNavigation(
                     EnglishCalendarScreen(
                         viewModel = calendarViewModel,
                         onNavigateToDateDetail = { date ->
-                            navController.navigate(NavRoutes.dateDetailRoute(date))
+                            navController.navigate(NavRoutes.dateDetailRoute(date)) { launchSingleTop = true }
                         }
                     )
                 } else {
                     BanglaCalendarScreen(
                         viewModel = calendarViewModel,
                         onNavigateToDateDetail = { date ->
-                            navController.navigate(NavRoutes.dateDetailRoute(date))
+                            navController.navigate(NavRoutes.dateDetailRoute(date)) { launchSingleTop = true }
                         }
                     )
                 }
@@ -248,20 +248,20 @@ fun AppNavigation(
                         navController.navigate(NavRoutes.BANGLA)
                     },
                     onNavigateToAgeCalculator = {
-                        navController.navigate(NavRoutes.AGE_CALCULATOR)
+                        navController.navigate(NavRoutes.AGE_CALCULATOR) { launchSingleTop = true }
                     },
                     onNavigateToSettings = { section ->
                         navController.navigate(NavRoutes.settingsRoute(section))
                     },
                     onNavigateToScripture = { scriptureType ->
-                        navController.navigate(NavRoutes.scriptureRoute(scriptureType.name))
+                        navController.navigate(NavRoutes.scriptureRoute(scriptureType.name)) { launchSingleTop = true }
                     }
                 )
             }
 
             // Age Calculator
             composable(NavRoutes.AGE_CALCULATOR) {
-                AgeCalculatorScreen(viewModel = ageCalculatorViewModel, onBack = { navController.popBackStack() })
+                AgeCalculatorScreen(viewModel = ageCalculatorViewModel, onBack = { navController.popOrHome() })
             }
 
             // Settings
@@ -300,7 +300,7 @@ fun AppNavigation(
                 DateDetailScreen(
                     initialDate = parsedDate,
                     viewModel = calendarViewModel,
-                    onBackClick = { navController.popBackStack() }
+                    onBackClick = { navController.popOrHome() }
                 )
             }
 
@@ -322,9 +322,17 @@ fun AppNavigation(
                 }
                 SacredTextsScreen(
                     initialType = scriptureType,
-                    onBackClick = { navController.popBackStack() }
+                    onBackClick = { navController.popOrHome() }
                 )
             }
         }
+    }
+}
+
+/** UI back: pop one step; if the stack is already at root (deep link /
+ *  restored state), land on Home instead of leaving the user stuck. */
+private fun NavHostController.popOrHome() {
+    if (!popBackStack()) {
+        navigate(NavRoutes.HOME) { launchSingleTop = true }
     }
 }

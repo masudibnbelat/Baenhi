@@ -27,6 +27,7 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.baenhi.R
 import com.example.baenhi.domain.calculator.AngleMode
+import com.example.baenhi.ui.theme.rememberAppColors
 import com.example.baenhi.utils.NumberUtils
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -37,6 +38,7 @@ fun CalculatorScreen(
     modifier: Modifier = Modifier
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+    val colors = rememberAppColors()
     val useBengali = uiState.settings.bengaliNumerals
     var showHistorySheet by remember { mutableStateOf(false) }
 
@@ -76,14 +78,30 @@ fun CalculatorScreen(
                         SegmentedButton(
                             shape = SegmentedButtonDefaults.itemShape(index = 0, count = 2),
                             onClick = { viewModel.setScientific(false) },
-                            selected = !uiState.isScientific
+                            selected = !uiState.isScientific,
+                            colors = SegmentedButtonDefaults.colors(
+                                activeContainerColor = colors.primary,
+                                activeContentColor = colors.onPrimary,
+                                activeBorderColor = colors.primary,
+                                inactiveContainerColor = colors.cardBg,
+                                inactiveContentColor = colors.textPrimary,
+                                inactiveBorderColor = colors.border
+                            )
                         ) {
                             Text(stringResource(R.string.calculator_normal), maxLines = 1)
                         }
                         SegmentedButton(
                             shape = SegmentedButtonDefaults.itemShape(index = 1, count = 2),
                             onClick = { viewModel.setScientific(true) },
-                            selected = uiState.isScientific
+                            selected = uiState.isScientific,
+                            colors = SegmentedButtonDefaults.colors(
+                                activeContainerColor = colors.primary,
+                                activeContentColor = colors.onPrimary,
+                                activeBorderColor = colors.primary,
+                                inactiveContainerColor = colors.cardBg,
+                                inactiveContentColor = colors.textPrimary,
+                                inactiveBorderColor = colors.border
+                            )
                         ) {
                             Text(stringResource(R.string.calculator_scientific), maxLines = 1)
                         }
@@ -96,12 +114,13 @@ fun CalculatorScreen(
                     ) {
                         Icon(
                             imageVector = Icons.Default.History,
-                            contentDescription = stringResource(R.string.history_title)
+                            contentDescription = stringResource(R.string.history_title),
+                            tint = colors.textPrimary
                         )
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = MaterialTheme.colorScheme.background
+                    containerColor = colors.screenBg
                 )
             )
         },
@@ -126,7 +145,7 @@ fun CalculatorScreen(
                         .fillMaxWidth()
                         .weight(1f)
                         .clip(RoundedCornerShape(22.dp))
-                        .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f))
+                        .background(colors.cardBg)
                         .padding(horizontal = 16.dp, vertical = 14.dp)
                         .testTag("calc_display_card"),
                     verticalArrangement = Arrangement.Bottom,
@@ -141,7 +160,7 @@ fun CalculatorScreen(
                         ) {
                             Surface(
                                 shape = RoundedCornerShape(8.dp),
-                                color = MaterialTheme.colorScheme.primaryContainer,
+                                color = colors.primaryPillBg,
                                 modifier = Modifier
                                     .clickable { viewModel.toggleAngleMode() }
                                     .testTag("btn_toggle_angle_mode")
@@ -150,7 +169,7 @@ fun CalculatorScreen(
                                     text = uiState.angleMode.name,
                                     style = MaterialTheme.typography.labelSmall,
                                     fontWeight = FontWeight.Bold,
-                                    color = MaterialTheme.colorScheme.onPrimaryContainer,
+                                    color = colors.accentDeep,
                                     modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
                                 )
                             }
@@ -176,7 +195,7 @@ fun CalculatorScreen(
                                 fontSize = if (displayExpr.length > 14) 28.sp else 38.sp
                             ),
                             fontWeight = FontWeight.Medium,
-                            color = MaterialTheme.colorScheme.onSurface,
+                            color = colors.textPrimary,
                             textAlign = TextAlign.End,
                             maxLines = 1,
                             modifier = Modifier.testTag("calc_expression_text")
@@ -193,7 +212,7 @@ fun CalculatorScreen(
                             text = if (displayResult.startsWith("Cannot") || displayResult.startsWith("Invalid")) displayResult else "= $displayResult",
                             style = MaterialTheme.typography.titleLarge,
                             fontWeight = FontWeight.SemiBold,
-                            color = MaterialTheme.colorScheme.primary,
+                            color = colors.primary,
                             textAlign = TextAlign.End,
                             maxLines = 1,
                             modifier = Modifier.testTag("calc_live_result_text")
@@ -391,20 +410,22 @@ private fun CalcKey(
     isEquals: Boolean = false,
     onClick: () -> Unit
 ) {
+    val colors = rememberAppColors()
     val containerColor = when {
-        isEquals -> MaterialTheme.colorScheme.primary
+        isEquals -> colors.primary
+        // Clear is destructive: keep semantic error red.
         isClear -> MaterialTheme.colorScheme.errorContainer.copy(alpha = 0.8f)
-        isOperator -> MaterialTheme.colorScheme.primaryContainer
-        isSpecial -> MaterialTheme.colorScheme.surfaceVariant
-        else -> MaterialTheme.colorScheme.surface
+        isOperator -> colors.primaryPillBg
+        isSpecial -> colors.headerBg
+        else -> colors.cardBg
     }
 
     val contentColor = when {
-        isEquals -> MaterialTheme.colorScheme.onPrimary
+        isEquals -> colors.onPrimary
         isClear -> MaterialTheme.colorScheme.onErrorContainer
-        isOperator -> MaterialTheme.colorScheme.onPrimaryContainer
-        isSpecial -> MaterialTheme.colorScheme.onSurfaceVariant
-        else -> MaterialTheme.colorScheme.onSurface
+        isOperator -> colors.accentDeep
+        isSpecial -> colors.textSecondary
+        else -> colors.textPrimary
     }
 
     Surface(
@@ -415,7 +436,7 @@ private fun CalcKey(
             .testTag("key_$label"),
         shape = RoundedCornerShape(16.dp),
         color = containerColor,
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f)),
+        border = BorderStroke(1.dp, colors.border.copy(alpha = 0.4f)),
         shadowElevation = 0.dp
     ) {
         Box(contentAlignment = Alignment.Center) {

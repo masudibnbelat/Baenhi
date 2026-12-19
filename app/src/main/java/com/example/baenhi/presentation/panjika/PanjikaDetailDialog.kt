@@ -3,15 +3,13 @@ package com.example.baenhi.presentation.panjika
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
+import android.content.Intent
 import android.widget.Toast
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.ContentCopy
 import androidx.compose.material.icons.filled.Share
 import androidx.compose.material3.*
@@ -20,38 +18,32 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import com.example.baenhi.domain.calendar.BanglaCalendarEngine
 import com.example.baenhi.domain.calendar.BangladeshSunTithiCalculator
+import com.example.baenhi.domain.calendar.HijriCalendarEngine
+import com.example.baenhi.domain.calendar.PanjikaData
+import com.example.baenhi.domain.calendar.UpcomingEvents
+import com.example.baenhi.domain.calendar.UpcomingKind
+import com.example.baenhi.presentation.common.BottomSheetDialog
+import com.example.baenhi.presentation.common.ModalHeader
 import com.example.baenhi.ui.theme.rememberAppColors
 import com.example.baenhi.utils.NumberUtils
-import com.example.baenhi.presentation.common.ModalHeader
-import com.example.baenhi.presentation.common.BottomSheetDialog
-import com.example.baenhi.presentation.common.ModalBackHandler
 import java.time.LocalDate
+import java.time.LocalDateTime
 
-data class PanjikaViewData(
-    val tithiBn: String,
-    val tithiPakshaBn: String,
-    val nakshatraBn: String,
-    val yogaBn: String,
-    val karanaBn: String,
-    val sunriseTime: String,
-    val sunsetTime: String,
-    val sunSignBn: String,
-    val moonSignBn: String,
-    val amritaYogaBn: String,
-    val rahuKalamBn: String,
-    val dikShulBn: String
-)
-
+/**
+ * Full panjika page: every value computed from the sun/moon engine —
+ * day summary, tithi/paksha, nakshatra, yoga, karana with start/end/
+ * duration/next, sun/moon, muhurta windows, and upcoming
+ * Purnima/Amavasya/Ekadashi in reference-panjika style
+ * (উপবাস / নিশিপালন / আরম্ভ / শেষ).
+ */
 @Composable
 fun PanjikaDetailDialog(
     date: LocalDate = LocalDate.now(),
@@ -61,63 +53,198 @@ fun PanjikaDetailDialog(
     val context = LocalContext.current
     val isBn = com.example.baenhi.data.datastore.LocalUserSettings.current.appLanguage != "en"
     val colors = rememberAppColors()
-    val isDark = colors.isDark
+    val calc = BangladeshSunTithiCalculator
 
-    val panjika = remember(date, districtName) {
-        val daily = BangladeshSunTithiCalculator.calculateDailyPanjika(date, districtName)
+    val bangla = remember(date) { BanglaCalendarEngine.fromLocalDate(date) }
+    val hijri = remember(date) { HijriCalendarEngine.fromLocalDate(date) }
+
+    // (section title, watermark, rows of label to value)
+    val sections = remember(date, districtName, isBn) {
+        val daily = calc.calculateDailyPanjika(date, districtName)
+        val tithi = daily.tithi
+        val extra = panjikaExtraTimes(daily.sunTimes.sunriseEn, daily.sunTimes.sunsetEn, date)
+        val windows = PanjikaData.dayWindows(date, districtName)
+        val moon = PanjikaData.moonTimes(date, districtName)
+        val upcoming = UpcomingEvents.build(date, 0, daysAhead = 365)
+        val now = LocalDateTime.now()
         val dikShul = when (date.dayOfWeek) {
-            java.time.DayOfWeek.SUNDAY -> "পশ্চিম দিক (যাত্রায় বর্জনীয়)"
-            java.time.DayOfWeek.MONDAY -> "পূর্ব দিক (যাত্রায় বর্জনীয়)"
-            java.time.DayOfWeek.TUESDAY -> "উত্তর দিক (যাত্রায় বর্জনীয়)"
-            java.time.DayOfWeek.WEDNESDAY -> "উত্তর দিক (যাত্রায় বর্জনীয়)"
-            java.time.DayOfWeek.THURSDAY -> "দক্ষিণ দিক (যাত্রায় বর্জনীয়)"
-            java.time.DayOfWeek.FRIDAY -> "পশ্চিম দিক (যাত্রায় বর্জনীয়)"
-            java.time.DayOfWeek.SATURDAY -> "পূর্ব দিক (যাত্রায় বর্জনীয়)"
-            else -> "পূর্ব দিক"
+            java.time.DayOfWeek.SUNDAY, java.time.DayOfWeek.FRIDAY -> "পশ্চিম দিক (যাত্রায় বর্জনীয়)"
+            java.time.DayOfWeek.MONDAY, java.time.DayOfWeek.SATURDAY -> "পূর্ব দিক (যাত্রায় বর্জনীয়)"
+            java.time.DayOfWeek.TUESDAY, java.time.DayOfWeek.WEDNESDAY -> "উত্তর দিক (যাত্রায় বর্জনীয়)"
+            else -> "দক্ষিণ দিক (যাত্রায় বর্জনীয়)"
         }
-        PanjikaViewData(
-            tithiBn = daily.tithi.nameBn,
-            tithiPakshaBn = daily.tithi.pakshaBn,
-            nakshatraBn = daily.nakshatra.nameBn,
-            yogaBn = daily.jog.nameBn,
-            karanaBn = daily.koron.nameBn,
-            sunriseTime = daily.sunTimes.sunriseTime,
-            sunsetTime = daily.sunTimes.sunsetTime,
-            sunSignBn = daily.sunSignBn,
-            moonSignBn = daily.moonSignBn,
-            amritaYogaBn = daily.shubhTimeBn,
-            rahuKalamBn = daily.ashubhTimeBn,
-            dikShulBn = dikShul
+
+        fun dt(v: LocalDateTime?): String = v?.let {
+            "${PanjikaData.formatBanglaDateTimeOrdinal(it)}\n(${calc.formatDateTimeBn(it)})"
+        } ?: "—"
+
+        fun intervalRows(
+            nameLabel: String, name: String,
+            start: LocalDateTime?, end: LocalDateTime?,
+            nextName: String, nextStart: LocalDateTime?, nextEnd: LocalDateTime?
+        ): List<Pair<String, String>> {
+            val rows = mutableListOf<Pair<String, String>>()
+            rows += nameLabel to name
+            rows += "আরম্ভ" to (start?.let { "${PanjikaData.formatBanglaDateTimeOrdinal(it)} হইতে\n(${calc.formatDateTimeBn(it)})" } ?: "—")
+            rows += "শেষ" to (end?.let { "${PanjikaData.formatBanglaDateTimeOrdinal(it)} পর্যন্ত\n(${calc.formatDateTimeBn(it)})" } ?: "—")
+            rows += "মোট স্থায়িত্ব" to PanjikaData.durationBn(start, end)
+            if (date == LocalDate.now() && end != null && end.isAfter(now)) {
+                rows += "এখন থেকে বাকি" to PanjikaData.durationBn(now, end)
+            }
+            rows += "পরবর্তী" to nextName
+            rows += "পরবর্তী আরম্ভ" to dt(nextStart)
+            rows += "পরবর্তী শেষ" to dt(nextEnd)
+            rows += "পরবর্তীর স্থায়িত্ব" to PanjikaData.durationBn(nextStart, nextEnd)
+            return rows
+        }
+
+        val tithiOrdinal = listOf(
+            "প্রতিপদ", "দ্বিতীয়া", "তৃতীয়া", "চতুর্থী", "পঞ্চমী", "ষষ্ঠী", "সপ্তমী",
+            "অষ্টমী", "নবমী", "দশমী", "একাদশী", "দ্বাদশী", "ত্রয়োদশী", "চতুর্দশী"
+        ).indexOfFirst { tithi.nameBn.contains(it) }.let {
+            if (it >= 0) it + 1 else 15
+        }
+
+        val nextObservances = listOf("পূর্ণিমা", "অমাবস্যা", "একাদশী").mapNotNull { marker ->
+            PanjikaData.nextTithiDays(date, marker, 1).firstOrNull()
+        }
+
+        listOf(
+            Triple(
+                if (isBn) "আজকের দিন" else "Today", "📅",
+                listOf(
+                    "বাংলা তারিখ" to "${PanjikaData.formatBanglaDateOrdinal(date, withYear = false)} ${NumberUtils.formatNumber(bangla.year, true)} বঙ্গাব্দ",
+                    "ইংরেজি তারিখ" to calc.formatDateBn(date),
+                    "হিজরি তারিখ" to "${NumberUtils.formatNumber(hijri.day, true)} ${hijri.monthNameBn} ${NumberUtils.formatNumber(hijri.year, true)} হিজরি",
+                    "বার" to PanjikaData.weekdayBn(date),
+                    "ঋতু" to "${bangla.seasonBn} কাল",
+                    "জেলা" to districtName,
+                    "সূর্যোদয়" to daily.sunTimes.sunriseTime,
+                    "সূর্যাস্ত" to daily.sunTimes.sunsetTime,
+                    "দিবাভাগ" to daily.sunTimes.dayDurationBn,
+                    "রাত্রিভাগ" to daily.sunTimes.nightDurationBn,
+                    "চন্দ্রোদয় (আনুমানিক)" to moon.first,
+                    "চন্দ্রাস্ত (আনুমানিক)" to moon.second,
+                    "চাঁদের অবস্থা" to "${tithi.moonPhaseIcon} ${tithi.nameBn} (${tithi.pakshaBn})"
+                )
+            ),
+            Triple(
+                if (isBn) "তিথি ও পক্ষ বিস্তারিত" else "Tithi & Paksha in Detail", "🌕",
+                intervalRows(
+                    "তিথি", "${tithi.nameBn} (${tithi.pakshaBn})",
+                    tithi.start, tithi.end,
+                    tithi.nextTithiBn, tithi.nextStart, tithi.nextEnd
+                ) + listOf(
+                    "পক্ষ" to tithi.pakshaBn,
+                    "পক্ষের কততম তিথি" to "${NumberUtils.formatNumber(tithiOrdinal, true)} নম্বর তিথি (মোট ১৫টি)",
+                    "পক্ষ আরম্ভ" to dt(tithi.pakshaStart),
+                    "পক্ষ শেষ" to dt(tithi.pakshaEnd),
+                    "পক্ষের মোট স্থায়িত্ব" to PanjikaData.durationBn(tithi.pakshaStart, tithi.pakshaEnd)
+                )
+            ),
+            Triple(
+                if (isBn) "নক্ষত্র বিস্তারিত" else "Nakshatra in Detail", "⭐",
+                intervalRows(
+                    "নক্ষত্র", daily.nakshatra.nameBn,
+                    daily.nakshatra.start, daily.nakshatra.end,
+                    daily.nakshatra.nextNakshatraBn, daily.nakshatra.nextStart, daily.nakshatra.nextEnd
+                ) + listOf("চন্দ্ররাশি" to daily.moonSignBn)
+            ),
+            Triple(
+                if (isBn) "যোগ বিস্তারিত" else "Yoga in Detail", "🧘",
+                intervalRows(
+                    "যোগ", daily.jog.nameBn,
+                    daily.jog.start, daily.jog.end,
+                    daily.jog.nextJogBn, daily.jog.nextStart, daily.jog.nextEnd
+                )
+            ),
+            Triple(
+                if (isBn) "করণ বিস্তারিত" else "Karana in Detail", "⚡",
+                intervalRows(
+                    "করণ", daily.koron.nameBn,
+                    daily.koron.start, daily.koron.end,
+                    daily.koron.nextKoronBn, daily.koron.nextStart, daily.koron.nextEnd
+                )
+            ),
+            Triple(
+                if (isBn) "আসন্ন পূর্ণিমা, অমাবস্যা ও একাদশী" else "Upcoming Purnima, Amavasya & Ekadashi", "🪷",
+                nextObservances.map { day ->
+                    val icon = when {
+                        day.nameBn.contains("পূর্ণিমা") -> "🌕"
+                        day.nameBn.contains("অমাবস্যা") -> "🌑"
+                        else -> "🪷"
+                    }
+                    "$icon ${PanjikaData.observanceFor(day).titleBn}" to
+                        PanjikaData.observanceBlockBn(day, date)
+                            .lineSequence().drop(1).joinToString("\n")
+                }
+            ),
+            Triple(
+                if (isBn) "সূর্য, চন্দ্র ও রাশি" else "Sun, Moon & Signs", "🌅",
+                listOf(
+                    "সূর্যোদয়" to daily.sunTimes.sunriseTime,
+                    "সূর্যাস্ত" to daily.sunTimes.sunsetTime,
+                    "দিবাভাগ" to daily.sunTimes.dayDurationBn,
+                    "রাত্রিভাগ" to daily.sunTimes.nightDurationBn,
+                    "চন্দ্রোদয় (আনুমানিক)" to moon.first,
+                    "চন্দ্রাস্ত (আনুমানিক)" to moon.second,
+                    "সূর্য রাশি" to daily.sunSignBn,
+                    "চন্দ্র রাশি" to daily.moonSignBn
+                )
+            ),
+            Triple(
+                if (isBn) "শুভ মুহূর্ত ও বর্জনীয় কাল" else "Auspicious & Avoid Times", "✨",
+                listOf(
+                    "✨ অমৃতযোগ/শুভ সময়" to daily.shubhTimeBn,
+                    "⚠️ রাহুকাল (বর্জনীয়)" to daily.ashubhTimeBn,
+                    "🧭 দিকশূল" to dikShul,
+                    "ব্রহ্ম মুহূর্ত" to extra.first,
+                    "অভিজিৎ মুহূর্ত" to extra.second,
+                    "রাহুকাল (হিসাবি)" to extra.third,
+                    "গুলিক কাল" to extra.fourth,
+                    "যমগণ্ড" to extra.fifth,
+                    "অমৃতযোগ" to windows.amritaYoga,
+                    "মাহেন্দ্রযোগ" to windows.mahendraYoga,
+                    "বারবেলা" to windows.barBela,
+                    "কালবেলা" to windows.kalBela,
+                    "কালরাত্রি" to windows.kalRatri
+                ) + listOfNotNull(
+                    upcoming.firstOrNull { it.kind == UpcomingKind.PUJA }?.let { puja ->
+                        "এরপরের পূজা/পার্বণ" to
+                            "${puja.titleBn} — ${PanjikaData.formatBanglaDateOrdinal(puja.date)}\n(${calc.formatDateBn(puja.date)})"
+                    },
+                    upcoming.firstOrNull { it.kind == UpcomingKind.ECLIPSE }?.let { eclipse ->
+                        "এরপরের গ্রহণ" to
+                            "${eclipse.titleBn} — ${PanjikaData.formatBanglaDateOrdinal(eclipse.date)}\n(${calc.formatDateBn(eclipse.date)}) ${eclipse.detailBn}"
+                    }
+                )
+            )
         )
     }
-    val bangla = remember(date) {
-        BanglaCalendarEngine.fromLocalDate(date)
-    }
 
-    // Formatted text for clipboard copy
-    val formattedPanjikaText = remember(panjika, bangla, date) {
+    val formattedPanjikaText = remember(sections, bangla, date, districtName) {
         buildString {
             appendLine("═════════════════════════════")
-            appendLine("📜 আজকের খাঁটি বাংলা পঞ্জিকা")
+            appendLine("📜 বিশুদ্ধ বাংলা পঞ্জিকা")
             appendLine("═════════════════════════════")
-            appendLine("📅 ইংরেজি তারিখ: ${date.dayOfMonth}/${date.monthValue}/${date.year}")
-            appendLine("🇧🇩 বঙ্গাব্দ: ${NumberUtils.formatNumber(bangla.day, true)} ${BanglaCalendarEngine.MONTHS_BN[bangla.month - 1]} ${NumberUtils.formatNumber(bangla.year, true)}")
-            appendLine("🌿 ঋতু: ${bangla.seasonBn}")
-            appendLine("-----------------------------")
-            appendLine("🌕 তিথি: ${panjika.tithiBn} (${panjika.tithiPakshaBn})")
-            appendLine("⭐ নক্ষত্র: ${panjika.nakshatraBn}")
-            appendLine("🧘 যোগ: ${panjika.yogaBn}")
-            appendLine("⚡ করণ: ${panjika.karanaBn}")
-            appendLine("🌅 সূর্যোদয়: ${panjika.sunriseTime} | 🌇 সূর্যাস্ত: ${panjika.sunsetTime}")
-            appendLine("☀️ সূর্য রাশি: ${panjika.sunSignBn} | 🌙 চন্দ্র রাশি: ${panjika.moonSignBn}")
-            appendLine("✨ অমৃতযোগ/শুভ সময়: ${panjika.amritaYogaBn}")
-            appendLine("⚠️ রাহুকাল (বর্জনীয়): ${panjika.rahuKalamBn}")
-            appendLine("🧭 দিকশূল: ${panjika.dikShulBn}")
-            appendLine("═════════════════════════════")
+            appendLine("${PanjikaData.formatBanglaDateOrdinal(date)} • $districtName")
+            sections.forEach { (title, _, rows) ->
+                appendLine()
+                appendLine("— $title —")
+                rows.forEach { (label, value) -> appendLine("$label: $value") }
+            }
+            appendLine()
             appendLine("বাংলা ক্যালেন্ডার অ্যাপ থেকে সংগৃহীত")
         }
     }
 
+    // Back fallback, registered BEFORE the sheet (and before any nested
+    // wedding page) so dispatcher LIFO order stays: wedding page first,
+    // then this sheet's own animated close, then this. The old
+    // ModalBackHandler sat inside the sheet content, registered after
+    // the sheet's handler, so it won and unmounted the page instantly,
+    // bypassing the sheet close animation/state.
+    androidx.activity.compose.BackHandler { onDismiss() }
     BottomSheetDialog(
         onDismissRequest = onDismiss,
         properties = DialogProperties(
@@ -126,11 +253,8 @@ fun PanjikaDetailDialog(
         ),
         heightFraction = 1f
     ) {
-        ModalBackHandler(onDismiss)
         Surface(
-            modifier = Modifier
-                .fillMaxWidth()
-                .testTag("panjika_detail_dialog"),
+            modifier = Modifier.fillMaxWidth().testTag("panjika_detail_dialog"),
             color = colors.screenBg
         ) {
             Column(
@@ -139,16 +263,18 @@ fun PanjikaDetailDialog(
                     .statusBarsPadding()
                     .navigationBarsPadding()
             ) {
+                // Back-only page header, no cross button.
                 ModalHeader(
                     showClose = false,
                     title = if (isBn) "বিশুদ্ধ বাংলা পঞ্জিকা" else "Bangla Panjika",
-                    subtitle = "${NumberUtils.formatNumber(bangla.day, true)} ${BanglaCalendarEngine.MONTHS_BN[bangla.month - 1]} ${NumberUtils.formatNumber(bangla.year, true)} বঙ্গাব্দ • $districtName",
+                    subtitle = "${NumberUtils.formatNumber(bangla.day, true)} ${bangla.monthNameBn} ${NumberUtils.formatNumber(bangla.year, true)} বঙ্গাব্দ • $districtName",
                     onDismiss = onDismiss
                 )
 
-                // Scrollable Panjika Content
                 Column(
                     modifier = Modifier
+                        .align(Alignment.CenterHorizontally)
+                        .widthIn(max = 760.dp)
                         .fillMaxWidth()
                         .weight(1f, fill = false)
                         .verticalScroll(rememberScrollState())
@@ -161,7 +287,7 @@ fun PanjikaDetailDialog(
                         color = colors.textSecondary,
                         softWrap = true
                     )
-                    // Action Bar: Copy Button & Share Button
+
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.spacedBy(10.dp)
@@ -169,109 +295,47 @@ fun PanjikaDetailDialog(
                         Button(
                             onClick = {
                                 val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
-                                val clip = ClipData.newPlainText("Panjika Details", formattedPanjikaText)
-                                clipboard.setPrimaryClip(clip)
+                                clipboard.setPrimaryClip(ClipData.newPlainText("Panjika Details", formattedPanjikaText))
                                 Toast.makeText(context, "সম্পূর্ণ পঞ্জিকা কপি করা হয়েছে! 📋", Toast.LENGTH_SHORT).show()
                             },
-                            colors = ButtonDefaults.buttonColors(containerColor = colors.primary),
+                            colors = ButtonDefaults.buttonColors(
+                                containerColor = colors.primary,
+                                contentColor = colors.onPrimary
+                            ),
                             shape = RoundedCornerShape(12.dp),
-                            modifier = Modifier
-                                .weight(1f)
-                                .height(46.dp)
-                                .testTag("btn_copy_panjika")
+                            modifier = Modifier.weight(1f).height(48.dp).testTag("btn_copy_panjika")
                         ) {
-                            Icon(
-                                imageVector = Icons.Default.ContentCopy,
-                                contentDescription = null,
-                                modifier = Modifier.size(18.dp)
-                            )
-                            Spacer(modifier = Modifier.width(8.dp))
+                            Icon(Icons.Default.ContentCopy, contentDescription = null, modifier = Modifier.size(18.dp))
+                            Spacer(Modifier.width(8.dp))
                             Text(if (isBn) "পঞ্জিকা কপি করুন" else "Copy Panjika", fontSize = 14.5.sp, fontWeight = FontWeight.Bold)
                         }
-                    }
-
-                    PanjikaSection(
-                        title = if (isBn) "তিথি, পক্ষ ও নক্ষত্র বিবরণ" else "Tithi, Paksha & Nakshatra",
-                        watermark = "🌕"
-                    ) {
-
-                            PanjikaRowItem(if (isBn) "তিথি" else "Tithi", "${panjika.tithiBn} (${panjika.tithiPakshaBn})")
-                            PanjikaRowItem(if (isBn) "নক্ষত্র" else "Nakshatra", panjika.nakshatraBn)
-                            PanjikaRowItem(if (isBn) "যোগ" else "Yoga", panjika.yogaBn)
-                            PanjikaRowItem(if (isBn) "করণ" else "Karana", panjika.karanaBn)
-                            PanjikaRowItem(if (isBn) "ঋতু" else "Season", "${bangla.seasonBn} কাল")
-                    }
-
-                    PanjikaSection(
-                        title = if (isBn) "সূর্যোদয়, সূর্যাস্ত ও রাশি" else "Sunrise, Sunset & Signs",
-                        watermark = "🌅"
-                    ) {
-
-                            PanjikaRowItem(if (isBn) "সূর্যোদয়" else "Sunrise", panjika.sunriseTime)
-                            PanjikaRowItem(if (isBn) "সূর্যাস্ত" else "Sunset", panjika.sunsetTime)
-                            PanjikaRowItem(if (isBn) "সূর্য রাশি" else "Sun sign", panjika.sunSignBn)
-                            PanjikaRowItem(if (isBn) "চন্দ্র রাশি" else "Moon sign", panjika.moonSignBn)
-                    }
-
-                    PanjikaSection(
-                        title = if (isBn) "শুভ মুহূর্ত ও বর্জনীয় কাল" else "Auspicious & Avoid Times",
-                        watermark = "✨"
-                    ) {
-
-                            PanjikaRowItem(if (isBn) "✨ অমৃতযোগ/শুভ সময়" else "✨ Amrita Yoga (auspicious)", panjika.amritaYogaBn)
-                            PanjikaRowItem(if (isBn) "⚠️ রাহুকাল (বর্জনীয়)" else "⚠️ Rahu Kalam (avoid)", panjika.rahuKalamBn)
-                            PanjikaRowItem(if (isBn) "🧭 দিকশূল" else "🧭 Dikshul", panjika.dikShulBn)
-                    }
-
-                    // Card 4: আরও তথ্য — মুহূর্ত, দিনের দৈর্ঘ্য, আসন্ন পার্বণ
-                    run {
-                        val daily = remember(date, districtName) {
-                            BangladeshSunTithiCalculator.calculateDailyPanjika(date, districtName)
-                        }
-                        val extra = remember(daily, date) { panjikaExtraTimes(daily.sunTimes.sunriseEn, daily.sunTimes.sunsetEn, date) }
-                        val upcoming = remember(date) {
-                            com.example.baenhi.domain.calendar.UpcomingEvents.build(date, 0, daysAhead = 365)
-                        }
-                        PanjikaSection(
-                            title = if (isBn) "আরও পঞ্জিকা তথ্য" else "More Panjika Info",
-                            watermark = "🔮"
+                        OutlinedButton(
+                            onClick = {
+                                val intent = Intent(Intent.ACTION_SEND).apply {
+                                    type = "text/plain"
+                                    putExtra(Intent.EXTRA_SUBJECT, "বিশুদ্ধ বাংলা পঞ্জিকা")
+                                    putExtra(Intent.EXTRA_TEXT, formattedPanjikaText)
+                                }
+                                context.startActivity(Intent.createChooser(intent, if (isBn) "পঞ্জিকা শেয়ার করুন" else "Share Panjika"))
+                            },
+                            shape = RoundedCornerShape(12.dp),
+                            modifier = Modifier.height(48.dp).testTag("btn_share_panjika")
                         ) {
-                                PanjikaRowItem(if (isBn) "দিনের দৈর্ঘ্য" else "Day length",
-                                    if (isBn) daily.sunTimes.dayDurationBn else daily.sunTimes.dayDurationEn)
-                                PanjikaRowItem(if (isBn) "চাঁদের অবস্থা" else "Moon phase",
-                                    "${daily.tithi.moonPhaseIcon} ${daily.tithi.nameBn}")
-                                PanjikaRowItem(if (isBn) "ব্রহ্ম মুহূর্ত" else "Brahma Muhurta", extra.first)
-                                PanjikaRowItem(if (isBn) "অভিজিৎ মুহূর্ত" else "Abhijit Muhurta", extra.second)
-                                PanjikaRowItem(if (isBn) "রাহুকাল (হিসাবি)" else "Rahu Kalam (computed)", extra.third)
-                                PanjikaRowItem(if (isBn) "গুলিক কাল" else "Gulika Kalam", extra.fourth)
-                                PanjikaRowItem(if (isBn) "যমগণ্ড" else "Yamaganda", extra.fifth)
-                                val windows = remember(date, districtName) {
-                                    com.example.baenhi.domain.calendar.PanjikaData.dayWindows(date, districtName)
-                                }
-                                val moon = remember(date, districtName) {
-                                    com.example.baenhi.domain.calendar.PanjikaData.moonTimes(date, districtName)
-                                }
-                                PanjikaRowItem(if (isBn) "অমৃতযোগ" else "Amrita Yoga", windows.amritaYoga)
-                                PanjikaRowItem(if (isBn) "মাহেন্দ্রযোগ" else "Mahendra Yoga", windows.mahendraYoga)
-                                PanjikaRowItem(if (isBn) "বারবেলা" else "Bar-bela", windows.barBela)
-                                PanjikaRowItem(if (isBn) "কালবেলা" else "Kal-bela", windows.kalBela)
-                                PanjikaRowItem(if (isBn) "কালরাত্রি" else "Kal-ratri", windows.kalRatri)
-                                PanjikaRowItem(if (isBn) "চন্দ্রোদয় (আনুমানিক)" else "Moonrise (approx.)", moon.first)
-                                PanjikaRowItem(if (isBn) "চন্দ্রাস্ত (আনুমানিক)" else "Moonset (approx.)", moon.second)
-                                upcoming.firstOrNull {
-                                    it.kind == com.example.baenhi.domain.calendar.UpcomingKind.PUJA
-                                }?.let { puja ->
-                                    PanjikaRowItem(if (isBn) "এরপরের পূজা/পার্বণ" else "Next puja/parbon",
-                                        "${if (isBn) puja.titleBn else puja.titleEn} — ${puja.date.dayOfMonth}/${puja.date.monthValue}/${puja.date.year}")
-                                }
-                                upcoming.firstOrNull {
-                                    it.kind == com.example.baenhi.domain.calendar.UpcomingKind.ECLIPSE
-                                }?.let { eclipse ->
-                                    PanjikaRowItem(if (isBn) "এরপরের গ্রহণ" else "Next eclipse",
-                                        "${if (isBn) eclipse.titleBn else eclipse.titleEn} — ${eclipse.date.dayOfMonth}/${eclipse.date.monthValue}/${eclipse.date.year} (${if (isBn) eclipse.detailBn else eclipse.detailEn})")
-                                }
+                            Icon(Icons.Default.Share, contentDescription = null, modifier = Modifier.size(18.dp))
+                            Spacer(Modifier.width(6.dp))
+                            Text(if (isBn) "শেয়ার" else "Share", fontSize = 14.5.sp, fontWeight = FontWeight.Bold)
                         }
                     }
+
+                    sections.forEach { (title, watermark, rows) ->
+                        PanjikaSection(title = title, watermark = watermark) {
+                            rows.forEach { (label, value) -> PanjikaRowItem(label, value) }
+                        }
+                    }
+
+                    // বিয়ে সম্পর্কীয়: আইবুড়ো ভাত, গায়ে হলুদ, শুভ বিবাহের
+                    // তারিখ ও লগ্ন (মাস অনুযায়ী), শুভ-অশুভ পরামর্শ.
+                    WeddingSection(today = LocalDate.now(), districtName = districtName)
                 }
             }
         }
@@ -286,8 +350,6 @@ private fun PanjikaRowItem(label: String, value: String) {
         color = colors.primaryPillBg.copy(alpha = 0.55f),
         modifier = Modifier.fillMaxWidth()
     ) {
-        // Label above value, compact: long values wrap under the label
-        // instead of squeezing it out and stretching the card.
         Column(
             modifier = Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 10.dp),
             verticalArrangement = Arrangement.spacedBy(2.dp)
@@ -297,14 +359,15 @@ private fun PanjikaRowItem(label: String, value: String) {
                 fontSize = 13.sp,
                 fontWeight = FontWeight.SemiBold,
                 color = colors.primary,
-                maxLines = 1,
-                softWrap = false
+                softWrap = true
             )
             Text(
                 text = value,
-                fontSize = 16.sp,
-                fontWeight = FontWeight.Bold,
-                color = colors.textPrimary
+                fontSize = 15.sp,
+                lineHeight = 22.sp,
+                fontWeight = FontWeight.SemiBold,
+                color = colors.textPrimary,
+                softWrap = true
             )
         }
     }
@@ -338,14 +401,14 @@ private fun PanjikaSection(
                     text = title,
                     fontSize = 19.sp,
                     fontWeight = FontWeight.ExtraBold,
-                    color = colors.primary
+                    color = colors.primary,
+                    softWrap = true
                 )
                 content()
             }
         }
     }
 }
-
 
 private data class PanjikaExtra(
     val first: String, val second: String, val third: String,
@@ -386,7 +449,6 @@ private fun panjikaExtraTimes(sunriseEn: String, sunsetEn: String, date: LocalDa
     val rise = parse(sunriseEn)
     val set = parse(sunsetEn)
     val part = (set - rise) / 8
-    // Weekday segment tables (1-based part of daylight), Sunday first.
     val rahuPart = listOf(8, 2, 7, 5, 6, 4, 3)
     val gulikaPart = listOf(7, 6, 5, 4, 3, 2, 1)
     val yamaPart = listOf(5, 4, 3, 2, 1, 7, 6)

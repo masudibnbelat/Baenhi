@@ -167,7 +167,7 @@ fun FullScreenHolidaysDialog(
                             text = if (isBn) NumberUtils.toBengaliDigits(yr) else yr.toString(),
                             fontSize = 12.sp,
                             fontWeight = if (isYrSelected) FontWeight.Bold else FontWeight.Normal,
-                            color = if (isYrSelected) colors.onHeaderPrimary else colors.textPrimary,
+                            color = if (isYrSelected) colors.onPrimary else colors.textPrimary,
                             modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
                         )
                     }

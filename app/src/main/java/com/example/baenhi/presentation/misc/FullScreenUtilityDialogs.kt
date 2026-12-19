@@ -50,7 +50,6 @@ import kotlin.math.abs
 import com.example.baenhi.presentation.common.BottomSheetDialog
 import com.example.baenhi.presentation.common.ModalHeader
 import com.example.baenhi.ui.theme.Palette
-import com.example.baenhi.presentation.common.ModalBackHandler
 
 // =========================================================================
 // 1. তারিখ পার্থক্য পূর্ণাঙ্গ ক্যালকুলেটর (Full Screen Date Difference Dialog)
@@ -123,7 +122,7 @@ fun FullScreenDateDiffDialog(
         properties = DialogProperties(usePlatformDefaultWidth = false),
         heightFraction = 1f
     ) {
-        ModalBackHandler(onDismiss)
+        // BottomSheetDialog's own BackHandler handles system back (animated).
         Surface(
             modifier = Modifier
                 .fillMaxWidth()
@@ -405,7 +404,7 @@ fun FullScreenZakatCalculatorDialog(
         properties = DialogProperties(usePlatformDefaultWidth = false),
         heightFraction = 1f
     ) {
-        ModalBackHandler(onDismiss)
+        // BottomSheetDialog's own BackHandler handles system back (animated).
         Surface(
             modifier = Modifier
                 .fillMaxWidth()
@@ -455,14 +454,14 @@ fun FullScreenZakatCalculatorDialog(
                                 Spacer(modifier = Modifier.height(6.dp))
                                 Surface(
                                     shape = RoundedCornerShape(8.dp),
-                                    color = if (isNisabReached) colors.primaryPillBg else Palette.LightRedAccent.copy(alpha = 0.15f)
+                                    color = if (isNisabReached) colors.primaryPillBg else colors.primary.copy(alpha = 0.15f)
                                 ) {
                                     Text(
                                         text = if (isNisabReached) "✓ সম্পদ নিসাব পরিমাণ অতিক্রম করেছে (যাকাত ফরজ)"
                                         else "সম্পদ রৌপ্য নিসাব (প্রায় ৳৭০,০০০) অতিক্রম না করায় যাকাত ওয়াজিব নয়",
                                         fontSize = 12.sp,
                                         fontWeight = FontWeight.Medium,
-                                        color = if (isNisabReached) colors.primary else Palette.LightRedAccent,
+                                        color = colors.primary,
                                         modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp)
                                     )
                                 }
@@ -647,7 +646,7 @@ private fun RowScope.QuickDiffChip(label: String, onClick: () -> Unit) {
             color = colors.primary,
             fontWeight = FontWeight.Medium,
             textAlign = TextAlign.Center,
-            modifier = Modifier.padding(vertical = 5.dp)
+            modifier = Modifier.padding(vertical = 15.dp)
         )
     }
 }
@@ -737,7 +736,7 @@ fun FullScreenDayCountDialog(
         properties = DialogProperties(usePlatformDefaultWidth = false),
         heightFraction = 1f
     ) {
-        ModalBackHandler(onDismiss)
+        // BottomSheetDialog's own BackHandler handles system back (animated).
         Surface(
             modifier = Modifier
                 .fillMaxWidth()
@@ -853,7 +852,7 @@ fun FullScreenDayCountDialog(
                                         text = "${"%.1f".format(bYearPercent)}% সম্পন্ন",
                                         fontSize = 14.sp,
                                         fontWeight = FontWeight.Bold,
-                                        color = Palette.LightRedAccent
+                                        color = colors.primary
                                     )
                                 }
 
@@ -864,7 +863,7 @@ fun FullScreenDayCountDialog(
                                         .fillMaxWidth()
                                         .height(10.dp)
                                         .clip(RoundedCornerShape(5.dp)),
-                                    color = Palette.LightRedAccent,
+                                    color = colors.primary,
                                     trackColor = colors.screenBg
                                 )
 
@@ -1042,7 +1041,7 @@ fun FullScreenCompassDialog(
         properties = DialogProperties(usePlatformDefaultWidth = false),
         heightFraction = 1f
     ) {
-        ModalBackHandler(onDismiss)
+        // BottomSheetDialog's own BackHandler handles system back (animated).
         Surface(
             modifier = Modifier
                 .fillMaxWidth()

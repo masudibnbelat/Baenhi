@@ -20,7 +20,6 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
@@ -29,7 +28,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.baenhi.ui.theme.rememberAppColors
 import com.example.baenhi.utils.NumberUtils
-import com.example.baenhi.ui.theme.Palette
 
 @Composable
 fun OnlineTalmudView(
@@ -37,7 +35,6 @@ fun OnlineTalmudView(
 ) {
     val context = LocalContext.current
     val colors = rememberAppColors()
-    val isDark = colors.isDark
 
     var selectedTractate by remember { mutableStateOf(OnlineTalmudRepository.tractates.first()) }
     var passages by remember { mutableStateOf<List<TalmudPassage>>(emptyList()) }
@@ -78,7 +75,7 @@ fun OnlineTalmudView(
                     IconButton(
                         onClick = onBack,
                         modifier = Modifier
-                            .size(36.dp)
+                            .size(48.dp)
                             .clip(CircleShape)
                             .background(colors.cardBg)
                     ) {
@@ -141,7 +138,7 @@ fun OnlineTalmudView(
                             Toast.makeText(context, "${selectedTractate.nameBn} কপি করা হয়েছে! 📋", Toast.LENGTH_SHORT).show()
                         },
                         modifier = Modifier
-                            .size(36.dp)
+                            .size(48.dp)
                             .clip(CircleShape)
                             .background(colors.cardBg)
                     ) {
@@ -182,8 +179,8 @@ fun OnlineTalmudView(
                                 text = "${t.nameBn.split(' ')[0]} (${t.nameHebrew})",
                                 fontSize = 12.5.sp,
                                 fontWeight = if (isSel) FontWeight.Bold else FontWeight.Normal,
-                                color = if (isSel) Palette.OnPrimary else colors.textPrimary,
-                                modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp)
+                                color = if (isSel) colors.onPrimary else colors.textPrimary,
+                                modifier = Modifier.padding(horizontal = 10.dp, vertical = 15.dp)
                             )
                         }
                     }
@@ -276,7 +273,7 @@ fun OnlineTalmudView(
                                         clipboard.setPrimaryClip(clip)
                                         Toast.makeText(context, "${p.reference} কপি হয়েছে! 📋", Toast.LENGTH_SHORT).show()
                                     },
-                                    modifier = Modifier.size(28.dp)
+                                    modifier = Modifier.size(48.dp)
                                 ) {
                                     Icon(
                                         imageVector = Icons.Default.ContentCopy,
@@ -290,7 +287,7 @@ fun OnlineTalmudView(
                             // Aramaic/Hebrew text
                             Surface(
                                 shape = RoundedCornerShape(8.dp),
-                                color = if (isDark) Palette.DarkSurface200 else Palette.Neutral50,
+                                color = colors.screenBg,
                                 modifier = Modifier.fillMaxWidth()
                             ) {
                                 Column(modifier = Modifier.padding(10.dp)) {

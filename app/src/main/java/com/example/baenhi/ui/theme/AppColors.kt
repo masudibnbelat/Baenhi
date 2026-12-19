@@ -7,10 +7,10 @@ import androidx.compose.ui.graphics.Color
 
 // ==========================================
 // Raw palette tokens (single source of truth).
-// Baenhi has exactly two themes: light red (light mode) and
-// dark red (dark mode). Every token below is a red shade or a
-// warm neutral that sits with red — there are no other hues.
-// Never hard-code a color in a screen/component; add a token here instead.
+// The default accent is red (light red in light mode, dark red in
+// dark mode); other accent colours are derived from their seeds in
+// ThemeAccents.kt. Never hard-code a color in a screen/component;
+// use AppThemeColors tokens instead so the chosen colour applies.
 // ==========================================
 object Palette {
     // Red ramp (Red600 is the logo red)
@@ -113,7 +113,24 @@ data class AppThemeColors(
     val headerGradientColors: List<Color> = listOf(primary, primary),
     /** White at low alpha for content placed on the gradient hero. */
     val onHeaderPrimary: Color = Palette.OnPrimary,
-    val onHeaderSecondary: Color = Palette.PaleRedMuted
+    val onHeaderSecondary: Color = Palette.PaleRedMuted,
+    /**
+     * Home hero background: deep at the top, lightening towards the wavy
+     * bottom edge. Every theme family defines its own list here (from its
+     * palette tokens) so screens never hard-code hero colours; adding a
+     * new family later only means supplying these three values.
+     */
+    val heroGradientColors: List<Color> = headerGradientColors,
+    /** Primary text/icons placed on [heroGradientColors]. */
+    val onHeroPrimary: Color = onHeaderPrimary,
+    /** Secondary text placed on [heroGradientColors]. */
+    val onHeroSecondary: Color = onHeaderSecondary,
+    /** Text/icons placed on a filled [primary] surface (buttons, chips). */
+    val onPrimary: Color = Palette.OnPrimary,
+    /** Pale accent tint for chips/pills on card surfaces. */
+    val accentPale: Color = primaryPillBg,
+    /** Deep accent shade for text/accents needing extra contrast. */
+    val accentDeep: Color = primary
 )
 
 /** Thin light-red gradient (light mode): soft reds, used as a slim accent. */
@@ -154,9 +171,23 @@ fun isDarkThemeMode(themeMode: String, systemDark: Boolean): Boolean {
     }
 }
 
-/** The one theme resolution: light red in light mode, dark red in dark mode. */
-fun resolveAppColors(themeMode: String, systemDark: Boolean): AppThemeColors =
-    if (isDarkThemeMode(themeMode, systemDark)) DarkRedAppColors else LightRedAppColors
+/**
+ * The one theme resolution: [themeMode] decides light/dark, [themeAccent]
+ * decides the colour applied on top of that mode. Old stored values that
+ * encoded the colour in the mode string ("violet:dark") still resolve.
+ */
+fun resolveAppColors(
+    themeMode: String,
+    systemDark: Boolean,
+    themeAccent: String? = null
+): AppThemeColors {
+    val accentId = if (themeAccent != null && ThemeAccents.any { it.id == themeAccent }) themeAccent
+        else accentIdFromThemeMode(themeMode)
+    return appColorsForAccent(
+        themeAccentById(accentId),
+        isDarkThemeMode(themeMode, systemDark)
+    )
+}
 
 val LocalAppColors = compositionLocalOf { LightRedAppColors }
 

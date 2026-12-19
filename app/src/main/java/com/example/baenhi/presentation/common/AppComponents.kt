@@ -302,12 +302,20 @@ fun RowScope.QuickAction(
     }
 }
 
-/** Compact metric tile inside the home hero card (label above, value below). */
+/**
+ * Compact metric tile inside the home hero (label above, value below).
+ * [labelColor]/[valueColor] default to the normal text colours; the hero
+ * passes its on-hero colours so the metric stays legible on the gradient.
+ * Text wraps instead of clipping, so narrow screens and large font scales
+ * grow the tile rather than cutting words off.
+ */
 @Composable
 fun RowScope.HeroMetric(
     label: String,
     value: String,
     modifier: Modifier = Modifier,
+    labelColor: Color? = null,
+    valueColor: Color? = null,
     icon: (@Composable () -> Unit)? = null
 ) {
     val colors = rememberAppColors()
@@ -317,13 +325,19 @@ fun RowScope.HeroMetric(
         verticalArrangement = Arrangement.spacedBy(3.dp)
     ) {
         icon?.invoke()
-        Text(label, style = MaterialTheme.typography.labelMedium, color = colors.textSecondary, textAlign = TextAlign.Center, maxLines = 2)
+        Text(
+            label,
+            style = MaterialTheme.typography.labelMedium,
+            color = labelColor ?: colors.textSecondary,
+            textAlign = TextAlign.Center,
+            softWrap = true
+        )
         Text(
             value,
             style = MaterialTheme.typography.labelLarge,
-            color = colors.textPrimary,
+            color = valueColor ?: colors.textPrimary,
             textAlign = TextAlign.Center,
-            maxLines = 2
+            softWrap = true
         )
     }
 }

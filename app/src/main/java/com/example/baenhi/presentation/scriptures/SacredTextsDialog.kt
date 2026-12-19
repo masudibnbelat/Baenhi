@@ -41,7 +41,6 @@ import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import com.example.baenhi.ui.theme.rememberAppColors
 import com.example.baenhi.utils.NumberUtils
-import com.example.baenhi.ui.theme.Palette
 
 /**
  * SacredTextsScreen: Screen reachable via NavHost path/route.
@@ -54,12 +53,14 @@ fun SacredTextsScreen(
 ) {
     val context = LocalContext.current
     val colors = rememberAppColors()
-    val isDark = colors.isDark
 
-    var currentScriptureType by remember { mutableStateOf(initialType) }
-    var selectedChapter by remember { mutableStateOf<ScriptureChapter?>(null) }
-    var searchQuery by remember { mutableStateOf("") }
-    var filterCategory by remember { mutableStateOf("all") } // "all", "makki", "madani"
+    // Keyed by initialType: if the nav destination is reused for a
+    // different scripture, chapter/search/filter must reset instead of
+    // reopening on the previous scripture's chapter or query.
+    var currentScriptureType by remember(initialType) { mutableStateOf(initialType) }
+    var selectedChapter by remember(initialType) { mutableStateOf<ScriptureChapter?>(null) }
+    var searchQuery by remember(initialType) { mutableStateOf("") }
+    var filterCategory by remember(initialType) { mutableStateOf("all") } // "all", "makki", "madani"
 
     val audioState by QuranAudioPlayer.state.collectAsState()
 
@@ -332,7 +333,7 @@ private fun ScriptureChapterListView(
                     IconButton(
                         onClick = onClose,
                         modifier = Modifier
-                            .size(38.dp)
+                            .size(48.dp)
                             .clip(CircleShape)
                             .background(colors.cardBg)
                             .testTag("btn_scripture_nav_back")
@@ -388,7 +389,7 @@ private fun ScriptureChapterListView(
                     IconButton(
                         onClick = onClose,
                         modifier = Modifier
-                            .size(36.dp)
+                            .size(48.dp)
                             .clip(CircleShape)
                             .background(colors.cardBg)
                     ) {
@@ -470,28 +471,31 @@ private fun ScriptureChapterListView(
                         FilterChip(
                             selected = filterCategory == "all",
                             onClick = { onFilterChange("all") },
+                            modifier = Modifier.heightIn(min = 48.dp),
                             label = { Text(if (isBn) "সকল সূরা (১১৪)" else "All Surahs (114)", fontSize = 12.sp, maxLines = 1) },
                             colors = FilterChipDefaults.filterChipColors(
                                 selectedContainerColor = colors.primary,
-                                selectedLabelColor = Palette.OnPrimary
+                                selectedLabelColor = colors.onPrimary
                             )
                         )
                         FilterChip(
                             selected = filterCategory == "makki",
                             onClick = { onFilterChange("makki") },
+                            modifier = Modifier.heightIn(min = 48.dp),
                             label = { Text(if (isBn) "মাক্কী সূরা (৮৬)" else "Makki (86)", fontSize = 12.sp, maxLines = 1) },
                             colors = FilterChipDefaults.filterChipColors(
                                 selectedContainerColor = colors.primary,
-                                selectedLabelColor = Palette.OnPrimary
+                                selectedLabelColor = colors.onPrimary
                             )
                         )
                         FilterChip(
                             selected = filterCategory == "madani",
                             onClick = { onFilterChange("madani") },
+                            modifier = Modifier.heightIn(min = 48.dp),
                             label = { Text(if (isBn) "মাদানী সূরা (২৮)" else "Madani (28)", fontSize = 12.sp, maxLines = 1) },
                             colors = FilterChipDefaults.filterChipColors(
                                 selectedContainerColor = colors.primary,
-                                selectedLabelColor = Palette.OnPrimary
+                                selectedLabelColor = colors.onPrimary
                             )
                         )
                     }
@@ -506,46 +510,51 @@ private fun ScriptureChapterListView(
                         FilterChip(
                             selected = filterCategory == "all",
                             onClick = { onFilterChange("all") },
+                            modifier = Modifier.heightIn(min = 48.dp),
                             label = { Text("সকল পুস্তক (৬৬)", fontSize = 12.sp) },
                             colors = FilterChipDefaults.filterChipColors(
                                 selectedContainerColor = colors.primary,
-                                selectedLabelColor = Palette.OnPrimary
+                                selectedLabelColor = colors.onPrimary
                             )
                         )
                         FilterChip(
                             selected = filterCategory == "old_testament",
                             onClick = { onFilterChange("old_testament") },
+                            modifier = Modifier.heightIn(min = 48.dp),
                             label = { Text("পুরাতন নিয়ম (৩৯)", fontSize = 12.sp) },
                             colors = FilterChipDefaults.filterChipColors(
                                 selectedContainerColor = colors.primary,
-                                selectedLabelColor = Palette.OnPrimary
+                                selectedLabelColor = colors.onPrimary
                             )
                         )
                         FilterChip(
                             selected = filterCategory == "new_testament",
                             onClick = { onFilterChange("new_testament") },
+                            modifier = Modifier.heightIn(min = 48.dp),
                             label = { Text("নতুন নিয়ম (২৭)", fontSize = 12.sp) },
                             colors = FilterChipDefaults.filterChipColors(
                                 selectedContainerColor = colors.primary,
-                                selectedLabelColor = Palette.OnPrimary
+                                selectedLabelColor = colors.onPrimary
                             )
                         )
                         FilterChip(
                             selected = filterCategory == "gospels",
                             onClick = { onFilterChange("gospels") },
+                            modifier = Modifier.heightIn(min = 48.dp),
                             label = { Text("সুসমাচার (৪)", fontSize = 12.sp) },
                             colors = FilterChipDefaults.filterChipColors(
                                 selectedContainerColor = colors.primary,
-                                selectedLabelColor = Palette.OnPrimary
+                                selectedLabelColor = colors.onPrimary
                             )
                         )
                         FilterChip(
                             selected = filterCategory == "epistles",
                             onClick = { onFilterChange("epistles") },
+                            modifier = Modifier.heightIn(min = 48.dp),
                             label = { Text("পৌলীয় ও সাধারণ পত্র (২১)", fontSize = 12.sp) },
                             colors = FilterChipDefaults.filterChipColors(
                                 selectedContainerColor = colors.primary,
-                                selectedLabelColor = Palette.OnPrimary
+                                selectedLabelColor = colors.onPrimary
                             )
                         )
                     }
@@ -584,7 +593,12 @@ private fun ScriptureChapterListView(
                 modifier = Modifier
                     .fillMaxSize()
                     .padding(horizontal = 14.dp),
-                contentPadding = PaddingValues(vertical = 12.dp),
+                // Extra bottom padding while the floating audio bar is
+                // visible so it never covers/blocks the last chapters.
+                contentPadding = PaddingValues(
+                    top = 12.dp,
+                    bottom = if (audioState?.surahNumber != null) 140.dp else 12.dp
+                ),
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 items(chapters, key = { it.id }) { chapter ->
@@ -679,9 +693,9 @@ private fun ChapterListItemCard(
                         Surface(
                             shape = RoundedCornerShape(4.dp),
                             color = if (chapter.classificationBn.contains("মাক্কী"))
-                                Palette.Red50
+                                colors.accentPale
                             else if (chapter.classificationBn.contains("মাদানী"))
-                                Palette.PaleRedLight
+                                colors.primaryPillBg
                             else
                                 colors.screenBg
                         ) {
@@ -715,7 +729,7 @@ private fun ChapterListItemCard(
                 IconButton(
                     onClick = onPlayAudio,
                     modifier = Modifier
-                        .size(34.dp)
+                        .size(48.dp)
                         .clip(CircleShape)
                         .background(if (isPlayingAudio) colors.primary else colors.screenBg)
                 ) {
@@ -729,7 +743,7 @@ private fun ChapterListItemCard(
                         Icon(
                             imageVector = if (isPlayingAudio) Icons.Default.Pause else Icons.Default.PlayArrow,
                             contentDescription = "Play Audio",
-                            tint = if (isPlayingAudio) Palette.OnPrimary else colors.primary,
+                            tint = if (isPlayingAudio) colors.onPrimary else colors.primary,
                             modifier = Modifier.size(18.dp)
                         )
                     }
@@ -785,7 +799,7 @@ private fun ScriptureChapterDetailView(
                     IconButton(
                         onClick = onBack,
                         modifier = Modifier
-                            .size(38.dp)
+                            .size(48.dp)
                             .clip(CircleShape)
                             .background(colors.cardBg)
                             .testTag("btn_back_to_chapter_list")
@@ -822,10 +836,10 @@ private fun ScriptureChapterDetailView(
                 // Copy Full Chapter Button
                 Button(
                     onClick = onCopyAll,
-                    colors = ButtonDefaults.buttonColors(containerColor = colors.primary),
+                    colors = ButtonDefaults.buttonColors(containerColor = colors.primary, contentColor = colors.onPrimary),
                     shape = RoundedCornerShape(10.dp),
                     contentPadding = PaddingValues(horizontal = 10.dp, vertical = 6.dp),
-                    modifier = Modifier.height(36.dp)
+                    modifier = Modifier.heightIn(min = 48.dp)
                 ) {
                     Icon(
                         imageVector = Icons.Default.ContentCopy,
@@ -843,7 +857,12 @@ private fun ScriptureChapterDetailView(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(horizontal = 14.dp),
-            contentPadding = PaddingValues(top = 10.dp, bottom = 6.dp),
+            // Extra bottom padding while the floating audio bar is visible
+            // so it never covers/blocks the last verses or return button.
+            contentPadding = PaddingValues(
+                top = 10.dp,
+                bottom = if (audioState?.surahNumber != null) 140.dp else 6.dp
+            ),
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             // Surah Audio Header Banner
@@ -911,7 +930,7 @@ private fun ScriptureChapterDetailView(
                 item {
                     Surface(
                         shape = RoundedCornerShape(14.dp),
-                        color = if (isDark) Palette.DarkSurface200 else Palette.Red50,
+                        color = colors.accentPale,
                         modifier = Modifier.fillMaxWidth()
                     ) {
                         Column(
@@ -958,7 +977,7 @@ private fun ScriptureChapterDetailView(
                 Spacer(modifier = Modifier.height(6.dp))
                 OutlinedButton(
                     onClick = onBack,
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
                     shape = RoundedCornerShape(12.dp),
                     colors = ButtonDefaults.outlinedButtonColors(contentColor = colors.primary)
                 ) {
@@ -983,7 +1002,6 @@ private fun VerseDetailCard(
     onCopy: () -> Unit
 ) {
     val colors = rememberAppColors()
-    val isDark = colors.isDark
 
     Surface(
         shape = RoundedCornerShape(14.dp),
@@ -1017,10 +1035,10 @@ private fun VerseDetailCard(
 
                 Button(
                     onClick = onCopy,
-                    colors = ButtonDefaults.buttonColors(containerColor = colors.primary),
+                    colors = ButtonDefaults.buttonColors(containerColor = colors.primary, contentColor = colors.onPrimary),
                     shape = RoundedCornerShape(8.dp),
                     contentPadding = PaddingValues(horizontal = 8.dp, vertical = 2.dp),
-                    modifier = Modifier.height(30.dp)
+                    modifier = Modifier.heightIn(min = 48.dp)
                 ) {
                     Icon(
                         imageVector = Icons.Default.ContentCopy,
@@ -1035,7 +1053,7 @@ private fun VerseDetailCard(
             // Primary Text (Arabic / Hebrew / Sanskrit)
             Surface(
                 shape = RoundedCornerShape(10.dp),
-                color = if (isDark) Palette.DarkSurface200 else Palette.Neutral50,
+                color = colors.screenBg,
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Column(
@@ -1104,7 +1122,7 @@ private fun VerseDetailCard(
             if (verse.textSecondary != null) {
                 Surface(
                     shape = RoundedCornerShape(8.dp),
-                    color = if (isDark) Palette.DarkSurface300 else Palette.Neutral50,
+                    color = colors.headerBg,
                     modifier = Modifier.fillMaxWidth()
                 ) {
                     Column(

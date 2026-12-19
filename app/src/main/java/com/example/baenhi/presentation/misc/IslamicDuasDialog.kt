@@ -34,7 +34,6 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
@@ -53,7 +52,6 @@ import com.example.baenhi.domain.islamic.IslamicDuasRepository
 import com.example.baenhi.domain.islamic.PrayerNiyatItem
 import com.example.baenhi.domain.islamic.PrayerNiyatsRepository
 import com.example.baenhi.ui.theme.rememberAppColors
-import com.example.baenhi.ui.theme.Palette
 import com.example.baenhi.presentation.common.ModalHeader
 import com.example.baenhi.presentation.common.BottomSheetDialog
 import com.example.baenhi.presentation.common.ModalIconButton
@@ -244,7 +242,7 @@ fun IslamicDuasDialog(
                                                     fontWeight = if (isCatSelected) FontWeight.Bold else FontWeight.Medium,
                                                     color = if (isCatSelected) primaryColor else colors.textPrimary,
                                                     textAlign = TextAlign.Center,
-                                                    modifier = Modifier.padding(vertical = 6.dp)
+                                                    modifier = Modifier.padding(vertical = 16.dp)
                                                 )
                                             }
                                         }
@@ -560,20 +558,10 @@ private fun PrayerNameCardItem(
             // Category Badge
             Surface(
                 shape = RoundedCornerShape(8.dp),
-                color = when (item.categoryBn) {
-                    "ফরজ" -> Palette.Red500.copy(alpha = 0.15f)
-                    "সুন্নত" -> Palette.RedAccent.copy(alpha = 0.15f)
-                    "ওয়াজিব" -> Palette.LightRedAccent.copy(alpha = 0.15f)
-                    else -> Palette.RedAccent.copy(alpha = 0.15f)
-                },
+                color = primaryColor.copy(alpha = 0.15f),
                 border = BorderStroke(
                     1.dp,
-                    when (item.categoryBn) {
-                        "ফরজ" -> Palette.Red500.copy(alpha = 0.35f)
-                        "সুন্নত" -> Palette.RedAccent.copy(alpha = 0.35f)
-                        "ওয়াজিব" -> Palette.LightRedAccent.copy(alpha = 0.35f)
-                        else -> Palette.RedAccent.copy(alpha = 0.35f)
-                    }
+                    primaryColor.copy(alpha = 0.35f)
                 ),
                 modifier = Modifier.widthIn(min = 44.dp)
             ) {
@@ -581,12 +569,7 @@ private fun PrayerNameCardItem(
                     text = categoryLabel,
                     fontSize = 11.sp,
                     fontWeight = FontWeight.Bold,
-                    color = when (item.categoryBn) {
-                        "ফরজ" -> Palette.Red500
-                        "সুন্নত" -> Palette.RedAccent
-                        "ওয়াজিব" -> Palette.LightRedAccent
-                        else -> Palette.RedAccent
-                    },
+                    color = primaryColor,
                     textAlign = TextAlign.Center,
                     modifier = Modifier.padding(horizontal = 6.dp, vertical = 4.dp)
                 )
@@ -666,7 +649,7 @@ private fun PrayerNiyatDetailView(
                     Row(
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(6.dp),
-                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 7.dp)
+                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 15.dp)
                     ) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.ArrowBack,
@@ -685,6 +668,7 @@ private fun PrayerNiyatDetailView(
 
                 FilledTonalButton(
                     onClick = onCopy,
+                    modifier = Modifier.heightIn(min = 48.dp),
                     shape = RoundedCornerShape(10.dp),
                     colors = ButtonDefaults.filledTonalButtonColors(
                         containerColor = primaryColor.copy(alpha = 0.12f),
@@ -774,7 +758,7 @@ private fun PrayerNiyatDetailView(
                     Surface(
                         modifier = Modifier.fillMaxWidth(),
                         shape = RoundedCornerShape(12.dp),
-                        color = if (colors.isDark) Palette.DarkSurface200 else Palette.Neutral100
+                        color = colors.headerBg
                     ) {
                         Text(
                             text = niyat.arabic,
@@ -939,7 +923,7 @@ private fun PrayerNiyatDetailView(
                         shape = RoundedCornerShape(14.dp),
                         colors = ButtonDefaults.buttonColors(
                             containerColor = primaryColor,
-                            contentColor = Palette.OnPrimary
+                            contentColor = colors.onPrimary
                         ),
                         modifier = Modifier.fillMaxWidth().heightIn(min = 54.dp)
                     ) {
@@ -1084,7 +1068,7 @@ private fun DuaDetailView(
                     Row(
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(6.dp),
-                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 7.dp)
+                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 15.dp)
                     ) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.ArrowBack,
@@ -1103,6 +1087,7 @@ private fun DuaDetailView(
 
                 FilledTonalButton(
                     onClick = onCopy,
+                    modifier = Modifier.heightIn(min = 48.dp),
                     shape = RoundedCornerShape(10.dp),
                     colors = ButtonDefaults.filledTonalButtonColors(
                         containerColor = primaryColor.copy(alpha = 0.12f),
@@ -1179,7 +1164,7 @@ private fun DuaDetailView(
                     Surface(
                         modifier = Modifier.fillMaxWidth(),
                         shape = RoundedCornerShape(12.dp),
-                        color = if (colors.isDark) Palette.DarkSurface200 else Palette.Neutral100
+                        color = colors.headerBg
                     ) {
                         Text(
                             text = dua.arabic,
@@ -1285,6 +1270,7 @@ private fun DuaDetailView(
                     val prevTitle = if (isBn) prevDua.titleBn else prevDua.titleEn
                     OutlinedButton(
                         onClick = { onSelectDua(prevDua.id) },
+                        modifier = Modifier.heightIn(min = 48.dp),
                         shape = RoundedCornerShape(10.dp),
                         border = BorderStroke(1.dp, colors.divider)
                     ) {
@@ -1309,6 +1295,7 @@ private fun DuaDetailView(
                     val nextTitle = if (isBn) nextDua.titleBn else nextDua.titleEn
                     OutlinedButton(
                         onClick = { onSelectDua(nextDua.id) },
+                        modifier = Modifier.heightIn(min = 48.dp),
                         shape = RoundedCornerShape(10.dp),
                         border = BorderStroke(1.dp, colors.divider)
                     ) {
@@ -1415,7 +1402,7 @@ private fun AsmaulHusnaCardItem(
             // Copy button
             IconButton(
                 onClick = onCopy,
-                modifier = Modifier.size(36.dp)
+                modifier = Modifier.size(48.dp)
             ) {
                 Icon(
                     imageVector = Icons.Default.ContentCopy,

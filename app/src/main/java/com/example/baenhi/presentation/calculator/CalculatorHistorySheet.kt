@@ -22,6 +22,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.example.baenhi.R
 import com.example.baenhi.data.database.CalculationHistoryEntity
+import com.example.baenhi.ui.theme.rememberAppColors
 import com.example.baenhi.utils.NumberUtils
 import java.text.SimpleDateFormat
 import com.example.baenhi.presentation.common.ConfirmDialog
@@ -41,25 +42,14 @@ fun CalculatorHistorySheet(
     onDismiss: () -> Unit
 ) {
     val context = LocalContext.current
+    val colors = rememberAppColors()
     var showClearDialog by remember { mutableStateOf(false) }
-
-    ConfirmDialog(
-        visible = showClearDialog,
-        title = stringResource(R.string.clear_history),
-        message = stringResource(R.string.confirm_clear_history),
-        confirmText = stringResource(R.string.clear),
-        dismissText = stringResource(R.string.cancel),
-        onConfirm = {
-            onClearAll()
-            showClearDialog = false
-        },
-        onDismiss = { showClearDialog = false },
-        confirmTestTag = "btn_confirm_clear_history"
-    )
 
     ModalBottomSheet(
         onDismissRequest = onDismiss,
-        shape = RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp)
+        shape = RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp),
+        containerColor = colors.cardBg,
+        contentColor = colors.textPrimary
     ) {
         Column(
             modifier = Modifier
@@ -76,24 +66,38 @@ fun CalculatorHistorySheet(
                 Text(
                     text = stringResource(R.string.history_title),
                     style = MaterialTheme.typography.titleLarge,
-                    fontWeight = FontWeight.Bold
+                    fontWeight = FontWeight.Bold,
+                    color = colors.textPrimary
                 )
 
-                if (history.isNotEmpty()) {
-                    TextButton(
-                        onClick = { showClearDialog = true },
-                        modifier = Modifier.testTag("btn_clear_history")
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    if (history.isNotEmpty()) {
+                        TextButton(
+                            onClick = { showClearDialog = true },
+                            modifier = Modifier.testTag("btn_clear_history")
+                        ) {
+                            Icon(
+                                imageVector = Icons.Default.DeleteSweep,
+                                contentDescription = null,
+                                tint = MaterialTheme.colorScheme.error,
+                                modifier = Modifier.size(18.dp)
+                            )
+                            Spacer(modifier = Modifier.width(4.dp))
+                            Text(
+                                text = stringResource(R.string.clear_history),
+                                color = MaterialTheme.colorScheme.error
+                            )
+                        }
+                    }
+                    // UI close (48dp) in addition to drag/scrim/system back.
+                    IconButton(
+                        onClick = onDismiss,
+                        modifier = Modifier.size(48.dp).testTag("btn_close_history")
                     ) {
                         Icon(
-                            imageVector = Icons.Default.DeleteSweep,
-                            contentDescription = null,
-                            tint = MaterialTheme.colorScheme.error,
-                            modifier = Modifier.size(18.dp)
-                        )
-                        Spacer(modifier = Modifier.width(4.dp))
-                        Text(
-                            text = stringResource(R.string.clear_history),
-                            color = MaterialTheme.colorScheme.error
+                            imageVector = Icons.Default.Close,
+                            contentDescription = "Close",
+                            tint = colors.textPrimary
                         )
                     }
                 }
@@ -105,14 +109,14 @@ fun CalculatorHistorySheet(
             OutlinedTextField(
                 value = searchQuery,
                 onValueChange = onSearchChange,
-                placeholder = { Text(stringResource(R.string.search_history)) },
+                placeholder = { Text(stringResource(R.string.search_history), color = colors.textSecondary) },
                 leadingIcon = {
-                    Icon(imageVector = Icons.Default.Search, contentDescription = null)
+                    Icon(imageVector = Icons.Default.Search, contentDescription = null, tint = colors.primary)
                 },
                 trailingIcon = {
                     if (searchQuery.isNotEmpty()) {
                         IconButton(onClick = { onSearchChange("") }) {
-                            Icon(imageVector = Icons.Default.Close, contentDescription = "Clear search")
+                            Icon(imageVector = Icons.Default.Close, contentDescription = "Clear search", tint = colors.textSecondary)
                         }
                     }
                 },
@@ -120,7 +124,15 @@ fun CalculatorHistorySheet(
                 modifier = Modifier
                     .fillMaxWidth()
                     .testTag("input_history_search"),
-                shape = RoundedCornerShape(14.dp)
+                shape = RoundedCornerShape(14.dp),
+                colors = OutlinedTextFieldDefaults.colors(
+                    focusedContainerColor = colors.screenBg,
+                    unfocusedContainerColor = colors.screenBg,
+                    focusedBorderColor = colors.primary,
+                    unfocusedBorderColor = colors.border,
+                    focusedTextColor = colors.textPrimary,
+                    unfocusedTextColor = colors.textPrimary
+                )
             )
 
             Spacer(modifier = Modifier.height(14.dp))
@@ -135,7 +147,7 @@ fun CalculatorHistorySheet(
                     Text(
                         text = stringResource(R.string.no_history),
                         style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                        color = colors.textSecondary
                     )
                 }
             } else {
@@ -154,7 +166,7 @@ fun CalculatorHistorySheet(
                                     onDismiss()
                                 },
                             colors = CardDefaults.cardColors(
-                                containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.6f)
+                                containerColor = colors.screenBg
                             ),
                             shape = RoundedCornerShape(12.dp)
                         ) {
@@ -169,19 +181,19 @@ fun CalculatorHistorySheet(
                                     Text(
                                         text = if (useBengali) NumberUtils.toBengaliDigits(item.expression) else item.expression,
                                         style = MaterialTheme.typography.bodyMedium,
-                                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                                        color = colors.textSecondary
                                     )
                                     Text(
                                         text = "= ${if (useBengali) NumberUtils.toBengaliDigits(item.result) else item.result}",
                                         style = MaterialTheme.typography.titleMedium,
                                         fontWeight = FontWeight.Bold,
-                                        color = MaterialTheme.colorScheme.primary
+                                        color = colors.primary
                                     )
                                     val dateStr = SimpleDateFormat("dd MMM, hh:mm a", Locale.getDefault()).format(Date(item.timestamp))
                                     Text(
                                         text = dateStr,
                                         style = MaterialTheme.typography.labelSmall,
-                                        color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f)
+                                        color = colors.textSecondary.copy(alpha = 0.6f)
                                     )
                                     Spacer(modifier = Modifier.height(4.dp))
                                     Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -191,6 +203,10 @@ fun CalculatorHistorySheet(
                                                 onDismiss()
                                             },
                                             label = { Text("হিসাব নিন", style = MaterialTheme.typography.labelSmall) },
+                                            colors = SuggestionChipDefaults.suggestionChipColors(
+                                                containerColor = colors.accentPale,
+                                                labelColor = colors.accentDeep
+                                            ),
                                             modifier = Modifier.height(28.dp)
                                         )
                                         SuggestionChip(
@@ -199,6 +215,10 @@ fun CalculatorHistorySheet(
                                                 onDismiss()
                                             },
                                             label = { Text("ফলাফল নিন", style = MaterialTheme.typography.labelSmall) },
+                                            colors = SuggestionChipDefaults.suggestionChipColors(
+                                                containerColor = colors.accentPale,
+                                                labelColor = colors.accentDeep
+                                            ),
                                             modifier = Modifier.height(28.dp)
                                         )
                                     }
@@ -217,7 +237,7 @@ fun CalculatorHistorySheet(
                                         Icon(
                                             imageVector = Icons.Default.ContentCopy,
                                             contentDescription = stringResource(R.string.copy),
-                                            tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                                            tint = colors.textSecondary,
                                             modifier = Modifier.size(18.dp)
                                         )
                                     }
@@ -240,4 +260,21 @@ fun CalculatorHistorySheet(
             }
         }
     }
+
+    // Nested over the sheet: composed after it so it is the topmost
+    // layer — system back / X / Cancel dismiss only this confirm and
+    // leave the history sheet open underneath.
+    ConfirmDialog(
+        visible = showClearDialog,
+        title = stringResource(R.string.clear_history),
+        message = stringResource(R.string.confirm_clear_history),
+        confirmText = stringResource(R.string.clear),
+        dismissText = stringResource(R.string.cancel),
+        onConfirm = {
+            onClearAll()
+            showClearDialog = false
+        },
+        onDismiss = { showClearDialog = false },
+        confirmTestTag = "btn_confirm_clear_history"
+    )
 }

@@ -66,6 +66,10 @@ class SettingsViewModel(
         viewModelScope.launch { repository.setThemeMode(mode) }
     }
 
+    fun setThemeAccent(accent: String) {
+        viewModelScope.launch { repository.setThemeAccent(accent) }
+    }
+
     fun setBengaliNumerals(enabled: Boolean) {
         viewModelScope.launch { repository.setBengaliNumerals(enabled) }
     }

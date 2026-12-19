@@ -215,17 +215,17 @@ fun MiscScreen(
             testTag = "btn_scripture_panjika",
             onClick = { showPanjikaDialog = true }
         ),
+        // Merged into one card (2026-12-19): পূর্ণিমা/অমাবস্যা/একাদশী
+        // and গ্রহণ are the same category; subtitle = next upcoming.
         ShelfTool(3,
-            "পূর্ণিমা, অমাবস্যা, একাদশী", "Purnima, Amavasya, Ekadashi",
+            "পূর্ণিমা, অমাবস্যা, একাদশী ও গ্রহণ", "Purnima, Amavasya, Ekadashi & Eclipses",
             emoji = "🌕",
             testTag = "btn_panjika_tithi_days",
+            subtitleBn = com.example.baenhi.presentation.panjika
+                .nextTithiEclipseSummary(LocalDate.now(), true),
+            subtitleEn = com.example.baenhi.presentation.panjika
+                .nextTithiEclipseSummary(LocalDate.now(), false),
             onClick = { panjikaListKind = com.example.baenhi.presentation.panjika.PanjikaListKind.TITHI_DAYS }
-        ),
-        ShelfTool(3,
-            "গ্রহণের সময়", "Eclipse Schedule",
-            emoji = "🌑",
-            testTag = "btn_panjika_eclipses",
-            onClick = { panjikaListKind = com.example.baenhi.presentation.panjika.PanjikaListKind.ECLIPSES }
         ),
         ShelfTool(3,
             "কোন দিন কি দিবস", "Puja & Special Days",
@@ -270,13 +270,14 @@ fun MiscScreen(
                     subtitle = if (isBn) "সব সুবিধা এক জায়গায়" else "Everything in one place",
                     trailing = {
                         FilterChip(selected = favorites, onClick = { favorites = !favorites },
+                            modifier = Modifier.heightIn(min = 48.dp),
                             leadingIcon = { Icon(Icons.Filled.Star, null, Modifier.size(18.dp)) },
                             label = { Text(if (isBn) "পছন্দের" else "Favorites") })
                     }
                 )
                 OutlinedTextField(
                     value = query, onValueChange = { query = it }, singleLine = true,
-                    modifier = Modifier.fillMaxWidth().height(48.dp).padding(horizontal = dimens.screenGutter).testTag("tool_search"),
+                    modifier = Modifier.fillMaxWidth().height(56.dp).padding(horizontal = dimens.screenGutter).testTag("tool_search"),
                     shape = AppShape.card,
                     placeholder = { Text(if (isBn) "টুল খুঁজুন" else "Search tools") },
                     leadingIcon = { Icon(Icons.Filled.Search, null) },
@@ -378,6 +379,11 @@ fun MiscScreen(
                         }
                         Text(name, minLines = 2, style = MaterialTheme.typography.titleSmall,
                             color = colors.textPrimary, fontWeight = FontWeight.SemiBold)
+                        val subtitle = if (isBn) tool.subtitleBn else tool.subtitleEn
+                        if (!subtitle.isNullOrBlank()) {
+                            Text(subtitle, style = MaterialTheme.typography.bodySmall,
+                                color = colors.textSecondary, softWrap = true)
+                        }
                         }
                       }
                     }
@@ -477,7 +483,9 @@ fun MiscScreen(
 
 private class ShelfTool(
     val section: Int, val bn: String, val en: String, val icon: ImageVector? = null,
-    val emoji: String? = null, val testTag: String, val onClick: () -> Unit
+    val emoji: String? = null, val testTag: String,
+    val subtitleBn: String? = null, val subtitleEn: String? = null,
+    val onClick: () -> Unit
 ) {
     fun matches(query: String): Boolean {
         val term = query.trim()

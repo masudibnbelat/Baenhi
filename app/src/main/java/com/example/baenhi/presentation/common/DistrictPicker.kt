@@ -26,7 +26,6 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -37,7 +36,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.baenhi.domain.calendar.BangladeshSunTithiCalculator
-import com.example.baenhi.ui.theme.Palette
 import com.example.baenhi.ui.theme.rememberAppColors
 import com.example.baenhi.utils.NumberUtils
 import kotlinx.coroutines.delay
@@ -55,7 +53,9 @@ fun DistrictPicker(
     onDismiss: () -> Unit,
     onSelect: (String) -> Unit
 ) {
-    var term by rememberSaveable { mutableStateOf("") }
+    // Plain remember (not saveable): reopening the picker must start with
+    // an empty search, not restore the previous session's query.
+    var term by remember { mutableStateOf("") }
     val colors = rememberAppColors()
     val groups = remember(term) {
         val query = term.trim()
@@ -178,6 +178,7 @@ private fun DistrictRow(
         ),
         modifier = Modifier
             .fillMaxWidth()
+            .heightIn(min = 48.dp)
             .graphicsLayer {
                 alpha = progress
                 translationY = (1f - progress) * 24f
@@ -197,7 +198,7 @@ private fun DistrictRow(
                     Icon(
                         imageVector = if (isSelected) Icons.Filled.Check else Icons.Filled.Place,
                         contentDescription = null,
-                        tint = if (isSelected) Palette.OnPrimary else colors.primary,
+                        tint = if (isSelected) colors.onPrimary else colors.primary,
                         modifier = Modifier.size(20.dp)
                     )
                 }

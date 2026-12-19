@@ -17,15 +17,12 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.baenhi.ui.theme.rememberAppColors
-import com.example.baenhi.utils.NumberUtils
-import com.example.baenhi.ui.theme.Palette
 
 @Composable
 fun QuranAudioBottomBar(
@@ -35,7 +32,6 @@ fun QuranAudioBottomBar(
     onClose: () -> Unit
 ) {
     val colors = rememberAppColors()
-    val isDark = colors.isDark
 
     val isVisible = audioState.isPlaying || audioState.isLoading || audioState.surahNumber != null
 
@@ -50,7 +46,7 @@ fun QuranAudioBottomBar(
                 .padding(horizontal = 12.dp, vertical = 8.dp)
                 .testTag("quran_audio_bottom_bar"),
             shape = RoundedCornerShape(16.dp),
-            color = if (isDark) Palette.DarkSurface300 else Palette.Red50,
+            color = colors.cardBg,
             shadowElevation = 8.dp,
             tonalElevation = 4.dp
         ) {
@@ -114,7 +110,7 @@ fun QuranAudioBottomBar(
                         IconButton(
                             onClick = onTogglePlayPause,
                             modifier = Modifier
-                                .size(36.dp)
+                                .size(48.dp)
                                 .clip(CircleShape)
                                 .background(colors.primary)
                                 .testTag("btn_audio_play_pause")
@@ -122,7 +118,7 @@ fun QuranAudioBottomBar(
                             Icon(
                                 imageVector = if (audioState.isPlaying) Icons.Default.Pause else Icons.Default.PlayArrow,
                                 contentDescription = if (audioState.isPlaying) "Pause" else "Play",
-                                tint = Palette.OnPrimary,
+                                tint = colors.onPrimary,
                                 modifier = Modifier.size(20.dp)
                             )
                         }
@@ -132,7 +128,7 @@ fun QuranAudioBottomBar(
 
                     IconButton(
                         onClick = onClose,
-                        modifier = Modifier.size(32.dp)
+                        modifier = Modifier.size(48.dp)
                     ) {
                         Icon(
                             imageVector = Icons.Default.Close,
@@ -164,7 +160,7 @@ fun QuranAudioBottomBar(
                             },
                             modifier = Modifier
                                 .weight(1f)
-                                .height(22.dp)
+                                .heightIn(min = 48.dp)
                                 .padding(horizontal = 6.dp),
                             colors = SliderDefaults.colors(
                                 thumbColor = colors.primary,
@@ -192,7 +188,6 @@ fun SurahAudioHeaderBanner(
     onPlay: () -> Unit
 ) {
     val colors = rememberAppColors()
-    val isDark = colors.isDark
 
     val isCurrentSurah = audioState.surahNumber == surahNumber
     val isPlayingThis = isCurrentSurah && audioState.isPlaying
@@ -204,7 +199,7 @@ fun SurahAudioHeaderBanner(
             .padding(vertical = 6.dp)
             .testTag("surah_audio_banner"),
         shape = RoundedCornerShape(12.dp),
-        color = if (isDark) Palette.DarkSurface200 else Palette.Red50,
+        color = colors.accentPale,
         tonalElevation = 2.dp
     ) {
         Row(
@@ -248,15 +243,15 @@ fun SurahAudioHeaderBanner(
 
             Button(
                 onClick = onPlay,
-                colors = ButtonDefaults.buttonColors(containerColor = colors.primary),
+                colors = ButtonDefaults.buttonColors(containerColor = colors.primary, contentColor = colors.onPrimary),
                 shape = RoundedCornerShape(8.dp),
                 contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp),
-                modifier = Modifier.height(32.dp)
+                modifier = Modifier.heightIn(min = 48.dp)
             ) {
                 if (isLoadingThis) {
                     CircularProgressIndicator(
                         modifier = Modifier.size(14.dp),
-                        color = Palette.OnPrimary,
+                        color = colors.onPrimary,
                         strokeWidth = 2.dp
                     )
                     Spacer(modifier = Modifier.width(6.dp))

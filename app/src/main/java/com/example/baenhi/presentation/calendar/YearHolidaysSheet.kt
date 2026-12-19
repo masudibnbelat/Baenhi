@@ -28,6 +28,7 @@ import com.example.baenhi.domain.calendar.Holiday
 import com.example.baenhi.domain.calendar.HolidayType
 import com.example.baenhi.utils.NumberUtils
 import com.example.baenhi.ui.theme.Palette
+import com.example.baenhi.ui.theme.rememberAppColors
 import java.time.LocalDate
 import java.time.format.TextStyle
 import java.util.Locale
@@ -41,6 +42,7 @@ fun YearHolidaysSheet(
     onDismiss: () -> Unit,
     onSelectDate: (LocalDate) -> Unit
 ) {
+    val colors = rememberAppColors()
     var selectedFilter by remember { mutableStateOf<HolidayType?>(null) }
     var onlyPublicHolidays by remember { mutableStateOf(false) }
 
@@ -184,7 +186,7 @@ fun YearHolidaysSheet(
                                         if (holiday.isPublicHoliday) {
                                             MaterialTheme.colorScheme.error
                                         } else {
-                                            MaterialTheme.colorScheme.primary
+                                            colors.primary
                                         }
                                     )
                                     .padding(horizontal = 10.dp, vertical = 6.dp)
@@ -194,7 +196,9 @@ fun YearHolidaysSheet(
                                     text = NumberUtils.formatNumber(date.dayOfMonth, useBengali),
                                     style = MaterialTheme.typography.titleMedium,
                                     fontWeight = FontWeight.Bold,
-                                    color = Palette.OnPrimary
+                                    // White on the public-holiday red badge;
+                                    // theme onPrimary on the accent badge.
+                                    color = if (holiday.isPublicHoliday) Palette.OnPrimary else colors.onPrimary
                                 )
                                 Text(
                                     text = date.month.getDisplayName(
@@ -202,7 +206,8 @@ fun YearHolidaysSheet(
                                         if (useBengali) Locale("bn", "BD") else Locale.ENGLISH
                                     ),
                                     style = MaterialTheme.typography.labelSmall,
-                                    color = Palette.OnPrimary.copy(alpha = 0.9f)
+                                    color = (if (holiday.isPublicHoliday) Palette.OnPrimary else colors.onPrimary)
+                                        .copy(alpha = 0.9f)
                                 )
                             }
 

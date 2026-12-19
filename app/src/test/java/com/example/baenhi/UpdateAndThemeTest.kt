@@ -44,14 +44,22 @@ class UpdateAndThemeTest {
         assertFalse(resolveAppColors("red:system", systemDark = false).isDark)
         assertTrue(resolveAppColors("black", systemDark = false).isDark)
         assertFalse(resolveAppColors("white", systemDark = true).isDark)
-        // Every legacy family lands on the same two palettes.
+        // A legacy family that is now a theme colour migrates to that
+        // colour; an unknown family falls back to the default red.
         assertEquals(
-            resolveAppColors("light", systemDark = false).primary,
+            resolveAppColors("light", systemDark = false, themeAccent = "blue").primary,
             resolveAppColors("blue:light", systemDark = true).primary
         )
         assertEquals(
             resolveAppColors("dark", systemDark = true).primary,
             resolveAppColors("amber:dark", systemDark = false).primary
+        )
+        // Accent is independent of mode: same colour, both modes.
+        assertFalse(resolveAppColors("light", false, themeAccent = "teal").isDark)
+        assertTrue(resolveAppColors("dark", false, themeAccent = "teal").isDark)
+        assertTrue(
+            resolveAppColors("light", false, themeAccent = "teal").primary !=
+                resolveAppColors("light", false).primary
         )
     }
 
