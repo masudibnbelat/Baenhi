@@ -34,6 +34,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.font.FontWeight
@@ -285,12 +286,15 @@ private fun DetailCard(
             .padding(bottom = 10.dp).entrance(index % 8)
     ) {
         Box(Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp))) {
-            // Big low-opacity watermark icon in the card background;
-            // no side icon, so the text gets the full card width.
+            // Big watermark icon in the card background; no side icon,
+            // so the text gets the full card width. Alpha via
+            // graphicsLayer: text-color alpha does not affect color emoji.
             Text(
                 text = icon, fontSize = 150.sp,
-                color = colors.textPrimary.copy(alpha = 0.08f),
-                modifier = Modifier.align(Alignment.BottomEnd).offset(x = 24.dp, y = 32.dp)
+                color = colors.textPrimary,
+                modifier = Modifier.align(Alignment.BottomEnd)
+                    .offset(x = 24.dp, y = 32.dp)
+                    .graphicsLayer(alpha = if (colors.isDark) 0.26f else 0.20f)
             )
             BoxWithConstraints(Modifier.fillMaxWidth()) {
                 val stacked = maxWidth < 380.dp || LocalDensity.current.fontScale > 1.3f

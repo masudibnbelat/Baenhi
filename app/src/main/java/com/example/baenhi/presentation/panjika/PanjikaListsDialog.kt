@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.graphicsLayer
 import com.example.baenhi.presentation.common.entrance
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -178,13 +179,16 @@ private fun ListRow(
         modifier = Modifier.widthIn(max = 720.dp).fillMaxWidth().padding(bottom = 10.dp).entrance(index % 8)
     ) {
         Box(Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp))) {
-            // Big low-opacity watermark icon in the card background;
-            // no side icon, so the text gets the full card width.
+            // Big watermark icon in the card background; no side icon,
+            // so the text gets the full card width. Alpha via
+            // graphicsLayer: text-color alpha does not affect color emoji.
             Text(
                 text = icon,
                 fontSize = 150.sp,
-                color = colors.textPrimary.copy(alpha = 0.08f),
-                modifier = Modifier.align(Alignment.BottomEnd).offset(x = 24.dp, y = 32.dp)
+                color = colors.textPrimary,
+                modifier = Modifier.align(Alignment.BottomEnd)
+                    .offset(x = 24.dp, y = 32.dp)
+                    .graphicsLayer(alpha = if (colors.isDark) 0.26f else 0.20f)
             )
             // Responsive: on narrow screens / large font scale the
             // days-left pill stacks under the text instead of squeezing it.

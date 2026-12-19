@@ -24,8 +24,8 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
@@ -900,12 +900,14 @@ fun FullScreenCompassDialog(
                                 Box(modifier = Modifier.matchParentSize()) {
                                     Text(
                                         text = if (isAlignedWithQibla) "🕋" else "🧭",
-                                        fontSize = 130.sp,
-                                        lineHeight = 130.sp,
+                                        fontSize = 140.sp,
+                                        lineHeight = 140.sp,
                                         modifier = Modifier
                                             .align(Alignment.BottomEnd)
                                             .offset(x = 28.dp, y = 28.dp)
-                                            .alpha(0.08f)
+                                            // graphicsLayer alpha: text color alpha
+                                            // does not fade color emoji glyphs.
+                                            .graphicsLayer(alpha = if (colors.isDark) 0.26f else 0.20f)
                                     )
                                 }
                                 Column(

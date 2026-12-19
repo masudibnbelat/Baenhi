@@ -15,6 +15,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDecoration
@@ -99,13 +100,16 @@ fun WeddingSection(today: LocalDate = LocalDate.now(), districtName: String = "à
                 modifier = Modifier.fillMaxWidth().clickable { page = WeddingPage.Category(category) }
             ) {
                 Box(Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp))) {
-                    // Big low-opacity watermark icon in the background;
-                    // no side icon, text gets the full card width.
+                    // Big watermark icon in the background; no side icon,
+                    // text gets the full card width. Alpha via
+                    // graphicsLayer: text-color alpha does not affect
+                    // color emoji.
                     Text(
                         category.icon, fontSize = 120.sp,
-                        color = colors.textPrimary.copy(alpha = 0.08f),
+                        color = colors.textPrimary,
                         modifier = Modifier.align(Alignment.BottomEnd)
                             .offset(x = 20.dp, y = 28.dp)
+                            .graphicsLayer(alpha = if (colors.isDark) 0.26f else 0.20f)
                     )
                 Row(
                     Modifier.fillMaxWidth().padding(16.dp),

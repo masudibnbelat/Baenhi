@@ -21,8 +21,8 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
@@ -255,12 +255,14 @@ fun InterfaithTwinHighlightCards(
                 Box(modifier = Modifier.matchParentSize()) {
                     Text(
                         text = card1Icon,
-                        fontSize = 120.sp,
-                        lineHeight = 120.sp,
+                        fontSize = 140.sp,
+                        lineHeight = 140.sp,
                         modifier = Modifier
                             .align(Alignment.BottomEnd)
-                            .offset(x = 24.dp, y = 24.dp)
-                            .alpha(0.08f)
+                            .offset(x = 28.dp, y = 28.dp)
+                            // graphicsLayer alpha: text color alpha does
+                            // not fade color emoji glyphs.
+                            .graphicsLayer(alpha = if (colors.isDark) 0.26f else 0.20f)
                     )
                 }
                 Column(
@@ -300,12 +302,12 @@ fun InterfaithTwinHighlightCards(
                 Box(modifier = Modifier.matchParentSize()) {
                     Text(
                         text = card2Icon,
-                        fontSize = 120.sp,
-                        lineHeight = 120.sp,
+                        fontSize = 140.sp,
+                        lineHeight = 140.sp,
                         modifier = Modifier
                             .align(Alignment.BottomEnd)
-                            .offset(x = 24.dp, y = 24.dp)
-                            .alpha(0.08f)
+                            .offset(x = 28.dp, y = 28.dp)
+                            .graphicsLayer(alpha = if (colors.isDark) 0.26f else 0.20f)
                     )
                 }
                 Column(

@@ -325,20 +325,21 @@ fun BottomSheetDialog(
     if (properties.dismissOnBackPress) {
         androidx.activity.compose.BackHandler { requestClose() }
     }
-    androidx.compose.ui.window.Popup(
-        alignment = Alignment.TopStart,
-        onDismissRequest = { if (properties.dismissOnBackPress) requestClose() },
-        properties = androidx.compose.ui.window.PopupProperties(
-            focusable = true,
-            dismissOnBackPress = properties.dismissOnBackPress,
-            dismissOnClickOutside = false,
-            usePlatformDefaultWidth = false
-        )
-    ) {
+    // A full page must cover the WHOLE screen, status-bar strip
+    // included: a Popup window starts below the status bar, so the
+    // previous screen showed through above the page header. Full
+    // pages therefore use a Dialog with decorFitsSystemWindows=false
+    // (edge-to-edge, opaque page background painted below); sheets
+    // keep the Popup so the screen behind stays visible under the
+    // scrim. Back handling is the same either way: the topmost
+    // window receives it and forwards to requestClose().
+    val sheetContent: @Composable () -> Unit = {
         BoxWithConstraints(
             Modifier
                 .fillMaxSize()
-                .background(scrimColor)
+                // Full page: opaque background over the whole screen,
+                // status-bar area included — never see-through.
+                .background(if (fullScreen) colors.screenBg else scrimColor)
                 .clickable(
                     interactionSource = remember { MutableInteractionSource() },
                     indication = null
@@ -363,8 +364,10 @@ fun BottomSheetDialog(
                 Surface(
                     shape = sheetShape,
                     // Same colour as the inner card, so the sheet reads as
-                    // one surface with no two-tone band.
-                    color = colors.cardBg,
+                    // one surface with no two-tone band. A full page uses
+                    // the page background, so the status-bar strip above
+                    // the header matches the page exactly.
+                    color = if (fullScreen) colors.screenBg else colors.cardBg,
                     shadowElevation = 24.dp,
                     modifier = Modifier
                         // Capped + centred on tablets/foldables; a full
@@ -388,10 +391,19 @@ fun BottomSheetDialog(
                             .clip(sheetShape)
                             .then(if (fullScreen) Modifier.fillMaxHeight() else Modifier)
                             // Sheet background fills the gesture area;
-                            // content stays above it. A full page handles
-                            // its own insets (AppDialogPage), so no double
-                            // padding there.
-                            .then(if (fullScreen) Modifier else Modifier.navigationBarsPadding())
+                            // content stays above it. A full page is
+                            // edge-to-edge (Dialog, decorFits=false), so
+                            // the shell applies the status/navigation
+                            // insets here — background still paints
+                            // behind both bars, header/content sit
+                            // below/above them. AppDialogPage no longer
+                            // pads again.
+                            .then(
+                                if (fullScreen) Modifier
+                                    .statusBarsPadding()
+                                    .navigationBarsPadding()
+                                else Modifier.navigationBarsPadding()
+                            )
                     ) {
                         // A full page has no drag handle — it is a page,
                         // with a back button, not a sheet.
@@ -439,6 +451,30 @@ fun BottomSheetDialog(
                 }
             }
         }
+    }
+    if (fullScreen) {
+        Dialog(
+            onDismissRequest = { if (properties.dismissOnBackPress) requestClose() },
+            properties = DialogProperties(
+                usePlatformDefaultWidth = false,
+                dismissOnBackPress = properties.dismissOnBackPress,
+                dismissOnClickOutside = false,
+                // Edge-to-edge: the page background covers the
+                // status-bar strip too, nothing shows through.
+                decorFitsSystemWindows = false
+            )
+        ) { sheetContent() }
+    } else {
+        androidx.compose.ui.window.Popup(
+            alignment = Alignment.TopStart,
+            onDismissRequest = { if (properties.dismissOnBackPress) requestClose() },
+            properties = androidx.compose.ui.window.PopupProperties(
+                focusable = true,
+                dismissOnBackPress = properties.dismissOnBackPress,
+                dismissOnClickOutside = false,
+                usePlatformDefaultWidth = false
+            )
+        ) { sheetContent() }
     }
 }
 
@@ -633,8 +669,9 @@ private fun AppDialogPage(
         Column(
             Modifier
                 .fillMaxWidth()
-                .statusBarsPadding()
-                .navigationBarsPadding()
+                // Status/navigation insets are applied by the
+                // BottomSheetDialog shell (edge-to-edge full page);
+                // padding again here would double the top gap.
                 .imePadding()
         ) {
             ModalHeader(

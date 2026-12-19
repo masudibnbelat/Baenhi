@@ -20,7 +20,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
@@ -47,7 +46,6 @@ import com.example.baenhi.presentation.common.AppDialogStyle
 import com.example.baenhi.presentation.common.DialogActions
 import com.example.baenhi.presentation.common.ModalHeader
 import com.example.baenhi.presentation.common.ModalIconButton
-import com.example.baenhi.ui.theme.Palette
 
 data class WorldCityClock(
     val id: String,
@@ -170,6 +168,11 @@ fun FullScreenWorldClockDialog(
                     verticalArrangement = Arrangement.spacedBy(10.dp),
                     contentPadding = PaddingValues(bottom = 20.dp)
                 ) {
+                    // Google-Clock style hero: big analog clock (Dhaka time)
+                    item(key = "big_analog_clock") {
+                        BigAnalogClockSection(currentInstant = currentInstant, isBn = isBn)
+                    }
+
                     items(activeCities, key = { it.id }) { city ->
                         LiveCityClockCard(
                             city = city,
@@ -340,7 +343,6 @@ private fun LiveCityClockCard(
 
     val hour24 = zonedDateTime.hour
     val minute = zonedDateTime.minute
-    val second = zonedDateTime.second + zonedDateTime.nano / 1_000_000_000f
 
     val hour12 = if (hour24 % 12 == 0) 12 else hour24 % 12
     val amPm = if (hour24 < 12) "AM" else "PM"
@@ -391,7 +393,6 @@ private fun LiveCityClockCard(
         // big digital time in a fixed-width right column, pill on its
         // own row below so nothing can overlap.
         BoxWithConstraints(modifier = Modifier.fillMaxWidth()) {
-            val showAnalog = maxWidth >= 340.dp
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -402,16 +403,6 @@ private fun LiveCityClockCard(
                     modifier = Modifier.fillMaxWidth(),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    if (showAnalog) {
-                        MiniAnalogClockFace(
-                            hour = hour12,
-                            minute = minute,
-                            second = second,
-                            accentColor = colors.primary,
-                            modifier = Modifier.size(56.dp)
-                        )
-                        Spacer(modifier = Modifier.width(10.dp))
-                    }
                     Column(
                         modifier = Modifier.weight(1f),
                         verticalArrangement = Arrangement.spacedBy(2.dp)
@@ -461,7 +452,7 @@ private fun LiveCityClockCard(
                 Surface(
                     shape = RoundedCornerShape(50),
                     color = colors.primary.copy(alpha = if (offsetDiffSeconds == 0) 0.15f else 0.12f),
-                    modifier = Modifier.padding(start = if (showAnalog) 66.dp else 0.dp)
+                    modifier = Modifier
                 ) {
                     Text(
                         text = if (isBn) "ঢাকার চেয়ে $diffTextBn" else diffTextEn,
@@ -478,20 +469,98 @@ private fun LiveCityClockCard(
 }
 
 /**
- * Miniature Live Analog Clock Face with hour, minute, and live sweeping second hand.
+ * Google-Clock style hero: big analog clock showing Dhaka time,
+ * with timezone + date label below it.
  */
 @Composable
-private fun MiniAnalogClockFace(
+private fun BigAnalogClockSection(currentInstant: Instant, isBn: Boolean) {
+    val colors = rememberAppColors()
+    val dhaka = remember(currentInstant) {
+        ZonedDateTime.ofInstant(currentInstant, ZoneId.of("Asia/Dhaka"))
+    }
+    val second = dhaka.second + dhaka.nano / 1_000_000_000f
+    val dateLabel = remember(dhaka.toLocalDate(), isBn) {
+        val locale = if (isBn) Locale("bn", "BD") else Locale.ENGLISH
+        val formatted = dhaka.format(DateTimeFormatter.ofPattern("EEEE, d MMMM", locale))
+        if (isBn) "বাংলাদেশ সময় | ${formatted.toBnDigits()}"
+        else "Bangladesh Time | $formatted"
+    }
+
+    BoxWithConstraints(modifier = Modifier.fillMaxWidth()) {
+        val clockSize = if (maxWidth * 0.62f > 300.dp) 300.dp else maxWidth * 0.62f
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(top = 10.dp, bottom = 6.dp),
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            Box(modifier = Modifier.size(clockSize)) {
+                BigAnalogClockFace(
+                    hour = dhaka.hour,
+                    minute = dhaka.minute,
+                    second = second,
+                    modifier = Modifier.fillMaxSize()
+                )
+                val numeralStyle = MaterialTheme.typography.titleLarge.copy(
+                    fontWeight = FontWeight.Medium,
+                    color = colors.textPrimary
+                )
+                Text(
+                    text = if (isBn) "১২" else "12",
+                    style = numeralStyle,
+                    modifier = Modifier
+                        .align(Alignment.TopCenter)
+                        .padding(top = clockSize * 0.055f)
+                )
+                Text(
+                    text = if (isBn) "৩" else "3",
+                    style = numeralStyle,
+                    modifier = Modifier
+                        .align(Alignment.CenterEnd)
+                        .padding(end = clockSize * 0.07f)
+                )
+                Text(
+                    text = if (isBn) "৬" else "6",
+                    style = numeralStyle,
+                    modifier = Modifier
+                        .align(Alignment.BottomCenter)
+                        .padding(bottom = clockSize * 0.055f)
+                )
+                Text(
+                    text = if (isBn) "৯" else "9",
+                    style = numeralStyle,
+                    modifier = Modifier
+                        .align(Alignment.CenterStart)
+                        .padding(start = clockSize * 0.07f)
+                )
+            }
+            Spacer(modifier = Modifier.height(14.dp))
+            Text(
+                text = dateLabel,
+                fontSize = 14.sp,
+                lineHeight = 19.sp,
+                color = colors.textSecondary,
+                textAlign = TextAlign.Center
+            )
+        }
+    }
+}
+
+/**
+ * Big live analog clock face: minute/hour ticks, hour & minute hands,
+ * smooth sweeping accent second hand with a short tail.
+ */
+@Composable
+private fun BigAnalogClockFace(
     hour: Int,
     minute: Int,
     second: Float,
-    accentColor: Color,
     modifier: Modifier = Modifier
 ) {
     val colors = rememberAppColors()
     val dialBg = colors.headerBg
     val hourHandColor = colors.textPrimary
-    val secondHandColor = Palette.ErrorRed
+    val secondHandColor = colors.primary
 
     Canvas(modifier = modifier) {
         val radius = size.minDimension / 2f
@@ -503,29 +572,36 @@ private fun MiniAnalogClockFace(
             radius = radius,
             center = center
         )
+        drawCircle(
+            color = colors.divider,
+            radius = radius - 0.75.dp.toPx(),
+            center = center,
+            style = androidx.compose.ui.graphics.drawscope.Stroke(width = 1.5.dp.toPx())
+        )
 
-        // Hour Ticks
-        for (i in 0 until 12) {
-            val angle = Math.toRadians((i * 30.0) - 90.0)
-            val startDist = radius * 0.78f
-            val endDist = radius * 0.90f
+        // Minute ticks (small) + hour ticks (longer, stronger)
+        for (i in 0 until 60) {
+            val isHourTick = i % 5 == 0
+            val angle = Math.toRadians((i * 6.0) - 90.0)
+            val startDist = radius * if (isHourTick) 0.86f else 0.92f
+            val endDist = radius * 0.96f
             val startX = (center.x + startDist * cos(angle)).toFloat()
             val startY = (center.y + startDist * sin(angle)).toFloat()
             val endX = (center.x + endDist * cos(angle)).toFloat()
             val endY = (center.y + endDist * sin(angle)).toFloat()
 
             drawLine(
-                color = accentColor.copy(alpha = 0.6f),
+                color = colors.textSecondary.copy(alpha = if (isHourTick) 0.75f else 0.35f),
                 start = Offset(startX, startY),
                 end = Offset(endX, endY),
-                strokeWidth = 2.dp.toPx(),
+                strokeWidth = if (isHourTick) 2.5.dp.toPx() else 1.2.dp.toPx(),
                 cap = StrokeCap.Round
             )
         }
 
         // Hour Hand
         val hourAngle = Math.toRadians(((hour % 12 + minute / 60f) * 30.0) - 90.0)
-        val hourLength = radius * 0.48f
+        val hourLength = radius * 0.50f
         val hourEnd = Offset(
             (center.x + hourLength * cos(hourAngle)).toFloat(),
             (center.y + hourLength * sin(hourAngle)).toFloat()
@@ -534,43 +610,53 @@ private fun MiniAnalogClockFace(
             color = hourHandColor,
             start = center,
             end = hourEnd,
-            strokeWidth = 3.dp.toPx(),
+            strokeWidth = 7.dp.toPx(),
             cap = StrokeCap.Round
         )
 
         // Minute Hand
         val minuteAngle = Math.toRadians(((minute + second / 60f) * 6.0) - 90.0)
-        val minuteLength = radius * 0.68f
+        val minuteLength = radius * 0.74f
         val minuteEnd = Offset(
             (center.x + minuteLength * cos(minuteAngle)).toFloat(),
             (center.y + minuteLength * sin(minuteAngle)).toFloat()
         )
         drawLine(
-            color = accentColor,
+            color = hourHandColor,
             start = center,
             end = minuteEnd,
-            strokeWidth = 2.2.dp.toPx(),
+            strokeWidth = 5.dp.toPx(),
             cap = StrokeCap.Round
         )
 
-        // Second Hand (Sweeping Red)
+        // Second Hand (smooth sweep, theme accent, with short tail)
         val secondAngle = Math.toRadians((second * 6.0) - 90.0)
-        val secondLength = radius * 0.82f
+        val secondLength = radius * 0.84f
+        val tailLength = radius * 0.18f
         val secondEnd = Offset(
             (center.x + secondLength * cos(secondAngle)).toFloat(),
             (center.y + secondLength * sin(secondAngle)).toFloat()
         )
+        val secondTail = Offset(
+            (center.x - tailLength * cos(secondAngle)).toFloat(),
+            (center.y - tailLength * sin(secondAngle)).toFloat()
+        )
         drawLine(
             color = secondHandColor,
-            start = center,
+            start = secondTail,
             end = secondEnd,
-            strokeWidth = 1.2.dp.toPx(),
+            strokeWidth = 2.5.dp.toPx(),
             cap = StrokeCap.Round
         )
 
         // Center Pin
         drawCircle(
             color = secondHandColor,
+            radius = 6.dp.toPx(),
+            center = center
+        )
+        drawCircle(
+            color = dialBg,
             radius = 2.5.dp.toPx(),
             center = center
         )

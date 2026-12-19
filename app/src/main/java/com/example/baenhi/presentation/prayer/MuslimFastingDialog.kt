@@ -14,6 +14,14 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.ContentCopy
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkVertically
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.material.icons.filled.KeyboardArrowDown
+import androidx.compose.ui.draw.rotate
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.filled.Warning
@@ -23,8 +31,8 @@ import androidx.compose.runtime.*
 import androidx.compose.animation.togetherWith
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
@@ -194,7 +202,9 @@ private fun TodayFastingTabContent(
                             modifier = Modifier
                                 .align(Alignment.BottomEnd)
                                 .offset(x = 30.dp, y = 30.dp)
-                                .alpha(0.08f)
+                                // graphicsLayer alpha: text color alpha
+                                // does not fade color emoji glyphs.
+                                .graphicsLayer(alpha = if (colors.isDark) 0.26f else 0.20f)
                         )
                     }
                     Column(
@@ -377,12 +387,12 @@ private fun AllFastingRulesTabContent(context: Context) {
                     Box(modifier = Modifier.matchParentSize()) {
                         Text(
                             text = "📖",
-                            fontSize = 120.sp,
-                            lineHeight = 120.sp,
+                            fontSize = 140.sp,
+                            lineHeight = 140.sp,
                             modifier = Modifier
                                 .align(Alignment.BottomEnd)
-                                .offset(x = 24.dp, y = 24.dp)
-                                .alpha(0.08f)
+                                .offset(x = 28.dp, y = 28.dp)
+                                .graphicsLayer(alpha = if (colors.isDark) 0.26f else 0.20f)
                         )
                     }
                     Text(
@@ -629,14 +639,60 @@ private fun FastingDuasTabContent(context: Context) {
         Toast.makeText(context, "$label কপি করা হয়েছে", Toast.LENGTH_SHORT).show()
     }
 
+    // Folder-like section: collapsed by default, click header to expand.
+    var expanded by remember { mutableStateOf(false) }
+    val chevronRotation by animateFloatAsState(
+        targetValue = if (expanded) 180f else 0f,
+        label = "duaFolderChevron"
+    )
+
     LazyColumn(
         modifier = Modifier
             .fillMaxSize()
             .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
-        // সেহরির নিয়ত
         item {
+            Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
+                Surface(
+                    shape = RoundedCornerShape(14.dp),
+                    color = colors.cardBg,
+                    border = BorderStroke(1.dp, colors.divider),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .heightIn(min = 56.dp)
+                        .clickable { expanded = !expanded }
+                ) {
+                    Row(
+                        modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Text(text = "📁", fontSize = 20.sp)
+                        Spacer(modifier = Modifier.width(10.dp))
+                        Text(
+                            text = "🤲 রোজার নিয়ত ও ইফতারের দোয়া",
+                            fontSize = 15.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = colors.primary,
+                            modifier = Modifier.weight(1f),
+                            softWrap = true
+                        )
+                        Icon(
+                            imageVector = Icons.Default.KeyboardArrowDown,
+                            contentDescription = if (expanded) "বন্ধ করুন" else "খুলুন",
+                            tint = colors.primary,
+                            modifier = Modifier.rotate(chevronRotation)
+                        )
+                    }
+                }
+
+                AnimatedVisibility(
+                    visible = expanded,
+                    enter = expandVertically() + fadeIn(),
+                    exit = shrinkVertically() + fadeOut()
+                ) {
+                    Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
+        // সেহরির নিয়ত
             Card(
                 shape = RoundedCornerShape(14.dp),
                 colors = CardDefaults.cardColors(containerColor = colors.cardBg),
@@ -708,10 +764,8 @@ private fun FastingDuasTabContent(context: Context) {
                     )
                 }
             }
-        }
 
         // ইফতারের মূল দোয়া
-        item {
             Card(
                 shape = RoundedCornerShape(14.dp),
                 colors = CardDefaults.cardColors(containerColor = colors.cardBg),
@@ -776,10 +830,8 @@ private fun FastingDuasTabContent(context: Context) {
                     )
                 }
             }
-        }
 
         // ইফতারের সহিহ সুন্নাহ দোয়া
-        item {
             Card(
                 shape = RoundedCornerShape(14.dp),
                 colors = CardDefaults.cardColors(containerColor = colors.cardBg),
@@ -842,6 +894,9 @@ private fun FastingDuasTabContent(context: Context) {
                         lineHeight = 18.sp,
                         softWrap = true
                     )
+                }
+            }
+                    }
                 }
             }
         }

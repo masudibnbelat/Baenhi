@@ -135,6 +135,10 @@ fun FullScreenHolidaysDialog(
         scrollable = false,
         testTag = "full_screen_holidays_dialog"
     ) {
+        // Search + year chips + filter chips as ONE block with tight 8dp
+        // gaps — AppDialogPage already adds cardGap between its children,
+        // so separate children + explicit spacers stacked into big blanks.
+        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         // ---- Search (proper height so Bangla placeholder is not clipped) ----
         OutlinedTextField(
             value = searchQuery,
@@ -169,8 +173,6 @@ fun FullScreenHolidaysDialog(
             modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp)
         )
 
-        Spacer(Modifier.height(10.dp))
-
         // ---- Year chips (single scrollable row) ----
         val currentYear = today.year
         val years = remember(currentYear) { (currentYear - 5)..(currentYear + 100) }
@@ -201,8 +203,6 @@ fun FullScreenHolidaysDialog(
             }
         }
 
-        Spacer(Modifier.height(8.dp))
-
         // ---- Filter chips (single scrollable row) ----
         AppFilterChips(
             options = listOf(
@@ -214,13 +214,12 @@ fun FullScreenHolidaysDialog(
             selected = filterMode,
             onSelect = { filterMode = it }
         )
-
-        Spacer(Modifier.height(6.dp))
+        } // end search/chips block
 
         LazyColumn(
             state = listState,
             modifier = Modifier.fillMaxWidth().weight(1f),
-            contentPadding = PaddingValues(top = 4.dp, bottom = 16.dp),
+            contentPadding = PaddingValues(top = 0.dp, bottom = 16.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             // ---- Compact next / last holiday banners ----

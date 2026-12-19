@@ -11,6 +11,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
@@ -325,11 +326,15 @@ private fun PanjikaSection(
         modifier = Modifier.fillMaxWidth()
     ) {
         Box(Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp))) {
+            // Alpha via graphicsLayer: text-color alpha does not
+            // affect color emoji.
             Text(
                 text = watermark,
-                fontSize = 110.sp,
-                color = colors.textPrimary.copy(alpha = 0.07f),
-                modifier = Modifier.align(Alignment.BottomEnd).offset(x = 22.dp, y = 26.dp)
+                fontSize = 150.sp,
+                color = colors.textPrimary,
+                modifier = Modifier.align(Alignment.BottomEnd)
+                    .offset(x = 24.dp, y = 32.dp)
+                    .graphicsLayer(alpha = if (colors.isDark) 0.26f else 0.20f)
             )
             Column(
                 modifier = Modifier.fillMaxWidth().padding(14.dp),

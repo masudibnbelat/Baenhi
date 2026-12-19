@@ -59,7 +59,6 @@ import com.example.baenhi.presentation.common.AppCard
 import com.example.baenhi.presentation.common.AppPill
 import com.example.baenhi.presentation.common.AppDialog
 import com.example.baenhi.presentation.common.AppDialogStyle
-import com.example.baenhi.presentation.common.DialogActions
 import com.example.baenhi.presentation.common.DialogDetailRow
 import com.example.baenhi.presentation.common.EmptyState
 import com.example.baenhi.presentation.common.HeroMetric
@@ -68,7 +67,6 @@ import com.example.baenhi.presentation.common.SectionHeader
 import com.example.baenhi.presentation.common.StatCard
 import com.example.baenhi.presentation.common.RealisticSunriseIcon
 import com.example.baenhi.presentation.common.RealisticSunsetIcon
-import com.example.baenhi.presentation.common.RealisticSunMoonBadge
 import com.example.baenhi.data.datastore.LocalUserSettings
 import com.example.baenhi.domain.calendar.BangladeshHolidays
 import com.example.baenhi.domain.calendar.BangladeshSunTithiCalculator
@@ -126,12 +124,15 @@ private fun InfoStatCard(
             if (!extraTag.isNullOrEmpty()) {
                 Text(
                     text = extraTag,
-                    fontSize = 130.sp,
-                    color = colors.textPrimary.copy(alpha = 0.08f),
+                    fontSize = 150.sp,
+                    // Colour emoji ignore text-colour alpha, so fade
+                    // the whole layer instead or it stays invisible/
+                    // full-strength depending on the glyph.
                     modifier = Modifier
                         .matchParentSize()
                         .wrapContentSize(Alignment.BottomEnd, unbounded = true)
                         .offset(x = 18.dp, y = 22.dp)
+                        .graphicsLayer(alpha = if (colors.isDark) 0.26f else 0.20f)
                 )
             }
             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -839,20 +840,57 @@ fun HomeScreen(
                         } else {
                             todayHoliday?.nameEn ?: "No Holiday"
                         }
-                        val holidayBody = if (isBn) {
-                            if (todayHoliday != null) {
-                                todayHoliday.nameBn
+                        // Holiday date lines: Bangla date + weekday,
+                        // English/Gregorian date + weekday, and days
+                        // left — for today's holiday and the upcoming
+                        // one alike (name alone was not enough).
+                        fun holidayDateLines(date: LocalDate): String {
+                            val bangla = com.example.baenhi.domain.calendar.BanglaCalendarEngine.fromLocalDate(date)
+                            val weekdayBn = bengaliWeekdays[date.dayOfWeek.value - 1]
+                            val weekdayEn = date.dayOfWeek.getDisplayName(TextStyle.FULL, Locale.ENGLISH)
+                            val daysLeft = java.time.temporal.ChronoUnit.DAYS.between(todayDate, date)
+                            return if (isBn) {
+                                val banglaLine = "${bangla.day.toString().toBnDigits()} ${bangla.monthNameBn} " +
+                                    "${bangla.year.toString().toBnDigits()} বঙ্গাব্দ, $weekdayBn"
+                                val englishLine = "${date.dayOfMonth.toString().toBnDigits()} " +
+                                    "${bengaliMonths[date.monthValue - 1]} ${date.year.toString().toBnDigits()}, $weekdayBn"
+                                val leftLine = when {
+                                    daysLeft <= 0L -> "আজই"
+                                    daysLeft == 1L -> "আগামীকাল (আর ১ দিন পর)"
+                                    else -> "আর ${daysLeft.toString().toBnDigits()} দিন পর"
+                                }
+                                "$banglaLine\n$englishLine\n$leftLine"
                             } else {
-                                val next = upcomingHolidays.firstOrNull()
-                                if (next != null) "আসন্ন: ${next.second.nameBn}" else "কোনো ছুটি নেই"
+                                val banglaLine = "${bangla.day} ${bangla.monthNameEn} ${bangla.year} BS, $weekdayEn"
+                                val englishLine = "${date.dayOfMonth} " +
+                                    "${date.month.getDisplayName(TextStyle.FULL, Locale.ENGLISH)} ${date.year}, $weekdayEn"
+                                val leftLine = when {
+                                    daysLeft <= 0L -> "Today"
+                                    daysLeft == 1L -> "Tomorrow (in 1 day)"
+                                    else -> "In $daysLeft days"
+                                }
+                                "$banglaLine\n$englishLine\n$leftLine"
                             }
+                        }
+                        val holidayBody = if (todayHoliday != null) {
+                            val next = upcomingHolidays.firstOrNull { it.first.isAfter(todayDate) }
+                            val todayLine = if (isBn) {
+                                "আজ: ${todayHoliday.nameBn}\n${holidayDateLines(todayDate)}"
+                            } else {
+                                "Today: ${todayHoliday.nameEn}\n${holidayDateLines(todayDate)}"
+                            }
+                            if (next != null) {
+                                val nextName = if (isBn) next.second.nameBn else next.second.nameEn
+                                val nextLabel = if (isBn) "আসন্ন" else "Upcoming"
+                                "$todayLine\n$nextLabel: $nextName\n${holidayDateLines(next.first)}"
+                            } else todayLine
                         } else {
-                            if (todayHoliday != null) {
-                                todayHoliday.nameEn
-                            } else {
-                                val next = upcomingHolidays.firstOrNull()
-                                if (next != null) "Upcoming: ${next.second.nameEn}" else "No holidays"
-                            }
+                            val next = upcomingHolidays.firstOrNull()
+                            if (next != null) {
+                                val nextName = if (isBn) next.second.nameBn else next.second.nameEn
+                                val nextLabel = if (isBn) "আসন্ন" else "Upcoming"
+                                "$nextLabel: $nextName\n${holidayDateLines(next.first)}"
+                            } else if (isBn) "কোনো ছুটি নেই" else "No holidays"
                         }
                         // No modal by request — the card itself is enough.
                         InfoStatCard(
@@ -894,9 +932,7 @@ fun HomeScreen(
                                     title = if (isBn) "দৈনিক ১২ রাশির ভাগ্যফল" else "Daily 12 Zodiac Horoscopes",
                                     body = if (isBn) "আজকের দিনে সকল রাশির শুভ সংখ্যা, শুভ রঙ ও দৈনিক পূর্বাভাস।" else "Today's lucky numbers, colors and daily forecasts.",
                                     extraTag = "🔮",
-                                    fullDetails = rashiFullDetails,
-                                    primaryActionText = if (isBn) "আজকের দিনপঞ্জি" else "View Date Detail",
-                                    onPrimaryAction = { onNavigateToDateDetail(todayDate) }
+                                    fullDetails = rashiFullDetails
                                 )
                             }
                         )
@@ -929,28 +965,49 @@ fun HomeScreen(
                             onClick = null,
                             contentPadding = rememberAppDimens().cardPaddingCompact
                         ) {
-                            Row(
-                                modifier = Modifier.fillMaxWidth(),
-                                horizontalArrangement = Arrangement.SpaceBetween,
-                                verticalAlignment = Alignment.CenterVertically
-                            ) {
-                                AppPill(if (isBn) "সূর্য ও চন্দ্র" else "Sun & Moon")
-                                RealisticSunMoonBadge(size = 32.dp)
+                            Box(Modifier.fillMaxWidth()) {
+                                // Sun + moon only as a big faint background
+                                // watermark, clipped at the bottom-right —
+                                // no small top-right badge, so the text
+                                // keeps the full card width. Colour emoji
+                                // ignore text-colour alpha, so fade the
+                                // whole layer instead.
+                                Text(
+                                    text = "☀️",
+                                    fontSize = 150.sp,
+                                    modifier = Modifier
+                                        .matchParentSize()
+                                        .wrapContentSize(Alignment.BottomEnd, unbounded = true)
+                                        .offset(x = 86.dp, y = 22.dp)
+                                        .graphicsLayer(alpha = if (colors.isDark) 0.26f else 0.20f)
+                                )
+                                Text(
+                                    text = "🌕",
+                                    fontSize = 150.sp,
+                                    modifier = Modifier
+                                        .matchParentSize()
+                                        .wrapContentSize(Alignment.BottomEnd, unbounded = true)
+                                        .offset(x = 18.dp, y = 22.dp)
+                                        .graphicsLayer(alpha = if (colors.isDark) 0.26f else 0.20f)
+                                )
+                                Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                                    AppPill(if (isBn) "সূর্য ও চন্দ্র" else "Sun & Moon")
+                                    Spacer(Modifier.height(2.dp))
+                                    Text(
+                                        text = sunMoonTitle,
+                                        style = MaterialTheme.typography.titleMedium,
+                                        fontWeight = FontWeight.Bold,
+                                        color = colors.textPrimary,
+                                        softWrap = true
+                                    )
+                                    Text(
+                                        text = sunMoonBody,
+                                        style = MaterialTheme.typography.bodyMedium.copy(lineHeight = 22.sp),
+                                        color = colors.textSecondary,
+                                        softWrap = true
+                                    )
+                                }
                             }
-                            Spacer(Modifier.height(2.dp))
-                            Text(
-                                text = sunMoonTitle,
-                                style = MaterialTheme.typography.titleMedium,
-                                fontWeight = FontWeight.Bold,
-                                color = colors.textPrimary,
-                                softWrap = true
-                            )
-                            Text(
-                                text = sunMoonBody,
-                                style = MaterialTheme.typography.bodyMedium.copy(lineHeight = 22.sp),
-                                color = colors.textSecondary,
-                                softWrap = true
-                            )
                         }
                     }
                 }
@@ -988,8 +1045,6 @@ private fun CardDetailZoomModal(
     val colors = rememberAppColors()
     val isBn = LocalUserSettings.current.appLanguage != "en"
     val isPage = data.fullDetails.size > 4
-    val primaryText = data.primaryActionText
-    val primaryAction = data.onPrimaryAction
 
     // Back fallback registered before AppDialog (rashifal full page):
     // the dialog's own animated close wins; this only fires if that
@@ -1006,22 +1061,9 @@ private fun CardDetailZoomModal(
         leadingBack = true,
         // Full page: back button only, no cross/X. Sheet keeps its X.
         showCloseButton = !isPage,
-        testTag = "full_screen_card_modal",
-        footer = if (primaryText != null && primaryAction != null) {
-            {
-                DialogActions(
-                    closeText = if (isBn) "বন্ধ করুন" else "Close",
-                    primaryText = primaryText,
-                    onClose = onDismiss,
-                    onPrimary = {
-                        primaryAction()
-                        onDismiss()
-                    }
-                )
-            }
-        } else {
-            null
-        }
+        testTag = "full_screen_card_modal"
+        // No footer buttons (বন্ধ করুন / আজকের দিনপঞ্জি removed by
+        // request) — back arrow / system back only.
     ) {
         // Width-capped and centred on tablets; full width on phones.
         Column(

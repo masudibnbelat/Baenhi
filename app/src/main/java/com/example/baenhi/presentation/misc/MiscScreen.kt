@@ -328,22 +328,29 @@ fun MiscScreen(
                     ) {
                       Box(Modifier.fillMaxWidth()) {
                         // Huge faint watermark icon behind every tool card
-                        // (2026-12-18 request).
+                        // (2026-12-18 request). matchParentSize: the
+                        // watermark must not size/inflate the card.
+                        Box(Modifier.matchParentSize()) {
                         if (tool.icon != null) {
                             Icon(
                                 tool.icon, null,
-                                tint = colors.textPrimary.copy(alpha = 0.08f),
-                                modifier = Modifier.size(96.dp).align(Alignment.BottomEnd)
-                                    .offset(x = 18.dp, y = 18.dp)
+                                tint = colors.textPrimary,
+                                modifier = Modifier.size(130.dp).align(Alignment.BottomEnd)
+                                    .offset(x = 28.dp, y = 28.dp)
+                                    .graphicsLayer(alpha = if (colors.isDark) 0.26f else 0.20f)
                             )
                         } else {
                             Text(
                                 tool.emoji.orEmpty(),
-                                fontSize = 84.sp,
-                                color = colors.textPrimary.copy(alpha = 0.10f),
+                                fontSize = 130.sp,
+                                lineHeight = 130.sp,
+                                // No text color: color alpha does not fade
+                                // color emoji; graphicsLayer alpha does.
                                 modifier = Modifier.align(Alignment.BottomEnd)
-                                    .offset(x = 16.dp, y = 20.dp)
+                                    .offset(x = 28.dp, y = 32.dp)
+                                    .graphicsLayer(alpha = if (colors.isDark) 0.26f else 0.20f)
                             )
+                        }
                         }
                         Column {
                         Row(Modifier.fillMaxWidth(),

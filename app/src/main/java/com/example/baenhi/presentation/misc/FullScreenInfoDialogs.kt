@@ -1,5 +1,10 @@
 package com.example.baenhi.presentation.misc
 
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -17,6 +22,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
@@ -752,6 +758,8 @@ fun FullScreenIftarDialog(
     val isBn = userSettings.appLanguage != "en"
     var selectedDistrict by remember { mutableStateOf(userSettings.district) }
     var showDistrictPicker by remember { mutableStateOf(false) }
+    // Dua section is a collapsed "folder" by default; tap header to expand.
+    var duaExpanded by remember { mutableStateOf(false) }
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     // Selecting a district saves it app-wide (default: Dhaka).
@@ -988,7 +996,8 @@ fun FullScreenIftarDialog(
                         }
                     }
 
-                    // Authentic Duas Card (No word break, clean line wraps)
+                    // Dua folder: collapsed by default, tap header to expand.
+                    // Contains the duas + district note.
                     item {
                         Card(
                             shape = RoundedCornerShape(14.dp),
@@ -996,14 +1005,38 @@ fun FullScreenIftarDialog(
                             border = BorderStroke(1.dp, colors.divider),
                             modifier = Modifier.fillMaxWidth()
                         ) {
-                            Column(modifier = Modifier.padding(12.dp)) {
-                                Text(
-                                    text = "🤲 রোজার নিয়ত ও ইফতারের দোয়া",
-                                    fontSize = 14.sp,
-                                    fontWeight = FontWeight.Bold,
-                                    color = colors.primary
-                                )
-                                Spacer(modifier = Modifier.height(8.dp))
+                            Column {
+                                Row(
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .clickable { duaExpanded = !duaExpanded }
+                                        .padding(horizontal = 12.dp, vertical = 14.dp),
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                                ) {
+                                    Text(text = "📁", fontSize = 18.sp)
+                                    Text(
+                                        text = if (isBn) "🤲 রোজার নিয়ত ও ইফতারের দোয়া" else "🤲 Fasting intention & iftar dua",
+                                        fontSize = 14.sp,
+                                        fontWeight = FontWeight.Bold,
+                                        color = colors.primary,
+                                        modifier = Modifier.weight(1f)
+                                    )
+                                    Icon(
+                                        imageVector = Icons.Default.KeyboardArrowDown,
+                                        contentDescription = if (duaExpanded) "Collapse" else "Expand",
+                                        tint = colors.primary,
+                                        modifier = Modifier
+                                            .size(26.dp)
+                                            .graphicsLayer { rotationZ = if (duaExpanded) 180f else 0f }
+                                    )
+                                }
+                                AnimatedVisibility(
+                                    visible = duaExpanded,
+                                    enter = expandVertically() + fadeIn(),
+                                    exit = shrinkVertically() + fadeOut()
+                                ) {
+                            Column(modifier = Modifier.padding(start = 12.dp, end = 12.dp, bottom = 12.dp)) {
 
                                 Text(
                                     text = "• ইফতারের দোয়া:",
@@ -1045,25 +1078,26 @@ fun FullScreenIftarDialog(
                                     softWrap = true,
                                     modifier = Modifier.padding(top = 2.dp)
                                 )
-                            }
-                        }
-                    }
 
-                    // District Adjustment Note
-                    item {
-                        Surface(
-                            shape = RoundedCornerShape(10.dp),
-                            color = colors.primaryPillBg,
-                            modifier = Modifier.fillMaxWidth()
-                        ) {
-                            Text(
-                                text = "📍 সময়গুলো নির্বাচিত জেলার অক্ষাংশ-দ্রাঘিমাংশ অনুযায়ী সূর্যের অবস্থান থেকে হিসাব করা। সেহরি শেষ = ফজর শুরুর ৫ মিনিট আগে, ইফতার = সূর্যাস্ত/মাগরিব।",
-                                fontSize = 11.5.sp,
-                                color = colors.textPrimary,
-                                lineHeight = 16.sp,
-                                softWrap = true,
-                                modifier = Modifier.padding(10.dp)
-                            )
+                                Spacer(modifier = Modifier.height(10.dp))
+                                // District Adjustment Note (inside the folder)
+                                Surface(
+                                    shape = RoundedCornerShape(10.dp),
+                                    color = colors.primaryPillBg,
+                                    modifier = Modifier.fillMaxWidth()
+                                ) {
+                                    Text(
+                                        text = "📍 সময়গুলো নির্বাচিত জেলার অক্ষাংশ-দ্রাঘিমাংশ অনুযায়ী সূর্যের অবস্থান থেকে হিসাব করা। সেহরি শেষ = ফজর শুরুর ৫ মিনিট আগে, ইফতার = সূর্যাস্ত/মাগরিব।",
+                                        fontSize = 11.5.sp,
+                                        color = colors.textPrimary,
+                                        lineHeight = 16.sp,
+                                        softWrap = true,
+                                        modifier = Modifier.padding(10.dp)
+                                    )
+                                }
+                            }
+                                }
+                            }
                         }
                     }
 

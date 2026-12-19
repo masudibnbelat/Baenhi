@@ -28,6 +28,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
@@ -525,16 +526,19 @@ fun DateDetailScreen(
             ) {
                 Surface(
                     shape = RoundedCornerShape(16.dp),
-                    color = primaryColor.copy(alpha = 0.10f),
-                    border = BorderStroke(1.dp, primaryColor.copy(alpha = 0.35f)),
-                    modifier = Modifier.fillMaxWidth()
+                    color = primaryColor.copy(alpha = if (colors.isDark) 0.14f else 0.08f),
+                    border = BorderStroke(1.dp, primaryColor.copy(alpha = 0.25f)),
+                    modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp))
                 ) {
                     Box {
+                        // Colour emoji ignore text-colour alpha: fade
+                        // the layer, clipped at the bottom-right.
                         Text(
                             "✨",
-                            fontSize = 110.sp,
-                            color = primaryColor.copy(alpha = 0.10f),
+                            fontSize = 140.sp,
                             modifier = Modifier.align(Alignment.BottomEnd)
+                                .offset(x = 18.dp, y = 22.dp)
+                                .graphicsLayer(alpha = if (colors.isDark) 0.26f else 0.20f)
                         )
                         Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                             Text(
@@ -557,16 +561,21 @@ fun DateDetailScreen(
                 Spacer(modifier = Modifier.height(12.dp))
                 Surface(
                     shape = RoundedCornerShape(16.dp),
-                    color = MaterialTheme.colorScheme.errorContainer.copy(alpha = 0.45f),
-                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.error.copy(alpha = 0.35f)),
-                    modifier = Modifier.fillMaxWidth()
+                    // Very pale red tint over the card background — the
+                    // solid errorContainer salmon looked too strong.
+                    color = MaterialTheme.colorScheme.error.copy(
+                        alpha = if (colors.isDark) 0.14f else 0.08f
+                    ),
+                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.error.copy(alpha = 0.25f)),
+                    modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp))
                 ) {
                     Box {
                         Text(
-                            "⚠️",
-                            fontSize = 110.sp,
-                            color = MaterialTheme.colorScheme.error.copy(alpha = 0.10f),
+                            "❤️",
+                            fontSize = 150.sp,
                             modifier = Modifier.align(Alignment.BottomEnd)
+                                .offset(x = 18.dp, y = 22.dp)
+                                .graphicsLayer(alpha = if (colors.isDark) 0.26f else 0.20f)
                         )
                         Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                             Text(
@@ -1025,14 +1034,17 @@ private fun BigInfoTile(icon: String, label: String, value: String, modifier: Mo
         shape = RoundedCornerShape(16.dp),
         color = colors.cardBg,
         border = BorderStroke(1.dp, colors.border),
-        modifier = modifier
+        modifier = modifier.clip(RoundedCornerShape(16.dp))
     ) {
         Box {
+            // Small tile, so a smaller watermark than the big cards;
+            // layer alpha because colour emoji ignore text alpha.
             Text(
                 icon,
-                fontSize = 72.sp,
-                color = colors.primary.copy(alpha = 0.10f),
+                fontSize = 90.sp,
                 modifier = Modifier.align(Alignment.BottomEnd)
+                    .offset(x = 12.dp, y = 14.dp)
+                    .graphicsLayer(alpha = if (colors.isDark) 0.26f else 0.20f)
             )
             Column(
                 Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 14.dp),
@@ -1075,12 +1087,13 @@ private fun PanjikaItemCard(icon: String, label: String, name: String, details: 
             // Huge faint watermark icon, clipped at the bottom-right.
             Text(
                 icon,
-                fontSize = 130.sp,
-                color = colors.primary.copy(alpha = 0.08f),
+                fontSize = 150.sp,
+                // Layer alpha: colour emoji ignore text-colour alpha.
                 modifier = Modifier
                     .matchParentSize()
                     .wrapContentSize(Alignment.BottomEnd, unbounded = true)
                     .offset(x = 18.dp, y = 22.dp)
+                    .graphicsLayer(alpha = if (colors.isDark) 0.26f else 0.20f)
             )
             Column(
                 Modifier.fillMaxWidth().padding(18.dp),

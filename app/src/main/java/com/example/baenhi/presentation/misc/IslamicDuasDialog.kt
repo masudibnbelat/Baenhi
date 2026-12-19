@@ -34,6 +34,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
@@ -980,11 +981,12 @@ private fun DuaTitleCardItem(
                         else -> Icons.Default.MenuBook
                     },
                     contentDescription = null,
-                    tint = primaryColor.copy(alpha = 0.08f),
+                    tint = primaryColor,
                     modifier = Modifier
                         .align(Alignment.BottomEnd)
                         .offset(x = 30.dp, y = 30.dp)
-                        .size(130.dp)
+                        .size(140.dp)
+                        .graphicsLayer(alpha = if (colors.isDark) 0.26f else 0.20f)
                 )
             }
             Row(

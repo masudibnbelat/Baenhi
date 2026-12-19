@@ -11,8 +11,10 @@ import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.slideOutVertically
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.ui.unit.dp
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -93,6 +95,11 @@ fun AppNavigation(
     val showBottomBar = !(isHomeCardModalOpen && currentRoute == NavRoutes.HOME) && (currentRoute?.startsWith("date_detail") != true)
 
     Scaffold(
+        // No Scaffold window insets: screens are edge-to-edge and apply
+        // their own status-bar inset inside their background (Home's
+        // hero gradient must reach the very top behind the status bar
+        // and header — a Scaffold top inset left a white strip there).
+        contentWindowInsets = WindowInsets(0.dp),
         bottomBar = {
             AnimatedVisibility(
                 visible = showBottomBar,
@@ -142,7 +149,7 @@ fun AppNavigation(
         NavHost(
             navController = navController,
             startDestination = NavRoutes.HOME,
-            modifier = Modifier.padding(
+            modifier = Modifier.fillMaxSize().padding(
                 bottom = innerPadding.calculateBottomPadding()
             ),
             enterTransition = {

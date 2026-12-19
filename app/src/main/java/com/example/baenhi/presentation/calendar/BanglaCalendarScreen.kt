@@ -132,11 +132,12 @@ fun BanglaCalendarScreen(
             .background(colors.screenBg)
             .statusBarsPadding()
     ) {
+        // Colour emoji ignore text-colour alpha: fade the layer.
         Text(
             text = "📆",
             fontSize = 280.sp,
-            color = colors.textPrimary.copy(alpha = 0.05f),
             modifier = Modifier.align(Alignment.BottomEnd).offset(x = 60.dp, y = 60.dp)
+                .graphicsLayer(alpha = if (colors.isDark) 0.26f else 0.20f)
         )
         LazyColumn(
             modifier = Modifier
@@ -792,12 +793,14 @@ fun BanglaCalendarScreen(
                                 // no side icon squeezing the tithi name.
                                 Text(
                                     tithiInfo.moonPhaseIcon,
-                                    fontSize = 130.sp,
-                                    color = colors.primary.copy(alpha = 0.08f),
+                                    fontSize = 150.sp,
+                                    // Layer alpha: colour emoji ignore
+                                    // text-colour alpha.
                                     modifier = Modifier
                                         .matchParentSize()
                                         .wrapContentSize(Alignment.BottomEnd, unbounded = true)
                                         .offset(x = 18.dp, y = 22.dp)
+                                        .graphicsLayer(alpha = if (colors.isDark) 0.26f else 0.20f)
                                 )
                                 // Stacked layout (no side-by-side columns):
                                 // the tithi name gets the full width and
@@ -882,14 +885,17 @@ private fun InsightTile(icon: String, label: String, value: String, modifier: Mo
         shape = RoundedCornerShape(16.dp),
         color = colors.cardBg,
         border = BorderStroke(1.dp, colors.border),
-        modifier = modifier
+        modifier = modifier.clip(RoundedCornerShape(16.dp))
     ) {
         Box {
+            // Small tile watermark; layer alpha because colour
+            // emoji ignore text-colour alpha.
             Text(
                 icon,
-                fontSize = 56.sp,
-                color = colors.primary.copy(alpha = 0.10f),
+                fontSize = 80.sp,
                 modifier = Modifier.align(Alignment.BottomEnd)
+                    .offset(x = 10.dp, y = 12.dp)
+                    .graphicsLayer(alpha = if (colors.isDark) 0.26f else 0.20f)
             )
             Column(
                 Modifier.padding(horizontal = 14.dp, vertical = 12.dp),

@@ -171,12 +171,15 @@ fun StatCard(
             if (!extraTag.isNullOrEmpty()) {
                 Text(
                     text = extraTag,
-                    fontSize = 130.sp,
-                    color = colors.textPrimary.copy(alpha = 0.08f),
+                    fontSize = 150.sp,
+                    // Colour emoji ignore text-colour alpha, so fade
+                    // the whole layer instead or it stays invisible/
+                    // full-strength depending on the glyph.
                     modifier = Modifier
                         .matchParentSize()
                         .wrapContentSize(Alignment.BottomEnd, unbounded = true)
                         .offset(x = 18.dp, y = 22.dp)
+                        .graphicsLayer(alpha = if (colors.isDark) 0.26f else 0.20f)
                 )
             }
             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {

@@ -34,10 +34,10 @@ import androidx.compose.foundation.gestures.scrollBy
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -171,14 +171,19 @@ fun HomePanjikaSections(
                             }
                     ) {
                         Box(Modifier.clip(RoundedCornerShape(20.dp))) {
+                            // Color emoji ignore text-color alpha, and
+                            // 0.08 layer alpha was invisible on white —
+                            // use real layer alpha ~0.20 (0.26 dark).
                             Text(
                                 text = icon,
-                                fontSize = 120.sp,
-                                color = colors.textPrimary.copy(alpha = 0.08f),
+                                fontSize = 150.sp,
+                                color = colors.textPrimary,
                                 modifier = Modifier
                                     .align(Alignment.BottomEnd)
-                                    .offset(x = 20.dp, y = 28.dp)
-                                    .alpha(0.08f)
+                                    .offset(x = 24.dp, y = 34.dp)
+                                    .graphicsLayer(
+                                        alpha = if (colors.isDark) 0.26f else 0.20f
+                                    )
                             )
                             Column(
                                 Modifier.padding(14.dp),
